@@ -11246,6 +11246,9 @@ body:not(.jio-hub-on) #jio-m3-pantry-wrap,body:not(.jio-hub-on) #jio-m5-fab,body
 .jio-hub-title{margin:0 0 .5rem;color:var(--brown,#3b1d0b);font-size:.95rem;font-weight:700}
 .jio-h-feature{border:2px solid var(--saffron,#e8782a);border-radius:14px;padding:14px 14px 4px;margin:0 0 20px;background:var(--paper,#fff8e8)}
 .jio-h-feature>h3.jio-h-star{margin:0 0 6px;color:var(--saffron,#e8782a)}
+#works .jio-h-relay-t{display:none}
+#works.jio-h-relaymode .jio-h-relay-t{display:block}
+#works.jio-h-relaymode .jio-m18-tabs,#works.jio-h-relaymode>h2:not(.jio-h-relay-t),#works.jio-h-relaymode>p.sub{display:none!important}
 .jio-h-arc{margin:0 0 14px}
 .jio-h-arc a{font-weight:700;color:var(--brown,#3b1d0b);text-decoration:underline;cursor:pointer}
 @media (max-width:640px){.jio-hub-tabs a{font-size:.85rem;padding:.4rem .7rem}}
@@ -11258,13 +11261,13 @@ var S={
  about:{zh:'關於 BEBENO公司',en:'About BEBENO'},
  home:{zh:'首頁',en:'Home'},
  hubT:{zh:'關於 BEBENO公司',en:'About BEBENO'},
- tabs:{about:{zh:'公司簡介',en:'Company'},team:{zh:'成員介紹',en:'Team'},org:{zh:'組織圖',en:'Org chart'},service:{zh:'服務與流程',en:'Services'},cases:{zh:'示範案例',en:'Cases'},journal:{zh:'工坊日誌',en:'Journal'},reports:{zh:'每日報告',en:'Daily reports'},contact:{zh:'聯絡我們',en:'Contact'}},
+ tabs:{about:{zh:'公司簡介',en:'Company'},team:{zh:'成員介紹',en:'Team'},org:{zh:'組織圖',en:'Org chart'},service:{zh:'服務與流程',en:'Services'},cases:{zh:'示範案例',en:'Cases'},journal:{zh:'工坊日誌',en:'Journal'},reports:{zh:'每日報告',en:'Daily reports'},relay:{zh:'接力作品',en:'Relay works'},contact:{zh:'聯絡我們',en:'Contact'}},
  wt:{cm:{zh:'漫畫',en:'Comics'},yt:{zh:'頻道影片',en:'Channel videos'},gm:{zh:'程式',en:'Programs'},rl:{zh:'接力作品',en:'Relay works'},ps:{zh:'員工海報',en:'Staff posters'}},
  star:{zh:'★ 重點作品：家裡走走',en:'★ Featured: Walking Around Home'},
  arc:{zh:'舊漫畫存檔（已完結、不再更新）→',en:'Comic archive (finished, no longer updated) →'},
  back:{zh:'← 回到連載中的漫畫',en:'← Back to ongoing comics'}
 };
-var HUB=['about','team','org','service','cases','journal','reports','contact'];
+var HUB=['about','team','org','service','cases','journal','reports','relay','contact'];
 var nav=document.getElementById('nav'),main=document.querySelector('main');
 // --- 導覽列
 var home=nav.querySelector('a[href="#home"]'),works=document.getElementById('jio-m18-nav'),about=nav.querySelector('a[href="#about"]');
@@ -11287,6 +11290,14 @@ function hubTexts(){
   b.querySelectorAll('a').forEach(function(a){a.textContent=S.tabs[a.getAttribute('data-k2')][L()]})});
 }
 function hubRoute(){var h=hash(),on=HUB.indexOf(h)>=0;
+ if(sec){
+  if(h==='relay'){main.querySelectorAll('section.page').forEach(function(x){x.classList.toggle('on',x===sec)});sec.classList.add('jio-h-relaymode');
+   sec.querySelectorAll('.jio-m18-pane').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-pane')==='rl')});
+   sec.querySelectorAll('.jio-m18-tabs button').forEach(function(x){x.classList.remove('on')})}
+  else if(sec.classList.contains('jio-h-relaymode')){sec.classList.remove('jio-h-relaymode');
+   sec.querySelectorAll('.jio-m18-pane').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-pane')==='cm')});
+   sec.querySelectorAll('.jio-m18-tabs button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-w')==='cm')})}
+ }
  if(on){ensureBars();hubTexts();window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},350)}
  document.body.classList.toggle('jio-hub-on',on);
  if(about)about.classList.toggle('on',on);
@@ -11298,7 +11309,13 @@ var ARC=['news','kid','moqiu','india'];
 function worksSetup(){
  if(!sec)return;
  var tabs=sec.querySelector('.jio-m18-tabs');
- ['cm','yt','gm','rl','ps'].forEach(function(w){var b=tabs.querySelector('button[data-w="'+w+'"]');if(b){b.removeAttribute('data-wk');tabs.appendChild(b)}});
+ ['cm','yt','gm'].forEach(function(w){var b=tabs.querySelector('button[data-w="'+w+'"]');if(b){b.removeAttribute('data-wk');tabs.appendChild(b)}});
+ ['rl','ps'].forEach(function(w){var b=tabs.querySelector('button[data-w="'+w+'"]');if(b)b.remove()});
+ // 接力作品 → 關於 BEBENO公司 底下的分頁（#relay）：沿用作品集頁裡原本的接力區塊，只顯示那一塊
+ var rt0=document.createElement('h2');rt0.className='jio-h-relay-t';sec.insertBefore(rt0,sec.firstChild);
+ // 員工海報 → 漫畫分頁下面
+ var psp=sec.querySelector('[data-pane="ps"]'),cmq=sec.querySelector('[data-pane="cm"]');
+ if(psp&&cmq){var pb=document.createElement('div');pb.className='jio-h-posters';pb.style.marginTop='26px';while(psp.firstChild)pb.appendChild(psp.firstChild);cmq.appendChild(pb);psp.remove()}
  // 家裡走走：接力頁的遊戲區塊搬到「程式」最上面
  var rl=sec.querySelector('[data-pane="rl"]'),gm=sec.querySelector('[data-pane="gm"]');
  var gmH=rl&&rl.querySelector('h3[data-wk="gmH"]'),ofH=rl&&rl.querySelector('h3[data-wk="ofH"]');
@@ -11311,7 +11328,8 @@ function worksSetup(){
  // 程式清單裡原本的「家裡走走」卡片已被重點區塊取代
  sec.querySelectorAll('[data-pane="gm"] .grid .card2').forEach(function(c){var a=c.querySelector('a[href="https://abulaboy.github.io/LJ_go/"]');if(a)c.style.display='none'});
  // 舊漫畫存檔
- var A=window.JIO_COMICS||[];var cur=A.filter(function(s){return ARC.indexOf(s.id)<0}),old=A.filter(function(s){return ARC.indexOf(s.id)>=0});
+ var A=window.JIO_COMICS||[];var ORDER=['wujuan','suyu','tide','kaz'];
+ var cur=A.filter(function(s){return ARC.indexOf(s.id)<0}).sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y)}),old=A.filter(function(s){return ARC.indexOf(s.id)>=0});
  var mode='cur';
  function fill(m){A.length=0;(m==='old'?old:cur).forEach(function(s){A.push(s)})}
  fill('cur');
@@ -11323,7 +11341,8 @@ function worksSetup(){
  function rerender(){H.setAttribute('data-lang',H.getAttribute('data-lang')||'zh')}
  link.addEventListener('click',function(){mode=mode==='old'?'cur':'old';fill(mode);arcText();rerender();arcText()});
  function wTexts(){
-  ['cm','yt','gm','rl','ps'].forEach(function(w){var b=tabs.querySelector('button[data-w="'+w+'"]');if(b)b.textContent=S.wt[w][L()]});
+  ['cm','yt','gm'].forEach(function(w){var b=tabs.querySelector('button[data-w="'+w+'"]');if(b)b.textContent=S.wt[w][L()]});
+  var rt=document.querySelector('.jio-h-relay-t');if(rt)rt.textContent=S.tabs.relay[L()];
   var st=sec.querySelector('.jio-h-star');if(st)st.textContent=S.star[L()];arcText();
  }
  sec._wTexts=wTexts;
