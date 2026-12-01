@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-01', href:'#home',
+   zh:'首頁放上 BEBENO go 頻道（@bebeno_go）《這是哪裡啦？！》EP.00、EP.01 影片縮圖；互動地圖新增 EP.01 智利瓦爾帕萊索 13 個報導點',
+   en:'Home page now shows Where on Earth?! EP.00 and EP.01 from our BEBENO go channel (@bebeno_go); the map adds EP.01 Valparaíso, Chile with 13 report points'},
   {d:'2026-12-01', href:'#works',
    zh:'作品集整理：漫畫先列出連載中的系列並重新編號（五卷書、印度俗語從第 1 話起），員工海報放進漫畫頁，接力作品移到「關於 BEBENO公司」',
    en:'Works tidied up: ongoing comics listed first and renumbered from Ch. 1, staff posters moved into Comics, and Relay works moved under "About BEBENO"'},

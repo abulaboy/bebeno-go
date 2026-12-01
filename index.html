@@ -11382,7 +11382,7 @@ var H=document.documentElement;
 function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
 var S={
  vt:{zh:'頻道影片',en:'Channel videos'},
- vs:{zh:'兩個 YouTube 頻道的最新影片，點縮圖就會到 YouTube 觀看。',en:'Latest videos from our two YouTube channels. Click a thumbnail to watch on YouTube.'},
+ vs:{zh:'《這是哪裡啦？！》與 Bebeno go 兩個頻道的最新影片，點縮圖就會到 YouTube 觀看。',en:'Latest videos from our two YouTube channels. Click a thumbnail to watch on YouTube.'},
  go:{zh:'前往頻道',en:'Visit channel'},
  mt:{zh:'這是哪裡啦？！互動地圖',en:'Where on Earth?! Interactive map'},
  ms:{zh:'每一集的落點與報導點，點地圖上的定位針看影片。',en:'Every episode’s spot and report points. Click a pin to watch the video.'},
@@ -11400,7 +11400,7 @@ function chRow(c){
 function render(){
  var V=window.JIO_HOME_VIDEOS;if(!wrap||!V)return;
  var vid=wrap.querySelector('.jio-h22-v');
- vid.innerHTML='<h2>'+S.vt[L()]+'</h2><p class="sub">'+S.vs[L()]+'</p>'+chRow(V.ch1)+chRow(V.ch2);
+ vid.innerHTML='<h2>'+S.vt[L()]+'</h2><p class="sub">'+S.vs[L()]+'</p>'+chRow(V.ch2)+chRow(V.ch1);
  var m=wrap.querySelector('.jio-h22-m');
  if(!m.querySelector('iframe')){m.innerHTML='<h2></h2><p class="sub"></p><div class="mapbox"><iframe loading="lazy" src="map/" title="Where on Earth?! map"></iframe><div class="maplinks"><a class="chbtn" href="map/"></a></div></div>'}
  var dd=wrap.querySelector('.jio-h22-d');dd.innerHTML='<a class="chbtn" href="diary/">'+S.diary[L()]+' →</a>';

@@ -1,7 +1,112 @@
 {
   "_說明": "《這是哪裡啦？！》互動地圖資料。每集加一筆到 episodes 最前面即可，網頁不用改。座標用十進位度數（緯度, 經度）。coordStatus: confirmed＝已核對；tentative＝暫定（版型用，待「這是哪裡啦_互動地圖資料」試算表確認後更新）。",
-  "updated": "2026-11-24",
+  "updated": "2026-12-01",
   "episodes": [
+    {
+      "id": "ep01",
+      "ep": "EP.01",
+      "title": "智利・瓦爾帕萊索 Valparaíso",
+      "lat": -33.0458,
+      "lng": -71.6197,
+      "drop": "Ladu 報的座標：-33.0458, -71.6197 維多利亞廣場一帶",
+      "summary": "四位特派記者飛越半個地球，降落南美洲太平洋岸的彩色山城「瓦爾帕萊索」：百年斜坡纜車、露天壁畫博物館、海獅搶魚頭、1952 年無軌電車、chorrillana 薯條山，還有 Teju 前輩突然變成 GTA 主角？！",
+      "youtubeId": "WaDQ5LGsaHA",
+      "thumb": "",
+      "coordStatus": "tentative",
+      "points": [
+        {
+          "route": "Rudy 路線",
+          "name": "聖靈纜車 Ascensor Espíritu Santo",
+          "lat": -33.0465,
+          "lng": -71.624,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJCVbPEQDhiZYRbVdxA3RVcgA"
+        },
+        {
+          "route": "Rudy 路線",
+          "name": "露天壁畫博物館 Museo a Cielo Abierto",
+          "lat": -33.048,
+          "lng": -71.6245,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJhXbepyfhiZYRqwIEFaGFAoU"
+        },
+        {
+          "route": "Rudy 路線",
+          "name": "聶魯達故居 La Sebastiana（外觀）",
+          "lat": -33.0506,
+          "lng": -71.6265,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJ6c8LqiHhiZYR2XyNCXy0uMI"
+        },
+        {
+          "route": "Rudy 路線",
+          "name": "Sibarítico（智利國民熱狗 completo，比尼亞德爾馬）",
+          "lat": -33.0245,
+          "lng": -71.552,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJp3yNKynhiZYR5eFtEEkJGwA"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "波塔萊斯漁人碼頭 Caleta Portales",
+          "lat": -33.029,
+          "lng": -71.592,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJIy4Up7TgiZYR1MTr6MoXlOs"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "Restaurant Proa al Mar（炸康吉鰻）",
+          "lat": -33.0293,
+          "lng": -71.5928,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJTR-vkbTgiZYR98xfqI3jk80"
+        },
+        {
+          "route": "Idhu 路線",
+          "name": "無軌電車 Trolebuses de Valparaíso",
+          "lat": -33.0465,
+          "lng": -71.613,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJP_n_U8TgiZYRwxxC1_8ZW2o"
+        },
+        {
+          "route": "Idhu 路線",
+          "name": "智利國會大樓 Congreso Nacional",
+          "lat": -33.048,
+          "lng": -71.6075,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJnxiLjsTgiZYReXaVrBiKik0"
+        },
+        {
+          "route": "Idhu 路線",
+          "name": "Restaurante J. Cruz（chorrillana）",
+          "lat": -33.0446,
+          "lng": -71.6216,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJzQ5V2CfhiZYRP4q2KDqeWkQ"
+        },
+        {
+          "route": "Teju 路線",
+          "name": "康塞普西翁纜車 Ascensor Concepción（1883 年）",
+          "lat": -33.0408,
+          "lng": -71.6284,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJodp0AyzhiZYRJe2tBjEkMpk"
+        },
+        {
+          "route": "Teju 路線",
+          "name": "赫瓦索尼觀景步道 Paseo Gervasoni",
+          "lat": -33.0414,
+          "lng": -71.629,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJQ0r4pi7hiZYRUDdubKpCT_Q"
+        },
+        {
+          "route": "Teju 路線",
+          "name": "巴布里薩宮 Palacio Baburizza（外觀）",
+          "lat": -33.042,
+          "lng": -71.63,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJy3Hiyy3hiZYRW6QgSYptxrg"
+        },
+        {
+          "route": "Teju 路線",
+          "name": "Café Turri（once 下午茶）",
+          "lat": -33.0413,
+          "lng": -71.6287,
+          "map": "https://www.google.com/maps/place/?q=place_id:ChIJE1Mari7hiZYR7I6kivuf5RM"
+        }
+      ]
+    },
     {
       "id": "ep00",
       "ep": "EP.00",
@@ -10,23 +115,104 @@
       "lng": 115.2625,
       "drop": "Ladu 報的座標：烏布皇宮前路口",
       "summary": "四位特派記者降落峇里島的文化與藝術心臟「烏布」，北東南西四條路線：水皇宮、世界遺產梯田、烤豬飯、聖猴森林、髒鴨飯、山脊步道。",
-      "youtubeId": "",
+      "youtubeId": "4ypTM1-pU10",
       "thumb": "",
       "coordStatus": "tentative",
       "points": [
-        {"route": "Rudy 北線", "name": "烏布水皇宮 Pura Taman Saraswati", "lat": -8.5066, "lng": 115.2621, "map": "https://maps.google.com/?cid=16152306625377193689"},
-        {"route": "Rudy 北線", "name": "德哥拉朗梯田 Tegallalang Rice Terrace", "lat": -8.4325, "lng": 115.2793, "map": "https://maps.google.com/?cid=10167590193753490669"},
-        {"route": "Rudy 北線", "name": "Tis Cafe（梯田竹編咖啡廳）", "lat": -8.4318, "lng": 115.2786, "map": "https://maps.google.com/?cid=11585292690888752632"},
-        {"route": "Kazi 東線", "name": "烏布傳統藝術市場 Ubud Art Market", "lat": -8.5071, "lng": 115.2631, "map": "https://maps.google.com/?cid=4655885801188101613"},
-        {"route": "Kazi 東線", "name": "Warung Babi Guling Ibu Oka（烤豬飯）", "lat": -8.5064, "lng": 115.2616, "map": "https://maps.google.com/?cid=3758826390945427825"},
-        {"route": "Kazi 東線", "name": "Seniman Coffee（職人咖啡）", "lat": -8.5060, "lng": 115.2655, "map": "https://maps.google.com/?cid=8044070692477180642", "web": "http://www.senimancoffee.com/"},
-        {"route": "Idhu 南線", "name": "Tukies Coconut Shop（椰子冰淇淋）", "lat": -8.5135, "lng": 115.2628, "map": "https://maps.google.com/?cid=13208443402706004987"},
-        {"route": "Idhu 南線", "name": "烏布聖猴森林 Sacred Monkey Forest Sanctuary", "lat": -8.5188, "lng": 115.2588, "map": "https://maps.google.com/?cid=13180983972448944982", "web": "https://monkeyforestubud.com/"},
-        {"route": "Idhu 南線", "name": "Bebek Bengil 髒鴨飯創始店", "lat": -8.5163, "lng": 115.2640, "map": "https://maps.google.com/?cid=12804855114863431426", "web": "https://bebekbengil.co.id/en/outlet/bebek-bengil-ubud-bali"},
-        {"route": "Teju 西線", "name": "Pura Gunung Lebah 古寺", "lat": -8.5061, "lng": 115.2556, "map": "https://maps.google.com/?cid=10924101408518049884"},
-        {"route": "Teju 西線", "name": "坎普罕山脊步道 Campuhan Ridge Walk", "lat": -8.5012, "lng": 115.2540, "map": "https://maps.google.com/?cid=8940768362772546719"},
-        {"route": "Teju 西線", "name": "布蘭科文藝復興博物館 The Blanco Renaissance Museum", "lat": -8.5047, "lng": 115.2553, "map": "https://maps.google.com/?cid=272386602898736649"},
-        {"route": "Teju 西線", "name": "Murni's Warung（1974 年老店）", "lat": -8.5064, "lng": 115.2563, "map": "https://maps.google.com/?cid=17508422726579199553"}
+        {
+          "route": "Rudy 北線",
+          "name": "烏布水皇宮 Pura Taman Saraswati",
+          "lat": -8.50585,
+          "lng": 115.26152,
+          "map": "https://maps.google.com/?cid=16152306625377193689"
+        },
+        {
+          "route": "Rudy 北線",
+          "name": "德哥拉朗梯田 Tegallalang Rice Terrace",
+          "lat": -8.434,
+          "lng": 115.2771,
+          "map": "https://maps.google.com/?cid=10167590193753490669"
+        },
+        {
+          "route": "Rudy 北線",
+          "name": "Tis Cafe（梯田竹編咖啡廳）",
+          "lat": -8.43071,
+          "lng": 115.27858,
+          "map": "https://maps.google.com/?cid=11585292690888752632"
+        },
+        {
+          "route": "Kazi 東線",
+          "name": "烏布傳統藝術市場 Ubud Art Market",
+          "lat": -8.507755,
+          "lng": 115.263007,
+          "map": "https://maps.google.com/?cid=4655885801188101613"
+        },
+        {
+          "route": "Kazi 東線",
+          "name": "Warung Babi Guling Ibu Oka（烤豬飯）",
+          "lat": -8.505953,
+          "lng": 115.26434,
+          "map": "https://maps.google.com/?cid=3758826390945427825"
+        },
+        {
+          "route": "Kazi 東線",
+          "name": "Seniman Coffee（職人咖啡）",
+          "lat": -8.506937,
+          "lng": 115.265062,
+          "map": "https://maps.google.com/?cid=8044070692477180642",
+          "web": "http://www.senimancoffee.com/"
+        },
+        {
+          "route": "Idhu 南線",
+          "name": "Tukies Coconut Shop（椰子冰淇淋）",
+          "lat": -8.5135,
+          "lng": 115.2628,
+          "map": "https://maps.google.com/?cid=13208443402706004987"
+        },
+        {
+          "route": "Idhu 南線",
+          "name": "烏布聖猴森林 Sacred Monkey Forest Sanctuary",
+          "lat": -8.5187511,
+          "lng": 115.2585973,
+          "map": "https://maps.google.com/?cid=13180983972448944982",
+          "web": "https://monkeyforestubud.com/"
+        },
+        {
+          "route": "Idhu 南線",
+          "name": "Bebek Bengil 髒鴨飯創始店",
+          "lat": -8.5178,
+          "lng": 115.2637,
+          "map": "https://maps.google.com/?cid=12804855114863431426",
+          "web": "https://bebekbengil.co.id/en/outlet/bebek-bengil-ubud-bali"
+        },
+        {
+          "route": "Teju 西線",
+          "name": "Pura Gunung Lebah 古寺",
+          "lat": -8.50531,
+          "lng": 115.26033,
+          "map": "https://maps.google.com/?cid=10924101408518049884"
+        },
+        {
+          "route": "Teju 西線",
+          "name": "坎普罕山脊步道 Campuhan Ridge Walk",
+          "lat": -8.50372,
+          "lng": 115.25479,
+          "map": "https://maps.google.com/?cid=8940768362772546719"
+        },
+        {
+          "route": "Teju 西線",
+          "name": "布蘭科文藝復興博物館 The Blanco Renaissance Museum",
+          "lat": -8.50473,
+          "lng": 115.25425,
+          "map": "https://maps.google.com/?cid=272386602898736649"
+        },
+        {
+          "route": "Teju 西線",
+          "name": "Murni's Warung（1974 年老店）",
+          "lat": -8.5051,
+          "lng": 115.2547,
+          "map": "https://maps.google.com/?cid=17508422726579199553"
+        }
       ]
     }
   ]
