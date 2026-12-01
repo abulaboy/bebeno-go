@@ -98,5 +98,52 @@ window.JIO_COMICS = [
       [3, 16, '蘋果之父'],
       [4, 8, '黃金人', 1]
     ]
+  },
+  {
+    id: 'wujuan', dir: 'works/comic/wujuan',
+    title: { zh: '《五卷書》四格漫畫', en: 'Panchatantra Four-Panel Comics' },
+    desc: {
+      zh: '印度經典寓言《五卷書》，四位員工用四格漫畫一集講一個故事。',
+      en: 'Classic Indian fables from the Panchatantra, one story per episode, told in four-panel comics by the four employees.'
+    },
+    eps: [
+      [5, 4, '披著虎皮的驢子'],
+      [6, 4, '豺狼與戰鼓'],
+      [9, 4, '藍胡狼'],
+      [13, 2, '貪心的小狗'],
+      [19, 2, '三個騙子與小山羊'],
+      [20, 2, '老虎、旅人與聰明狐狸'],
+      [25, 2, '三條魚的選擇'],
+      [26, 2, '愛唱歌的驢子'],
+      [29, 2, '猴子與兩隻貓'],
+      [31, 2, '雙頭鳥的教訓'],
+      [32, 2, '小麻雀智勝大象'],
+      [35, 2, '烏鴉與毒蛇']
+    ]
+  },
+  {
+    id: 'suyu', dir: 'works/comic/suyu',
+    title: { zh: '印度俗語四格漫畫', en: 'Indian Sayings Four-Panel Comics' },
+    desc: {
+      zh: '一集一句印度俗語，用辦公室小故事和四格漫畫講給你聽。',
+      en: 'One Indian saying per episode, explained through office stories in four-panel comics.'
+    },
+    eps: [
+      [2, 2, '不會跳舞，怪院子歪'],
+      [3, 2, '駱駝嘴裡一粒孜然'],
+      [8, 2, '小偷反罵警察'],
+      [15, 2, '牆也有耳朵'],
+      [17, 2, '小偷的鬍子裡有根稻草'],
+      [18, 2, '餵公牛，來頂我啊'],
+      [21, 2, '沒有竹子，就吹不成笛子'],
+      [23, 2, '寧可掉層皮，也不願掉一毛錢'],
+      [24, 2, '盲人國裡的獨眼龍為王'],
+      [27, 2, '貓兒走運，吊籃剛好斷掉'],
+      [29, 2, '遠處的鼓聲聽起來比較好聽'],
+      [30, 2, '金匠敲百下，不如鐵匠敲一下'],
+      [33, 2, '駱駝嘴裡的一粒孜然'],
+      [36, 2, '做好事就丟進河裡'],
+      [39, 2, '聊勝於無']
+    ]
   }
 ];
