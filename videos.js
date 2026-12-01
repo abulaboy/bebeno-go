@@ -1,11 +1,12 @@
 /* 首頁「頻道影片」區的資料。
-   ch1 = Bebeno go（youtube.com/@bebenogo）；ch2 = BEBENO go 第二頻道（youtube.com/@bebeno_go）。
+   ch1 = Bebeno 測試頻道（youtube.com/@bebenogo）；ch2 = BEBENO go 正式頻道（youtube.com/@bebeno_go）。
+   縮圖上看得到「JIO / Jio」字樣的影片不要放（LiAim4RJWPU、J9WLWaJ_2co 已拿掉）。
    items：{id:'影片ID', zh:'標題', en:'Title'}，新的放最前面；首頁每個頻道最多顯示 6 支。
    首頁先顯示 ch2（《這是哪裡啦？！》主頻道），再顯示 ch1。 */
 window.JIO_HOME_VIDEOS = {
-  ch1: { url: 'https://www.youtube.com/@bebenogo', name: 'Bebeno go',
+  ch1: { url: 'https://www.youtube.com/@bebenogo', name: 'Bebeno 測試頻道',
     items: [
-      {id:'sYVh3EEfgrM'},{id:'t7eYbwybPiw'},{id:'1DQdu2d5hqI'},{id:'LiAim4RJWPU'},{id:'mzGQCLuUkso'},{id:'J9WLWaJ_2co'}
+      {id:'sYVh3EEfgrM'},{id:'t7eYbwybPiw'},{id:'1DQdu2d5hqI'},{id:'mzGQCLuUkso'}
     ] },
   ch2: { url: 'https://www.youtube.com/@bebeno_go', name: 'BEBENO go・這是哪裡啦？！',
     items: [
