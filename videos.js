@@ -6,7 +6,7 @@
 window.JIO_HOME_VIDEOS = {
   ch1: { url: 'https://www.youtube.com/@bebenogo', name: 'Bebeno 測試頻道',
     items: [
-      {id:'sYVh3EEfgrM'},{id:'t7eYbwybPiw'},{id:'1DQdu2d5hqI'},{id:'mzGQCLuUkso'}
+      {id:'BtBS0BVfdRc'},{id:'UNduYRN49L4'},{id:'sYVh3EEfgrM'},{id:'t7eYbwybPiw'},{id:'1DQdu2d5hqI'},{id:'mzGQCLuUkso'}
     ] },
   ch2: { url: 'https://www.youtube.com/@bebeno_go', name: 'BEBENO go・這是哪裡啦？！',
     items: [
