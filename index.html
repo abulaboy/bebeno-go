@@ -11338,5 +11338,77 @@ try{new MutationObserver(function(){all()}).observe(H,{attributes:true,attribute
 }catch(e){try{console.warn('m21',e)}catch(_){}}
 })();
 </script>
+
+<!-- ===== 首頁改版（2026-12-01）：最新動態移到最上面；加「頻道影片」縮圖（兩個頻道）與《這是哪裡啦？！》互動地圖 ===== -->
+<style id="jio-m22-style">
+.jio-h22{margin:26px 0}
+.jio-h22 h2{margin:0 0 6px;color:var(--brown,#3b1d0b)}
+.jio-h22 .sub{margin:0 0 12px;color:#6a4a2c}
+.jio-h22 .chrow{margin:0 0 18px}
+.jio-h22 .chhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.jio-h22 .chhead b{font-size:1.05rem;color:var(--brown,#3b1d0b)}
+.jio-h22 .chbtn{font:inherit;font-weight:700;font-size:.88rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--brown2,#5a2f12);background:var(--saffron,#e8782a);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
+.jio-h22 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.jio-h22 .vgrid a{position:relative;display:block;border-radius:12px;overflow:hidden;border:2px solid var(--gold,#d9a02b);background:#000;aspect-ratio:16/9}
+.jio-h22 .vgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.jio-h22 .vgrid a:after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/60% no-repeat}
+.jio-h22 .mapbox{border:2px solid var(--gold,#d9a02b);border-radius:14px;overflow:hidden;background:var(--paper,#fff8e8)}
+.jio-h22 .mapbox iframe{width:100%;height:440px;border:0;display:block}
+.jio-h22 .maplinks{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px}
+@media (max-width:640px){.jio-h22 .mapbox iframe{height:380px}.jio-h22 .vgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script id="jio-m22-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var S={
+ vt:{zh:'頻道影片',en:'Channel videos'},
+ vs:{zh:'兩個 YouTube 頻道的最新影片，點縮圖就會到 YouTube 觀看。',en:'Latest videos from our two YouTube channels. Click a thumbnail to watch on YouTube.'},
+ go:{zh:'前往頻道',en:'Visit channel'},
+ mt:{zh:'這是哪裡啦？！互動地圖',en:'Where on Earth?! Interactive map'},
+ ms:{zh:'每一集的落點與報導點，點地圖上的定位針看影片。',en:'Every episode’s spot and report points. Click a pin to watch the video.'},
+ full:{zh:'全螢幕開啟地圖',en:'Open map full screen'},
+ diary:{zh:'開發日記・心得',en:'Dev diary & notes'}
+};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var home,wrap;
+function chRow(c){
+ var o='<div class="chrow"><div class="chhead"><b>'+esc(c.name)+'</b><a class="chbtn" target="_blank" rel="noopener" href="'+esc(c.url)+'">'+S.go[L()]+' ↗</a></div>';
+ var it=(c.items||[]).slice(0,6);
+ if(it.length){o+='<div class="vgrid">'+it.map(function(v){var t=esc(v[L()]||v.zh||'');return '<a target="_blank" rel="noopener" href="https://youtu.be/'+esc(v.id)+'" aria-label="'+t+'"><img loading="lazy" alt="'+t+'" src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg"></a>'}).join('')+'</div>'}
+ return o+'</div>';
+}
+function render(){
+ var V=window.JIO_HOME_VIDEOS;if(!wrap||!V)return;
+ var vid=wrap.querySelector('.jio-h22-v');
+ vid.innerHTML='<h2>'+S.vt[L()]+'</h2><p class="sub">'+S.vs[L()]+'</p>'+chRow(V.ch1)+chRow(V.ch2);
+ var m=wrap.querySelector('.jio-h22-m');
+ if(!m.querySelector('iframe')){m.innerHTML='<h2></h2><p class="sub"></p><div class="mapbox"><iframe loading="lazy" src="map/" title="Where on Earth?! map"></iframe><div class="maplinks"><a class="chbtn" href="map/"></a></div></div>'}
+ var dd=wrap.querySelector('.jio-h22-d');dd.innerHTML='<a class="chbtn" href="diary/">'+S.diary[L()]+' →</a>';
+ m.querySelector('h2').textContent=S.mt[L()];m.querySelector('.sub').textContent=S.ms[L()];m.querySelector('.maplinks a').textContent=S.full[L()]+' ↗';
+}
+function mount(){
+ home=document.getElementById('home');if(!home||document.getElementById('jio-h22'))return;
+ var hero=home.querySelector('.hero');
+ // 最新動態放最上面
+ var board=document.getElementById('jn-board');
+ if(board)home.insertBefore(board,home.firstChild);
+ wrap=document.createElement('div');wrap.id='jio-h22';wrap.className='jio-h22';
+ wrap.innerHTML='<div class="jio-h22-v"></div><div class="jio-h22-m" style="margin-top:26px"></div><p class="jio-h22-d" style="margin-top:22px"></p>';
+ if(hero)hero.insertAdjacentElement('afterend',wrap);else home.appendChild(wrap);
+ var sc=document.createElement('script');sc.src='videos.js?v='+Date.now().toString().slice(0,-5);sc.onload=render;document.head.appendChild(sc);
+ try{new MutationObserver(render).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+ // 作品集的「頻道影片」分頁最上面也放兩個頻道連結
+ var yt=document.querySelector('#works [data-pane="yt"]');
+ if(yt&&!yt.querySelector('.jio-h22-links')){
+  var d=document.createElement('p');d.className='jio-h22-links';d.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px';
+  d.innerHTML='<a class="chbtn" style="font-weight:700;padding:.4rem .9rem;border-radius:999px;background:#e8782a;color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/@bebenogo">Bebeno go ↗</a><a class="chbtn" style="font-weight:700;padding:.4rem .9rem;border-radius:999px;background:#e8782a;color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/@bebeno_go">BEBENO go（第二頻道）↗</a>';
+  yt.insertBefore(d,yt.firstChild);
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+}catch(e){try{console.warn('m22',e)}catch(_){}}
+})();
+</script>
 </body>
 </html>

@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-01', href:'#home',
+   zh:'首頁新增「頻道影片」縮圖（Bebeno go 與第二頻道）、《這是哪裡啦？！》互動地圖，最新動態移到最上面，並加上「開發日記・心得」入口',
+   en:'Home page update: channel video thumbnails (Bebeno go and our second channel), the Where on Earth?! interactive map, Latest Updates moved to the top, and a new Dev Diary & Notes link'},
   {d:'2026-12-01', href:'#works',
    zh:'網站精簡改版：首頁改以作品為主，公司介紹、成員、服務、聯絡都收進「關於 BEBENO公司」；作品集分成漫畫、頻道影片、程式，家裡走走列為重點，完結的漫畫移到「舊漫畫存檔」',
    en:'Site simplified: works come first; company info, team, services and contact now live under "About BEBENO". Works are sorted into Comics, Channel videos and Programs, with Walking Around Home featured, and finished comics moved to the archive'},
