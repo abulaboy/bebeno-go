@@ -1,5 +1,5 @@
 {
-  "_說明": "《這是哪裡啦？！》互動地圖資料。每集加一筆到 episodes 最前面即可，網頁不用改。座標用十進位度數（緯度, 經度）。coordStatus: confirmed＝已核對；tentative＝暫定（版型用，待「這是哪裡啦_互動地圖資料」試算表確認後更新）。",
+  "_說明": "《這是哪裡啦？！》互動地圖資料。每集加一筆到 episodes 最前面即可，網頁不用改。座標用十進位度數（緯度, 經度）。coordStatus: confirmed＝已核對；tentative＝暫定（版型用，待「這是哪裡啦_互動地圖資料」試算表確認後更新）。 Google 地圖連結一律用「名稱搜尋」格式：https://www.google.com/maps/search/?api=1&query=<地點英文名, 城市, 國家>（網址編碼）；不要用 place_id 或 cid（2026-12-01 發現那些代碼會跳到錯誤地點）。",
   "updated": "2026-12-01",
   "episodes": [
     {
@@ -19,91 +19,91 @@
           "name": "聖靈纜車 Ascensor Espíritu Santo",
           "lat": -33.0465,
           "lng": -71.624,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJCVbPEQDhiZYRbVdxA3RVcgA"
+          "map": "https://www.google.com/maps/search/?api=1&query=Ascensor%20Esp%C3%ADritu%20Santo%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Rudy 路線",
           "name": "露天壁畫博物館 Museo a Cielo Abierto",
           "lat": -33.048,
           "lng": -71.6245,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJhXbepyfhiZYRqwIEFaGFAoU"
+          "map": "https://www.google.com/maps/search/?api=1&query=Museo%20a%20Cielo%20Abierto%2C%20Cerro%20Bellavista%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Rudy 路線",
           "name": "聶魯達故居 La Sebastiana（外觀）",
           "lat": -33.0506,
           "lng": -71.6265,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJ6c8LqiHhiZYR2XyNCXy0uMI"
+          "map": "https://www.google.com/maps/search/?api=1&query=La%20Sebastiana%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Rudy 路線",
           "name": "Sibarítico（智利國民熱狗 completo，比尼亞德爾馬）",
           "lat": -33.0245,
           "lng": -71.552,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJp3yNKynhiZYR5eFtEEkJGwA"
+          "map": "https://www.google.com/maps/search/?api=1&query=Sibar%C3%ADtico%2C%20Vi%C3%B1a%20del%20Mar%2C%20Chile"
         },
         {
           "route": "Kazi 路線",
           "name": "波塔萊斯漁人碼頭 Caleta Portales",
           "lat": -33.029,
           "lng": -71.592,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJIy4Up7TgiZYR1MTr6MoXlOs"
+          "map": "https://www.google.com/maps/search/?api=1&query=Caleta%20Portales%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Kazi 路線",
           "name": "Restaurant Proa al Mar（炸康吉鰻）",
           "lat": -33.0293,
           "lng": -71.5928,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJTR-vkbTgiZYR98xfqI3jk80"
+          "map": "https://www.google.com/maps/search/?api=1&query=Proa%20al%20Mar%2C%20Caleta%20Portales%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Idhu 路線",
           "name": "無軌電車 Trolebuses de Valparaíso",
           "lat": -33.0465,
           "lng": -71.613,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJP_n_U8TgiZYRwxxC1_8ZW2o"
+          "map": "https://www.google.com/maps/search/?api=1&query=Trolebuses%20de%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Idhu 路線",
           "name": "智利國會大樓 Congreso Nacional",
           "lat": -33.048,
           "lng": -71.6075,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJnxiLjsTgiZYReXaVrBiKik0"
+          "map": "https://www.google.com/maps/search/?api=1&query=Congreso%20Nacional%20de%20Chile%2C%20Valpara%C3%ADso"
         },
         {
           "route": "Idhu 路線",
           "name": "Restaurante J. Cruz（chorrillana）",
           "lat": -33.0446,
           "lng": -71.6216,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJzQ5V2CfhiZYRP4q2KDqeWkQ"
+          "map": "https://www.google.com/maps/search/?api=1&query=Restaurant%20J.%20Cruz%20M.%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Teju 路線",
           "name": "康塞普西翁纜車 Ascensor Concepción（1883 年）",
           "lat": -33.0408,
           "lng": -71.6284,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJodp0AyzhiZYRJe2tBjEkMpk"
+          "map": "https://www.google.com/maps/search/?api=1&query=Ascensor%20Concepci%C3%B3n%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Teju 路線",
           "name": "赫瓦索尼觀景步道 Paseo Gervasoni",
           "lat": -33.0414,
           "lng": -71.629,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJQ0r4pi7hiZYRUDdubKpCT_Q"
+          "map": "https://www.google.com/maps/search/?api=1&query=Paseo%20Gervasoni%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Teju 路線",
           "name": "巴布里薩宮 Palacio Baburizza（外觀）",
           "lat": -33.042,
           "lng": -71.63,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJy3Hiyy3hiZYRW6QgSYptxrg"
+          "map": "https://www.google.com/maps/search/?api=1&query=Palacio%20Baburizza%2C%20Valpara%C3%ADso%2C%20Chile"
         },
         {
           "route": "Teju 路線",
           "name": "Café Turri（once 下午茶）",
           "lat": -33.0413,
           "lng": -71.6287,
-          "map": "https://www.google.com/maps/place/?q=place_id:ChIJE1Mari7hiZYR7I6kivuf5RM"
+          "map": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Turri%2C%20Valpara%C3%ADso%2C%20Chile"
         }
       ]
     },
@@ -124,42 +124,42 @@
           "name": "烏布水皇宮 Pura Taman Saraswati",
           "lat": -8.50585,
           "lng": 115.26152,
-          "map": "https://maps.google.com/?cid=16152306625377193689"
+          "map": "https://www.google.com/maps/search/?api=1&query=Pura%20Taman%20Saraswati%2C%20Ubud%2C%20Bali"
         },
         {
           "route": "Rudy 北線",
           "name": "德哥拉朗梯田 Tegallalang Rice Terrace",
           "lat": -8.434,
           "lng": 115.2771,
-          "map": "https://maps.google.com/?cid=10167590193753490669"
+          "map": "https://www.google.com/maps/search/?api=1&query=Tegallalang%20Rice%20Terrace%2C%20Bali"
         },
         {
           "route": "Rudy 北線",
           "name": "Tis Cafe（梯田竹編咖啡廳）",
           "lat": -8.43071,
           "lng": 115.27858,
-          "map": "https://maps.google.com/?cid=11585292690888752632"
+          "map": "https://www.google.com/maps/search/?api=1&query=Tis%20Cafe%2C%20Tegallalang%2C%20Bali"
         },
         {
           "route": "Kazi 東線",
           "name": "烏布傳統藝術市場 Ubud Art Market",
           "lat": -8.507755,
           "lng": 115.263007,
-          "map": "https://maps.google.com/?cid=4655885801188101613"
+          "map": "https://www.google.com/maps/search/?api=1&query=Ubud%20Art%20Market%2C%20Bali"
         },
         {
           "route": "Kazi 東線",
           "name": "Warung Babi Guling Ibu Oka（烤豬飯）",
           "lat": -8.505953,
           "lng": 115.26434,
-          "map": "https://maps.google.com/?cid=3758826390945427825"
+          "map": "https://www.google.com/maps/search/?api=1&query=Warung%20Babi%20Guling%20Ibu%20Oka%2C%20Ubud%2C%20Bali"
         },
         {
           "route": "Kazi 東線",
           "name": "Seniman Coffee（職人咖啡）",
           "lat": -8.506937,
           "lng": 115.265062,
-          "map": "https://maps.google.com/?cid=8044070692477180642",
+          "map": "https://www.google.com/maps/search/?api=1&query=Seniman%20Coffee%20Studio%2C%20Ubud%2C%20Bali",
           "web": "http://www.senimancoffee.com/"
         },
         {
@@ -167,14 +167,14 @@
           "name": "Tukies Coconut Shop（椰子冰淇淋）",
           "lat": -8.5135,
           "lng": 115.2628,
-          "map": "https://maps.google.com/?cid=13208443402706004987"
+          "map": "https://www.google.com/maps/search/?api=1&query=Tukies%20Coconut%20Shop%2C%20Ubud%2C%20Bali"
         },
         {
           "route": "Idhu 南線",
           "name": "烏布聖猴森林 Sacred Monkey Forest Sanctuary",
           "lat": -8.5187511,
           "lng": 115.2585973,
-          "map": "https://maps.google.com/?cid=13180983972448944982",
+          "map": "https://www.google.com/maps/search/?api=1&query=Sacred%20Monkey%20Forest%20Sanctuary%2C%20Ubud%2C%20Bali",
           "web": "https://monkeyforestubud.com/"
         },
         {
@@ -182,7 +182,7 @@
           "name": "Bebek Bengil 髒鴨飯創始店",
           "lat": -8.5178,
           "lng": 115.2637,
-          "map": "https://maps.google.com/?cid=12804855114863431426",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bebek%20Bengil%2C%20Jl.%20Hanoman%2C%20Ubud%2C%20Bali",
           "web": "https://bebekbengil.co.id/en/outlet/bebek-bengil-ubud-bali"
         },
         {
@@ -190,28 +190,28 @@
           "name": "Pura Gunung Lebah 古寺",
           "lat": -8.50531,
           "lng": 115.26033,
-          "map": "https://maps.google.com/?cid=10924101408518049884"
+          "map": "https://www.google.com/maps/search/?api=1&query=Pura%20Gunung%20Lebah%2C%20Ubud%2C%20Bali"
         },
         {
           "route": "Teju 西線",
           "name": "坎普罕山脊步道 Campuhan Ridge Walk",
           "lat": -8.50372,
           "lng": 115.25479,
-          "map": "https://maps.google.com/?cid=8940768362772546719"
+          "map": "https://www.google.com/maps/search/?api=1&query=Campuhan%20Ridge%20Walk%2C%20Ubud%2C%20Bali"
         },
         {
           "route": "Teju 西線",
           "name": "布蘭科文藝復興博物館 The Blanco Renaissance Museum",
           "lat": -8.50473,
           "lng": 115.25425,
-          "map": "https://maps.google.com/?cid=272386602898736649"
+          "map": "https://www.google.com/maps/search/?api=1&query=The%20Blanco%20Renaissance%20Museum%2C%20Ubud%2C%20Bali"
         },
         {
           "route": "Teju 西線",
           "name": "Murni's Warung（1974 年老店）",
           "lat": -8.5051,
           "lng": 115.2547,
-          "map": "https://maps.google.com/?cid=17508422726579199553"
+          "map": "https://www.google.com/maps/search/?api=1&query=Murni%27s%20Warung%2C%20Ubud%2C%20Bali"
         }
       ]
     }
