@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-01', href:'#works',
+   zh:'網站精簡改版：首頁改以作品為主，公司介紹、成員、服務、聯絡都收進「關於 BEBENO公司」；作品集分成漫畫、頻道影片、程式，家裡走走列為重點，完結的漫畫移到「舊漫畫存檔」',
+   en:'Site simplified: works come first; company info, team, services and contact now live under "About BEBENO". Works are sorted into Comics, Channel videos and Programs, with Walking Around Home featured, and finished comics moved to the archive'},
+  {d:'2026-12-01', href:'#works',
    zh:'連載漫畫新增《五卷書》四格漫畫 12 集、印度俗語四格漫畫 15 集',
    en:'New comics: 12 Panchatantra four-panel episodes and 15 Indian Sayings four-panel episodes'},
   {d:'2026-11-24', href:'map/',
