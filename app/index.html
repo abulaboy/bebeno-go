@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>這是哪裡啦？！探險手冊｜BEBENO go</title>
+<meta name="description" content="《這是哪裡啦？！Where on Earth?!》手機版探險手冊：每集落點地圖、報導點、影片與護照印章。可加到手機主畫面當 App 使用。">
+<meta name="theme-color" content="#3b1d0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="這是哪裡啦">
+<meta property="og:title" content="這是哪裡啦？！探險手冊｜BEBENO go">
+<meta property="og:url" content="https://abulaboy.github.io/bebeno-go/app/">
+<meta property="og:image" content="https://abulaboy.github.io/bebeno-go/logo.jpg">
+<link rel="stylesheet" href="../map/leaflet/leaflet.css">
+<style>
+:root{--brown:#3b1d0b;--brown2:#6b4426;--cream:#fbf1dc;--paper:#fff8e8;--card:#fffdf7;--orange:#e8782a;--red:#a8361c;--gold:#a8743f;--teal:#1f7a7a;--line:#ecdcc0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--brown);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+a{color:var(--teal)}
+.top{position:sticky;top:0;z-index:500;display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;background:var(--cream);border-bottom:1px solid var(--line)}
+.top img{width:36px;height:36px;border-radius:50%;background:#fff}
+.top h1{margin:0;font-size:1.15rem;line-height:1.15}
+.top h1 small{display:block;font-size:.68rem;font-weight:500;color:var(--brown2);letter-spacing:.03em}
+.top .count{margin-left:auto;font-size:.75rem;font-weight:700;background:#ffe2b8;color:var(--red);border-radius:999px;padding:.25rem .6rem;white-space:nowrap}
+.back{border:0;background:none;font-size:1.4rem;color:var(--brown);padding:0 .3rem;cursor:pointer}
+main{padding:.8rem 1rem 1rem}
+section{margin-bottom:1.1rem}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 .5rem;font-size:.95rem;font-weight:800}
+.sec-h span{font-size:.75rem;font-weight:500;color:var(--brown2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 10px rgba(59,29,11,.07);overflow:hidden}
+#map{height:230px;border-radius:18px}
+.leaflet-container{background:#cfe6ea;font-family:inherit}
+.pin{background:var(--orange);color:#fff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35);width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.pin b{transform:rotate(45deg);font-size:.72rem}
+.ppin{width:22px;height:22px;border-radius:50%;border:2px solid #fff;color:#fff;font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--brown);overflow:hidden}
+.thumb img,.thumb iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.thumb .badge{position:absolute;left:.6rem;top:.6rem;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;border-radius:8px;padding:.2rem .5rem}
+.thumb .coord{position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;border-radius:8px;padding:.2rem .45rem;font-variant-numeric:tabular-nums}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;width:100%}
+.thumb .play i{width:58px;height:58px;border-radius:50%;background:rgba(168,54,28,.92);display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:1.4rem;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.pad{padding:.8rem .9rem .9rem}
+.ttl{margin:0;font-size:1.25rem;line-height:1.3}
+.sub{margin:.15rem 0 0;font-size:.8rem;color:var(--teal);font-weight:700}
+.txt{font-size:.86rem;line-height:1.6;color:var(--brown2);margin:.5rem 0}
+.crew{display:flex;align-items:center;gap:.2rem;margin:.6rem 0}
+.crew img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);margin-right:-8px}
+.crew span{margin-left:14px;font-size:.75rem;color:var(--brown2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:.92rem;padding:.75rem 1rem;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.8rem}
+.stamp{aspect-ratio:1;border:2px dashed var(--gold);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.3rem;cursor:pointer;background:#fffaf0}
+.stamp.got{border-style:solid;border-color:var(--red);color:var(--red);background:#fff3ea;transform:rotate(-4deg)}
+.stamp.got:nth-child(2n){transform:rotate(3deg)}
+.stamp b{font-size:.8rem}.stamp small{font-size:.7rem;line-height:1.3}
+.stamp.none{cursor:default;color:#c9b08c}
+.ep{display:flex;gap:.7rem;align-items:center;padding:.55rem;border-bottom:1px solid var(--line);cursor:pointer}
+.ep:last-child{border-bottom:0}
+.ep img{width:84px;height:56px;border-radius:10px;object-fit:cover;background:var(--brown);flex:none}
+.ep div{flex:1;min-width:0}
+.ep b{display:block;font-size:.72rem;color:var(--teal)}
+.ep strong{display:block;font-size:.92rem;line-height:1.35}
+.ep::after{content:"›";font-size:1.4rem;color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.fact{background:#fff3d6;border-radius:12px;padding:.5rem;text-align:center}
+.fact small{display:block;font-size:.68rem;color:var(--brown2)}
+.fact b{font-size:.95rem}
+.route{margin-top:.5rem}
+.route h3{display:flex;align-items:center;gap:.5rem;margin:.7rem 0 .35rem;font-size:.9rem}
+.route h3 img{width:28px;height:28px;border-radius:50%}
+.pt{display:flex;gap:.55rem;align-items:flex-start;padding:.5rem .55rem;border-radius:12px;background:#fffaf0;margin-bottom:.35rem;cursor:pointer;font-size:.86rem;line-height:1.4}
+.pt.on{outline:2px solid var(--orange)}
+.pt i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:.05rem}
+.pt a{font-size:.76rem;font-weight:700}
+.food{display:flex;justify-content:space-between;gap:.5rem;padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.food small{display:block;color:var(--brown2);font-size:.72rem}
+.food b{white-space:nowrap;color:var(--red)}
+.note{background:#fff3d6;border-left:4px solid var(--gold);border-radius:6px;padding:.45rem .6rem;font-size:.75rem;line-height:1.5;margin:.5rem 0}
+#dmap{height:240px;border-radius:14px;margin:.4rem 0}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;display:flex;background:#fff;border-top:1px solid var(--line);padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom));z-index:900}
+nav.tabs button{flex:1;border:0;background:none;font:inherit;font-size:.72rem;color:var(--brown2);display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.3rem;border-radius:12px;cursor:pointer}
+nav.tabs button i{font-style:normal;font-size:1.2rem}
+nav.tabs button.on{background:#ffe9d6;color:var(--red);font-weight:800}
+.install{display:none;margin:.2rem 0 1rem}
+.hint{font-size:.75rem;color:var(--brown2);text-align:center;line-height:1.5;margin:.4rem 0 0}
+.foot{font-size:.72rem;color:var(--brown2);text-align:center;margin:1rem 0 .5rem}
+.foot a{color:var(--brown2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <button class="back" id="backBtn" type="button" aria-label="返回" hidden>‹</button>
+  <img src="../logo.png" alt="">
+  <h1 id="topTitle">這是哪裡啦？！<small>BEBENO go 探險手冊</small></h1>
+  <span class="count" id="count"></span>
+</header>
+
+<main id="home">
+  <section>
+    <h2 class="sec-h">🧭 隨機座標大冒險 <span>點定位針看那一集</span></h2>
+    <div class="card"><div id="map" aria-label="各集落點地圖"></div></div>
+  </section>
+  <section id="latest"></section>
+  <section class="install" id="install">
+    <button class="btn ghost" id="installBtn" type="button">📲 加到主畫面，當 App 用</button>
+  </section>
+  <section id="stampSec">
+    <h2 class="sec-h">🛂 護照印章收集冊 <span id="stampCount"></span></h2>
+    <div class="card"><div class="stamps" id="stamps"></div></div>
+  </section>
+  <section id="epsSec">
+    <h2 class="sec-h">🎬 歷屆冒險集數</h2>
+    <div class="card" id="eps"></div>
+  </section>
+  <p class="hint" id="iosHint" hidden>iPhone：用 Safari 打開，點下方「分享」→「加入主畫面」，就能像 App 一樣使用。</p>
+  <p class="foot"><a href="../map/">完整互動地圖</a>・<a href="https://www.youtube.com/@bebeno_go" target="_blank" rel="noopener">YouTube @bebeno_go</a>・<a href="../">BEBENO go 首頁</a></p>
+</main>
+
+<main id="detail" hidden></main>
+
+<nav class="tabs" aria-label="主選單">
+  <button type="button" data-tab="map" class="on"><i>🗺️</i>探險地圖</button>
+  <button type="button" data-tab="eps"><i>🎬</i>集數</button>
+  <button type="button" data-tab="stamps"><i>🛂</i>護照印章</button>
+</nav>
+
+<script src="../map/leaflet/leaflet.js"></script>
+<script>
+(function(){
+var COLORS=['#1f7a7a','#e8782a','#6b2d6b','#3f8a4a','#b8402a','#2b5fa8'];
+var CREW={rudy:'Rudy',kazi:'Kazi',idhu:'Idhu',teju:'Teju'};
+var DATA=[],homeMap=null,detMap=null,cur=null,ptMarkers=[];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
+function vidOf(e){return /^[\w-]{11}$/.test(e.youtubeId||'')?e.youtubeId:''}
+function thumbOf(e){var v=vidOf(e);return safeUrl(e.thumb)||(v?'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg':'')}
+function country(e){return (e.title||'').split('・')[0]}
+function place(e){return (e.title||'').split('・').pop()}
+function crewKey(route){var r=(route||'').toLowerCase();for(var k in CREW)if(r.indexOf(k)===0)return k;return ''}
+function fmt(n,d){return (n<0?'-':'')+Math.abs(n).toFixed(d)}
+function coordTxt(e){return Math.abs(e.lat).toFixed(2)+'°'+(e.lat<0?'S':'N')+'  '+Math.abs(e.lng).toFixed(2)+'°'+(e.lng<0?'W':'E')}
+function gmap(e){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.lat+','+e.lng)}
+function crewHtml(){return '<div class="crew">'+Object.keys(CREW).map(function(k){return '<img src="img/'+k+'.jpg" alt="'+CREW[k]+'">'}).join('')+'<span>Rudy・Kazi・Idhu・Teju</span></div>'}
+
+function tiles(m){L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m)}
+function epIcon(e){return L.divIcon({className:'',html:'<div class="pin"><b>'+esc(e.ep.replace('EP.',''))+'</b></div>',iconSize:[34,34],iconAnchor:[6,34]})}
+
+function renderHome(){
+  $('count').textContent='已探險 '+DATA.length+' 地';
+  if(!homeMap){homeMap=L.map('map',{worldCopyJump:true,zoomControl:false,attributionControl:true}).setView([10,30],1);tiles(homeMap)}
+  DATA.forEach(function(e){L.marker([e.lat,e.lng],{icon:epIcon(e),title:e.ep+' '+e.title}).addTo(homeMap).on('click',function(){go(e.id)})});
+  if(DATA.length>1)homeMap.fitBounds(L.latLngBounds(DATA.map(function(e){return[e.lat,e.lng]})).pad(0.6),{maxZoom:3});
+  var e=DATA[0];
+  if(e){
+    var t=thumbOf(e);
+    $('latest').innerHTML='<h2 class="sec-h">✨ 最新一集</h2><div class="card" role="button" tabindex="0" data-ep="'+esc(e.id)+'">'+
+      '<div class="thumb">'+(t?'<img src="'+esc(t)+'" alt="'+esc(e.ep+' 縮圖')+'">':'')+'<span class="badge">最新一集・'+esc(e.ep)+'</span><span class="coord">'+coordTxt(e)+'</span></div>'+
+      '<div class="pad"><h3 class="ttl">'+esc(place(e))+'</h3><p class="sub">'+esc(country(e))+'</p><p class="txt">'+esc(e.summary)+'</p>'+crewHtml()+
+      '<button class="btn" type="button" data-ep="'+esc(e.id)+'">▶ 看這一集</button></div></div>';
+  }
+  var s='';
+  DATA.slice().reverse().forEach(function(e){s+='<div class="stamp got" role="button" tabindex="0" data-ep="'+esc(e.id)+'"><b>'+esc(e.ep)+'</b><small>'+esc(country(e))+'<br>'+esc(place(e).split(' ')[0])+'</small></div>'});
+  var empty=Math.max(0,(3-DATA.length%3)%3)||(DATA.length?0:3);
+  for(var i=0;i<empty;i++)s+='<div class="stamp none"><b>？</b><small>下一站<br>敬請期待</small></div>';
+  $('stamps').innerHTML=s;$('stampCount').textContent=DATA.length+' 枚';
+  $('eps').innerHTML=DATA.map(function(e){var t=thumbOf(e);return '<div class="ep" role="button" tabindex="0" data-ep="'+esc(e.id)+'">'+(t?'<img src="'+esc(t)+'" alt="">':'<img alt="">')+'<div><b>'+esc(e.ep)+'</b><strong>'+esc(e.title)+'</strong></div></div>'}).join('');
+}
+
+function renderDetail(e){
+  cur=e;ptMarkers=[];
+  var v=vidOf(e),t=thumbOf(e);
+  var h='<div class="card"><div class="thumb" id="media">'+(t?'<img src="'+esc(t)+'" alt="'+esc(e.ep+' 縮圖')+'">':'')+'<span class="badge">'+esc(e.ep)+'</span><span class="coord">'+coordTxt(e)+'</span>'+(v?'<button class="play" type="button" aria-label="播放影片"><i>▶</i></button>':'')+'</div>';
+  h+='<div class="pad"><h2 class="ttl">'+esc(place(e))+'</h2><p class="sub">'+esc(country(e))+'</p>';
+  if(e.drop)h+='<p class="txt">📍 '+esc(e.drop)+'</p>';
+  if(e.summary)h+='<p class="txt">'+esc(e.summary)+'</p>';
+  if(v)h+='<a class="btn ghost" href="https://www.youtube.com/watch?v='+v+'" target="_blank" rel="noopener">在 YouTube 看完整影片 ↗</a>';
+  h+='</div></div>';
+  if(e.facts&&e.facts.length){h+='<section style="margin-top:1rem"><h3 class="sec-h">💡 這地方小檔案</h3><div class="facts">'+e.facts.slice(0,6).map(function(f){return '<div class="fact"><small>'+esc(f.label)+'</small><b>'+esc(f.value)+'</b></div>'}).join('')+'</div></section>'}
+  var routes=[],by={};
+  (e.points||[]).forEach(function(p){var r=p.route||'報導點';if(!by[r]){by[r]=[];routes.push(r)}by[r].push(p)});
+  h+='<section style="margin-top:1rem"><h3 class="sec-h">📌 這集去了哪裡 <span>'+(e.points||[]).length+' 個點</span></h3><div id="dmap"></div>';
+  if(e.coordStatus==='tentative')h+='<div class="note">地圖上的點是大概位置；點「Google 地圖」會開到正確的店家或景點。</div>';
+  var n=0,idx=0;
+  routes.forEach(function(r,ri){
+    var c=COLORS[ri%COLORS.length],k=crewKey(r);
+    h+='<div class="route"><h3>'+(k?'<img src="img/'+k+'.jpg" alt="">':'')+esc(r)+'</h3>';
+    by[r].forEach(function(p){n++;p._n=n;p._c=c;p._i=idx++;
+      h+='<div class="pt" data-i="'+p._i+'"><i style="background:'+c+'">'+n+'</i><div>'+esc(p.name)+(safeUrl(p.map)?'<br><a href="'+esc(p.map)+'" target="_blank" rel="noopener">Google 地圖 ↗</a>':'')+'</div></div>'});
+    h+='</div>';
+  });
+  h+='</section>';
+  if(e.foods&&e.foods.length){h+='<section><h3 class="sec-h">🍽️ 大家吃了什麼</h3><div class="card pad">'+e.foods.map(function(f){return '<div class="food"><div>'+esc(f.dish)+'<small>'+esc(f.who||'')+(f.shop?'・'+esc(f.shop):'')+'</small></div><b>'+esc(f.price||'')+'</b></div>'}).join('')+'</div></section>'}
+  h+='<a class="btn" href="'+gmap(e)+'" target="_blank" rel="noopener">🗺️ 在 Google 地圖開啟落點</a>';
+  h+='<p class="foot"><a href="../map/#'+esc(e.id)+'">在完整互動地圖看這一集</a></p>';
+  var d=$('detail');d.innerHTML=h;
+  var pb=d.querySelector('.play');
+  if(pb)pb.addEventListener('click',function(){$('media').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&playsinline=1" title="'+esc(e.ep+' '+e.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
+  if(detMap){detMap.remove();detMap=null}
+  detMap=L.map('dmap',{zoomControl:true}).setView([e.lat,e.lng],13);tiles(detMap);
+  L.marker([e.lat,e.lng],{icon:epIcon(e),zIndexOffset:1000}).addTo(detMap);
+  var pts=[[e.lat,e.lng]];
+  (e.points||[]).forEach(function(p){
+    if(!isFinite(p.lat)||!isFinite(p.lng))return;
+    var m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="ppin" style="background:'+p._c+'">'+p._n+'</div>',iconSize:[22,22],iconAnchor:[11,11]}),title:p.name}).addTo(detMap);
+    m.bindPopup('<b>'+p._n+'. '+esc(p.name)+'</b>'+(safeUrl(p.map)?'<br><a href="'+esc(p.map)+'" target="_blank" rel="noopener">Google 地圖 ↗</a>':''));
+    m.on('click',function(){hl(p._i)});ptMarkers[p._i]=m;pts.push([p.lat,p.lng]);
+  });
+  setTimeout(function(){detMap.invalidateSize();detMap.fitBounds(L.latLngBounds(pts).pad(0.15),{maxZoom:15})},50);
+}
+function hl(i){[].forEach.call(document.querySelectorAll('#detail .pt'),function(el){el.classList.toggle('on',+el.dataset.i===i)})}
+
+function go(id){location.hash=id?'#'+id:''}
+function route(){
+  var id=location.hash.slice(1),e=DATA.filter(function(x){return x.id===id})[0];
+  var isD=!!e;
+  $('home').hidden=isD;$('detail').hidden=!isD;$('backBtn').hidden=!isD;
+  $('topTitle').innerHTML=isD?esc(e.ep)+'<small>'+esc(e.title)+'</small>':'這是哪裡啦？！<small>BEBENO go 探險手冊</small>';
+  if(isD){renderDetail(e);window.scrollTo(0,0);setTab('eps')}
+  else{if(detMap){detMap.remove();detMap=null}setTimeout(function(){homeMap&&homeMap.invalidateSize()},50)}
+}
+function setTab(t){[].forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.classList.toggle('on',b.dataset.tab===t)})}
+
+document.addEventListener('click',function(ev){
+  if(ev.target.closest('a'))return;
+  var el=ev.target.closest('[data-ep]');if(el){go(el.dataset.ep);return}
+  var p=ev.target.closest('#detail .pt');
+  if(p){var m=ptMarkers[+p.dataset.i];if(m&&detMap){$('dmap').scrollIntoView({behavior:'smooth',block:'center'});detMap.setView(m.getLatLng(),16);m.openPopup();hl(+p.dataset.i)}return}
+  var tb=ev.target.closest('nav.tabs button');
+  if(tb){var t=tb.dataset.tab;if(location.hash)go('');setTab(t);setTimeout(function(){var target={map:'top',eps:'epsSec',stamps:'stampSec'}[t];if(t==='map')window.scrollTo({top:0,behavior:'smooth'});else $(target).scrollIntoView({behavior:'smooth'})},60)}
+});
+document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset&&ev.target.dataset.ep){ev.preventDefault();go(ev.target.dataset.ep)}});
+$('backBtn').addEventListener('click',function(){history.length>1?history.back():go('')});
+window.addEventListener('hashchange',route);
+
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(ev){ev.preventDefault();deferred=ev;$('install').style.display='block'});
+$('installBtn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install').style.display='none'})});
+var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosHint').hidden=false;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+
+fetch('../map/episodes.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  DATA=(d.episodes||[]).filter(function(e){return isFinite(e.lat)&&isFinite(e.lng)});
+  renderHome();route();
+}).catch(function(){$('latest').innerHTML='<p class="txt">資料載入失敗，請重新整理再試一次。</p>'});
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-02', href:'app/',
+   zh:'新增《這是哪裡啦？！》手機版探險手冊：落點地圖、最新一集、護照印章、每集報導點，可加到手機主畫面當 App 用',
+   en:'New Where on Earth?! mobile explorer: drop-point map, latest episode, passport stamps and report points — add it to your home screen like an app'},
   {d:'2026-12-01', href:'#home',
    zh:'首頁放上 BEBENO go 頻道（@bebeno_go）《這是哪裡啦？！》EP.00、EP.01 影片縮圖；互動地圖新增 EP.01 智利瓦爾帕萊索 13 個報導點',
    en:'Home page now shows Where on Earth?! EP.00 and EP.01 from our BEBENO go channel (@bebeno_go); the map adds EP.01 Valparaíso, Chile with 13 report points'},
