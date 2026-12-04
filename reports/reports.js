@@ -2,6 +2,12 @@
    報告圖必須使用新名稱 BEBENO go 與新 logo；帶「JIO」字樣的舊圖不得放上公開網站。 */
 window.JIO_REPORTS = [
   {
+    date: "2026-12-04",
+    quota: "reports/2026-12-04_quota.jpg",
+    daily: "reports/2026-12-04_daily.jpg",
+    note: { zh: "這六天網站大改版：導覽精簡成首頁／作品集／關於，首頁放上《這是哪裡啦？！》EP.00、EP.01，新增手機版探險手冊，《五卷書》與印度俗語四格持續連載；員工方面 Idn 重畫 EP.01 起始幀並研究 EP.02 題材，Tidal 設計對戰海報。本週額度四位都是 0%。", en: "A big six days for the site: navigation trimmed to Home / Works / About, \"Where Is This?!\" EP.00 and EP.01 on the home page, a new mobile explorer handbook, and more Panchatantra and Indian-proverb four-panel comics. On the team, Idn redrew EP.01 start frames and researched EP.02 topics, and Tidal designed a match-up poster. Weekly quota used: 0% for all four." }
+  },
+  {
     date: "2026-11-28",
     quota: "reports/2026-11-28_quota.jpg",
     daily: "reports/2026-11-28_daily.jpg",
