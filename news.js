@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-04', href:'#works',
+   zh:'連載漫畫新增《五卷書》第 13～16 集、印度俗語第 16～17 集（共 6 集四格漫畫）',
+   en:'New four-panel comics: Panchatantra episodes 13–16 and Indian Sayings episodes 16–17 (6 new episodes)'},
   {d:'2026-12-02', href:'app/',
    zh:'新增《這是哪裡啦？！》手機版探險手冊：落點地圖、最新一集、護照印章、每集報導點，可加到手機主畫面當 App 用',
    en:'New Where on Earth?! mobile explorer: drop-point map, latest episode, passport stamps and report points — add it to your home screen like an app'},
