@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-05', href:'#works',
+   zh:'連載漫畫新增《五卷書》第 17～24 集、印度俗語第 18～25 集（共 16 集四格漫畫）',
+   en:'New four-panel comics: Panchatantra episodes 17–24 and Indian Sayings episodes 18–25 (16 new episodes)'},
   {d:'2026-12-04', href:'#works',
    zh:'連載漫畫新增《五卷書》第 13～16 集、印度俗語第 16～17 集（共 6 集四格漫畫）',
    en:'New four-panel comics: Panchatantra episodes 13–16 and Indian Sayings episodes 16–17 (6 new episodes)'},
