@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-06', href:'#works',
+   zh:'連載漫畫一次補齊 40 集：《五卷書》第 25～43 集、《印度俗語》第 26～45 集與《時事四格》第 2 期全數嵌字上架！',
+   en:'40 new comic episodes added: Panchatantra #25–43, Indian Sayings #26–45, and News Four-Panel #2 are now live!'},
   {d:'2026-12-06', href:'https://www.youtube.com/watch?v=CqvzYrWWTrw',
    zh:'《這是哪裡啦？！》EP.02 挪威朗伊爾城 Longyearbyen 正式上架 YouTube！互動地圖同步升級：景點時間碼直飛、角色路線篩選與「許願下一集座標」互動功能',
    en:'Where on Earth?! EP.02 Longyearbyen, Norway is now live on YouTube! The interactive map is upgraded with timestamp jump links, crew route filters, and a Wish Next Coordinate mode'},
