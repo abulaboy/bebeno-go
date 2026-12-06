@@ -1,7 +1,56 @@
 {
   "_說明": "《這是哪裡啦？！》互動地圖資料。每集加一筆到 episodes 最前面即可，網頁不用改。座標用十進位度數（緯度, 經度）。coordStatus: confirmed＝已核對；tentative＝暫定（版型用，待「這是哪裡啦_互動地圖資料」試算表確認後更新）。 Google 地圖連結一律用「名稱搜尋」格式：https://www.google.com/maps/search/?api=1&query=<地點英文名, 城市, 國家>（網址編碼）；不要用 place_id 或 cid（2026-12-01 發現那些代碼會跳到錯誤地點）。",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "episodes": [
+    {
+      "id": "ep02",
+      "ep": "EP.02",
+      "title": "挪威・朗伊爾城 Longyearbyen",
+      "lat": 78.2232,
+      "lng": 15.6267,
+      "drop": "Ladu 報的座標：78.2232, 15.6267 朗伊爾城鎮中心",
+      "summary": "四位特派記者一路往北，降落世界最北的城鎮「朗伊爾城」：極夜裡發光的末日種子庫、礦坑深處的北極世界檔案館、極光下的哈士奇狗雪橇、時間停在 1998 年的蘇聯鬼城金字塔鎮，還有零下十幾度也吃得到的手工巧克力。",
+      "youtubeId": "",
+      "thumb": "",
+      "coordStatus": "tentative",
+      "points": [
+        {
+          "route": "Rudy 路線",
+          "name": "斯瓦巴全球種子庫 Svalbard Global Seed Vault",
+          "lat": 78.2357,
+          "lng": 15.4914,
+          "map": "https://www.google.com/maps/search/?api=1&query=Svalbard%20Global%20Seed%20Vault%2C%20Longyearbyen%2C%20Norway"
+        },
+        {
+          "route": "Rudy 路線",
+          "name": "北極世界檔案館 Arctic World Archive",
+          "lat": 78.2356,
+          "lng": 15.4622,
+          "map": "https://www.google.com/maps/search/?api=1&query=Arctic%20World%20Archive%2C%20Longyearbyen%2C%20Norway"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "Bolterdalen 哈士奇犬舍・極光狗雪橇",
+          "lat": 78.141,
+          "lng": 15.94,
+          "map": "https://www.google.com/maps/search/?api=1&query=Bolterdalen%20husky%2C%20Longyearbyen%2C%20Norway"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "金字塔鎮 Pyramiden",
+          "lat": 78.6556,
+          "lng": 16.3264,
+          "map": "https://www.google.com/maps/search/?api=1&query=Pyramiden%2C%20Svalbard%2C%20Norway"
+        },
+        {
+          "route": "Idhu＋Teju 路線",
+          "name": "Fruene 咖啡店 Fruene Kaffebar",
+          "lat": 78.2233,
+          "lng": 15.6301,
+          "map": "https://www.google.com/maps/search/?api=1&query=Fruene%20Kaffebar%2C%20Longyearbyen%2C%20Norway"
+        }
+      ]
+    },
     {
       "id": "ep01",
       "ep": "EP.01",
