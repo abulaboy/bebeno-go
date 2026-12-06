@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-06', href:'https://www.youtube.com/watch?v=CqvzYrWWTrw',
+   zh:'《這是哪裡啦？！》EP.02 挪威朗伊爾城 Longyearbyen 正式上架 YouTube！互動地圖同步升級：景點時間碼直飛、角色路線篩選與「許願下一集座標」互動功能',
+   en:'Where on Earth?! EP.02 Longyearbyen, Norway is now live on YouTube! The interactive map is upgraded with timestamp jump links, crew route filters, and a Wish Next Coordinate mode'},
   {d:'2026-12-06', href:'map/',
    zh:'互動地圖新增 EP.02 挪威朗伊爾城 Longyearbyen：種子庫、北極世界檔案館、狗場、金字塔鎮、世界最北咖啡店等 11 個報導點',
    en:'The map adds EP.02 Longyearbyen, Norway: the Seed Vault, Arctic World Archive, husky kennel, Pyramiden, the northernmost café and more (11 report points)'},

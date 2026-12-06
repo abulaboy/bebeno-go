@@ -10,6 +10,7 @@ window.JIO_HOME_VIDEOS = {
     ] },
   ch2: { url: 'https://www.youtube.com/@bebeno_go', name: 'BEBENO go・這是哪裡啦？！',
     items: [
+      {id:'CqvzYrWWTrw', zh:'世界最北小鎮不能出生也不能死？！挪威朗伊爾城 Longyearbyen（EP.02）', en:'Where on Earth?! EP.02 Longyearbyen, Svalbard, Norway'},
       {id:'WaDQ5LGsaHA', zh:'這是哪裡啦？！EP.01 瓦爾帕萊索 Valparaíso', en:'Where on Earth?! EP.01 Valparaíso, Chile'},
       {id:'4ypTM1-pU10', zh:'這是哪裡啦？！EP.00 烏布 Ubud', en:'Where on Earth?! EP.00 Ubud, Bali'}
     ] }
