@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-06', href:'map/',
+   zh:'互動地圖新增 EP.02 挪威朗伊爾城 Longyearbyen：種子庫、北極世界檔案館、狗場、金字塔鎮、世界最北咖啡店等 11 個報導點',
+   en:'The map adds EP.02 Longyearbyen, Norway: the Seed Vault, Arctic World Archive, husky kennel, Pyramiden, the northernmost café and more (11 report points)'},
   {d:'2026-12-05', href:'#works',
    zh:'連載漫畫新增《五卷書》第 17～24 集、印度俗語第 18～25 集（共 16 集四格漫畫）',
    en:'New four-panel comics: Panchatantra episodes 17–24 and Indian Sayings episodes 18–25 (16 new episodes)'},

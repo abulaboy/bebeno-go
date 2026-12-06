@@ -15,6 +15,13 @@
       "coordStatus": "tentative",
       "points": [
         {
+          "route": "落點",
+          "name": "朗伊爾城鎮中心 Longyearbyen sentrum（Ladu 座標落點）",
+          "lat": 78.2232,
+          "lng": 15.6267,
+          "map": "https://www.google.com/maps/search/?api=1&query=Longyearbyen%20sentrum%2C%20Svalbard%2C%20Norway"
+        },
+        {
           "route": "Rudy 路線",
           "name": "斯瓦巴全球種子庫 Svalbard Global Seed Vault",
           "lat": 78.2357,
@@ -23,7 +30,7 @@
         },
         {
           "route": "Rudy 路線",
-          "name": "北極世界檔案館 Arctic World Archive",
+          "name": "北極世界檔案館 Arctic World Archive（三號礦坑 Gruve 3）",
           "lat": 78.2356,
           "lng": 15.4622,
           "map": "https://www.google.com/maps/search/?api=1&query=Arctic%20World%20Archive%2C%20Longyearbyen%2C%20Norway"
@@ -43,11 +50,46 @@
           "map": "https://www.google.com/maps/search/?api=1&query=Pyramiden%2C%20Svalbard%2C%20Norway"
         },
         {
+          "route": "Kazi 路線",
+          "name": "金字塔鎮列寧像 Lenin-statuen",
+          "lat": 78.6553,
+          "lng": 16.3262,
+          "map": "https://www.google.com/maps/search/?api=1&query=Lenin%20statue%2C%20Pyramiden%2C%20Svalbard%2C%20Norway"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "金字塔鎮文化宮（世界最北的平台鋼琴）Pyramiden Kulturhus",
+          "lat": 78.6557,
+          "lng": 16.3249,
+          "map": "https://www.google.com/maps/search/?api=1&query=Pyramiden%20Culture%20House%2C%20Svalbard%2C%20Norway"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "金字塔鎮旅館 Hotel Tulpan（2013 年重新開張）",
+          "lat": 78.6564,
+          "lng": 16.3229,
+          "map": "https://www.google.com/maps/search/?api=1&query=Hotel%20Tulpan%2C%20Pyramiden%2C%20Svalbard%2C%20Norway"
+        },
+        {
           "route": "Idhu＋Teju 路線",
           "name": "Fruene 咖啡店 Fruene Kaffebar",
           "lat": 78.2233,
           "lng": 15.6301,
           "map": "https://www.google.com/maps/search/?api=1&query=Fruene%20Kaffebar%2C%20Longyearbyen%2C%20Norway"
+        },
+        {
+          "route": "Idhu＋Teju 路線",
+          "name": "Lompen 商場 Lompensenteret（Fruene 所在的小商場）",
+          "lat": 78.2231,
+          "lng": 15.6298,
+          "map": "https://www.google.com/maps/search/?api=1&query=Lompensenteret%2C%20Longyearbyen%2C%20Norway"
+        },
+        {
+          "route": "回家路線",
+          "name": "斯瓦巴機場 Svalbard lufthavn（飛奧斯陸約 5 小時）",
+          "lat": 78.2461,
+          "lng": 15.4656,
+          "map": "https://www.google.com/maps/search/?api=1&query=Svalbard%20Airport%2C%20Longyearbyen%2C%20Norway"
         }
       ]
     },
