@@ -4,88 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>這是哪裡啦？！互動地圖｜BEBENO go</title>
-<meta name="description" content="《這是哪裡啦？！Where on Earth?!》每一集的落點與報導點，點定位針看影片和地圖連結。">
+<meta name="description" content="《這是哪裡啦？！Where on Earth?!》每一集的落點與報導點，點定位針看影片、角色路線、時間碼與地圖連結，還能許願下一集座標！">
 <link rel="icon" href="../icon-64.png">
 <meta property="og:title" content="這是哪裡啦？！互動地圖｜BEBENO go">
 <meta property="og:url" content="https://abulaboy.github.io/bebeno-go/map/">
 <meta property="og:image" content="https://abulaboy.github.io/bebeno-go/logo.jpg">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
-:root{--brown:#3b1d0b;--brown2:#5a2f12;--cream:#fbf1dc;--paper:#fff8e8;--gold:#d9a02b;--saffron:#e8782a;--teal:#1f7a7a;--plum:#6b2d6b;--leaf:#3f8a4a}
+:root{--brown:#3b1d0b;--brown2:#5a2f12;--cream:#fbf1dc;--paper:#fff8e8;--gold:#d9a02b;--saffron:#e8782a;--teal:#1f7a7a;--plum:#6b2d6b;--leaf:#3f8a4a;--yt:#dc2626;--yt2:#b91c1c}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--brown);background:var(--cream)}
-header{display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;background:var(--brown);color:var(--cream);flex-wrap:wrap}
-header h1{margin:0;font-size:1.15rem;line-height:1.3}
-header h1 small{display:block;font-size:.75rem;font-weight:400;opacity:.8}
-header a{color:var(--cream);font-size:.85rem;margin-left:auto;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:.25rem .75rem}
-#eps{display:flex;gap:.4rem;padding:.5rem 1rem;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--gold)}
-#eps button{flex:none;font:inherit;font-size:.85rem;border:1px solid var(--brown2);background:var(--cream);color:var(--brown);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
-#eps button.on{background:var(--saffron);color:#fff;border-color:var(--saffron)}
-#wrap{position:relative;display:flex;height:calc(100% - 100px)}
-#map{flex:1;min-width:0;height:100%}
-#panel{width:380px;max-width:100%;height:100%;overflow-y:auto;background:var(--paper);border-left:2px solid var(--gold);padding:1rem}
-#panel h2{margin:.1rem 0 .3rem;font-size:1.2rem}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--saffron);color:#fff;border-radius:6px;padding:.1rem .45rem;margin-right:.35rem}
-.muted{color:var(--brown2);font-size:.85rem;line-height:1.55}
-.note{background:#fff3d6;border-left:4px solid var(--gold);padding:.45rem .6rem;font-size:.8rem;border-radius:4px;margin:.6rem 0}
-.media{margin:.7rem 0;border-radius:10px;overflow:hidden;background:var(--brown);aspect-ratio:16/9;position:relative}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem 1rem;background:var(--brown);color:var(--cream);flex-wrap:wrap;flex:none}
+header h1{margin:0;font-size:1.12rem;line-height:1.25}
+header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
+.hdr-nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.hdr-nav a{color:var(--cream);font-size:.82rem;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:.26rem .72rem;white-space:nowrap;transition:background .15s}
+.hdr-nav a:hover{background:rgba(217,160,43,.22)}
+.hdr-nav a.yt-sub{background:var(--yt);border-color:var(--yt);color:#fff;font-weight:700}
+.hdr-nav a.yt-sub:hover{background:var(--yt2)}
+#toolbar{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;background:var(--paper);border-bottom:1px solid var(--gold);flex:none}
+#eps{display:flex;gap:.4rem;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none}
+#eps::-webkit-scrollbar{display:none}
+#eps button,.wish-toggle{flex:none;font:inherit;font-size:.84rem;border:1px solid var(--brown2);background:var(--cream);color:var(--brown);border-radius:999px;padding:.3rem .8rem;cursor:pointer;white-space:nowrap;transition:all .15s}
+#eps button.on{background:var(--saffron);color:#fff;border-color:var(--saffron);font-weight:700}
+.wish-toggle{border-color:var(--yt);background:#fff1f2;color:var(--yt);font-weight:700}
+.wish-toggle.on{background:var(--yt);color:#fff;box-shadow:0 0 0 3px rgba(220,38,38,.22)}
+#wrap{position:relative;display:flex;flex:1;min-height:0}
+#map-box{position:relative;flex:1;min-width:0;height:100%}
+#map{width:100%;height:100%}
+#map.wish-cursor{cursor:crosshair}
+#wish-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:900;background:rgba(59,29,11,.94);color:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:.42rem .9rem;font-size:.83rem;display:none;align-items:center;gap:.6rem;box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:calc(100% - 24px);text-align:center}
+#wish-banner.on{display:flex}
+#wish-banner button{border:0;background:var(--gold);color:var(--brown);font:inherit;font-size:.76rem;font-weight:700;border-radius:999px;padding:.15rem .55rem;cursor:pointer;flex:none}
+#panel{width:390px;max-width:100%;height:100%;overflow-y:auto;background:var(--paper);border-left:2px solid var(--gold);padding:1rem}
+#panel h2{margin:.1rem 0 .35rem;font-size:1.18rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--saffron);color:#fff;border-radius:6px;padding:.12rem .48rem;margin-right:.38rem;vertical-align:middle}
+.muted{color:var(--brown2);font-size:.85rem;line-height:1.55;margin:.35rem 0}
+.note{background:#fff3d6;border-left:4px solid var(--gold);padding:.45rem .65rem;font-size:.8rem;border-radius:4px;margin:.6rem 0}
+.media{margin:.65rem 0 .5rem;border-radius:10px;overflow:hidden;background:var(--brown);aspect-ratio:16/9;position:relative;box-shadow:0 2px 10px rgba(59,29,11,.15)}
 .media img,.media iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
 .media .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:.95rem;text-align:center;padding:1rem}
 .media button{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer}
-.media button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);color:#fff;border-radius:12px;padding:.5rem 1rem;font-size:.95rem}
-.route{margin-top:.9rem}
+.media button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(220,38,38,.92);color:#fff;border-radius:999px;padding:.48rem 1.05rem;font-size:.92rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cta-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.45rem 0 .6rem}
+.btn-yt,.btn-sub,.btn-wish-inline{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.38rem .85rem;cursor:pointer;border:1px solid transparent;transition:opacity .15s}
+.btn-yt{background:var(--yt);color:#fff;flex:1;min-width:160px}
+.btn-yt:hover{background:var(--yt2)}
+.btn-sub{background:var(--cream);color:var(--brown);border-color:var(--brown2)}
+.btn-sub:hover{background:#f3e2be}
+.btn-wish-inline{background:#fff1f2;color:var(--yt);border-color:var(--yt);width:100%;margin-top:.5rem}
+.btn-wish-inline:hover{background:#ffe4e6}
+.route-filters{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0 .35rem}
+.rf-btn{display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.78rem;padding:.24rem .62rem;border-radius:999px;border:1px solid #d5bc8f;background:var(--cream);color:var(--brown);cursor:pointer}
+.rf-btn i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rf-btn.on{background:var(--brown);color:var(--cream);border-color:var(--brown);font-weight:700}
+.route{margin-top:.8rem}
+.route.hidden{display:none}
 .route h3{font-size:.9rem;margin:0 0 .35rem;display:flex;align-items:center;gap:.4rem}
 .route h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
-.pt{display:flex;gap:.5rem;align-items:flex-start;padding:.45rem .5rem;border-radius:8px;cursor:pointer;font-size:.88rem;line-height:1.4}
+.pt{display:flex;gap:.5rem;align-items:flex-start;padding:.48rem .52rem;border-radius:8px;cursor:pointer;font-size:.87rem;line-height:1.42;transition:background .12s}
 .pt:hover,.pt.on{background:var(--cream)}
-.pt b{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font-size:.75rem;display:flex;align-items:center;justify-content:center}
-.pt a{font-size:.78rem;color:var(--teal);margin-right:.5rem}
-.ep-pin{background:var(--saffron);color:#fff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4);width:38px!important;height:38px!important;display:flex;align-items:center;justify-content:center}
+.pt b{flex:none;width:23px;height:23px;border-radius:50%;color:#fff;font-size:.74rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pt-links{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.22rem}
+.pt-links a,.pop-links a{font-size:.76rem;text-decoration:none;border-radius:6px;padding:.14rem .48rem;display:inline-flex;align-items:center;gap:.2rem}
+.lnk-map{background:#e6f4f4;color:var(--teal);font-weight:600}
+.lnk-yt{background:#fee2e2;color:var(--yt);font-weight:700}
+.lnk-web{background:#f3ead7;color:var(--brown2);font-weight:600}
+.pop-links{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+.ep-pin{background:var(--saffron);color:#fff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.42);width:38px!important;height:38px!important;display:flex;align-items:center;justify-content:center}
 .ep-pin span{transform:rotate(45deg);font-weight:800;font-size:.8rem}
-.pt-pin{border:2px solid #fff;border-radius:50%;color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.leaflet-popup-content{font-family:inherit;font-size:.85rem}
+.pt-pin{border:2px solid #fff;border-radius:50%;color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.wish-pin{background:var(--yt);color:#fff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 10px rgba(220,38,38,.55);width:34px!important;height:34px!important;display:flex;align-items:center;justify-content:center;animation:popIn .22s ease-out}
+.wish-pin span{transform:rotate(45deg);font-size:.9rem}
+@keyframes popIn{0%{transform:rotate(-45deg) scale(.4)}100%{transform:rotate(-45deg) scale(1)}}
+.wish-pop{min-width:210px}
+.wish-pop code{display:inline-block;background:#fef3c7;color:var(--brown);padding:.15rem .4rem;border-radius:5px;font-weight:700;margin:.25rem 0}
+.wish-actions{display:flex;flex-direction:column;gap:.35rem;margin-top:.45rem}
+.wish-actions button,.wish-actions a{display:block;width:100%;text-align:center;font:inherit;font-size:.8rem;font-weight:700;border-radius:8px;padding:.38rem .6rem;cursor:pointer;text-decoration:none;border:0}
+.wish-copy{background:var(--brown);color:var(--cream)}
+.wish-go{background:var(--yt);color:#fff!important}
+.leaflet-popup-content{font-family:inherit;font-size:.85rem;margin:11px 14px}
 @media (max-width:760px){
-  #wrap{flex-direction:column;height:auto}
-  #map{height:55vh;flex:none}
-  #panel{width:100%;height:auto;border-left:0;border-top:2px solid var(--gold)}
+  body{height:auto}
+  header{padding:.45rem .75rem;gap:.35rem}
+  header h1{font-size:1rem}
+  header h1 small{display:none}
+  .hdr-nav a{font-size:.75rem;padding:.2rem .55rem}
+  #toolbar{padding:.38rem .65rem;gap:.35rem}
+  #eps button,.wish-toggle{font-size:.79rem;padding:.26rem .68rem}
+  #wrap{flex-direction:column;flex:none}
+  #map-box{height:43vh;min-height:265px;flex:none}
+  #panel{width:100%;height:auto;overflow:visible;border-left:0;border-top:2px solid var(--gold);padding:.8rem .85rem 1.8rem}
 }
 </style>
 </head>
 <body>
 <header>
   <h1>這是哪裡啦？！互動地圖<small>Where on Earth?! — 每集一根定位針，點開看報導點與影片</small></h1>
-  <a href="../app/">📱 手機版探險手冊</a><a href="../" style="margin-left:.4rem">← BEBENO go 首頁</a>
+  <nav class="hdr-nav" aria-label="導覽">
+    <a class="yt-sub" href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">▶ 訂閱 BEBENO go</a>
+    <a href="../app/">📱 探險手冊</a>
+    <a href="../">← 首頁</a>
+  </nav>
 </header>
-<div id="eps" role="tablist" aria-label="集數"></div>
+<div id="toolbar">
+  <div id="eps" role="tablist" aria-label="集數"></div>
+  <button type="button" class="wish-toggle" id="wish-btn" aria-pressed="false">📍 許願下一集</button>
+</div>
 <div id="wrap">
-  <div id="map" aria-label="地圖"></div>
+  <div id="map-box">
+    <div id="wish-banner" role="status">
+      <span>🎯 點一下地圖任一角落，幫 Ladu 指定下一集座標！</span>
+      <button type="button" id="wish-cancel">結束</button>
+    </div>
+    <div id="map" aria-label="地圖"></div>
+  </div>
   <aside id="panel"><p class="muted">載入中…</p></aside>
 </div>
 <script src="leaflet/leaflet.js"></script>
 <script>
 (function(){
+var CHANNEL_SUB='https://www.youtube.com/@bebeno_go?sub_confirmation=1';
 var COLORS=['#1f7a7a','#e8782a','#6b2d6b','#3f8a4a','#b8402a','#2b5fa8'];
 var map=L.map('map',{worldCopyJump:true,zoomControl:true}).setView([15,100],3);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 var panel=document.getElementById('panel'),epsBar=document.getElementById('eps');
-var epLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map);
-var DATA=[],cur=null,ptMarkers=[];
+var mapEl=document.getElementById('map'),wishBtn=document.getElementById('wish-btn'),wishBanner=document.getElementById('wish-banner'),wishCancel=document.getElementById('wish-cancel');
+var epLayer=L.layerGroup().addTo(map),lineLayer=L.layerGroup().addTo(map),legLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map),wishLayer=L.layerGroup().addTo(map);
+var DATA=[],cur=null,curRoute='all',ptMeta=[],wishMode=false;
+
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
+function fmtTime(sec){var s=Math.max(0,Math.floor(sec));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
 function epIcon(e){return L.divIcon({className:'',html:'<div class="ep-pin"><span>'+esc(e.ep.replace('EP.',''))+'</span></div>',iconSize:[38,38],iconAnchor:[6,38]})}
 function ptIcon(n,c){return L.divIcon({className:'',html:'<div class="pt-pin" style="width:24px;height:24px;background:'+c+'">'+n+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}
+function wishIcon(){return L.divIcon({className:'',html:'<div class="wish-pin"><span>🎯</span></div>',iconSize:[34,34],iconAnchor:[6,34]})}
+function latestVid(){for(var i=0;i<DATA.length;i++){if(/^[\w-]{11}$/.test(DATA[i].youtubeId||''))return DATA[i].youtubeId}return ''}
+
+function setWishMode(on){
+  wishMode=!!on;
+  wishBtn.classList.toggle('on',wishMode);
+  wishBtn.setAttribute('aria-pressed',wishMode?'true':'false');
+  wishBanner.classList.toggle('on',wishMode);
+  mapEl.classList.toggle('wish-cursor',wishMode);
+  if(wishMode){
+    if(window.innerWidth<=760)document.getElementById('map-box').scrollIntoView({behavior:'smooth',block:'start'});
+    if(map.getZoom()>5)map.setView([20,10],2,{animate:true});
+  }
+}
+wishBtn.addEventListener('click',function(){setWishMode(!wishMode)});
+wishCancel.addEventListener('click',function(){setWishMode(false)});
+
+map.on('click',function(ev){
+  if(!wishMode)return;
+  var lat=ev.latlng.lat.toFixed(4);
+  var lng=((((ev.latlng.lng+180)%360)+360)%360-180).toFixed(4);
+  wishLayer.clearLayers();
+  var text='許願 Ladu 下一集把定位針丟到這裡！座標：'+lat+', '+lng+' 📍';
+  var vid=latestVid();
+  var ytUrl=vid?'https://www.youtube.com/watch?v='+vid:CHANNEL_SUB;
+  var pop='<div class="wish-pop"><strong>📍 已鎖定許願座標！</strong><br><code>'+lat+', '+lng+'</code><div class="wish-actions"><button type="button" class="wish-copy" data-copy="'+esc(text)+'">📋 一鍵複製許願留言</button><a class="wish-go" href="'+ytUrl+'" target="_blank" rel="noopener">💬 去最新一集留言許願 ↗</a></div></div>';
+  var wm=L.marker([+lat,+lng],{icon:wishIcon(),zIndexOffset:2000}).addTo(wishLayer).bindPopup(pop);
+  wm.openPopup();
+});
+
+document.addEventListener('click',function(ev){
+  var cb=ev.target.closest('.wish-copy');
+  if(!cb)return;
+  var txt=cb.dataset.copy||'';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){cb.textContent='✅ 已複製！點下方去留言'}).catch(function(){window.prompt('請複製這段留言：',txt)});
+  }else{
+    window.prompt('請複製這段留言：',txt);
+  }
+});
+
+// Fan out overlapping markers in screen-pixel space so zero pins are hidden under each other or the episode pin
+function spreadMarkers(){
+  legLayer.clearLayers();
+  if(!cur||!ptMeta.length)return;
+  var visible=ptMeta.filter(function(item){return curRoute==='all'||item.route===curRoute});
+  var epPt=map.latLngToLayerPoint([cur.lat,cur.lng]);
+  var items=visible.map(function(item){
+    var p=map.latLngToLayerPoint(item.orig);
+    return {item:item,p:p,x:p.x,y:p.y,moved:false};
+  });
+  var THRESH=27;
+  var visited=new Array(items.length);
+  for(var i=0;i<items.length;i++){
+    if(visited[i])continue;
+    var group=[i];visited[i]=true;
+    var nearEp=items[i].p.distanceTo(epPt)<30;
+    for(var j=i+1;j<items.length;j++){
+      if(visited[j])continue;
+      if(items[i].p.distanceTo(items[j].p)<THRESH){
+        group.push(j);visited[j]=true;
+        if(items[j].p.distanceTo(epPt)<30)nearEp=true;
+      }
+    }
+    if(group.length>1||nearEp){
+      var cx=0,cy=0;
+      group.forEach(function(k){cx+=items[k].p.x;cy+=items[k].p.y});
+      cx/=group.length;cy/=group.length;
+      if(nearEp){cx=epPt.x;cy=epPt.y}
+      var radius=Math.max(30,group.length*6.5+(nearEp?12:0));
+      group.forEach(function(k,idx){
+        var ang=(2*Math.PI*idx)/group.length - Math.PI/2 + (nearEp?0.35:0);
+        items[k].x=cx+Math.cos(ang)*radius;
+        items[k].y=cy+Math.sin(ang)*radius;
+        items[k].moved=true;
+      });
+    }
+  }
+  items.forEach(function(entry){
+    if(entry.moved){
+      var ll=map.layerPointToLatLng(L.point(entry.x,entry.y));
+      entry.item.marker.setLatLng(ll);
+      L.polyline([entry.item.orig,ll],{color:entry.item.color,weight:1.5,opacity:.65,dashArray:'3,3',interactive:false}).addTo(legLayer);
+    }else{
+      entry.item.marker.setLatLng(entry.item.orig);
+    }
+  });
+}
+
+function drawRoutesAndFilter(routeName){
+  curRoute=routeName||'all';
+  lineLayer.clearLayers();
+  ptLayer.clearLayers();
+  [].forEach.call(panel.querySelectorAll('.rf-btn'),function(b){b.classList.toggle('on',b.dataset.route===curRoute)});
+  [].forEach.call(panel.querySelectorAll('.route'),function(sec){sec.classList.toggle('hidden',curRoute!=='all'&&sec.dataset.route!==curRoute)});
+  var byRoute={},routeColors={};
+  var boundsPts=[];
+  ptMeta.forEach(function(item){
+    if(curRoute!=='all'&&item.route!==curRoute)return;
+    item.marker.addTo(ptLayer);
+    boundsPts.push(item.orig);
+    if(!byRoute[item.route]){byRoute[item.route]=[];routeColors[item.route]=item.color}
+    byRoute[item.route].push(item.orig);
+  });
+  Object.keys(byRoute).forEach(function(r){
+    if(r==='落點')return;
+    var coords=[[cur.lat,cur.lng]].concat(byRoute[r]);
+    if(coords.length>=2){
+      L.polyline(coords,{color:routeColors[r],weight:3,opacity:.65,dashArray:'7,7',interactive:false}).addTo(lineLayer);
+    }
+  });
+  if(boundsPts.length){
+    boundsPts.push([cur.lat,cur.lng]);
+    map.fitBounds(L.latLngBounds(boundsPts).pad(0.18),{maxZoom:16});
+  }
+  setTimeout(spreadMarkers,120);
+}
+
+map.on('zoomend',spreadMarkers);
+
 function overview(){
-  cur=null;ptLayer.clearLayers();ptMarkers=[];
+  cur=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
   [].forEach.call(epsBar.children,function(b){b.classList.toggle('on',b.dataset.id==='all')});
-  var h='<h2>全部集數</h2><p class="muted">地圖上每一根橘色定位針是一集的落點。點定位針或上方的集數，就能看到那一集所有報導點、影片和 Google 地圖連結。</p>';
-  DATA.forEach(function(e){h+='<div class="pt" data-ep="'+esc(e.id)+'"><b style="background:var(--saffron)">'+esc(e.ep.replace('EP.',''))+'</b><div><strong>'+esc(e.ep)+'　'+esc(e.title)+'</strong><br><span class="muted">'+esc((e.points||[]).length)+' 個報導點</span></div></div>'});
+  var h='<h2>全部集數</h2><p class="muted">地圖上每一根橘色定位針都是一集的隨機落點。點定位針或上方集數，看四人分頭探險路線、YouTube 片段與 Google 地圖連結！</p>';
+  h+='<button type="button" class="btn-wish-inline" id="wish-inline-btn">📍 點世界地圖，許願下一集座標！</button>';
+  DATA.forEach(function(e){
+    h+='<div class="pt" data-ep="'+esc(e.id)+'"><b style="background:var(--saffron)">'+esc(e.ep.replace('EP.',''))+'</b><div><strong>'+esc(e.ep)+'　'+esc(e.title)+'</strong><br><span class="muted">'+esc((e.points||[]).length)+' 個報導點'+(e.youtubeId?' · ▶ 有正片':'')+'</span></div></div>';
+  });
   panel.innerHTML=h;
+  var wi=document.getElementById('wish-inline-btn');
+  if(wi)wi.addEventListener('click',function(){setWishMode(true)});
   if(DATA.length){var b=L.latLngBounds(DATA.map(function(e){return[e.lat,e.lng]}));map.fitBounds(b.pad(0.5),{maxZoom:4})}
   if(location.hash)history.replaceState(null,'',location.pathname);
 }
+
 function show(id){
   var e=DATA.filter(function(x){return x.id===id})[0];if(!e){overview();return}
-  cur=e;ptLayer.clearLayers();ptMarkers=[];
+  setWishMode(false);
+  cur=e;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
   [].forEach.call(epsBar.children,function(b){b.classList.toggle('on',b.dataset.id===id)});
   var routes=[],byRoute={};
   (e.points||[]).forEach(function(p){var r=p.route||'報導點';if(!byRoute[r]){byRoute[r]=[];routes.push(r)}byRoute[r].push(p)});
@@ -95,47 +287,83 @@ function show(id){
   var vid=/^[\w-]{11}$/.test(e.youtubeId||'')?e.youtubeId:'';
   var thumb=safeUrl(e.thumb)||(vid?'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg':'');
   h+='<div class="media" id="media">'+(thumb?'<img src="'+esc(thumb)+'" alt="'+esc(e.ep+' 縮圖')+'">':'')+(vid?'<button type="button" aria-label="播放影片"><span>▶ 播放影片</span></button>':'<div class="ph">🎬 影片即將上架</div>')+'</div>';
-  if(vid)h+='<p class="muted"><a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p>';
+  if(vid){
+    h+='<div class="cta-row"><a class="btn-yt" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">▶ 在 YouTube 看完整影片 ↗</a><a class="btn-sub" href="'+CHANNEL_SUB+'" target="_blank" rel="noopener">🔔 訂閱頻道</a></div>';
+  }
   if(e.coordStatus==='tentative')h+='<div class="note">報導點座標為暫定位置，正在核對中；點「Google 地圖」會開到正確的店家／景點頁。</div>';
+
+  if(routes.length>1){
+    h+='<div class="route-filters" role="group" aria-label="篩選角色路線"><button type="button" class="rf-btn on" data-route="all">全部路線</button>';
+    routes.forEach(function(r,ri){
+      var c=COLORS[ri%COLORS.length];
+      h+='<button type="button" class="rf-btn" data-route="'+esc(r)+'"><i style="background:'+c+'"></i>'+esc(r)+'</button>';
+    });
+    h+='</div>';
+  }
+
   var n=0;
   routes.forEach(function(r,ri){
     var c=COLORS[ri%COLORS.length];
-    h+='<div class="route"><h3><i style="background:'+c+'"></i>'+esc(r)+'</h3>';
+    h+='<div class="route" data-route="'+esc(r)+'"><h3><i style="background:'+c+'"></i>'+esc(r)+'</h3>';
     byRoute[r].forEach(function(p){
-      n++;var idx=ptMarkers.length;
-      var m=L.marker([p.lat,p.lng],{icon:ptIcon(n,c),title:p.name}).addTo(ptLayer);
-      var links=(safeUrl(p.map)?'<a href="'+esc(p.map)+'" target="_blank" rel="noopener">Google 地圖 ↗</a>':'')+(safeUrl(p.web)?' <a href="'+esc(p.web)+'" target="_blank" rel="noopener">官網 ↗</a>':'');
-      m.bindPopup('<strong>'+n+'. '+esc(p.name)+'</strong><br>'+esc(r)+'<br>'+links);
-      m.on('click',function(){hl(idx)});
-      ptMarkers.push(m);
-      h+='<div class="pt" data-i="'+idx+'"><b style="background:'+c+'">'+n+'</b><div>'+esc(p.name)+'<br>'+links+'</div></div>';
+      n++;var idx=ptMeta.length;
+      var orig=[p.lat,p.lng];
+      var m=L.marker(orig,{icon:ptIcon(n,c),title:p.name});
+      var ytJump=(vid&&isFinite(p.t))?'<a class="lnk-yt" href="https://www.youtube.com/watch?v='+vid+'&t='+Math.floor(p.t)+'s" target="_blank" rel="noopener">▶ 看這段（'+fmtTime(p.t)+'）</a>':'';
+      var mapLnk=safeUrl(p.map)?'<a class="lnk-map" href="'+esc(p.map)+'" target="_blank" rel="noopener">Google 地圖 ↗</a>':'';
+      var webLnk=safeUrl(p.web)?'<a class="lnk-web" href="'+esc(p.web)+'" target="_blank" rel="noopener">官網 ↗</a>':'';
+      var popLinks='<div class="pop-links">'+ytJump+mapLnk+webLnk+'</div>';
+      m.bindPopup('<strong>'+n+'. '+esc(p.name)+'</strong><br><span style="color:#5a2f12">'+esc(r)+'</span>'+popLinks);
+      m.on('click',function(){hl(idx,false)});
+      ptMeta.push({idx:idx,marker:m,orig:orig,route:r,color:c});
+      h+='<div class="pt" data-i="'+idx+'"><b style="background:'+c+'">'+n+'</b><div>'+esc(p.name)+'<div class="pt-links">'+ytJump+mapLnk+webLnk+'</div></div></div>';
     });
     h+='</div>';
   });
+  h+='<button type="button" class="btn-wish-inline" id="wish-ep-btn">📍 看完這集了？點地圖許願下一集座標！</button>';
   panel.innerHTML=h;panel.scrollTop=0;
+
   var mb=panel.querySelector('#media button');
   if(mb)mb.addEventListener('click',function(){document.getElementById('media').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1" title="'+esc(e.ep+' '+e.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
-  var pts=(e.points||[]).map(function(p){return[p.lat,p.lng]});pts.push([e.lat,e.lng]);
-  map.fitBounds(L.latLngBounds(pts).pad(0.15),{maxZoom:16});
+  var we=document.getElementById('wish-ep-btn');
+  if(we)we.addEventListener('click',function(){setWishMode(true)});
+  [].forEach.call(panel.querySelectorAll('.rf-btn'),function(btn){
+    btn.addEventListener('click',function(){drawRoutesAndFilter(btn.dataset.route)});
+  });
+
+  drawRoutesAndFilter('all');
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
-function hl(i){
+
+function hl(i,scrollPanel){
   [].forEach.call(panel.querySelectorAll('.pt[data-i]'),function(el){el.classList.toggle('on',+el.dataset.i===i)});
-  var el=panel.querySelector('.pt[data-i="'+i+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(scrollPanel!==false&&window.innerWidth>760){
+    var el=panel.querySelector('.pt[data-i="'+i+'"]');
+    if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
 }
+
 panel.addEventListener('click',function(ev){
-  if(ev.target.closest('a'))return;
+  if(ev.target.closest('a')||ev.target.closest('button'))return;
   var el=ev.target.closest('.pt');if(!el)return;
   if(el.dataset.ep){show(el.dataset.ep);return}
-  var i=+el.dataset.i,m=ptMarkers[i];if(m){map.setView(m.getLatLng(),Math.max(map.getZoom(),15));m.openPopup();hl(i)}
+  var i=+el.dataset.i,item=ptMeta[i];
+  if(item){
+    map.setView(item.orig,Math.max(map.getZoom(),15),{animate:true});
+    setTimeout(function(){spreadMarkers();item.marker.openPopup()},260);
+    hl(i,false);
+    if(window.innerWidth<=760)document.getElementById('map-box').scrollIntoView({behavior:'smooth',block:'start'});
+  }
 });
+
 epsBar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;b.dataset.id==='all'?overview():show(b.dataset.id)});
+
 fetch('episodes.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
   DATA=(d.episodes||[]).filter(function(e){return isFinite(e.lat)&&isFinite(e.lng)});
   var h='<button type="button" data-id="all">全部</button>';
   DATA.forEach(function(e){
     h+='<button type="button" data-id="'+esc(e.id)+'">'+esc(e.ep)+' '+esc(e.title.split('・').pop())+'</button>';
-    L.marker([e.lat,e.lng],{icon:epIcon(e),title:e.ep+' '+e.title,zIndexOffset:1000}).addTo(epLayer).on('click',function(){show(e.id)});
+    L.marker([e.lat,e.lng],{icon:epIcon(e),title:e.ep+' '+e.title,zIndexOffset:1000}).addTo(epLayer).on('click',function(){if(!wishMode)show(e.id)});
   });
   epsBar.innerHTML=h;
   var id=location.hash.slice(1);id&&DATA.some(function(e){return e.id===id})?show(id):overview();

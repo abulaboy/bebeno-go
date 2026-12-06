@@ -10,7 +10,7 @@
       "lng": 15.6267,
       "drop": "Ladu 報的座標：78.2232, 15.6267 朗伊爾城鎮中心",
       "summary": "四位特派記者一路往北，降落世界最北的城鎮「朗伊爾城」：極夜裡發光的末日種子庫、礦坑深處的北極世界檔案館、極光下的哈士奇狗雪橇、時間停在 1998 年的蘇聯鬼城金字塔鎮，還有零下十幾度也吃得到的手工巧克力。",
-      "youtubeId": "",
+      "youtubeId": "CqvzYrWWTrw",
       "thumb": "",
       "coordStatus": "tentative",
       "points": [
@@ -19,6 +19,7 @@
           "name": "朗伊爾城鎮中心 Longyearbyen sentrum（Ladu 座標落點）",
           "lat": 78.2232,
           "lng": 15.6267,
+          "t": 148,
           "map": "https://www.google.com/maps/search/?api=1&query=Longyearbyen%20sentrum%2C%20Svalbard%2C%20Norway"
         },
         {
@@ -26,6 +27,7 @@
           "name": "斯瓦巴全球種子庫 Svalbard Global Seed Vault",
           "lat": 78.2357,
           "lng": 15.4914,
+          "t": 298,
           "map": "https://www.google.com/maps/search/?api=1&query=Svalbard%20Global%20Seed%20Vault%2C%20Longyearbyen%2C%20Norway"
         },
         {
@@ -33,6 +35,7 @@
           "name": "北極世界檔案館 Arctic World Archive（三號礦坑 Gruve 3）",
           "lat": 78.2356,
           "lng": 15.4622,
+          "t": 451,
           "map": "https://www.google.com/maps/search/?api=1&query=Arctic%20World%20Archive%2C%20Longyearbyen%2C%20Norway"
         },
         {
@@ -40,6 +43,7 @@
           "name": "Bolterdalen 哈士奇犬舍・極光狗雪橇",
           "lat": 78.141,
           "lng": 15.94,
+          "t": 539,
           "map": "https://www.google.com/maps/search/?api=1&query=Bolterdalen%20husky%2C%20Longyearbyen%2C%20Norway"
         },
         {
@@ -47,6 +51,7 @@
           "name": "金字塔鎮 Pyramiden",
           "lat": 78.6556,
           "lng": 16.3264,
+          "t": 774,
           "map": "https://www.google.com/maps/search/?api=1&query=Pyramiden%2C%20Svalbard%2C%20Norway"
         },
         {
@@ -54,6 +59,7 @@
           "name": "金字塔鎮列寧像 Lenin-statuen",
           "lat": 78.6553,
           "lng": 16.3262,
+          "t": 774,
           "map": "https://www.google.com/maps/search/?api=1&query=Lenin%20statue%2C%20Pyramiden%2C%20Svalbard%2C%20Norway"
         },
         {
@@ -61,6 +67,7 @@
           "name": "金字塔鎮文化宮（世界最北的平台鋼琴）Pyramiden Kulturhus",
           "lat": 78.6557,
           "lng": 16.3249,
+          "t": 774,
           "map": "https://www.google.com/maps/search/?api=1&query=Pyramiden%20Culture%20House%2C%20Svalbard%2C%20Norway"
         },
         {
@@ -68,6 +75,7 @@
           "name": "金字塔鎮旅館 Hotel Tulpan（2013 年重新開張）",
           "lat": 78.6564,
           "lng": 16.3229,
+          "t": 774,
           "map": "https://www.google.com/maps/search/?api=1&query=Hotel%20Tulpan%2C%20Pyramiden%2C%20Svalbard%2C%20Norway"
         },
         {
@@ -75,6 +83,7 @@
           "name": "Fruene 咖啡店 Fruene Kaffebar",
           "lat": 78.2233,
           "lng": 15.6301,
+          "t": 890,
           "map": "https://www.google.com/maps/search/?api=1&query=Fruene%20Kaffebar%2C%20Longyearbyen%2C%20Norway"
         },
         {
@@ -82,6 +91,7 @@
           "name": "Lompen 商場 Lompensenteret（Fruene 所在的小商場）",
           "lat": 78.2231,
           "lng": 15.6298,
+          "t": 890,
           "map": "https://www.google.com/maps/search/?api=1&query=Lompensenteret%2C%20Longyearbyen%2C%20Norway"
         },
         {
@@ -89,6 +99,7 @@
           "name": "斯瓦巴機場 Svalbard lufthavn（飛奧斯陸約 5 小時）",
           "lat": 78.2461,
           "lng": 15.4656,
+          "t": 1023,
           "map": "https://www.google.com/maps/search/?api=1&query=Svalbard%20Airport%2C%20Longyearbyen%2C%20Norway"
         }
       ]
