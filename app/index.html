@@ -26,7 +26,10 @@ a{color:var(--teal)}
 .top img{width:36px;height:36px;border-radius:50%;background:#fff}
 .top h1{margin:0;font-size:1.15rem;line-height:1.15}
 .top h1 small{display:block;font-size:.68rem;font-weight:500;color:var(--brown2);letter-spacing:.03em}
-.top .count{margin-left:auto;font-size:.75rem;font-weight:700;background:#ffe2b8;color:var(--red);border-radius:999px;padding:.25rem .6rem;white-space:nowrap}
+.top .count{font-size:.72rem;font-weight:700;background:#ffe2b8;color:var(--red);border-radius:999px;padding:.22rem .55rem;white-space:nowrap}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:.35rem;flex:none}
+.top-map-btn{display:inline-flex;align-items:center;gap:.2rem;font-size:.74rem;font-weight:700;color:#fff!important;background:var(--brown);text-decoration:none;border-radius:999px;padding:.26rem .62rem;white-space:nowrap}
+.top-map-btn:hover{background:var(--brown2)}
 .back{border:0;background:none;font-size:1.4rem;color:var(--brown);padding:0 .3rem;cursor:pointer}
 main{padding:.8rem 1rem 1rem}
 section{margin-bottom:1.1rem}
@@ -98,7 +101,10 @@ nav.tabs button.on{background:#ffe9d6;color:var(--red);font-weight:800}
   <button class="back" id="backBtn" type="button" aria-label="返回" hidden>‹</button>
   <img src="../logo.png" alt="">
   <h1 id="topTitle">這是哪裡啦？！<small>BEBENO go 探險手冊</small></h1>
-  <span class="count" id="count"></span>
+  <div class="top-actions">
+    <span class="count" id="count"></span>
+    <a class="top-map-btn" id="toFullMap" href="../map/">← 互動地圖</a>
+  </div>
 </header>
 
 <main id="home">
@@ -125,9 +131,10 @@ nav.tabs button.on{background:#ffe9d6;color:var(--red);font-weight:800}
 <main id="detail" hidden></main>
 
 <nav class="tabs" aria-label="主選單">
-  <button type="button" data-tab="map" class="on"><i>🗺️</i>探險地圖</button>
+  <button type="button" data-tab="map" class="on"><i>🧭</i>手冊首頁</button>
   <button type="button" data-tab="eps"><i>🎬</i>集數</button>
   <button type="button" data-tab="stamps"><i>🛂</i>護照印章</button>
+  <a href="../map/" style="flex:1;text-decoration:none;font-size:.72rem;color:var(--brown2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.3rem;border-radius:12px"><i style="font-style:normal;font-size:1.2rem">🗺️</i>完整地圖</a>
 </nav>
 
 <script src="../map/leaflet/leaflet.js"></script>
@@ -222,6 +229,7 @@ function route(){
   var isD=!!e;
   $('home').hidden=isD;$('detail').hidden=!isD;$('backBtn').hidden=!isD;
   $('topTitle').innerHTML=isD?esc(e.ep)+'<small>'+esc(e.title)+'</small>':'這是哪裡啦？！<small>BEBENO go 探險手冊</small>';
+  var fm=$('toFullMap');if(fm)fm.href=isD?'../map/#'+encodeURIComponent(e.id):'../map/';
   if(isD){renderDetail(e);window.scrollTo(0,0);setTab('eps')}
   else{if(detMap){detMap.remove();detMap=null}setTimeout(function(){homeMap&&homeMap.invalidateSize()},50)}
 }
@@ -236,7 +244,7 @@ document.addEventListener('click',function(ev){
   if(tb){var t=tb.dataset.tab;if(location.hash)go('');setTab(t);setTimeout(function(){var target={map:'top',eps:'epsSec',stamps:'stampSec'}[t];if(t==='map')window.scrollTo({top:0,behavior:'smooth'});else $(target).scrollIntoView({behavior:'smooth'})},60)}
 });
 document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset&&ev.target.dataset.ep){ev.preventDefault();go(ev.target.dataset.ep)}});
-$('backBtn').addEventListener('click',function(){history.length>1?history.back():go('')});
+$('backBtn').addEventListener('click',function(){go('')});
 window.addEventListener('hashchange',route);
 
 var deferred=null;
