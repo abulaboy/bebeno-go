@@ -104,12 +104,15 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .wish-copy{background:var(--brown);color:var(--cream)}
 .wish-go{background:var(--yt);color:#fff!important}
 .leaflet-popup-content{font-family:inherit;font-size:.85rem;margin:11px 14px}
-/* Fullscreen comic lightbox */
-#comic-lb{position:fixed;inset:0;z-index:3000;background:rgba(20,12,6,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+/* Fullscreen comic lightbox (supports mobile Webtoon full-width seamless scroll on cream paper!) */
+#comic-lb{position:fixed;inset:0;z-index:3000;background:#fff8e8;display:none;flex-direction:column;align-items:center}
 #comic-lb.on{display:flex}
-#comic-lb-bar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#fff;margin-bottom:8px;font-size:.9rem}
-#comic-lb-bar button{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:var(--brown);color:var(--cream);padding:.28rem .8rem;cursor:pointer}
-#comic-lb-img{max-width:100%;max-height:calc(100vh - 76px);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.6);object-fit:contain}
+#comic-lb-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#fbf1dc;background:var(--brown);border-bottom:2px solid var(--gold);padding:.45rem .8rem;font-size:.86rem;flex:none}
+#comic-lb-bar button{font:inherit;font-size:.78rem;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:rgba(217,160,43,.2);color:var(--cream);padding:.24rem .68rem;cursor:pointer;white-space:nowrap}
+#comic-lb-body{flex:1;min-height:0;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;background:#fff8e8}
+#comic-lb-body img{display:block;width:100%;max-width:820px;height:auto}
+#comic-lb.flip-mode #comic-lb-body{justify-content:center;overflow:hidden;padding:8px}
+#comic-lb.flip-mode #comic-lb-body img{width:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 @media (max-width:760px){
   body{height:auto}
   header{padding:.45rem .75rem;gap:.35rem}
@@ -156,14 +159,15 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 </div>
 <div id="comic-lb" role="dialog" aria-modal="true" aria-label="漫畫全螢幕檢視">
   <div id="comic-lb-bar">
-    <b id="comic-lb-title"></b>
-    <div style="display:flex;gap:.35rem">
-      <button type="button" id="comic-lb-prev">‹ 上一頁</button>
-      <button type="button" id="comic-lb-next">下一頁 ›</button>
-      <button type="button" id="comic-lb-close">✕ 關閉</button>
+    <b id="comic-lb-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
+    <div style="display:flex;gap:.32rem;flex:none">
+      <button type="button" id="comic-lb-mode">切單頁</button>
+      <button type="button" id="comic-lb-prev">‹</button>
+      <button type="button" id="comic-lb-next">›</button>
+      <button type="button" id="comic-lb-close">✕</button>
     </div>
   </div>
-  <img id="comic-lb-img" alt="">
+  <div id="comic-lb-body"></div>
 </div>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -287,25 +291,43 @@ document.addEventListener('click',function(ev){
   }
 });
 
-// Lightbox for full-size comic reading inside map
-var lb=document.getElementById('comic-lb'),lbImg=document.getElementById('comic-lb-img'),lbTitle=document.getElementById('comic-lb-title');
+// Lightbox for full-size comic reading inside map (Webtoon full-width scroll on mobile!)
+var lb=document.getElementById('comic-lb'),lbBody=document.getElementById('comic-lb-body'),lbTitle=document.getElementById('comic-lb-title'),lbModeBtn=document.getElementById('comic-lb-mode'),lbPrev=document.getElementById('comic-lb-prev'),lbNext=document.getElementById('comic-lb-next');
+var lbScroll=window.innerWidth<=760;
+function renderComicLb(){
+  if(!curComic)return;
+  var en=lang==='en';
+  lb.classList.toggle('flip-mode',!lbScroll);
+  lbModeBtn.textContent=en?(lbScroll?'Flip':'Scroll'):(lbScroll?'切單頁':'切直滑');
+  lbPrev.style.display=lbScroll?'none':'';
+  lbNext.style.display=lbScroll?'none':'';
+  if(lbScroll){
+    lbTitle.textContent=curComic.ep+' · '+comicTitle(curComic);
+    var h='';
+    for(var j=1;j<=curComic.pages;j++)h+='<img src="'+esc(comicPageUrl(curComic,j))+'" alt="">';
+    lbBody.innerHTML=h;lbBody.scrollTop=0;
+  }else{
+    lbTitle.textContent=curComic.ep+' · '+comicTitle(curComic)+' ('+curComicPg+'/'+curComic.pages+')';
+    lbBody.innerHTML='<img src="'+esc(comicPageUrl(curComic,curComicPg))+'" alt="">';
+  }
+}
 function openComicLb(c,pg){
   if(!c)return;
   curComic=c;curComicPg=Math.max(1,Math.min(c.pages,pg||1));
-  lbTitle.textContent=c.ep+' · '+comicTitle(c)+' ('+curComicPg+'/'+c.pages+')';
-  lbImg.src=comicPageUrl(c,curComicPg);
+  renderComicLb();
   lb.classList.add('on');
 }
-function closeComicLb(){lb.classList.remove('on');lbImg.removeAttribute('src')}
+function closeComicLb(){lb.classList.remove('on');lbBody.innerHTML=''}
+lbModeBtn.addEventListener('click',function(){lbScroll=!lbScroll;renderComicLb()});
 document.getElementById('comic-lb-close').addEventListener('click',closeComicLb);
-document.getElementById('comic-lb-prev').addEventListener('click',function(){if(curComic&&curComicPg>1)openComicLb(curComic,curComicPg-1)});
-document.getElementById('comic-lb-next').addEventListener('click',function(){if(curComic&&curComicPg<curComic.pages)openComicLb(curComic,curComicPg+1)});
+lbPrev.addEventListener('click',function(){if(curComic&&curComicPg>1){curComicPg--;renderComicLb()}});
+lbNext.addEventListener('click',function(){if(curComic&&curComicPg<curComic.pages){curComicPg++;renderComicLb()}});
 lb.addEventListener('click',function(e){if(e.target===lb)closeComicLb()});
 document.addEventListener('keydown',function(e){
   if(!lb.classList.contains('on'))return;
   if(e.key==='Escape')closeComicLb();
-  else if(e.key==='ArrowLeft'&&curComic&&curComicPg>1)openComicLb(curComic,curComicPg-1);
-  else if(e.key==='ArrowRight'&&curComic&&curComicPg<curComic.pages)openComicLb(curComic,curComicPg+1);
+  else if(!lbScroll&&e.key==='ArrowLeft'&&curComic&&curComicPg>1){curComicPg--;renderComicLb()}
+  else if(!lbScroll&&e.key==='ArrowRight'&&curComic&&curComicPg<curComic.pages){curComicPg++;renderComicLb()}
 });
 
 function spreadMarkers(){
