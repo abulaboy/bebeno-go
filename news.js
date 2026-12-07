@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-07', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 2 集〈澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！〉',
+   en:'New Offbeat Travel Four-Panel comic #2: Coober Pedy, Australia: 45°C Outside, Underground Homes & Glow-in-the-Dark Desert Golf?!'},
+  {d:'2026-12-07', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 1 集〈美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！〉',
    en:'New Offbeat Travel Four-Panel comic #1: Whittier, Alaska: Almost the Whole Town Lives in One Building?!'},
   {d:'2026-12-06', href:'#works',

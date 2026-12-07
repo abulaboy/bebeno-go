@@ -13,7 +13,8 @@ window.JIO_COMICS = [
       en: 'The four employees scout offbeat hidden-gem towns around the world: real facts, quirky rules and office banter.'
     },
     eps: [
-      [1, 2, '美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！']
+      [1, 2, '美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！'],
+      [2, 2, '澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！']
     ]
   },
   {
