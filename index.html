@@ -10959,7 +10959,7 @@ CM.forEach(function(s){s._eps=s.eps.map(function(e){
 function pageSrc(s,ep,i){if(ep.pages)return ep.pages[i];var suf=(s.bilingual&&lang()==='en')?'_en.jpg':'.jpg';return s.dir+'/'+pad(ep.no)+'/'+pad(i+1)+suf}
 function thumbSrc(s,ep){return (s.bilingual&&lang()==='en'&&ep.thumbEn)?ep.thumbEn:ep.thumb}
 function tr(o){return o[lang()]||o.zh}
-function epNo(ep){var L=lang();if(ep.no==='SP')return t('cmSP');return L==='en'?'EP.'+pad(ep.no):L==='hi'?'अध्याय '+ep.no:'第 '+ep.no+' 話'}
+function epNo(ep,s){var L=lang();if(ep.no==='SP')return t('cmSP');if(s&&s.id==='travel')return 'PIN.'+pad(ep.no);return L==='en'?'Ch. '+ep.no:L==='hi'?'अध्याय '+ep.no:'第 '+ep.no+' 話'}
 function epTitle(ep){if(lang()==='en'&&ep.en)return ep.en;return lang()==='zh'||!/[㐀-鿿]/.test(ep.t)?ep.t:''}
 var POSK='jio-comic-pos';
 function posAll(){try{return JSON.parse(localStorage.getItem(POSK)||'{}')||{}}catch(e){return {}}}
@@ -10976,7 +10976,7 @@ function renderShelf(){
    var p=pos[s.id+'/'+ep.no],tt=epTitle(ep);
    o+='<button type="button" class="ep" data-cs="'+si+'" data-ce="'+ei+'"><img loading="lazy" src="'+thumbSrc(s,ep)+'" alt="">'
     +(ep.wip?'<span class="wip">'+esc(t('wip'))+'</span>':'')
-    +'<span class="no">'+esc(epNo(ep))+'</span>'+(tt?'<span class="tt">'+esc(tt)+'</span>':'')
+    +'<span class="no">'+esc(epNo(ep,s))+'</span>'+(tt?'<span class="tt">'+esc(tt)+'</span>':'')
     +'<span class="pg">'+esc(p>0&&p<ep.n?fmt('rdAt',{p:p+1,n:ep.n}):fmt('pgs',{n:ep.n}))+'</span></button>';
   });
   o+='</div></section>';
@@ -11007,7 +11007,7 @@ function rdOpen(si,ei){
 }
 function rdShow(){
  var s=CM[R.si],ep=s._eps[R.ei],tt=epTitle(ep);
- rT.textContent=tr(s.title)+' · '+epNo(ep)+(tt?' '+tt:'');
+ rT.textContent=tr(s.title)+' · '+epNo(ep,s)+(tt?' '+tt:'');
  rMd.textContent=rdModeLabel();
  rd.classList.toggle('scroll-mode',rdScroll);
  rE.classList.remove('on');

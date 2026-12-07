@@ -195,7 +195,7 @@ function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
 function fmtTime(sec){var s=Math.max(0,Math.floor(sec));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
 function pad(n){return (n<10?'0':'')+n}
 function epIcon(e){return L.divIcon({className:'',html:'<div class="ep-pin"><span>'+esc(e.ep.replace('EP.',''))+'</span></div>',iconSize:[38,38],iconAnchor:[6,38]})}
-function comicIcon(c){var hasS=/^[\w-]{11}$/.test(c.shortYoutubeId||'');return L.divIcon({className:'',html:'<div class="comic-pin">'+(hasS?'📖▶ ':'📖 ')+pad(c.no)+'</div>',iconSize:[hasS?64:54,30],iconAnchor:[hasS?32:27,15]})}
+function comicIcon(c){var hasS=/^[\w-]{11}$/.test(c.shortYoutubeId||'');return L.divIcon({className:'',html:'<div class="comic-pin">'+(hasS?'📖▶ ':'📖 ')+'PIN.'+pad(c.no)+'</div>',iconSize:[hasS?82:72,30],iconAnchor:[hasS?41:36,15]})}
 function ptIcon(n,c){return L.divIcon({className:'',html:'<div class="pt-pin" style="width:24px;height:24px;background:'+c+'">'+n+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}
 function wishIcon(){return L.divIcon({className:'',html:'<div class="wish-pin"><span>🎯</span></div>',iconSize:[34,34],iconAnchor:[6,34]})}
 function latestVid(){for(var i=0;i<DATA.length;i++){if(/^[\w-]{11}$/.test(DATA[i].youtubeId||''))return DATA[i].youtubeId}return ''}
