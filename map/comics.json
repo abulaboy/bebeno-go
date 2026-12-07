@@ -53,6 +53,24 @@
       "bilingual": true,
       "shortYoutubeId": "BUO5j4vFFjM",
       "postUrl": "https://www.youtube.com/post/UgkxcyaOn6_Tlvc065SO6Hu3rWThuPPzfJDQ"
+    },
+    {
+      "id": "comic-04",
+      "no": 4,
+      "ep": "PIN.04",
+      "title": "美國內布拉斯加州・莫諾威：全鎮只剩 1 人，自己當鎮長發酒牌給自己？！",
+      "title_en": "Monowi, Nebraska: Town of 1—Mayor, Bartender & Librarian All in One?!",
+      "location": "Monowi, Nebraska, USA",
+      "country_code": "us",
+      "lat": 42.8308,
+      "lng": -98.3294,
+      "summary": "美國・莫諾威｜全美唯一 1 人建制小鎮；酒館週二至日 09:00–21:00（週一休），距奧馬哈車程約 3 小時",
+      "summary_en": "Monowi, USA | Only US town of 1; Tavern Tue–Sun 9AM–9PM (closed Mon), ~3 hr drive from Omaha",
+      "pages": 2,
+      "dir": "../works/comic/travel/04",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-08', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 4 集〈美國內布拉斯加州・莫諾威：全鎮只剩 1 人，自己當鎮長發酒牌給自己？！〉',
+   en:'New Offbeat Travel Four-Panel comic #4: Monowi, Nebraska: Town of 1—Mayor, Bartender & Librarian All in One?!'},
   {d:'2026-12-07', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 3 集〈荷比邊界・巴勒小鎮：客廳跨兩國、服飾店拉封鎖線只開一半？！〉',
    en:'New Offbeat Travel Four-Panel comic #3: Baarle, BE/NL: Living Rooms Split by Borders & a Shop Half-Closed?!'},
