@@ -10821,7 +10821,7 @@ route();
 .jio-m18-rd .end button.g{background:#444;color:#fff}
 </style>
 
-<script src="works/comic/list.js"></script>
+<script src="works/comic/list.js?v=20261207"></script>
 <script id="jio-mod18-script">
 (function(){
 'use strict';
@@ -11328,7 +11328,7 @@ function worksSetup(){
  // 程式清單裡原本的「家裡走走」卡片已被重點區塊取代
  sec.querySelectorAll('[data-pane="gm"] .grid .card2').forEach(function(c){var a=c.querySelector('a[href="https://abulaboy.github.io/LJ_go/"]');if(a)c.style.display='none'});
  // 舊漫畫存檔
- var A=window.JIO_COMICS||[];var ORDER=['wujuan','suyu','tide','kaz'];
+ var A=window.JIO_COMICS||[];var ORDER=['travel','wujuan','suyu','tide','kaz'];
  var cur=A.filter(function(s){return ARC.indexOf(s.id)<0}).sort(function(a,b){var x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y)}),old=A.filter(function(s){return ARC.indexOf(s.id)>=0});
  var mode='cur';
  function fill(m){A.length=0;(m==='old'?old:cur).forEach(function(s){A.push(s)})}
