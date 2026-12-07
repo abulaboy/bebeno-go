@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>這是哪裡啦？！互動地圖｜BEBENO go</title>
-<meta name="description" content="《這是哪裡啦？！Where on Earth?!》每一集的落點與報導點，點定位針看影片、角色路線、時間碼與地圖連結，還能許願下一集座標！">
+<meta name="description" content="《這是哪裡啦？！Where on Earth?!》影片集數與冷門旅遊四格漫畫雙圖層互動世界地圖，可獨立切換顯示影片與漫畫、點圖釘直接看影片或翻漫畫！">
 <link rel="icon" href="../icon-64.png">
 <meta property="og:title" content="這是哪裡啦？！互動地圖｜BEBENO go">
 <meta property="og:url" content="https://abulaboy.github.io/bebeno-go/map/">
 <meta property="og:image" content="https://abulaboy.github.io/bebeno-go/logo.jpg">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
-:root{--brown:#3b1d0b;--brown2:#5a2f12;--cream:#fbf1dc;--paper:#fff8e8;--gold:#d9a02b;--saffron:#e8782a;--teal:#1f7a7a;--plum:#6b2d6b;--leaf:#3f8a4a;--yt:#dc2626;--yt2:#b91c1c}
+:root{--brown:#3b1d0b;--brown2:#5a2f12;--cream:#fbf1dc;--paper:#fff8e8;--gold:#d9a02b;--saffron:#e8782a;--teal:#1f7a7a;--plum:#6b2d6b;--leaf:#2f7d4b;--yt:#dc2626;--yt2:#b91c1c}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--brown);background:var(--cream)}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
@@ -19,15 +19,22 @@ header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;p
 header h1{margin:0;font-size:1.12rem;line-height:1.25}
 header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .hdr-nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.hdr-nav a{color:var(--cream);font-size:.82rem;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:.26rem .72rem;white-space:nowrap;transition:background .15s}
-.hdr-nav a:hover{background:rgba(217,160,43,.22)}
+.hdr-nav a,.lang-btn{color:var(--cream);font:inherit;font-size:.82rem;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:.26rem .72rem;white-space:nowrap;transition:background .15s;background:transparent;cursor:pointer}
+.hdr-nav a:hover,.lang-btn:hover{background:rgba(217,160,43,.22)}
+.lang-btn{background:rgba(217,160,43,.18);font-weight:700}
 .hdr-nav a.yt-sub{background:var(--yt);border-color:var(--yt);color:#fff;font-weight:700}
 .hdr-nav a.yt-sub:hover{background:var(--yt2)}
-#toolbar{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;background:var(--paper);border-bottom:1px solid var(--gold);flex:none}
-#eps{display:flex;gap:.4rem;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none}
+#toolbar{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;background:var(--paper);border-bottom:1px solid var(--gold);flex:none;flex-wrap:wrap}
+.layer-toggles{display:flex;align-items:center;gap:.35rem;flex:none;padding-right:.45rem;border-right:1px solid #e2c997}
+.lt-btn{font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:.28rem .72rem;cursor:pointer;border:1.5px solid #c9b183;background:#f5ead2;color:#7a5a36;white-space:nowrap;transition:all .15s}
+.lt-btn.on[data-layer="videos"]{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.lt-btn.on[data-layer="comics"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+#eps{display:flex;gap:.38rem;overflow-x:auto;flex:1;min-width:120px;scrollbar-width:none;-ms-overflow-style:none}
 #eps::-webkit-scrollbar{display:none}
-#eps button,.wish-toggle{flex:none;font:inherit;font-size:.84rem;border:1px solid var(--brown2);background:var(--cream);color:var(--brown);border-radius:999px;padding:.3rem .8rem;cursor:pointer;white-space:nowrap;transition:all .15s}
+#eps button,.wish-toggle{flex:none;font:inherit;font-size:.83rem;border:1px solid var(--brown2);background:var(--cream);color:var(--brown);border-radius:999px;padding:.28rem .75rem;cursor:pointer;white-space:nowrap;transition:all .15s}
 #eps button.on{background:var(--saffron);color:#fff;border-color:var(--saffron);font-weight:700}
+#eps button.comic-chip{border-color:var(--leaf);color:#1f5e36;background:#eef8f1}
+#eps button.comic-chip.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 .wish-toggle{border-color:var(--yt);background:#fff1f2;color:var(--yt);font-weight:700}
 .wish-toggle.on{background:var(--yt);color:#fff;box-shadow:0 0 0 3px rgba(220,38,38,.22)}
 #wrap{position:relative;display:flex;flex:1;min-height:0}
@@ -37,9 +44,11 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 #wish-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:900;background:rgba(59,29,11,.94);color:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:.42rem .9rem;font-size:.83rem;display:none;align-items:center;gap:.6rem;box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:calc(100% - 24px);text-align:center}
 #wish-banner.on{display:flex}
 #wish-banner button{border:0;background:var(--gold);color:var(--brown);font:inherit;font-size:.76rem;font-weight:700;border-radius:999px;padding:.15rem .55rem;cursor:pointer;flex:none}
-#panel{width:390px;max-width:100%;height:100%;overflow-y:auto;background:var(--paper);border-left:2px solid var(--gold);padding:1rem}
-#panel h2{margin:.1rem 0 .35rem;font-size:1.18rem}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--saffron);color:#fff;border-radius:6px;padding:.12rem .48rem;margin-right:.38rem;vertical-align:middle}
+#panel{width:410px;max-width:100%;height:100%;overflow-y:auto;background:var(--paper);border-left:2px solid var(--gold);padding:1rem}
+#panel h2{margin:.1rem 0 .35rem;font-size:1.15rem}
+#panel h3.sec-h{font-size:.88rem;margin:1rem 0 .35rem;padding-bottom:.25rem;border-bottom:1px dashed #d8be8a;color:var(--brown2);display:flex;align-items:center;justify-content:space-between}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;background:var(--saffron);color:#fff;border-radius:6px;padding:.12rem .48rem;margin-right:.38rem;vertical-align:middle}
+.tag.comic-tag{background:var(--leaf)}
 .muted{color:var(--brown2);font-size:.85rem;line-height:1.55;margin:.35rem 0}
 .note{background:#fff3d6;border-left:4px solid var(--gold);padding:.45rem .65rem;font-size:.8rem;border-radius:4px;margin:.6rem 0}
 .media{margin:.65rem 0 .5rem;border-radius:10px;overflow:hidden;background:var(--brown);aspect-ratio:16/9;position:relative;box-shadow:0 2px 10px rgba(59,29,11,.15)}
@@ -47,10 +56,19 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .media .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:.95rem;text-align:center;padding:1rem}
 .media button{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer}
 .media button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(220,38,38,.92);color:#fff;border-radius:999px;padding:.48rem 1.05rem;font-size:.92rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.comic-viewer{margin:.65rem 0;background:#fff;border:2px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 3px 12px rgba(59,29,11,.14)}
+.comic-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.45rem .65rem;background:var(--cream);border-bottom:1px solid #e4cc9a;flex-wrap:wrap}
+.comic-pg-btns{display:flex;gap:.3rem}
+.comic-pg-btns button,.comic-zoom-btn{font:inherit;font-size:.78rem;font-weight:700;border-radius:999px;padding:.24rem .68rem;border:1px solid var(--brown2);background:#fff;color:var(--brown);cursor:pointer}
+.comic-pg-btns button.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.comic-zoom-btn{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.comic-viewer img{display:block;width:100%;height:auto;cursor:zoom-in}
 .cta-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.45rem 0 .6rem}
-.btn-yt,.btn-sub,.btn-wish-inline{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.38rem .85rem;cursor:pointer;border:1px solid transparent;transition:opacity .15s}
+.btn-yt,.btn-sub,.btn-wish-inline,.btn-comic-go{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.38rem .85rem;cursor:pointer;border:1px solid transparent;transition:opacity .15s}
 .btn-yt{background:var(--yt);color:#fff;flex:1;min-width:160px}
 .btn-yt:hover{background:var(--yt2)}
+.btn-comic-go{background:var(--leaf);color:#fff;flex:1;min-width:140px}
+.btn-comic-go:hover{opacity:.9}
 .btn-sub{background:var(--cream);color:var(--brown);border-color:var(--brown2)}
 .btn-sub:hover{background:#f3e2be}
 .btn-wish-inline{background:#fff1f2;color:var(--yt);border-color:var(--yt);width:100%;margin-top:.5rem}
@@ -65,7 +83,7 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .route h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .pt{display:flex;gap:.5rem;align-items:flex-start;padding:.48rem .52rem;border-radius:8px;cursor:pointer;font-size:.87rem;line-height:1.42;transition:background .12s}
 .pt:hover,.pt.on{background:var(--cream)}
-.pt b{flex:none;width:23px;height:23px;border-radius:50%;color:#fff;font-size:.74rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pt b{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-size:.73rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .pt-links{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.22rem}
 .pt-links a,.pop-links a{font-size:.76rem;text-decoration:none;border-radius:6px;padding:.14rem .48rem;display:inline-flex;align-items:center;gap:.2rem}
 .lnk-map{background:#e6f4f4;color:var(--teal);font-weight:600}
@@ -74,6 +92,7 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .pop-links{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
 .ep-pin{background:var(--saffron);color:#fff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.42);width:38px!important;height:38px!important;display:flex;align-items:center;justify-content:center}
 .ep-pin span{transform:rotate(45deg);font-weight:800;font-size:.8rem}
+.comic-pin{background:var(--leaf);color:#fff;border:3px solid #fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.42);padding:0 6px;height:30px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-weight:800;font-size:.76rem;white-space:nowrap}
 .pt-pin{border:2px solid #fff;border-radius:50%;color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 .wish-pin{background:var(--yt);color:#fff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 10px rgba(220,38,38,.55);width:34px!important;height:34px!important;display:flex;align-items:center;justify-content:center;animation:popIn .22s ease-out}
 .wish-pin span{transform:rotate(45deg);font-size:.9rem}
@@ -85,14 +104,21 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .wish-copy{background:var(--brown);color:var(--cream)}
 .wish-go{background:var(--yt);color:#fff!important}
 .leaflet-popup-content{font-family:inherit;font-size:.85rem;margin:11px 14px}
+/* Fullscreen comic lightbox */
+#comic-lb{position:fixed;inset:0;z-index:3000;background:rgba(20,12,6,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+#comic-lb.on{display:flex}
+#comic-lb-bar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#fff;margin-bottom:8px;font-size:.9rem}
+#comic-lb-bar button{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:var(--brown);color:var(--cream);padding:.28rem .8rem;cursor:pointer}
+#comic-lb-img{max-width:100%;max-height:calc(100vh - 76px);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.6);object-fit:contain}
 @media (max-width:760px){
   body{height:auto}
   header{padding:.45rem .75rem;gap:.35rem}
   header h1{font-size:1rem}
   header h1 small{display:none}
-  .hdr-nav a{font-size:.75rem;padding:.2rem .55rem}
+  .hdr-nav a,.lang-btn{font-size:.75rem;padding:.2rem .55rem}
   #toolbar{padding:.38rem .65rem;gap:.35rem}
-  #eps button,.wish-toggle{font-size:.79rem;padding:.26rem .68rem}
+  .layer-toggles{border-right:0;padding-right:0;width:100%}
+  #eps button,.wish-toggle,.lt-btn{font-size:.78rem;padding:.24rem .62rem}
   #wrap{flex-direction:column;flex:none}
   #map-box{height:43vh;min-height:265px;flex:none}
   #panel{width:100%;height:auto;overflow:visible;border-left:0;border-top:2px solid var(--gold);padding:.8rem .85rem 1.8rem}
@@ -101,26 +127,43 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 </head>
 <body>
 <header>
-  <h1>這是哪裡啦？！互動地圖<small>Where on Earth?! — 每集一根定位針，點開看報導點與影片</small></h1>
+  <h1 id="hdr-title">這是哪裡啦？！互動地圖<small id="hdr-sub">Where on Earth?! — 影片與冷門旅遊漫畫雙圖層，點圖釘直接看影片或翻漫畫</small></h1>
   <nav class="hdr-nav" aria-label="導覽">
-    <a class="yt-sub" href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">▶ 訂閱 BEBENO go</a>
-    <a href="../app/">📱 探險手冊</a>
-    <a href="../">← 首頁</a>
+    <button type="button" class="lang-btn" id="lang-btn">EN / 中文</button>
+    <a class="yt-sub" href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
+    <a href="../#works" id="nav-works">📖 漫畫書架</a>
+    <a href="../app/" id="nav-app">📱 探險手冊</a>
+    <a href="../" id="nav-home">← 首頁</a>
   </nav>
 </header>
 <div id="toolbar">
-  <div id="eps" role="tablist" aria-label="集數"></div>
+  <div class="layer-toggles" role="group" aria-label="地圖圖層開關">
+    <button type="button" class="lt-btn on" data-layer="videos" aria-pressed="true" id="lt-videos">🎬 影片</button>
+    <button type="button" class="lt-btn on" data-layer="comics" aria-pressed="true" id="lt-comics">📖 旅遊漫畫</button>
+  </div>
+  <div id="eps" role="tablist" aria-label="集數與漫畫"></div>
   <button type="button" class="wish-toggle" id="wish-btn" aria-pressed="false">📍 許願下一集</button>
 </div>
 <div id="wrap">
   <div id="map-box">
     <div id="wish-banner" role="status">
-      <span>🎯 點一下地圖任一角落，幫 Ladu 指定下一集座標！</span>
+      <span id="wish-banner-txt">🎯 點一下地圖任一角落，幫 Ladu 指定下一集座標！</span>
       <button type="button" id="wish-cancel">結束</button>
     </div>
     <div id="map" aria-label="地圖"></div>
   </div>
   <aside id="panel"><p class="muted">載入中…</p></aside>
+</div>
+<div id="comic-lb" role="dialog" aria-modal="true" aria-label="漫畫全螢幕檢視">
+  <div id="comic-lb-bar">
+    <b id="comic-lb-title"></b>
+    <div style="display:flex;gap:.35rem">
+      <button type="button" id="comic-lb-prev">‹ 上一頁</button>
+      <button type="button" id="comic-lb-next">下一頁 ›</button>
+      <button type="button" id="comic-lb-close">✕ 關閉</button>
+    </div>
+  </div>
+  <img id="comic-lb-img" alt="">
 </div>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -131,16 +174,80 @@ var map=L.map('map',{worldCopyJump:true,zoomControl:true}).setView([15,100],3);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 var panel=document.getElementById('panel'),epsBar=document.getElementById('eps');
 var mapEl=document.getElementById('map'),wishBtn=document.getElementById('wish-btn'),wishBanner=document.getElementById('wish-banner'),wishCancel=document.getElementById('wish-cancel');
-var epLayer=L.layerGroup().addTo(map),lineLayer=L.layerGroup().addTo(map),legLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map),wishLayer=L.layerGroup().addTo(map);
-var DATA=[],cur=null,curRoute='all',ptMeta=[],wishMode=false;
+var ltVideos=document.getElementById('lt-videos'),ltComics=document.getElementById('lt-comics'),langBtn=document.getElementById('lang-btn');
+var epLayer=L.layerGroup().addTo(map),lineLayer=L.layerGroup().addTo(map),legLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map),comicLayer=L.layerGroup().addTo(map),wishLayer=L.layerGroup().addTo(map);
+var DATA=[],COMICS=[],cur=null,curComic=null,curComicPg=1,curRoute='all',ptMeta=[],wishMode=false;
+var showVideos=true,showComics=true;
+var lang=(function(){try{var p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='zh')return p;var s=localStorage.getItem('bebeno-map-lang');if(s==='en'||s==='zh')return s;}catch(e){}return 'zh'})();
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
 function fmtTime(sec){var s=Math.max(0,Math.floor(sec));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+function pad(n){return (n<10?'0':'')+n}
 function epIcon(e){return L.divIcon({className:'',html:'<div class="ep-pin"><span>'+esc(e.ep.replace('EP.',''))+'</span></div>',iconSize:[38,38],iconAnchor:[6,38]})}
+function comicIcon(c){return L.divIcon({className:'',html:'<div class="comic-pin">📖 '+pad(c.no)+'</div>',iconSize:[54,30],iconAnchor:[27,15]})}
 function ptIcon(n,c){return L.divIcon({className:'',html:'<div class="pt-pin" style="width:24px;height:24px;background:'+c+'">'+n+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}
 function wishIcon(){return L.divIcon({className:'',html:'<div class="wish-pin"><span>🎯</span></div>',iconSize:[34,34],iconAnchor:[6,34]})}
 function latestVid(){for(var i=0;i<DATA.length;i++){if(/^[\w-]{11}$/.test(DATA[i].youtubeId||''))return DATA[i].youtubeId}return ''}
+function comicPageUrl(c,pg){var suf=(c.bilingual&&lang==='en')?'_en.jpg':'.jpg';return c.dir+'/'+pad(pg)+suf}
+function comicTitle(c){return (lang==='en'&&c.title_en)?c.title_en:c.title}
+function comicSummary(c){return (lang==='en'&&c.summary_en)?c.summary_en:c.summary}
+
+function updateLangUI(){
+  var en=lang==='en';
+  document.documentElement.lang=en?'en':'zh-Hant';
+  langBtn.textContent=en?'中文':'EN';
+  ltVideos.textContent=(en?'🎬 Videos':'🎬 影片')+' ('+DATA.length+')';
+  ltComics.textContent=(en?'📖 Comics':'📖 旅遊漫畫')+' ('+COMICS.length+')';
+  wishBtn.textContent=en?'📍 Wish Next Pin':'📍 許願下一集';
+  document.getElementById('nav-works').textContent=en?'📖 Comics':'📖 漫畫書架';
+  document.getElementById('nav-app').textContent=en?'📱 Guide App':'📱 探險手冊';
+  document.getElementById('nav-home').textContent=en?'← Home':'← 首頁';
+  document.getElementById('comic-lb-prev').textContent=en?'‹ Prev':'‹ 上一頁';
+  document.getElementById('comic-lb-next').textContent=en?'Next ›':'下一頁 ›';
+  document.getElementById('comic-lb-close').textContent=en?'✕ Close':'✕ 關閉';
+  buildToolbarChips();
+  if(curComic){showComic(curComic.id,curComicPg,true)}
+  else if(cur){show(cur.id)}
+  else{overview()}
+}
+langBtn.addEventListener('click',function(){
+  lang=(lang==='zh'?'en':'zh');
+  try{localStorage.setItem('bebeno-map-lang',lang)}catch(e){}
+  updateLangUI();
+});
+
+function syncLayers(){
+  ltVideos.classList.toggle('on',showVideos);ltVideos.setAttribute('aria-pressed',showVideos?'true':'false');
+  ltComics.classList.toggle('on',showComics);ltComics.setAttribute('aria-pressed',showComics?'true':'false');
+  if(showVideos){if(!map.hasLayer(epLayer))epLayer.addTo(map);if(!map.hasLayer(ptLayer))ptLayer.addTo(map);if(!map.hasLayer(lineLayer))lineLayer.addTo(map);if(!map.hasLayer(legLayer))legLayer.addTo(map)}
+  else{map.removeLayer(epLayer);map.removeLayer(ptLayer);map.removeLayer(lineLayer);map.removeLayer(legLayer)}
+  if(showComics){if(!map.hasLayer(comicLayer))comicLayer.addTo(map)}
+  else{map.removeLayer(comicLayer)}
+  buildToolbarChips();
+  if(!cur&&!curComic)overview();
+}
+ltVideos.addEventListener('click',function(){showVideos=!showVideos;if(!showVideos&&cur){cur=null;overview()}syncLayers()});
+ltComics.addEventListener('click',function(){showComics=!showComics;if(!showComics&&curComic){curComic=null;overview()}syncLayers()});
+
+function buildToolbarChips(){
+  var en=lang==='en';
+  var h='<button type="button" data-id="all"'+( (!cur&&!curComic)?' class="on"':'' )+'>'+(en?'All':'全部')+'</button>';
+  if(showVideos){
+    DATA.forEach(function(e){
+      var on=(cur&&cur.id===e.id)?' class="on"':'';
+      h+='<button type="button" data-id="'+esc(e.id)+'"'+on+'>🎬 '+esc(e.ep)+' '+esc(e.title.split('・').pop())+'</button>';
+    });
+  }
+  if(showComics){
+    COMICS.forEach(function(c){
+      var shortT=en?(c.location.split(',')[0]):(c.title.split('：')[0].split('・').pop());
+      var on=(curComic&&curComic.id===c.id)?' on':'';
+      h+='<button type="button" class="comic-chip'+on+'" data-comic="'+esc(c.id)+'">📖 '+esc(c.ep)+' '+esc(shortT)+'</button>';
+    });
+  }
+  epsBar.innerHTML=h;
+}
 
 function setWishMode(on){
   wishMode=!!on;
@@ -180,10 +287,30 @@ document.addEventListener('click',function(ev){
   }
 });
 
-// Fan out overlapping markers in screen-pixel space so zero pins are hidden under each other or the episode pin
+// Lightbox for full-size comic reading inside map
+var lb=document.getElementById('comic-lb'),lbImg=document.getElementById('comic-lb-img'),lbTitle=document.getElementById('comic-lb-title');
+function openComicLb(c,pg){
+  if(!c)return;
+  curComic=c;curComicPg=Math.max(1,Math.min(c.pages,pg||1));
+  lbTitle.textContent=c.ep+' · '+comicTitle(c)+' ('+curComicPg+'/'+c.pages+')';
+  lbImg.src=comicPageUrl(c,curComicPg);
+  lb.classList.add('on');
+}
+function closeComicLb(){lb.classList.remove('on');lbImg.removeAttribute('src')}
+document.getElementById('comic-lb-close').addEventListener('click',closeComicLb);
+document.getElementById('comic-lb-prev').addEventListener('click',function(){if(curComic&&curComicPg>1)openComicLb(curComic,curComicPg-1)});
+document.getElementById('comic-lb-next').addEventListener('click',function(){if(curComic&&curComicPg<curComic.pages)openComicLb(curComic,curComicPg+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)closeComicLb()});
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')closeComicLb();
+  else if(e.key==='ArrowLeft'&&curComic&&curComicPg>1)openComicLb(curComic,curComicPg-1);
+  else if(e.key==='ArrowRight'&&curComic&&curComicPg<curComic.pages)openComicLb(curComic,curComicPg+1);
+});
+
 function spreadMarkers(){
   legLayer.clearLayers();
-  if(!cur||!ptMeta.length)return;
+  if(!cur||!ptMeta.length||!showVideos)return;
   var visible=ptMeta.filter(function(item){return curRoute==='all'||item.route===curRoute});
   var epPt=map.latLngToLayerPoint([cur.lat,cur.lng]);
   var items=visible.map(function(item){
@@ -260,28 +387,80 @@ function drawRoutesAndFilter(routeName){
 map.on('zoomend',spreadMarkers);
 
 function overview(){
-  cur=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
-  [].forEach.call(epsBar.children,function(b){b.classList.toggle('on',b.dataset.id==='all')});
-  var h='<h2>全部集數</h2><p class="muted">地圖上每一根橘色定位針都是一集的隨機落點。點定位針或上方集數，看四人分頭探險路線、YouTube 片段與 Google 地圖連結！</p>';
-  h+='<button type="button" class="btn-wish-inline" id="wish-inline-btn">📍 點世界地圖，許願下一集座標！</button>';
-  DATA.forEach(function(e){
-    h+='<div class="pt" data-ep="'+esc(e.id)+'"><b style="background:var(--saffron)">'+esc(e.ep.replace('EP.',''))+'</b><div><strong>'+esc(e.ep)+'　'+esc(e.title)+'</strong><br><span class="muted">'+esc((e.points||[]).length)+' 個報導點'+(e.youtubeId?' · ▶ 有正片':'')+'</span></div></div>';
-  });
+  cur=null;curComic=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
+  buildToolbarChips();
+  var en=lang==='en';
+  var h='<h2>'+(en?'World Map Overview':'全部集數與漫畫')+'</h2><p class="muted">'+(en?'Toggle Videos (orange pins) and Offbeat Travel Comics (green book pins) above. Click any pin to watch episodes or read bilingual comics!':'上方可分別開關「🎬 影片（橘針）」與「📖 旅遊漫畫（綠書標）」圖層。點地圖定位針或下方清單，直接看影片或翻閱中英雙語漫畫！')+'</p>';
+  h+='<button type="button" class="btn-wish-inline" id="wish-inline-btn">'+(en?'📍 Click map to wish next coordinates!':'📍 點世界地圖，許願下一集座標！')+'</button>';
+  var pts=[];
+  if(showComics&&COMICS.length){
+    h+='<h3 class="sec-h"><span>📖 '+(en?'Offbeat Travel Comics':'冷門旅遊四格漫畫')+'</span><span>'+COMICS.length+'</span></h3>';
+    COMICS.forEach(function(c){
+      pts.push([c.lat,c.lng]);
+      h+='<div class="pt" data-comic="'+esc(c.id)+'"><b style="background:var(--leaf)">'+pad(c.no)+'</b><div><strong>'+esc(c.ep)+'　'+esc(comicTitle(c))+'</strong><br><span class="muted">📍 '+esc(c.location)+' · '+c.pages+(en?' pages':' 頁')+(c.bilingual?' · ZH/EN':'')+'</span></div></div>';
+    });
+  }
+  if(showVideos&&DATA.length){
+    h+='<h3 class="sec-h"><span>🎬 '+(en?'YouTube Episodes':'YouTube 動畫集數')+'</span><span>'+DATA.length+'</span></h3>';
+    DATA.forEach(function(e){
+      pts.push([e.lat,e.lng]);
+      h+='<div class="pt" data-ep="'+esc(e.id)+'"><b style="background:var(--saffron)">'+esc(e.ep.replace('EP.',''))+'</b><div><strong>'+esc(e.ep)+'　'+esc(e.title)+'</strong><br><span class="muted">'+esc((e.points||[]).length)+(en?' spots':' 個報導點')+(e.youtubeId?(en?' · ▶ Video':' · ▶ 有正片'):'')+'</span></div></div>';
+    });
+  }
+  if(!showVideos&&!showComics){
+    h+='<div class="note">'+(en?'Both layers are hidden. Turn on Videos or Comics above to explore the map.':'目前影片與漫畫圖層皆已隱藏，請點上方開關重新顯示。')+'</div>';
+  }
   panel.innerHTML=h;
   var wi=document.getElementById('wish-inline-btn');
   if(wi)wi.addEventListener('click',function(){setWishMode(true)});
-  if(DATA.length){var b=L.latLngBounds(DATA.map(function(e){return[e.lat,e.lng]}));map.fitBounds(b.pad(0.5),{maxZoom:4})}
+  if(pts.length){map.fitBounds(L.latLngBounds(pts).pad(0.45),{maxZoom:4})}
   if(location.hash)history.replaceState(null,'',location.pathname);
+}
+
+function showComic(id,pg,keepView){
+  var c=COMICS.filter(function(x){return x.id===id})[0];if(!c){overview();return}
+  if(!showComics){showComics=true;syncLayers()}
+  setWishMode(false);
+  cur=null;curComic=c;curComicPg=pg||1;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
+  buildToolbarChips();
+  var en=lang==='en';
+  var gmap='https://www.google.com/maps?q='+c.lat+','+c.lng;
+  var h='<h2><span class="tag comic-tag">📖 '+esc(c.ep)+'</span>'+esc(comicTitle(c))+'</h2>';
+  h+='<p class="muted">📍 '+esc(c.location)+'（'+c.lat+', '+c.lng+'）</p>';
+  if(comicSummary(c))h+='<p class="muted">'+esc(comicSummary(c))+'</p>';
+  h+='<div class="comic-viewer">';
+  h+='<div class="comic-viewer-bar"><div class="comic-pg-btns">';
+  for(var i=1;i<=c.pages;i++){
+    h+='<button type="button" data-cpg="'+i+'" class="'+(i===curComicPg?'on':'')+'">'+(en?'Page '+i:'第 '+i+' 頁')+'</button>';
+  }
+  h+='</div><button type="button" class="comic-zoom-btn" id="c-zoom-btn">'+(en?'🔍 Fullscreen':'🔍 全螢幕')+'</button></div>';
+  h+='<img id="c-view-img" src="'+esc(comicPageUrl(c,curComicPg))+'" alt="'+esc(comicTitle(c))+'">';
+  h+='</div>';
+  h+='<div class="cta-row"><a class="btn-comic-go" href="../#works">'+(en?'📖 Open Comic Shelf ↗':'📖 去官網漫畫書架 ↗')+'</a><a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">🗺️ Google Maps ↗</a></div>';
+  h+='<button type="button" class="btn-wish-inline" id="wish-comic-btn">'+(en?'📍 Wish next offbeat coordinate on the map!':'📍 想看哪個冷門小鎮？點地圖許願下一組座標！')+'</button>';
+  panel.innerHTML=h;panel.scrollTop=0;
+
+  [].forEach.call(panel.querySelectorAll('[data-cpg]'),function(b){
+    b.addEventListener('click',function(){showComic(c.id,+b.dataset.cpg,true)});
+  });
+  var zbtn=document.getElementById('c-zoom-btn'),vimg=document.getElementById('c-view-img');
+  if(zbtn)zbtn.addEventListener('click',function(){openComicLb(c,curComicPg)});
+  if(vimg)vimg.addEventListener('click',function(){openComicLb(c,curComicPg)});
+  var wc=document.getElementById('wish-comic-btn');
+  if(wc)wc.addEventListener('click',function(){setWishMode(true)});
+  if(!keepView){map.setView([c.lat,c.lng],6,{animate:true})}
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 
 function show(id){
   var e=DATA.filter(function(x){return x.id===id})[0];if(!e){overview();return}
+  if(!showVideos){showVideos=true;syncLayers()}
   setWishMode(false);
-  cur=e;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
-  [].forEach.call(epsBar.children,function(b){b.classList.toggle('on',b.dataset.id===id)});
+  cur=e;curComic=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
+  buildToolbarChips();
   var routes=[],byRoute={};
   (e.points||[]).forEach(function(p){var r=p.route||'報導點';if(!byRoute[r]){byRoute[r]=[];routes.push(r)}byRoute[r].push(p)});
-  var h='<h2><span class="tag">'+esc(e.ep)+'</span>'+esc(e.title)+'</h2>';
+  var h='<h2><span class="tag">🎬 '+esc(e.ep)+'</span>'+esc(e.title)+'</h2>';
   if(e.drop)h+='<p class="muted">📍 '+esc(e.drop)+'（'+e.lat+', '+e.lng+'）</p>';
   if(e.summary)h+='<p class="muted">'+esc(e.summary)+'</p>';
   var vid=/^[\w-]{11}$/.test(e.youtubeId||'')?e.youtubeId:'';
@@ -347,6 +526,7 @@ panel.addEventListener('click',function(ev){
   if(ev.target.closest('a')||ev.target.closest('button'))return;
   var el=ev.target.closest('.pt');if(!el)return;
   if(el.dataset.ep){show(el.dataset.ep);return}
+  if(el.dataset.comic){showComic(el.dataset.comic,1);return}
   var i=+el.dataset.i,item=ptMeta[i];
   if(item){
     map.setView(item.orig,Math.max(map.getZoom(),15),{animate:true});
@@ -356,19 +536,36 @@ panel.addEventListener('click',function(ev){
   }
 });
 
-epsBar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;b.dataset.id==='all'?overview():show(b.dataset.id)});
+epsBar.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.comic){showComic(b.dataset.comic,1);return}
+  b.dataset.id==='all'?overview():show(b.dataset.id);
+});
 
-fetch('episodes.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-  DATA=(d.episodes||[]).filter(function(e){return isFinite(e.lat)&&isFinite(e.lng)});
-  var h='<button type="button" data-id="all">全部</button>';
+Promise.all([
+  fetch('episodes.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {episodes:[]}}),
+  fetch('comics.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {comics:[]}})
+]).then(function(res){
+  DATA=(res[0].episodes||[]).filter(function(e){return isFinite(e.lat)&&isFinite(e.lng)});
+  COMICS=(res[1].comics||[]).filter(function(c){return isFinite(c.lat)&&isFinite(c.lng)});
   DATA.forEach(function(e){
-    h+='<button type="button" data-id="'+esc(e.id)+'">'+esc(e.ep)+' '+esc(e.title.split('・').pop())+'</button>';
     L.marker([e.lat,e.lng],{icon:epIcon(e),title:e.ep+' '+e.title,zIndexOffset:1000}).addTo(epLayer).on('click',function(){if(!wishMode)show(e.id)});
   });
-  epsBar.innerHTML=h;
-  var id=location.hash.slice(1);id&&DATA.some(function(e){return e.id===id})?show(id):overview();
+  COMICS.forEach(function(c){
+    L.marker([c.lat,c.lng],{icon:comicIcon(c),title:c.ep+' '+c.title,zIndexOffset:900}).addTo(comicLayer).on('click',function(){if(!wishMode)showComic(c.id,1)});
+  });
+  updateLangUI();
+  var id=location.hash.slice(1);
+  if(id&&DATA.some(function(e){return e.id===id}))show(id);
+  else if(id&&COMICS.some(function(c){return c.id===id}))showComic(id,1);
+  else overview();
 }).catch(function(){panel.innerHTML='<p class="muted">地圖資料載入失敗，請重新整理再試一次。</p>'});
-window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if(id&&(!cur||cur.id!==id))show(id)});
+
+window.addEventListener('hashchange',function(){
+  var id=location.hash.slice(1);
+  if(id&&DATA.some(function(e){return e.id===id})&&(!cur||cur.id!==id))show(id);
+  else if(id&&COMICS.some(function(c){return c.id===id})&&(!curComic||curComic.id!==id))showComic(id,1);
+});
 })();
 </script>
 </body>
