@@ -31,7 +31,8 @@
       "summary_en": "Coober Pedy, Australia | 45°C desert above, ~20°C dugout homes below; grassless glow-in-the-dark golf",
       "pages": 2,
       "dir": "../works/comic/travel/02",
-      "bilingual": true
+      "bilingual": true,
+      "shortYoutubeId": "5GnJhmfPblM"
     },
     {
       "id": "comic-03",
@@ -47,7 +48,8 @@
       "summary_en": "Baarle, BE/NL | 30 interlocking enclaves; 'Front Door Rule' decides nationality; free walks, ~1 hr from Antwerp",
       "pages": 2,
       "dir": "../works/comic/travel/03",
-      "bilingual": true
+      "bilingual": true,
+      "shortYoutubeId": "BUO5j4vFFjM"
     }
   ]
 }
