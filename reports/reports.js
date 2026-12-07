@@ -2,6 +2,12 @@
    報告圖必須使用新名稱 BEBENO go 與新 logo；帶「JIO」字樣的舊圖不得放上公開網站。 */
 window.JIO_REPORTS = [
   {
+    date: "2026-12-07",
+    quota: "reports/2026-12-07_quota.jpg",
+    daily: "reports/2026-12-07_daily.jpg",
+    note: { zh: "這三天：EP.02 朗伊爾城影片上首頁，互動地圖補到 11 個報導點並加路線篩選，《五卷書》與印度俗語一次上架 40 集，新開「冷門旅遊漫畫」PIN.01～03（阿拉斯加惠提爾、澳洲庫伯佩迪、荷比邊界巴勒小鎮）並支援英文版與手機全螢幕閱讀。四位員工本週額度都是 0%。", en: "The last three days: EP.02 (Longyearbyen) went up on the home page, the interactive map grew to 11 story pins with route filters, 40 new Panchatantra and Indian-proverb episodes were published, and a new offbeat travel comic series launched with PIN.01–03 (Whittier, Coober Pedy, Baarle), plus English versions and a full-screen mobile reader. Weekly quota used: 0% for all four." }
+  },
+  {
     date: "2026-12-04",
     quota: "reports/2026-12-04_quota.jpg",
     daily: "reports/2026-12-04_daily.jpg",
