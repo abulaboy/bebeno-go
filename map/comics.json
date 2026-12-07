@@ -1,0 +1,20 @@
+{
+  "comics": [
+    {
+      "id": "comic-01",
+      "no": 1,
+      "ep": "EP.01",
+      "title": "美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！",
+      "title_en": "Whittier, Alaska: Almost the Whole Town Lives in One Building?!",
+      "location": "Whittier, Alaska, USA",
+      "country_code": "us",
+      "lat": 60.7731,
+      "lng": -148.6838,
+      "summary": "阿拉斯加・惠提爾｜全鎮約 85% 居民住同一棟 14 層大樓，單線火車隧道往返 US$13（出城免費）",
+      "summary_en": "Whittier, Alaska | ~85% of residents live in one 14-story tower; shared 1-lane rail tunnel is $13 inbound (free out)",
+      "pages": 2,
+      "dir": "../works/comic/travel/01",
+      "bilingual": true
+    }
+  ]
+}

@@ -6,14 +6,13 @@
  */
 window.JIO_COMICS = [
   {
-    id: 'travel', dir: 'works/comic/travel',
+    id: 'travel', dir: 'works/comic/travel', bilingual: true,
     title: { zh: '《這是哪裡啦？！》冷門旅遊四格', en: 'Where on Earth?! Offbeat Travel Four-Panel' },
     desc: {
       zh: '四位員工先遣查證全球冷門二三線奇特景點：真實票價、超扯規定與辦公室吐槽，一集一個秘境。',
       en: 'The four employees scout offbeat hidden-gem towns around the world: real facts, quirky rules and office banter.'
     },
-    eps: [
-      [1, 2, '美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！'],
+    eps: [      [1, 2, '美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！', 0, 'Whittier, Alaska: Almost the Whole Town Lives in One Building?!'],
       [2, 2, '澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！']
     ]
   },
