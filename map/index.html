@@ -63,6 +63,12 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .comic-pg-btns button.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .comic-zoom-btn{background:var(--brown);color:var(--cream);border-color:var(--brown)}
 .comic-viewer img{display:block;width:100%;height:auto;cursor:zoom-in}
+.mode-tabs{display:flex;gap:.4rem;margin:.55rem 0 .45rem}
+.mode-tabs button{flex:1;font:inherit;font-size:.84rem;font-weight:700;padding:.42rem .75rem;border-radius:999px;border:1.5px solid var(--brown2);background:var(--cream);color:var(--brown);cursor:pointer;transition:all .15s}
+.mode-tabs button.on[data-mt="comic"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.mode-tabs button.on[data-mt="short"]{background:var(--yt);border-color:var(--yt);color:#fff}
+.short-box{margin:.55rem 0;border-radius:12px;overflow:hidden;background:#111;border:2px solid var(--gold);aspect-ratio:9/16;max-height:560px;width:100%;position:relative;box-shadow:0 3px 12px rgba(59,29,11,.18)}
+.short-box iframe{width:100%;height:100%;border:0;display:block}
 .cta-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.45rem 0 .6rem}
 .btn-yt,.btn-sub,.btn-wish-inline,.btn-comic-go{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.38rem .85rem;cursor:pointer;border:1px solid transparent;transition:opacity .15s}
 .btn-yt{background:var(--yt);color:#fff;flex:1;min-width:160px}
@@ -189,7 +195,7 @@ function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
 function fmtTime(sec){var s=Math.max(0,Math.floor(sec));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
 function pad(n){return (n<10?'0':'')+n}
 function epIcon(e){return L.divIcon({className:'',html:'<div class="ep-pin"><span>'+esc(e.ep.replace('EP.',''))+'</span></div>',iconSize:[38,38],iconAnchor:[6,38]})}
-function comicIcon(c){return L.divIcon({className:'',html:'<div class="comic-pin">📖 '+pad(c.no)+'</div>',iconSize:[54,30],iconAnchor:[27,15]})}
+function comicIcon(c){var hasS=/^[\w-]{11}$/.test(c.shortYoutubeId||'');return L.divIcon({className:'',html:'<div class="comic-pin">'+(hasS?'📖▶ ':'📖 ')+pad(c.no)+'</div>',iconSize:[hasS?64:54,30],iconAnchor:[hasS?32:27,15]})}
 function ptIcon(n,c){return L.divIcon({className:'',html:'<div class="pt-pin" style="width:24px;height:24px;background:'+c+'">'+n+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}
 function wishIcon(){return L.divIcon({className:'',html:'<div class="wish-pin"><span>🎯</span></div>',iconSize:[34,34],iconAnchor:[6,34]})}
 function latestVid(){for(var i=0;i<DATA.length;i++){if(/^[\w-]{11}$/.test(DATA[i].youtubeId||''))return DATA[i].youtubeId}return ''}
@@ -419,7 +425,7 @@ function overview(){
     h+='<h3 class="sec-h"><span>📖 '+(en?'Offbeat Travel Comics':'冷門旅遊四格漫畫')+'</span><span>'+COMICS.length+'</span></h3>';
     COMICS.forEach(function(c){
       pts.push([c.lat,c.lng]);
-      h+='<div class="pt" data-comic="'+esc(c.id)+'"><b style="background:var(--leaf)">'+pad(c.no)+'</b><div><strong>'+esc(c.ep)+'　'+esc(comicTitle(c))+'</strong><br><span class="muted">📍 '+esc(c.location)+' · '+c.pages+(en?' pages':' 頁')+(c.bilingual?' · ZH/EN':'')+'</span></div></div>';
+      h+='<div class="pt" data-comic="'+esc(c.id)+'"><b style="background:var(--leaf)">'+pad(c.no)+'</b><div><strong>'+esc(c.ep)+'　'+esc(comicTitle(c))+'</strong><br><span class="muted">📍 '+esc(c.location)+' · '+c.pages+(en?' pgs':' 頁')+(c.bilingual?' · ZH/EN':'')+(/^[\w-]{11}$/.test(c.shortYoutubeId||'')?' · ▶ Shorts':'')+'</span></div></div>';
     });
   }
   if(showVideos&&DATA.length){
@@ -439,31 +445,45 @@ function overview(){
   if(location.hash)history.replaceState(null,'',location.pathname);
 }
 
-function showComic(id,pg,keepView){
+function showComic(id,pg,keepView,tabMode){
   var c=COMICS.filter(function(x){return x.id===id})[0];if(!c){overview();return}
   if(!showComics){showComics=true;syncLayers()}
   setWishMode(false);
   cur=null;curComic=c;curComicPg=pg||1;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
   buildToolbarChips();
   var en=lang==='en';
+  var sid=/^[\w-]{11}$/.test(c.shortYoutubeId||'')?c.shortYoutubeId:'';
+  var purl=safeUrl(c.postUrl||'');
+  var mode=(tabMode==='short'&&sid)?'short':'comic';
   var gmap='https://www.google.com/maps?q='+c.lat+','+c.lng;
   var h='<h2><span class="tag comic-tag">📖 '+esc(c.ep)+'</span>'+esc(comicTitle(c))+'</h2>';
   h+='<p class="muted">📍 '+esc(c.location)+'（'+c.lat+', '+c.lng+'）</p>';
   if(comicSummary(c))h+='<p class="muted">'+esc(comicSummary(c))+'</p>';
-  h+='<div class="comic-viewer">';
-  h+='<div class="comic-viewer-bar"><div class="comic-pg-btns">';
-  for(var i=1;i<=c.pages;i++){
-    h+='<button type="button" data-cpg="'+i+'" class="'+(i===curComicPg?'on':'')+'">'+(en?'Page '+i:'第 '+i+' 頁')+'</button>';
+  if(sid){
+    h+='<div class="mode-tabs" role="tablist"><button type="button" data-mt="comic" class="'+(mode==='comic'?'on':'')+'">📖 '+(en?'Read Comic':'看四格漫畫')+'</button><button type="button" data-mt="short" class="'+(mode==='short'?'on':'')+'">▶ '+(en?'Watch Shorts':'看 Shorts 短片')+'</button></div>';
   }
-  h+='</div><button type="button" class="comic-zoom-btn" id="c-zoom-btn">'+(en?'🔍 Fullscreen':'🔍 全螢幕')+'</button></div>';
-  h+='<img id="c-view-img" src="'+esc(comicPageUrl(c,curComicPg))+'" alt="'+esc(comicTitle(c))+'">';
-  h+='</div>';
-  h+='<div class="cta-row"><a class="btn-comic-go" href="../#works">'+(en?'📖 Open Comic Shelf ↗':'📖 去官網漫畫書架 ↗')+'</a><a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">🗺️ Google Maps ↗</a></div>';
+  if(mode==='short'&&sid){
+    h+='<div class="short-box"><iframe src="https://www.youtube-nocookie.com/embed/'+sid+'?rel=0" title="'+esc(comicTitle(c))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    h+='<div class="cta-row"><a class="btn-yt" href="https://www.youtube.com/shorts/'+sid+'" target="_blank" rel="noopener">▶ '+(en?'Open Shorts on YouTube ↗':'在 YouTube 看這支 Shorts ↗')+'</a>'+(purl?'<a class="btn-sub" href="'+esc(purl)+'" target="_blank" rel="noopener">💬 '+(en?'Post ↗':'去貼文留言 ↗')+'</a>':'')+'</div>';
+  }else{
+    h+='<div class="comic-viewer">';
+    h+='<div class="comic-viewer-bar"><div class="comic-pg-btns">';
+    for(var i=1;i<=c.pages;i++){
+      h+='<button type="button" data-cpg="'+i+'" class="'+(i===curComicPg?'on':'')+'">'+(en?'Page '+i:'第 '+i+' 頁')+'</button>';
+    }
+    h+='</div><button type="button" class="comic-zoom-btn" id="c-zoom-btn">'+(en?'🔍 Fullscreen':'🔍 全螢幕滿版')+'</button></div>';
+    h+='<img id="c-view-img" src="'+esc(comicPageUrl(c,curComicPg))+'" alt="'+esc(comicTitle(c))+'">';
+    h+='</div>';
+  }
+  h+='<div class="cta-row"><a class="btn-comic-go" href="../#works">'+(en?'📖 Open Comic Shelf ↗':'📖 去官網漫畫書架 ↗')+'</a>'+(purl&&mode!=='short'?'<a class="btn-sub" href="'+esc(purl)+'" target="_blank" rel="noopener">💬 '+(en?'YT Post ↗':'YT 貼文 ↗')+'</a>':'')+'<a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">🗺️ Google Maps ↗</a></div>';
   h+='<button type="button" class="btn-wish-inline" id="wish-comic-btn">'+(en?'📍 Wish next offbeat coordinate on the map!':'📍 想看哪個冷門小鎮？點地圖許願下一組座標！')+'</button>';
   panel.innerHTML=h;panel.scrollTop=0;
 
+  [].forEach.call(panel.querySelectorAll('[data-mt]'),function(b){
+    b.addEventListener('click',function(){showComic(c.id,curComicPg,true,b.dataset.mt)});
+  });
   [].forEach.call(panel.querySelectorAll('[data-cpg]'),function(b){
-    b.addEventListener('click',function(){showComic(c.id,+b.dataset.cpg,true)});
+    b.addEventListener('click',function(){showComic(c.id,+b.dataset.cpg,true,'comic')});
   });
   var zbtn=document.getElementById('c-zoom-btn'),vimg=document.getElementById('c-view-img');
   if(zbtn)zbtn.addEventListener('click',function(){openComicLb(c,curComicPg)});
