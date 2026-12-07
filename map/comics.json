@@ -32,7 +32,8 @@
       "pages": 2,
       "dir": "../works/comic/travel/02",
       "bilingual": true,
-      "shortYoutubeId": "5GnJhmfPblM"
+      "shortYoutubeId": "5GnJhmfPblM",
+      "postUrl": "https://www.youtube.com/post/UgkxvjDdmWxylmo7ClFg3VAec2m9e3yDDthZ"
     },
     {
       "id": "comic-03",
@@ -49,7 +50,8 @@
       "pages": 2,
       "dir": "../works/comic/travel/03",
       "bilingual": true,
-      "shortYoutubeId": "BUO5j4vFFjM"
+      "shortYoutubeId": "BUO5j4vFFjM",
+      "postUrl": "https://www.youtube.com/post/UgkxcyaOn6_Tlvc065SO6Hu3rWThuPPzfJDQ"
     }
   ]
 }
