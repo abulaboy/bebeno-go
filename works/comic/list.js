@@ -6,6 +6,17 @@
  */
 window.JIO_COMICS = [
   {
+    id: 'travel', dir: 'works/comic/travel',
+    title: { zh: '《這是哪裡啦？！》冷門旅遊四格', en: 'Where on Earth?! Offbeat Travel Four-Panel' },
+    desc: {
+      zh: '四位員工先遣查證全球冷門二三線奇特景點：真實票價、超扯規定與辦公室吐槽，一集一個秘境。',
+      en: 'The four employees scout offbeat hidden-gem towns around the world: real facts, quirky rules and office banter.'
+    },
+    eps: [
+      [1, 2, '美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！']
+    ]
+  },
+  {
     id: 'news', dir: 'works/comic/news',
     title: { zh: 'BEBENO go 時事四格', en: 'BEBENO go News Four-Panel', hi: 'BEBENO go समाचार चार-पैनल' },
     desc: {

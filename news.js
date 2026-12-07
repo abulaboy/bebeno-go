@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-07', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 1 集〈美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！〉',
+   en:'New Offbeat Travel Four-Panel comic #1: Whittier, Alaska: Almost the Whole Town Lives in One Building?!'},
   {d:'2026-12-06', href:'#works',
    zh:'連載漫畫一次補齊 40 集：《五卷書》第 25～43 集、《印度俗語》第 26～45 集與《時事四格》第 2 期全數嵌字上架！',
    en:'40 new comic episodes added: Panchatantra #25–43, Indian Sayings #26–45, and News Four-Panel #2 are now live!'},
