@@ -15,6 +15,22 @@
       "pages": 2,
       "dir": "../works/comic/travel/01",
       "bilingual": true
+    },
+    {
+      "id": "comic-02",
+      "no": 2,
+      "ep": "EP.02",
+      "title": "澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！",
+      "title_en": "Coober Pedy, Australia: 45°C Outside, Underground Homes & Glow-in-the-Dark Golf?!",
+      "location": "Coober Pedy, South Australia",
+      "country_code": "au",
+      "lat": -29.0135,
+      "lng": 134.7544,
+      "summary": "澳洲・庫伯佩迪｜地表 45°C、地底恆溫約 20°C 免冷氣；全球罕見零草皮夜光高爾夫球場",
+      "summary_en": "Coober Pedy, Australia | 45°C desert above, ~20°C dugout homes below; grassless glow-in-the-dark golf",
+      "pages": 2,
+      "dir": "../works/comic/travel/02",
+      "bilingual": true
     }
   ]
 }
