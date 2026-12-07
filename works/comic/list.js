@@ -13,7 +13,8 @@ window.JIO_COMICS = [
       en: 'The four employees scout offbeat hidden-gem towns around the world: real facts, quirky rules and office banter.'
     },
     eps: [      [1, 2, '美國阿拉斯加・惠提爾：全鎮 272 人住同一棟大樓？！', 0, 'Whittier, Alaska: Almost the Whole Town Lives in One Building?!'],
-      [2, 2, '澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！', 0, 'Coober Pedy, Australia: 45°C Outside, Underground Homes & Glow-in-the-Dark Golf?!']
+      [2, 2, '澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！', 0, 'Coober Pedy, Australia: 45°C Outside, Underground Homes & Glow-in-the-Dark Golf?!'],
+      [3, 2, '荷比邊界・巴勒小鎮：客廳跨兩國、服飾店拉封鎖線只開一半？！', 0, 'Baarle, BE/NL: Living Rooms Split by Borders & a Shop Half-Closed?!']
     ]
   },
   {

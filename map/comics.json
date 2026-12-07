@@ -31,6 +31,22 @@
       "pages": 2,
       "dir": "../works/comic/travel/02",
       "bilingual": true
+    },
+    {
+      "id": "comic-03",
+      "no": 3,
+      "ep": "EP.03",
+      "title": "荷比邊界・巴勒小鎮：客廳跨兩國、服飾店拉封鎖線只開一半？！",
+      "title_en": "Baarle, BE/NL: Living Rooms Split by Borders & a Shop Half-Closed?!",
+      "location": "Baarle-Hertog / Baarle-Nassau, BE & NL",
+      "country_code": "be",
+      "lat": 51.444,
+      "lng": 4.9184,
+      "summary": "荷比・巴勒小鎮｜全鎮 30 塊飛地交錯，依『前門原則』定國籍；散步免費跨國界、離安特衛普約 1 小時",
+      "summary_en": "Baarle, BE/NL | 30 interlocking enclaves; 'Front Door Rule' decides nationality; free walks, ~1 hr from Antwerp",
+      "pages": 2,
+      "dir": "../works/comic/travel/03",
+      "bilingual": true
     }
   ]
 }

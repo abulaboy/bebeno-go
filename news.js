@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-07', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 3 集〈荷比邊界・巴勒小鎮：客廳跨兩國、服飾店拉封鎖線只開一半？！〉',
+   en:'New Offbeat Travel Four-Panel comic #3: Baarle, BE/NL: Living Rooms Split by Borders & a Shop Half-Closed?!'},
+  {d:'2026-12-07', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 2 集〈澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！〉',
    en:'New Offbeat Travel Four-Panel comic #2: Coober Pedy, Australia: 45°C Outside, Underground Homes & Glow-in-the-Dark Desert Golf?!'},
   {d:'2026-12-07', href:'#works',
