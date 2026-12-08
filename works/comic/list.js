@@ -16,7 +16,8 @@ window.JIO_COMICS = [
       [2, 2, '澳洲・庫伯佩迪：外面飆 45 度乾脆住地底，半夜還在沙漠打夜光高爾夫？！', 0, 'Coober Pedy, Australia: 45°C Outside, Underground Homes & Glow-in-the-Dark Golf?!'],
       [3, 2, '荷比邊界・巴勒小鎮：客廳跨兩國、服飾店拉封鎖線只開一半？！', 0, 'Baarle, BE/NL: Living Rooms Split by Borders & a Shop Half-Closed?!'],
       [4, 2, '美國內布拉斯加州・莫諾威：全鎮只剩 1 人，自己當鎮長發酒牌給自己？！', 0, 'Monowi, Nebraska: Town of 1—Mayor, Bartender & Librarian All in One?!'],
-      [5, 2, '挪威・朗伊爾城：全島禁止養貓？！出門前還得先檢查「嚇熊裝備」', 0, 'Longyearbyen, Svalbard: Cats Are Banned & You Carry Bear Deterrents?!']
+      [5, 2, '挪威・朗伊爾城：全島禁止養貓？！出門前還得先檢查「嚇熊裝備」', 0, 'Longyearbyen, Svalbard: Cats Are Banned & You Carry Bear Deterrents?!'],
+      [6, 2, '美國・羅伯茲角：小學只剩 5 人、去上學每天竟要過 4 次國界？！', 0, 'Point Roberts, WA: A 5-Student School & Crossing 4 Borders Just to Study?!']
     ]
   },
   {

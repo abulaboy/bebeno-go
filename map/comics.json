@@ -89,6 +89,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-06",
+      "no": 6,
+      "ep": "PIN.06",
+      "title": "美國・羅伯茲角：小學只剩 5 人、去上學每天竟要過 4 次國界？！",
+      "title_en": "Point Roberts, WA: A 5-Student School & Crossing 4 Borders Just to Study?!",
+      "location": "Point Roberts, Washington, USA",
+      "country_code": "us",
+      "lat": 48.9864,
+      "lng": -123.0569,
+      "summary": "美國華盛頓州・羅伯茲角｜1846 年條約切出準飛地；3 年級起上學日跨 4 次國界；西雅圖／溫哥華可順道造訪（備齊美加證件）",
+      "summary_en": "Point Roberts, WA | 1846 treaty exclave; Grade 3+ students cross 4 borders/day; bring US & Canada entry docs",
+      "pages": 2,
+      "dir": "../works/comic/travel/06",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
