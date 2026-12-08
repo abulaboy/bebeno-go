@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-08', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 5 集〈挪威・朗伊爾城：全島禁止養貓？！出門前還得先檢查「嚇熊裝備」〉',
+   en:'New Offbeat Travel Four-Panel comic #5: Longyearbyen, Svalbard: Cats Are Banned & You Carry Bear Deterrents?!'},
+  {d:'2026-12-08', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 4 集〈美國內布拉斯加州・莫諾威：全鎮只剩 1 人，自己當鎮長發酒牌給自己？！〉',
    en:'New Offbeat Travel Four-Panel comic #4: Monowi, Nebraska: Town of 1—Mayor, Bartender & Librarian All in One?!'},
   {d:'2026-12-07', href:'#works',

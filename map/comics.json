@@ -71,6 +71,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-05",
+      "no": 5,
+      "ep": "PIN.05",
+      "title": "挪威・朗伊爾城：全島禁止養貓？！出門前還得先檢查「嚇熊裝備」",
+      "title_en": "Longyearbyen, Svalbard: Cats Are Banned & You Carry Bear Deterrents?!",
+      "location": "Longyearbyen, Svalbard, Norway",
+      "country_code": "no",
+      "lat": 78.2232,
+      "lng": 15.6267,
+      "summary": "挪威・朗伊爾城｜全島禁止養貓；出鎮必備嚇熊裝備；屬非申根區須帶護照（奧斯陸飛約 3 小時）",
+      "summary_en": "Longyearbyen, Norway | Cats banned; bear deterrents req. outside town; passport needed (~3h flight from Oslo)",
+      "pages": 2,
+      "dir": "../works/comic/travel/05",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
