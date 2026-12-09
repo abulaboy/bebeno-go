@@ -161,6 +161,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-10",
+      "no": 10,
+      "ep": "PIN.10",
+      "title": "阿曼・米斯法阿爾阿布里因：沙漠懸崖上的千年泥磚村，靠 2000 年免電古水道種出香蕉林？！",
+      "title_en": "Misfat Al Abriyyin, Oman: A Cliffside Mud-Brick Village Fed by 2,000-Year-Old Gravity Canals?!",
+      "location": "Misfat Al Abriyyin, Al Hamra, Oman",
+      "country_code": "om",
+      "lat": 23.1375,
+      "lng": 57.3086,
+      "summary": "阿曼・米斯法阿爾阿布里因｜海拔近千公尺泥磚懸崖村；2000 年免電重力古水道種出果園；UN 最佳旅遊鄉村",
+      "summary_en": "Misfat Al Abriyyin, Oman | 950m cliff mud-brick village; 2,000-yr gravity falaj canals; UN Best Tourism Village",
+      "pages": 2,
+      "dir": "../works/comic/travel/10",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

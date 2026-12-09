@@ -20,7 +20,8 @@ window.JIO_COMICS = [
       [6, 2, '美國・羅伯茲角：小學只剩 5 人、去上學每天竟要過 4 次國界？！', 0, 'Point Roberts, WA: A 5-Student School & Crossing 4 Borders Just to Study?!'],
       [7, 2, '日本・名頃村：真人不到 30 人，全村竟住著超過 350 尊稻草人？！', 0, 'Nagoro, Japan: Fewer Than 30 Humans—and Over 350 Life-Sized Scarecrows?!'],
       [9, 2, '納米比亞・卡曼斯科：百年前富到蓋保齡球館的鑽石鎮，如今沙丘直接淹進客廳？！', 0, 'Kolmanskop, Namibia: A Boomtown with a Bowling Alley—Now Buried Inside by Sand Dunes?!'],
-      [8, 2, '秘魯・瓦卡奇納：藏在百米沙漠正中央的翡翠綠洲村，常住居民只有約 100 人？！', 0, 'Huacachina, Peru: A Real Desert Oasis Town of ~100 Residents Surrounded by Giant Dunes?!']
+      [8, 2, '秘魯・瓦卡奇納：藏在百米沙漠正中央的翡翠綠洲村，常住居民只有約 100 人？！', 0, 'Huacachina, Peru: A Real Desert Oasis Town of ~100 Residents Surrounded by Giant Dunes?!'],
+      [10, 2, '阿曼・米斯法阿爾阿布里因：沙漠懸崖上的千年泥磚村，靠 2000 年免電古水道種出香蕉林？！', 0, 'Misfat Al Abriyyin, Oman: A Cliffside Mud-Brick Village Fed by 2,000-Year-Old Gravity Canals?!']
     ]
   },
   {
