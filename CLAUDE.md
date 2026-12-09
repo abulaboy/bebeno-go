@@ -60,7 +60,7 @@
 ### 加一集 YouTube 影片
 在 `jio-mod18-script` 裡找 `var EPS=[…]`，在最前面加一筆 `{k:'ep4',id:'影片ID'}`（新的在前）。
 再到同一段的 `I.zh`、`I.en` 各加 `ep4:'標題'`、`ep4d:'說明'`。
-頻道：Bebeno go（youtube.com/@bebenogo）。
+正頻道：BEBENO go（youtube.com/@bebeno_go，《這是哪裡啦？！》）；副頻道：BEBENO 實驗頻道（youtube.com/@bebenogo，收在作品集「頻道影片」的折疊區內）。
 
 ### 加一話漫畫
 1. 圖一律先轉成 JPG（寬 800、品質約 80）。Drive 上很多是 PNG，不要直接推 PNG。

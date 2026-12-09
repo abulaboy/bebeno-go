@@ -11394,23 +11394,38 @@ try{new MutationObserver(function(){all()}).observe(H,{attributes:true,attribute
 })();
 </script>
 
-<!-- ===== 首頁改版（2026-12-01）：最新動態移到最上面；加「頻道影片」縮圖（兩個頻道）與《這是哪裡啦？！》互動地圖 ===== -->
+<!-- ===== 首頁改版（2026-12-01）：最新動態移到最上面；加「頻道影片」縮圖（聚焦正頻道，副頻道「BEBENO 實驗頻道」收進作品集裡層）與《這是哪裡啦？！》互動地圖 ===== -->
 <style id="jio-m22-style">
 .jio-h22{margin:26px 0}
 .jio-h22 h2{margin:0 0 6px;color:var(--brown,#3b1d0b)}
 .jio-h22 .sub{margin:0 0 12px;color:#6a4a2c}
-.jio-h22 .chrow{margin:0 0 18px}
-.jio-h22 .chhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
-.jio-h22 .chhead b{font-size:1.05rem;color:var(--brown,#3b1d0b)}
-.jio-h22 .chbtn{font:inherit;font-weight:700;font-size:.88rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--brown2,#5a2f12);background:var(--saffron,#e8782a);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
-.jio-h22 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.jio-h22 .vgrid a{position:relative;display:block;border-radius:12px;overflow:hidden;border:2px solid var(--gold,#d9a02b);background:#000;aspect-ratio:16/9}
-.jio-h22 .vgrid img{width:100%;height:100%;object-fit:cover;display:block}
-.jio-h22 .vgrid a:after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/60% no-repeat}
+.jio-h22 .chrow,.jio-h22-main-yt .chrow{margin:0 0 18px}
+.jio-h22 .chhead,.jio-h22-main-yt .chhead,.jio-h22-lab .chhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.jio-h22 .chhead b,.jio-h22-main-yt .chhead b,.jio-h22-lab .chhead b{font-size:1.05rem;color:var(--brown,#3b1d0b)}
+.jio-h22 .chbtn,.jio-h22-main-yt .chbtn,.jio-h22-lab .chbtn{font:inherit;font-weight:700;font-size:.88rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--brown2,#5a2f12);background:var(--saffron,#e8782a);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
+.jio-h22-lab .chbtn.sec{background:#f5ead6;color:var(--brown,#3b1d0b);border-color:rgba(90,47,18,.35)}
+.jio-h22 .vgrid,.jio-h22-main-yt .vgrid,.jio-h22-lab .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.jio-h22 .vgrid a,.jio-h22-main-yt .vgrid a,.jio-h22-lab .vgrid a{position:relative;display:block;border-radius:12px;overflow:hidden;border:2px solid var(--gold,#d9a02b);background:#000;aspect-ratio:16/9}
+.jio-h22 .vgrid img,.jio-h22-main-yt .vgrid img,.jio-h22-lab .vgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.jio-h22 .vgrid a:after,.jio-h22-main-yt .vgrid a:after,.jio-h22-lab .vgrid a:after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/60% no-repeat}
+.jio-h22 .lab-hint{margin:6px 0 0;font-size:.88rem;color:#7a5a3a}
+.jio-h22 .lab-hint a{color:#7a5a3a;text-decoration:underline;text-underline-offset:3px}
+.jio-h22 .lab-hint a:hover{color:var(--brown,#3b1d0b)}
+.jio-h22-main-yt{margin:0 0 22px;padding:16px;border-radius:14px;border:2px solid var(--gold,#d9a02b);background:var(--paper,#fff8e8)}
+.jio-h22-main-yt .chrow{margin:0}
+.jio-h22-main-yt .sub{margin:0 0 12px;color:#6a4a2c;font-size:.94rem}
+.jio-h22-lab{margin:22px 0 0;border:1px dashed rgba(90,47,18,.35);border-radius:12px;background:rgba(255,248,232,.55);padding:10px 14px}
+.jio-h22-lab>summary{cursor:pointer;font-weight:700;color:#6a4a2c;font-size:.95rem;list-style:none;display:flex;align-items:center;gap:8px}
+.jio-h22-lab>summary::-webkit-details-marker{display:none}
+.jio-h22-lab>summary:before{content:'▸';display:inline-block;transition:transform .2s}
+.jio-h22-lab[open]>summary:before{transform:rotate(90deg)}
+.jio-h22-lab .lab-body{margin-top:14px;padding-top:12px;border-top:1px solid rgba(90,47,18,.15)}
+.jio-h22-lab .lab-note{margin:0 0 12px;font-size:.88rem;color:#6a4a2c}
+.jio-h22-lab .lab-legacy{margin-top:18px}
 .jio-h22 .mapbox{border:2px solid var(--gold,#d9a02b);border-radius:14px;overflow:hidden;background:var(--paper,#fff8e8)}
 .jio-h22 .mapbox iframe{width:100%;height:440px;border:0;display:block}
 .jio-h22 .maplinks{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px}
-@media (max-width:640px){.jio-h22 .mapbox iframe{height:380px}.jio-h22 .vgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.jio-h22 .mapbox iframe{height:380px}.jio-h22 .vgrid,.jio-h22-main-yt .vgrid,.jio-h22-lab .vgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script id="jio-m22-script">
 (function(){try{
@@ -11418,29 +11433,69 @@ var H=document.documentElement;
 function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
 var S={
  vt:{zh:'頻道影片',en:'Channel videos'},
- vs:{zh:'《這是哪裡啦？！》正式頻道與 Bebeno 測試頻道的影片，點縮圖就會到 YouTube 觀看。',en:'Videos from the official Where on Earth?! channel and the Bebeno test channel. Click a thumbnail to watch on YouTube.'},
- go:{zh:'前往頻道',en:'Visit channel'},
+ vs:{zh:'BEBENO go 正頻道《這是哪裡啦？！》最新影片，點縮圖就會到 YouTube 觀看。',en:'Latest videos from our main channel BEBENO go (Where on Earth?!). Click a thumbnail to watch on YouTube.'},
+ goMain:{zh:'前往正頻道',en:'Visit main channel'},
+ goLab:{zh:'前往 BEBENO 實驗頻道',en:'Visit BEBENO Lab Channel'},
+ labHint:{zh:'找早期測試或實驗短片？',en:'Looking for early tests or experimental shorts? '},
+ labHintLink:{zh:'前往作品集的「BEBENO 實驗頻道」 →',en:'Open BEBENO Lab Channel in Works →'},
+ mainSub:{zh:'主打 3D 遊戲風旅遊喜劇動畫《這是哪裡啦？！》，歡迎優先觀看與訂閱正頻道！',en:'Our main channel featuring the 3D travel comedy series "Where on Earth?!" — watch and subscribe here first!'},
+ labSum:{zh:'🧪 BEBENO 實驗頻道（副頻道・早期測試與實驗短片存檔，點此展開）',en:'🧪 BEBENO Lab Channel (secondary channel · early tests & experimental shorts — click to expand)'},
+ labNote:{zh:'這裡是副頻道「BEBENO 實驗頻道」（@bebenogo）的早期測試與實驗性短片，與主頻道《這是哪裡啦？！》（@bebeno_go）分開存放。',en:'Early tests and experimental clips from our secondary channel "BEBENO Lab Channel" (@bebenogo), kept separate from our main channel (@bebeno_go).'},
  mt:{zh:'這是哪裡啦？！互動地圖',en:'Where on Earth?! Interactive map'},
  ms:{zh:'每一集的落點與報導點，點地圖上的定位針看影片。',en:'Every episode’s spot and report points. Click a pin to watch the video.'},
  full:{zh:'全螢幕開啟地圖',en:'Open map full screen'},
  diary:{zh:'開發日記・心得',en:'Dev diary & notes'}
 };
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chName(c){return (L()==='en'&&c.nameEn)?c.nameEn:c.name}
 var home,wrap;
-function chRow(c){
- var o='<div class="chrow"><div class="chhead"><b>'+esc(c.name)+'</b><a class="chbtn" target="_blank" rel="noopener" href="'+esc(c.url)+'">'+S.go[L()]+' ↗</a></div>';
+function chRow(c,btnText,btnCls){
+ var o='<div class="chrow"><div class="chhead"><b>'+esc(chName(c))+'</b><a class="chbtn'+(btnCls?' '+btnCls:'')+'" target="_blank" rel="noopener" href="'+esc(c.url)+'">'+esc(btnText)+' ↗</a></div>';
  var it=(c.items||[]).slice(0,6);
  if(it.length){o+='<div class="vgrid">'+it.map(function(v){var t=esc(v[L()]||v.zh||'');return '<a target="_blank" rel="noopener" href="https://youtu.be/'+esc(v.id)+'" aria-label="'+t+'"><img loading="lazy" alt="'+t+'" src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg"></a>'}).join('')+'</div>'}
  return o+'</div>';
 }
+function openWorksLab(){
+ location.hash='#works';
+ setTimeout(function(){
+  var btn=document.querySelector('#works .jio-m18-tabs button[data-w="yt"]');
+  if(btn)btn.click();
+  var lab=document.querySelector('#works .jio-h22-lab');
+  if(lab){lab.open=true;try{lab.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}}
+ },60);
+}
+function renderWorksYt(V){
+ var yt=document.querySelector('#works [data-pane="yt"]');
+ if(!yt||!V)return;
+ var mainBox=yt.querySelector('.jio-h22-main-yt');
+ var labBox=yt.querySelector('.jio-h22-lab');
+ if(!mainBox){
+  mainBox=document.createElement('div');
+  mainBox.className='jio-h22-main-yt';
+  labBox=document.createElement('details');
+  labBox.className='jio-h22-lab';
+  labBox.innerHTML='<summary></summary><div class="lab-body"><p class="lab-note"></p><div class="lab-ch1"></div><div class="lab-legacy"></div></div>';
+  var legacy=labBox.querySelector('.lab-legacy');
+  while(yt.firstChild)legacy.appendChild(yt.firstChild);
+  yt.appendChild(mainBox);
+  yt.appendChild(labBox);
+ }
+ mainBox.innerHTML='<p class="sub">'+esc(S.mainSub[L()])+'</p>'+chRow(V.ch2,S.goMain[L()]);
+ labBox.querySelector('summary').textContent=S.labSum[L()];
+ labBox.querySelector('.lab-note').textContent=S.labNote[L()];
+ labBox.querySelector('.lab-ch1').innerHTML=chRow(V.ch1,S.goLab[L()],'sec');
+}
 function render(){
  var V=window.JIO_HOME_VIDEOS;if(!wrap||!V)return;
  var vid=wrap.querySelector('.jio-h22-v');
- vid.innerHTML='<h2>'+S.vt[L()]+'</h2><p class="sub">'+S.vs[L()]+'</p>'+chRow(V.ch2)+chRow(V.ch1);
+ vid.innerHTML='<h2>'+S.vt[L()]+'</h2><p class="sub">'+S.vs[L()]+'</p>'+chRow(V.ch2,S.goMain[L()])+'<p class="lab-hint">'+esc(S.labHint[L()])+'<a href="#works" class="jio-h22-golab">'+esc(S.labHintLink[L()])+'</a></p>';
+ var gl=vid.querySelector('.jio-h22-golab');
+ if(gl)gl.addEventListener('click',function(e){e.preventDefault();openWorksLab()});
  var m=wrap.querySelector('.jio-h22-m');
  if(!m.querySelector('iframe')){m.innerHTML='<h2></h2><p class="sub"></p><div class="mapbox"><iframe loading="lazy" src="map/" title="Where on Earth?! map"></iframe><div class="maplinks"><a class="chbtn" href="map/"></a></div></div>'}
  var dd=wrap.querySelector('.jio-h22-d');dd.innerHTML='<a class="chbtn" href="diary/">'+S.diary[L()]+' →</a>';
  m.querySelector('h2').textContent=S.mt[L()];m.querySelector('.sub').textContent=S.ms[L()];m.querySelector('.maplinks a').textContent=S.full[L()]+' ↗';
+ renderWorksYt(V);
 }
 function mount(){
  home=document.getElementById('home');if(!home||document.getElementById('jio-h22'))return;
@@ -11453,13 +11508,6 @@ function mount(){
  if(hero)hero.insertAdjacentElement('afterend',wrap);else home.appendChild(wrap);
  var sc=document.createElement('script');sc.src='videos.js?v='+Date.now().toString().slice(0,-5);sc.onload=render;document.head.appendChild(sc);
  try{new MutationObserver(render).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
- // 作品集的「頻道影片」分頁最上面也放兩個頻道連結
- var yt=document.querySelector('#works [data-pane="yt"]');
- if(yt&&!yt.querySelector('.jio-h22-links')){
-  var d=document.createElement('p');d.className='jio-h22-links';d.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px';
-  d.innerHTML='<a class="chbtn" style="font-weight:700;padding:.4rem .9rem;border-radius:999px;background:#e8782a;color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/@bebenogo">Bebeno 測試頻道 ↗</a><a class="chbtn" style="font-weight:700;padding:.4rem .9rem;border-radius:999px;background:#e8782a;color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/@bebeno_go">BEBENO go・這是哪裡啦？！ ↗</a>';
-  yt.insertBefore(d,yt.firstChild);
- }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 }catch(e){try{console.warn('m22',e)}catch(_){}}
