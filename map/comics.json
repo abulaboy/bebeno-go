@@ -179,6 +179,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-11",
+      "no": 11,
+      "ep": "PIN.11",
+      "title": "PIN.11 × EP.03 萬那杜：海下 3 公尺寄明信片，走路去活火山看岩漿？！",
+      "title_en": "PIN.11 × EP.03 Vanuatu: Mailing Postcards 3m Underwater & Walking to a Live Volcano?!",
+      "location": "Hideaway Island & Tanna Island, Vanuatu",
+      "country_code": "vu",
+      "lat": -17.6982,
+      "lng": 168.2625,
+      "summary": "萬那杜 PIN.11 × EP.03｜海下 3 公尺水下郵局寄防水明信片；坦納島直擊活火山口；4-6月限定藤蔓跳水",
+      "summary_en": "Vanuatu PIN.11 × EP.03 | 3m-deep underwater post office; Mount Yasur live volcano; Apr-Jun vine diving",
+      "pages": 2,
+      "dir": "../works/comic/travel/11",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

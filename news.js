@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-09', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 11 集〈PIN.11 × EP.03 萬那杜：海下 3 公尺寄明信片，走路去活火山看岩漿？！〉',
+   en:'New Offbeat Travel Four-Panel comic #11: PIN.11 × EP.03 Vanuatu: Mailing Postcards 3m Underwater & Walking to a Live Volcano?!'},
+  {d:'2026-12-09', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 10 集〈阿曼・米斯法阿爾阿布里因：沙漠懸崖上的千年泥磚村，靠 2000 年免電古水道種出香蕉林？！〉',
    en:'New Offbeat Travel Four-Panel comic #10: Misfat Al Abriyyin, Oman: A Cliffside Mud-Brick Village Fed by 2,000-Year-Old Gravity Canals?!'},
   {d:'2026-12-09', href:'#works',
