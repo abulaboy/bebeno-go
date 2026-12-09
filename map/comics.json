@@ -197,6 +197,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-12",
+      "no": 12,
+      "ep": "PIN.12",
+      "title": "德國・訥德林根：全鎮蓋在 1500 萬年前隕石坑！教堂牆壁裡藏了 7.2 萬噸真鑽石？！",
+      "title_en": "Nördlingen, Germany: A Medieval Town Inside a 15M-Year-Old Meteorite Crater—With 72,000 Tons of Diamonds?!",
+      "location": "Nördlingen, Bavaria, Germany",
+      "country_code": "de",
+      "lat": 48.8511,
+      "lng": 10.4883,
+      "summary": "德國・訥德林根｜1500 萬年隕石坑古城；牆壁藏 7.2 萬噸微米鑽石；免費走 2.7 公里圓形城牆",
+      "summary_en": "Nördlingen, Germany | 15M-yr meteorite crater town; 72,000 tons of micro-diamonds; free 2.7km wall walk",
+      "pages": 2,
+      "dir": "../works/comic/travel/12",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

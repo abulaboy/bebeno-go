@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-10', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 12 集〈德國・訥德林根：全鎮蓋在 1500 萬年前隕石坑！教堂牆壁裡藏了 7.2 萬噸真鑽石？！〉',
+   en:'New Offbeat Travel Four-Panel comic #12: Nördlingen, Germany: A Medieval Town Inside a 15M-Year-Old Meteorite Crater—With 72,000 Tons of Diamonds?!'},
   {d:'2026-12-09', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 11 集〈PIN.11 × EP.03 萬那杜：海下 3 公尺寄明信片，走路去活火山看岩漿？！〉',
    en:'New Offbeat Travel Four-Panel comic #11: PIN.11 × EP.03 Vanuatu: Mailing Postcards 3m Underwater & Walking to a Live Volcano?!'},

@@ -22,7 +22,8 @@ window.JIO_COMICS = [
       [9, 2, '納米比亞・卡曼斯科：百年前富到蓋保齡球館的鑽石鎮，如今沙丘直接淹進客廳？！', 0, 'Kolmanskop, Namibia: A Boomtown with a Bowling Alley—Now Buried Inside by Sand Dunes?!'],
       [8, 2, '秘魯・瓦卡奇納：藏在百米沙漠正中央的翡翠綠洲村，常住居民只有約 100 人？！', 0, 'Huacachina, Peru: A Real Desert Oasis Town of ~100 Residents Surrounded by Giant Dunes?!'],
       [10, 2, '阿曼・米斯法阿爾阿布里因：沙漠懸崖上的千年泥磚村，靠 2000 年免電古水道種出香蕉林？！', 0, 'Misfat Al Abriyyin, Oman: A Cliffside Mud-Brick Village Fed by 2,000-Year-Old Gravity Canals?!'],
-      [11, 2, 'PIN.11 × EP.03 萬那杜：海下 3 公尺寄明信片，走路去活火山看岩漿？！', 0, 'PIN.11 × EP.03 Vanuatu: Mailing Postcards 3m Underwater & Walking to a Live Volcano?!']
+      [11, 2, 'PIN.11 × EP.03 萬那杜：海下 3 公尺寄明信片，走路去活火山看岩漿？！', 0, 'PIN.11 × EP.03 Vanuatu: Mailing Postcards 3m Underwater & Walking to a Live Volcano?!'],
+      [12, 2, '德國・訥德林根：全鎮蓋在 1500 萬年前隕石坑！教堂牆壁裡藏了 7.2 萬噸真鑽石？！', 0, 'Nördlingen, Germany: A Medieval Town Inside a 15M-Year-Old Meteorite Crater—With 72,000 Tons of Diamonds?!']
     ]
   },
   {
