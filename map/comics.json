@@ -107,6 +107,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-07",
+      "no": 7,
+      "ep": "PIN.07",
+      "title": "日本・名頃村：真人不到 30 人，全村竟住著超過 350 尊稻草人？！",
+      "title_en": "Nagoro, Japan: Fewer Than 30 Humans—and Over 350 Life-Sized Scarecrows?!",
+      "location": "Nagoro, Tokushima, Japan",
+      "country_code": "jp",
+      "lat": 33.8564,
+      "lng": 134.0192,
+      "summary": "日本德島・名頃村｜真人不到 30 人卻有 350+ 尊等身稻草人；免費參觀 2012 年廢校教室；建議白天造訪",
+      "summary_en": "Nagoro, Japan | <30 humans & 350+ scarecrows; free visit incl. 2012 closed school; best visited in daylight",
+      "pages": 2,
+      "dir": "../works/comic/travel/07",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

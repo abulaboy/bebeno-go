@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-09', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 7 集〈日本・名頃村：真人不到 30 人，全村竟住著超過 350 尊稻草人？！〉',
+   en:'New Offbeat Travel Four-Panel comic #7: Nagoro, Japan: Fewer Than 30 Humans—and Over 350 Life-Sized Scarecrows?!'},
+  {d:'2026-12-09', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 6 集〈美國・羅伯茲角：小學只剩 5 人、去上學每天竟要過 4 次國界？！〉',
    en:'New Offbeat Travel Four-Panel comic #6: Point Roberts, WA: A 5-Student School & Crossing 4 Borders Just to Study?!'},
   {d:'2026-12-08', href:'#works',
