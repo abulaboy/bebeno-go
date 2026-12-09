@@ -127,6 +127,24 @@
       "postUrl": ""
     },
     {
+      "id": "comic-08",
+      "no": 8,
+      "ep": "PIN.08",
+      "title": "秘魯・瓦卡奇納：藏在百米沙漠正中央的翡翠綠洲村，常住居民只有約 100 人？！",
+      "title_en": "Huacachina, Peru: A Real Desert Oasis Town of ~100 Residents Surrounded by Giant Dunes?!",
+      "location": "Huacachina, Ica, Peru",
+      "country_code": "pe",
+      "lat": -14.0875,
+      "lng": -75.7633,
+      "summary": "秘魯・瓦卡奇納｜百米沙丘包圍的約百人天然綠洲村；離伊卡市區僅 5 公里；必玩飆沙、滑沙與沙丘夕陽",
+      "summary_en": "Huacachina, Peru | ~100-resident oasis ringed by 100m dunes; 5 km from Ica; famous for dune buggies & sandboarding",
+      "pages": 2,
+      "dir": "../works/comic/travel/08",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
+    },
+    {
       "id": "comic-09",
       "no": 9,
       "ep": "PIN.09",
