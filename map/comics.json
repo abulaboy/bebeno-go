@@ -125,6 +125,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-09",
+      "no": 9,
+      "ep": "PIN.09",
+      "title": "納米比亞・卡曼斯科：百年前富到蓋保齡球館的鑽石鎮，如今沙丘直接淹進客廳？！",
+      "title_en": "Kolmanskop, Namibia: A Boomtown with a Bowling Alley—Now Buried Inside by Sand Dunes?!",
+      "location": "Kolmanskop, Namib Desert, Namibia",
+      "country_code": "na",
+      "lat": -26.7042,
+      "lng": 15.2325,
+      "summary": "納米比亞・卡曼斯科｜1908 鑽石鎮 1956 廢棄成沙漠奇景；曾有南半球首台 X 光機；成人票約 180 NAD",
+      "summary_en": "Kolmanskop, Namibia | 1908 diamond town abandoned 1956 to dunes; had Southern Hemisphere's 1st X-ray; ~180 NAD entry",
+      "pages": 2,
+      "dir": "../works/comic/travel/09",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

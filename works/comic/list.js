@@ -18,7 +18,8 @@ window.JIO_COMICS = [
       [4, 2, '美國內布拉斯加州・莫諾威：全鎮只剩 1 人，自己當鎮長發酒牌給自己？！', 0, 'Monowi, Nebraska: Town of 1—Mayor, Bartender & Librarian All in One?!'],
       [5, 2, '挪威・朗伊爾城：全島禁止養貓？！出門前還得先檢查「嚇熊裝備」', 0, 'Longyearbyen, Svalbard: Cats Are Banned & You Carry Bear Deterrents?!'],
       [6, 2, '美國・羅伯茲角：小學只剩 5 人、去上學每天竟要過 4 次國界？！', 0, 'Point Roberts, WA: A 5-Student School & Crossing 4 Borders Just to Study?!'],
-      [7, 2, '日本・名頃村：真人不到 30 人，全村竟住著超過 350 尊稻草人？！', 0, 'Nagoro, Japan: Fewer Than 30 Humans—and Over 350 Life-Sized Scarecrows?!']
+      [7, 2, '日本・名頃村：真人不到 30 人，全村竟住著超過 350 尊稻草人？！', 0, 'Nagoro, Japan: Fewer Than 30 Humans—and Over 350 Life-Sized Scarecrows?!'],
+      [9, 2, '納米比亞・卡曼斯科：百年前富到蓋保齡球館的鑽石鎮，如今沙丘直接淹進客廳？！', 0, 'Kolmanskop, Namibia: A Boomtown with a Bowling Alley—Now Buried Inside by Sand Dunes?!']
     ]
   },
   {

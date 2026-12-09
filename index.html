@@ -10833,7 +10833,7 @@ route();
 .jio-m18-rd .end button.g{background:#444;color:#fff}
 </style>
 
-<script src="works/comic/list.js?v=202612091100"></script>
+<script src="works/comic/list.js?v=202612091105"></script>
 <script id="jio-mod18-script">
 (function(){
 'use strict';
@@ -10930,7 +10930,7 @@ h+='<div class="jio-m18-pane" data-pane="ps"><h3 data-wk="psH"></h3><p class="su
 h+='<div class="jio-m18-pane" data-pane="gm"><h3 data-wk="gH"></h3><p class="sub" data-wk="gd"></p><div class="grid">'
 +APPS.map(function(a,i){return '<div class="card2"><strong data-wk="a'+i+'n"></strong><p data-wk="a'+i+'d"></p><a class="btn pri" target="_blank" rel="noopener" href="'+a[2]+'"><b data-wk="go"></b>&nbsp;↗</a></div>'}).join('')+'</div></div>';
 // Comic
-// 漫畫清單在 works/comic/list.js?v=202612091100（加新一話只改那份）
+// 漫畫清單在 works/comic/list.js?v=202612091105（加新一話只改那份）
 h+='<div class="jio-m18-pane" data-pane="cm"><p class="sub" data-wk="cmIntro"></p><div id="jio-m18-shelf"></div></div>';
 // Relay
 h+='<div class="jio-m18-pane" data-pane="rl"><h3 data-wk="rlH"></h3><div class="card2"><div class="flow">';
@@ -10948,7 +10948,7 @@ var lbi=lb.querySelector('img'),lbb=lb.querySelector('button');
 function closeLb(){lb.classList.remove('on')}
 lb.addEventListener('click',function(e){if(e.target!==lbi)closeLb()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
-// ===== 連載漫畫：書架＋翻頁閱讀器（資料在 works/comic/list.js?v=202612091100）=====
+// ===== 連載漫畫：書架＋翻頁閱讀器（資料在 works/comic/list.js?v=202612091105）=====
 var CM=(window.JIO_COMICS||[]);
 function pad(n){return (n<10?'0':'')+n}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

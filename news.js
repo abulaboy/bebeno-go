@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-09', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 9 集〈納米比亞・卡曼斯科：百年前富到蓋保齡球館的鑽石鎮，如今沙丘直接淹進客廳？！〉',
+   en:'New Offbeat Travel Four-Panel comic #9: Kolmanskop, Namibia: A Boomtown with a Bowling Alley—Now Buried Inside by Sand Dunes?!'},
+  {d:'2026-12-09', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 7 集〈日本・名頃村：真人不到 30 人，全村竟住著超過 350 尊稻草人？！〉',
    en:'New Offbeat Travel Four-Panel comic #7: Nagoro, Japan: Fewer Than 30 Humans—and Over 350 Life-Sized Scarecrows?!'},
   {d:'2026-12-09', href:'#works',
