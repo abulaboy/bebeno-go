@@ -2,6 +2,12 @@
    報告圖必須使用新名稱 BEBENO go 與新 logo；帶「JIO」字樣的舊圖不得放上公開網站。 */
 window.JIO_REPORTS = [
   {
+    date: "2026-12-10",
+    quota: "reports/2026-12-10_quota.jpg",
+    daily: "reports/2026-12-10_daily.jpg",
+    note: { zh: "這三天：「冷門旅遊漫畫」從 PIN.04 連續上架到 PIN.13，共 10 集中英雙語；副頻道改名「BEBENO 實驗頻道」並收進作品集，首頁只展示正頻道。員工只有 Rudy 有新對話（主題樂園像素圖等）。本週額度：Rudy 1%，Kaz、Idn、Tidal 都是 0%。", en: "The last three days: the offbeat travel comic series went from PIN.04 to PIN.13, ten new episodes in Chinese and English; the second channel was renamed BEBENO Lab Channel and moved inside Works, so the home page now features only the main channel. On the team, only Rudy had new chats (including theme-park pixel art). Weekly quota used: Rudy 1%; Kaz, Idn and Tidal 0%." }
+  },
+  {
     date: "2026-12-07",
     quota: "reports/2026-12-07_quota.jpg",
     daily: "reports/2026-12-07_daily.jpg",
