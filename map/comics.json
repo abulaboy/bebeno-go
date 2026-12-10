@@ -215,6 +215,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-13",
+      "no": 13,
+      "ep": "PIN.13",
+      "title": "印度・農格里亞特：不用鋼筋水泥、直接用樹根「種」出雙層吊橋？！越走越堅固長逾兩百年！",
+      "title_en": "Nongriat, India: A Two-Story Bridge Literally Grown From Living Tree Roots—Getting Stronger for 200+ Years!",
+      "location": "Nongriat, Meghalaya, India",
+      "country_code": "in",
+      "lat": 25.2503,
+      "lng": 91.6719,
+      "summary": "印度・農格里亞特｜200 年雙層活樹根橋；下山 3500 階進峽谷；門票約 30 盧比・10–4 月最佳",
+      "summary_en": "Nongriat, India | 200-yr Double-Decker Root Bridge; 3,500 steps; ~INR 30 entry (Oct–Apr)",
+      "pages": 2,
+      "dir": "../works/comic/travel/13",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

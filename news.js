@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-10', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 13 集〈印度・農格里亞特：不用鋼筋水泥、直接用樹根「種」出雙層吊橋？！越走越堅固長逾兩百年！〉',
+   en:'New Offbeat Travel Four-Panel comic #13: Nongriat, India: A Two-Story Bridge Literally Grown From Living Tree Roots—Getting Stronger for 200+ Years!'},
+  {d:'2026-12-10', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 12 集〈德國・訥德林根：全鎮蓋在 1500 萬年前隕石坑！教堂牆壁裡藏了 7.2 萬噸真鑽石？！〉',
    en:'New Offbeat Travel Four-Panel comic #12: Nördlingen, Germany: A Medieval Town Inside a 15M-Year-Old Meteorite Crater—With 72,000 Tons of Diamonds?!'},
   {d:'2026-12-09', href:'#works',
