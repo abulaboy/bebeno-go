@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-11', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 14 集〈貝寧・甘維埃：沒有馬路沒有車、兩萬多人住湖心木樁屋？！連小學生上學都自己划獨木舟！〉',
+   en:'New Offbeat Travel Four-Panel comic #14: Ganvié, Benin: 20,000+ People Living on Lake Stilts With Zero Roads—Even Kids Paddle to School!'},
   {d:'2026-12-10', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 13 集〈印度・農格里亞特：不用鋼筋水泥、直接用樹根「種」出雙層吊橋？！越走越堅固長逾兩百年！〉',
    en:'New Offbeat Travel Four-Panel comic #13: Nongriat, India: A Two-Story Bridge Literally Grown From Living Tree Roots—Getting Stronger for 200+ Years!'},

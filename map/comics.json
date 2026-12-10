@@ -233,6 +233,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-14",
+      "no": 14,
+      "ep": "PIN.14",
+      "title": "貝寧・甘維埃：沒有馬路沒有車、兩萬多人住湖心木樁屋？！連小學生上學都自己划獨木舟！",
+      "title_en": "Ganvié, Benin: 20,000+ People Living on Lake Stilts With Zero Roads—Even Kids Paddle to School!",
+      "location": "Ganvié, Atlantique, Benin",
+      "country_code": "bj",
+      "lat": 6.4667,
+      "lng": 2.4167,
+      "summary": "貝寧・甘維埃｜0 馬路 3000 棟水上屋；碼頭搭船約 5千–1萬法郎・11–3 月旱季最佳",
+      "summary_en": "Ganvié, Benin | 0 Roads, ~3,000 Stilt Homes; Boat ~5k–10k CFA; Best Nov–Mar",
+      "pages": 2,
+      "dir": "../works/comic/travel/14",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
