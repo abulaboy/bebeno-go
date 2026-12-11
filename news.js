@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-12', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 16 集〈西班牙・塞特尼爾：抬頭就是百萬噸巨石屋頂？！整條街直接塞進峽谷岩壁底下的白色山城〉',
+   en:'New Offbeat Travel Four-Panel comic #16: Setenil de las Bodegas: Streets Built Directly Under Giant Canyon Boulders!'},
   {d:'2026-12-11', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 15 集〈哥倫比亞・聖克魯斯島：不到 2 座足球場大的珊瑚小島，竟住數百人還零蚊子、零汽車？！〉',
    en:'New Offbeat Travel Four-Panel comic #15: Santa Cruz del Islote: < 2 Soccer Fields, Packed With Hundreds, Zero Cars!'},

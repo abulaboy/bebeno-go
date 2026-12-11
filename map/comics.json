@@ -269,6 +269,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-16",
+      "no": 16,
+      "ep": "PIN.16",
+      "title": "西班牙・塞特尼爾：抬頭就是百萬噸巨石屋頂？！整條街直接塞進峽谷岩壁底下的白色山城",
+      "title_en": "Setenil de las Bodegas: Streets Built Directly Under Giant Canyon Boulders!",
+      "location": "Setenil de las Bodegas, Cádiz, Spain",
+      "country_code": "es",
+      "lat": 36.8641,
+      "lng": -5.1814,
+      "summary": "西班牙・塞特尼爾\n巨石屋頂山城・逛街免費\n龍達公車3-4歐・春秋佳",
+      "summary_en": "Setenil, Spain | Free Cave Streets\n€3–4 Bus from Ronda; €1.50 Castle; Best Spring/Fall",
+      "pages": 2,
+      "dir": "../works/comic/travel/16",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
