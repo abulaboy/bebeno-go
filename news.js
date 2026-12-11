@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-11', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 15 集〈哥倫比亞・聖克魯斯島：不到 2 座足球場大的珊瑚小島，竟住數百人還零蚊子、零汽車？！〉',
+   en:'New Offbeat Travel Four-Panel comic #15: Santa Cruz del Islote: < 2 Soccer Fields, Packed With Hundreds, Zero Cars!'},
+  {d:'2026-12-11', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 14 集〈貝寧・甘維埃：沒有馬路沒有車、兩萬多人住湖心木樁屋？！連小學生上學都自己划獨木舟！〉',
    en:'New Offbeat Travel Four-Panel comic #14: Ganvié, Benin: 20,000+ People Living on Lake Stilts With Zero Roads—Even Kids Paddle to School!'},
   {d:'2026-12-10', href:'#works',

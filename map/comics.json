@@ -251,6 +251,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-15",
+      "no": 15,
+      "ep": "PIN.15",
+      "title": "哥倫比亞・聖克魯斯島：不到 2 座足球場大的珊瑚小島，竟住數百人還零蚊子、零汽車？！",
+      "title_en": "Santa Cruz del Islote: < 2 Soccer Fields, Packed With Hundreds, Zero Cars!",
+      "location": "Santa Cruz del Islote, Bolívar, Colombia",
+      "country_code": "co",
+      "lat": 9.7861,
+      "lng": -75.8589,
+      "summary": "哥倫比亞・聖克魯斯島｜0 車 0 蚊子\n登島費約 1 萬披索（台幣百元）・12–4 月最佳",
+      "summary_en": "Santa Cruz del Islote, Colombia | ~10k COP Entry (~$2.50); Boat via Cartagena/Tolú; Best Dec–Apr",
+      "pages": 2,
+      "dir": "../works/comic/travel/15",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

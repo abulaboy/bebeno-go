@@ -25,7 +25,8 @@ window.JIO_COMICS = [
       [11, 2, 'PIN.11 × EP.03 萬那杜：海下 3 公尺寄明信片，走路去活火山看岩漿？！', 0, 'PIN.11 × EP.03 Vanuatu: Mailing Postcards 3m Underwater & Walking to a Live Volcano?!'],
       [12, 2, '德國・訥德林根：全鎮蓋在 1500 萬年前隕石坑！教堂牆壁裡藏了 7.2 萬噸真鑽石？！', 0, 'Nördlingen, Germany: A Medieval Town Inside a 15M-Year-Old Meteorite Crater—With 72,000 Tons of Diamonds?!'],
       [13, 2, '印度・農格里亞特：不用鋼筋水泥、直接用樹根「種」出雙層吊橋？！越走越堅固長逾兩百年！', 0, 'Nongriat, India: A Two-Story Bridge Literally Grown From Living Tree Roots—Getting Stronger for 200+ Years!'],
-      [14, 2, '貝寧・甘維埃：沒有馬路沒有車、兩萬多人住湖心木樁屋？！連小學生上學都自己划獨木舟！', 0, 'Ganvié, Benin: 20,000+ People Living on Lake Stilts With Zero Roads—Even Kids Paddle to School!']
+      [14, 2, '貝寧・甘維埃：沒有馬路沒有車、兩萬多人住湖心木樁屋？！連小學生上學都自己划獨木舟！', 0, 'Ganvié, Benin: 20,000+ People Living on Lake Stilts With Zero Roads—Even Kids Paddle to School!'],
+      [15, 2, '哥倫比亞・聖克魯斯島：不到 2 座足球場大的珊瑚小島，竟住數百人還零蚊子、零汽車？！', 0, 'Santa Cruz del Islote: < 2 Soccer Fields, Packed With Hundreds, Zero Cars!']
     ]
   },
   {
