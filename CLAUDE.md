@@ -38,6 +38,8 @@
 | `jio-m19-voice-*` | 成員介紹頁的打招呼語音：音檔放 `works/voice/<成員>_<語言>.mp3`，有檔案才出現按鈕；台詞在模組的 `LINES`，檔名與規格見 `works/voice/README.md` |
 | `jio-m20-news-*` | 首頁「最新動態」公布欄（統計數字下方），資料在 `news.js` |
 | `jio-slim-*` | 手機瘦身：導覽列單排、浮動鈕合成一顆、首頁「讓 Rudy 帶你逛」按鈕 |
+| `jio-m21-*` | 導覽列只留首頁／作品集／關於 BEBENO公司，公司簡介、成員、服務、聯絡等收進「關於」底下的分頁列；隱藏 `.stats` |
+| `jio-m22-show-*` | 首頁把口號 hero 移到最上面，下面接「最新一集」卡片（讀 `map/episodes.json` 第一筆有 `youtubeId` 和 `published` 的集數，連到 `ep/<id>/`） |
 
 其他檔案：
 
@@ -51,6 +53,7 @@
 - `apps_script/`：聯絡表單寄信的 Google Apps Script 程式與部署步驟
 - `*_sheet.jpg`：四位員工定裝照（茶水間頭像也用它）；`logo.png`：網頁上顯示的 logo（去背透明）；`logo.jpg`：分享預覽圖（og:image，社群不吃透明背景）；兩張都是（2026-11-24 起用老闆提供的 BEBENO go 立體黏土風 logo；另有「BEBENO」無 go 版與金色舞台版，三種都可用，主要用有 go 的這版）；`icon-64.png`、`icon-180.png`：分頁小圖示，由同一張 logo 裁切縮小。不能再有 JIO 字樣
 - `map/`：《這是哪裡啦？！》互動地圖專頁，資料在 `map/episodes.json`
+- `ep/<id>/index.html`：每一集的獨立頁（影片、報導點時間碼、VideoObject 結構化資料），由 `node tools/build-ep-pages.js` 從 `map/episodes.json` 產生，不要手改；同時會更新 `sitemap.xml` 的 ep-pages 區塊
 
 ## 常見工作怎麼做
 
@@ -58,6 +61,7 @@
 在 `news.js` 的 `window.JIO_NEWS` 最前面加一筆 `{d:'YYYY-MM-DD', href:'點了去哪', zh, en}`（印地文已停用，不用再寫 `hi`）。首頁公布欄會依日期由新到舊排，預設顯示 6 則，3 天內的標 NEW。
 
 ### 加一集 YouTube 影片
+先在 `map/episodes.json` 最前面加一筆（要填 `youtubeId` 和上架日 `published`），再跑 `node tools/build-ep-pages.js` 產生集數頁；首頁「最新一集」會自動換成這集。
 在 `jio-mod18-script` 裡找 `var EPS=[…]`，在最前面加一筆 `{k:'ep4',id:'影片ID'}`（新的在前）。
 再到同一段的 `I.zh`、`I.en` 各加 `ep4:'標題'`、`ep4d:'說明'`。
 正頻道：BEBENO go（youtube.com/@bebeno_go，《這是哪裡啦？！》）；副頻道：BEBENO 實驗頻道（youtube.com/@bebenogo，收在作品集「頻道影片」的折疊區內）。

@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-11', href:'ep/ep02/',
+   zh:'首頁改版：口號「你這輩子不會去的鳥地方，我先替你去。」和最新一集放到最上面；《這是哪裡啦？！》每一集都有自己的介紹頁了，可以看影片、報導點與時間碼',
+   en:'Homepage refresh: our motto and the latest episode now lead the page, and every Where on Earth?! episode has its own page with the video, report spots and timestamps'},
   {d:'2026-12-11', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 15 集〈哥倫比亞・聖克魯斯島：不到 2 座足球場大的珊瑚小島，竟住數百人還零蚊子、零汽車？！〉',
    en:'New Offbeat Travel Four-Panel comic #15: Santa Cruz del Islote: < 2 Soccer Fields, Packed With Hundreds, Zero Cars!'},
