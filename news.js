@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-13', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 18 集〈美國密西根・麥基諾島：禁止汽車上島超過 128 年？！連快遞都靠馬車與腳踏車〉',
+   en:'New Offbeat Travel Four-Panel comic #18: Mackinac Island, USA: Cars Banned Since 1898—Even Deliveries Run by Horse!'},
   {d:'2026-12-12', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 17 集〈日本・青ヶ島：地址寫著東京都，卻只有 160 人住在「雙層火山口」裡？！〉',
    en:'New Offbeat Travel Four-Panel comic #17: Aogashima, Tokyo: ~160 People Living Inside a Double Volcano!'},

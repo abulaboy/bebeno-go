@@ -305,6 +305,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-18",
+      "no": 18,
+      "ep": "PIN.18",
+      "title": "美國密西根・麥基諾島：禁止汽車上島超過 128 年？！連快遞都靠馬車與腳踏車",
+      "title_en": "Mackinac Island, USA: Cars Banned Since 1898—Even Deliveries Run by Horse!",
+      "location": "Mackinac Island, Michigan, USA",
+      "country_code": "us",
+      "lat": 45.8492,
+      "lng": -84.6189,
+      "summary": "美國密西根・麥基諾島\n1898年禁車・馬車代步\n渡輪約$39・單車$16/時",
+      "summary_en": "Mackinac Island, USA | Car-Free Since 1898\nHorse Carriages · Ferry ~$39 · Bike ~$16/hr",
+      "pages": 2,
+      "dir": "../works/comic/travel/18",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
