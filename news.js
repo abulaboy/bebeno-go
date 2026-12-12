@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-12', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 17 集〈日本・青ヶ島：地址寫著東京都，卻只有 160 人住在「雙層火山口」裡？！〉',
+   en:'New Offbeat Travel Four-Panel comic #17: Aogashima, Tokyo: ~160 People Living Inside a Double Volcano!'},
+  {d:'2026-12-12', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 16 集〈西班牙・塞特尼爾：抬頭就是百萬噸巨石屋頂？！整條街直接塞進峽谷岩壁底下的白色山城〉',
    en:'New Offbeat Travel Four-Panel comic #16: Setenil de las Bodegas: Streets Built Directly Under Giant Canyon Boulders!'},
   {d:'2026-12-11', href:'#works',

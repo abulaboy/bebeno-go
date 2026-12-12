@@ -27,7 +27,8 @@ window.JIO_COMICS = [
       [13, 2, '印度・農格里亞特：不用鋼筋水泥、直接用樹根「種」出雙層吊橋？！越走越堅固長逾兩百年！', 0, 'Nongriat, India: A Two-Story Bridge Literally Grown From Living Tree Roots—Getting Stronger for 200+ Years!'],
       [14, 2, '貝寧・甘維埃：沒有馬路沒有車、兩萬多人住湖心木樁屋？！連小學生上學都自己划獨木舟！', 0, 'Ganvié, Benin: 20,000+ People Living on Lake Stilts With Zero Roads—Even Kids Paddle to School!'],
       [15, 2, '哥倫比亞・聖克魯斯島：不到 2 座足球場大的珊瑚小島，竟住數百人還零蚊子、零汽車？！', 0, 'Santa Cruz del Islote: < 2 Soccer Fields, Packed With Hundreds, Zero Cars!'],
-      [16, 2, '西班牙・塞特尼爾：抬頭就是百萬噸巨石屋頂？！整條街直接塞進峽谷岩壁底下的白色山城', 0, 'Setenil de las Bodegas: Streets Built Directly Under Giant Canyon Boulders!']
+      [16, 2, '西班牙・塞特尼爾：抬頭就是百萬噸巨石屋頂？！整條街直接塞進峽谷岩壁底下的白色山城', 0, 'Setenil de las Bodegas: Streets Built Directly Under Giant Canyon Boulders!'],
+      [17, 2, '日本・青ヶ島：地址寫著東京都，卻只有 160 人住在「雙層火山口」裡？！', 0, 'Aogashima, Tokyo: ~160 People Living Inside a Double Volcano!']
     ]
   },
   {

@@ -287,6 +287,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-17",
+      "no": 17,
+      "ep": "PIN.17",
+      "title": "日本・青ヶ島：地址寫著東京都，卻只有 160 人住在「雙層火山口」裡？！",
+      "title_en": "Aogashima, Tokyo: ~160 People Living Inside a Double Volcano!",
+      "location": "Aogashima, Tokyo, Japan",
+      "country_code": "jp",
+      "lat": 32.4581,
+      "lng": 139.7667,
+      "summary": "日本東京・青ヶ島\n雙層火山口・約160人\n八丈島轉乘・泡湯300円",
+      "summary_en": "Aogashima, Tokyo | Double Volcano\n~160 Locals · Helicopter/Ferry · ¥300 Sauna",
+      "pages": 2,
+      "dir": "../works/comic/travel/17",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
