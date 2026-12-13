@@ -341,6 +341,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-20",
+      "no": 20,
+      "ep": "PIN.20",
+      "title": "紐西蘭・旺加莫莫納：不滿改劃區就宣布獨立？！159人小鎮連山羊與貴賓犬都當過總統",
+      "title_en": "Whangamomona, NZ: The 159-Person Republic That Elected a Goat and a Poodle as President!",
+      "location": "Whangamomona, Taranaki, New Zealand",
+      "country_code": "nz",
+      "lat": -39.1448,
+      "lng": 174.7356,
+      "summary": "紐西蘭・旺加莫莫納\n1989年獨立・山羊當總統\n蓋章2~5紐幣・自駕1.5hr",
+      "summary_en": "Whangamomona, NZ | Since 1989\nGoat President · Stamp NZ$2-5\n1.5h Drive from Stratford",
+      "pages": 2,
+      "dir": "../works/comic/travel/20",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

@@ -30,7 +30,8 @@ window.JIO_COMICS = [
       [16, 2, '西班牙・塞特尼爾：抬頭就是百萬噸巨石屋頂？！整條街直接塞進峽谷岩壁底下的白色山城', 0, 'Setenil de las Bodegas: Streets Built Directly Under Giant Canyon Boulders!'],
       [17, 2, '日本・青ヶ島：地址寫著東京都，卻只有 160 人住在「雙層火山口」裡？！', 0, 'Aogashima, Tokyo: ~160 People Living Inside a Double Volcano!'],
       [18, 2, '美國密西根・麥基諾島：禁止汽車上島超過 128 年？！連快遞都靠馬車與腳踏車', 0, 'Mackinac Island, USA: Cars Banned Since 1898—Even Deliveries Run by Horse!'],
-      [19, 2, '土耳其・庫什科伊「鳥語村」：講話不用嘴？！全村靠吹口哨隔山聊天五公里', 0, 'Kuskoy, Turkey: The Bird Village Where Locals Whistle Conversations 5 km Across Valleys!']
+      [19, 2, '土耳其・庫什科伊「鳥語村」：講話不用嘴？！全村靠吹口哨隔山聊天五公里', 0, 'Kuskoy, Turkey: The Bird Village Where Locals Whistle Conversations 5 km Across Valleys!'],
+      [20, 2, '紐西蘭・旺加莫莫納：不滿改劃區就宣布獨立？！159人小鎮連山羊與貴賓犬都當過總統', 0, 'Whangamomona, NZ: The 159-Person Republic That Elected a Goat and a Poodle as President!']
     ]
   },
   {
