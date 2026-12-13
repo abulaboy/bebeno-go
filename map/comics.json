@@ -323,6 +323,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-19",
+      "no": 19,
+      "ep": "PIN.19",
+      "title": "土耳其・庫什科伊「鳥語村」：講話不用嘴？！全村靠吹口哨隔山聊天五公里",
+      "title_en": "Kuskoy, Turkey: The Bird Village Where Locals Whistle Conversations 5 km Across Valleys!",
+      "location": "Kuskoy, Giresun, Turkey",
+      "country_code": "tr",
+      "lat": 40.8764,
+      "lng": 39.0256,
+      "summary": "土耳其・庫什科伊\n五百年吹哨傳話5公里\n特拉布宗進山約2.5hr",
+      "summary_en": "Kuskoy, Turkey | Whistled Language\nCarries up to 5 km · ~2.5h from Trabzon",
+      "pages": 2,
+      "dir": "../works/comic/travel/19",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

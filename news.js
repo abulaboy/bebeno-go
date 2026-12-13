@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-13', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 19 集〈土耳其・庫什科伊「鳥語村」：講話不用嘴？！全村靠吹口哨隔山聊天五公里〉',
+   en:'New Offbeat Travel Four-Panel comic #19: Kuskoy, Turkey: The Bird Village Where Locals Whistle Conversations 5 km Across Valleys!'},
+  {d:'2026-12-13', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 18 集〈美國密西根・麥基諾島：禁止汽車上島超過 128 年？！連快遞都靠馬車與腳踏車〉',
    en:'New Offbeat Travel Four-Panel comic #18: Mackinac Island, USA: Cars Banned Since 1898—Even Deliveries Run by Horse!'},
   {d:'2026-12-12', href:'#works',
