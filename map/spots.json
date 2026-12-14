@@ -1,0 +1,21 @@
+{
+  "_說明": "《這是哪裡啦？！》SPOT 系列（一支 Short 講一個景點：空景＋旁白深度介紹）互動地圖資料。新集數加一筆到 spots 最後面。status: making＝製作中（沒有影片時顯示「製作中」）；live＝已上架（填 shortYoutubeId，11 碼 YouTube 影片 ID）。座標用十進位度數。",
+  "updated": "2026-12-14",
+  "spots": [
+    {
+      "id": "spot-01",
+      "no": 1,
+      "ep": "SPOT.01",
+      "title": "土庫曼・地獄之門：沙漠裡燒了 50 幾年的大火坑，快要關門了？！",
+      "title_en": "Turkmenistan's Gates of Hell: A Desert Fire Pit Burning for 50+ Years Is Finally Dying?!",
+      "location": "Darvaza gas crater, Ahal, Turkmenistan",
+      "country_code": "tm",
+      "lat": 40.2525,
+      "lng": 58.4398,
+      "summary": "土庫曼・地獄之門｜卡拉庫姆沙漠中直徑 60～70 公尺的天然氣火坑，最常聽說 1971 年燒到現在；2022 年總統下令滅火，2025 年火勢只剩零星幾團",
+      "summary_en": "Darvaza, Turkmenistan | A 60–70 m gas crater in the Karakum Desert, said to have burned since 1971; ordered extinguished in 2022, only small pockets of fire left by 2025",
+      "status": "making",
+      "shortYoutubeId": ""
+    }
+  ]
+}
