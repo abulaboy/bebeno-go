@@ -32,7 +32,8 @@ window.JIO_COMICS = [
       [18, 2, '美國密西根・麥基諾島：禁止汽車上島超過 128 年？！連快遞都靠馬車與腳踏車', 0, 'Mackinac Island, USA: Cars Banned Since 1898—Even Deliveries Run by Horse!'],
       [19, 2, '土耳其・庫什科伊「鳥語村」：講話不用嘴？！全村靠吹口哨隔山聊天五公里', 0, 'Kuskoy, Turkey: The Bird Village Where Locals Whistle Conversations 5 km Across Valleys!'],
       [20, 2, '紐西蘭・旺加莫莫納：不滿改劃區就宣布獨立？！159人小鎮連山羊與貴賓犬都當過總統', 0, 'Whangamomona, NZ: The 159-Person Republic That Elected a Goat and a Poodle as President!'],
-      [21, 2, '烏拉圭・卡波波洛尼奧：沒電網沒自來水、私家車也禁入？！要搭巨型沙丘卡車才能到的海獅秘境', 0, 'Cabo Polonio, Uruguay: No Power Grid, No Paved Roads—A Sea Lion Village Reached Only by 4x4 Dune Truck!']
+      [21, 2, '烏拉圭・卡波波洛尼奧：沒電網沒自來水、私家車也禁入？！要搭巨型沙丘卡車才能到的海獅秘境', 0, 'Cabo Polonio, Uruguay: No Power Grid, No Paved Roads—A Sea Lion Village Reached Only by 4x4 Dune Truck!'],
+      [22, 2, '塞內加爾・法久特：整座島全用貝殼堆成？！零汽車還跨宗教共用墓園', 0, 'Fadiouth, Senegal: An Island Built of Seashells—Zero Cars & Shared Cemetery!']
     ]
   },
   {

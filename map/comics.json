@@ -377,6 +377,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-22",
+      "no": 22,
+      "ep": "PIN.22",
+      "title": "塞內加爾・法久特：整座島全用貝殼堆成？！零汽車還跨宗教共用墓園",
+      "title_en": "Fadiouth, Senegal: An Island Built of Seashells—Zero Cars & Shared Cemetery!",
+      "location": "Fadiouth, Joal-Fadiouth, Senegal",
+      "country_code": "sn",
+      "lat": 14.1519,
+      "lng": -16.8233,
+      "summary": "塞內加爾・法久特\n全島貝殼堆・0輛汽車\n11~2月乾季・台灣需簽證",
+      "summary_en": "Fadiouth, Senegal | Shell Island\n0 Cars · Stilt Granaries\nBest Nov–Feb · Visa Required",
+      "pages": 2,
+      "dir": "../works/comic/travel/22",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

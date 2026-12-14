@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-15', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 22 集〈塞內加爾・法久特：整座島全用貝殼堆成？！零汽車還跨宗教共用墓園〉',
+   en:'New Offbeat Travel Four-Panel comic #22: Fadiouth, Senegal: An Island Built of Seashells—Zero Cars & Shared Cemetery!'},
   {d:'2026-12-14', href:'map/#spot-01',
    zh:'SPOT 系列第 1 集上架：〈土庫曼・地獄之門：燒了 50 年的大火坑，快要關門了？！〉，到互動地圖點 SPOT 圖層就能看',
    en:'SPOT episode 1 is live: Turkmenistan\'s Door to Hell, a gas crater burning for 50 years—now closing?! Watch it on the interactive map\'s SPOT layer'},
