@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>這是哪裡啦？！互動地圖｜BEBENO go</title>
-<meta name="description" content="《這是哪裡啦？！Where on Earth?!》影片集數與冷門旅遊四格漫畫雙圖層互動世界地圖，可獨立切換顯示影片與漫畫、點圖釘直接看影片或翻漫畫！">
+<meta name="description" content="《這是哪裡啦？！Where on Earth?!》影片集數、PIN 冷門小鎮與 SPOT 景點互動世界地圖，點圖釘直接看影片、Shorts 和四格漫畫！">
 <link rel="icon" href="../icon-64.png">
 <meta property="og:title" content="這是哪裡啦？！互動地圖｜BEBENO go">
 <meta property="og:url" content="https://abulaboy.github.io/bebeno-go/map/">
@@ -142,7 +142,7 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 </head>
 <body>
 <header>
-  <h1 id="hdr-title">這是哪裡啦？！互動地圖<small id="hdr-sub">Where on Earth?! — 影片與冷門旅遊漫畫雙圖層，點圖釘直接看影片或翻漫畫</small></h1>
+  <h1 id="hdr-title">這是哪裡啦？！互動地圖<small id="hdr-sub">Where on Earth?! — 影片、PIN、SPOT 圖層，點圖釘直接看影片、Shorts 和漫畫</small></h1>
   <nav class="hdr-nav" aria-label="導覽">
     <button type="button" class="lang-btn" id="lang-btn">EN / 中文</button>
     <a class="yt-sub" href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
@@ -154,10 +154,10 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 <div id="toolbar">
   <div class="layer-toggles" role="group" aria-label="地圖圖層開關">
     <button type="button" class="lt-btn on" data-layer="videos" aria-pressed="true" id="lt-videos">🎬 影片</button>
-    <button type="button" class="lt-btn on" data-layer="comics" aria-pressed="true" id="lt-comics">📖 旅遊漫畫</button>
+    <button type="button" class="lt-btn on" data-layer="comics" aria-pressed="true" id="lt-comics">📌 PIN</button>
     <button type="button" class="lt-btn on" data-layer="spots" aria-pressed="true" id="lt-spots">📍 景點 SPOT</button>
   </div>
-  <div id="eps" role="tablist" aria-label="集數與漫畫"></div>
+  <div id="eps" role="tablist" aria-label="集數與 PIN"></div>
   <button type="button" class="wish-toggle" id="wish-btn" aria-pressed="false">📍 許願下一集</button>
 </div>
 <div id="wrap">
@@ -218,7 +218,7 @@ function updateLangUI(){
   document.documentElement.lang=en?'en':'zh-Hant';
   langBtn.textContent=en?'中文':'EN';
   ltVideos.textContent=(en?'🎬 Videos':'🎬 影片')+' ('+DATA.length+')';
-  ltComics.textContent=(en?'📖 Comics':'📖 旅遊漫畫')+' ('+COMICS.length+')';
+  ltComics.textContent=(en?'📌 PIN':'📌 PIN')+' ('+COMICS.length+')';
   ltSpots.textContent=(en?'📍 SPOT':'📍 景點 SPOT')+' ('+SPOTS.length+')';
   wishBtn.textContent=en?'📍 Wish Next Pin':'📍 許願下一集';
   document.getElementById('nav-works').textContent=en?'📖 Comics':'📖 漫畫書架';
@@ -441,11 +441,11 @@ function overview(){
   cur=null;curComic=null;curSpot=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
   buildToolbarChips();
   var en=lang==='en';
-  var h='<h2>'+(en?'World Map Overview':'全部集數與漫畫')+'</h2><p class="muted">'+(en?'Toggle Videos (orange pins), Offbeat Travel Comics (green book pins) and SPOT deep dives (purple tags) above. Click any pin to watch episodes or read bilingual comics!':'上方可分別開關「🎬 影片（橘針）」、「📖 旅遊漫畫（綠書標）」與「📍 景點 SPOT（紫標）」圖層。點地圖定位針或下方清單，直接看影片或翻閱中英雙語漫畫！')+'</p>';
+  var h='<h2>'+(en?'World Map Overview':'全部集數與 PIN')+'</h2><p class="muted">'+(en?'Toggle Videos (orange pins), PIN offbeat towns (green pins) and SPOT deep dives (purple tags) above. Click any pin to watch episodes, Shorts or bilingual comics!':'上方可分別開關「🎬 影片（橘針）」、「📌 PIN（綠標）」與「📍 景點 SPOT（紫標）」圖層。點地圖定位針或下方清單，直接看影片、Shorts 或中英雙語漫畫！')+'</p>';
   h+='<button type="button" class="btn-wish-inline" id="wish-inline-btn">'+(en?'📍 Click map to wish next coordinates!':'📍 點世界地圖，許願下一集座標！')+'</button>';
   var pts=[];
   if(showComics&&COMICS.length){
-    h+='<h3 class="sec-h"><span>📖 '+(en?'Offbeat Travel Comics':'冷門旅遊四格漫畫')+'</span><span>'+COMICS.length+'</span></h3>';
+    h+='<h3 class="sec-h"><span>📌 '+(en?'PIN · Offbeat Towns':'PIN 冷門小鎮')+'</span><span>'+COMICS.length+'</span></h3>';
     COMICS.forEach(function(c){
       pts.push([c.lat,c.lng]);
       h+='<div class="pt" data-comic="'+esc(c.id)+'"><b style="background:var(--leaf)">'+pad(c.no)+'</b><div><strong>'+esc(c.ep)+'　'+esc(comicTitle(c))+'</strong><br><span class="muted">📍 '+esc(c.location)+' · '+c.pages+(en?' pgs':' 頁')+(c.bilingual?' · ZH/EN':'')+(/^[\w-]{11}$/.test(c.shortYoutubeId||'')?' · ▶ Shorts':'')+'</span></div></div>';
@@ -467,7 +467,7 @@ function overview(){
     });
   }
   if(!showVideos&&!showComics&&!showSpots){
-    h+='<div class="note">'+(en?'Both layers are hidden. Turn on Videos or Comics above to explore the map.':'目前影片與漫畫圖層皆已隱藏，請點上方開關重新顯示。')+'</div>';
+    h+='<div class="note">'+(en?'Both layers are hidden. Turn on Videos or PIN above to explore the map.':'目前影片與 PIN 圖層皆已隱藏，請點上方開關重新顯示。')+'</div>';
   }
   panel.innerHTML=h;
   var wi=document.getElementById('wish-inline-btn');
