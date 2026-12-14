@@ -130,3 +130,8 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 
 - 實況選秀 GM、麵包預購小站還連到 claude.ai（卡片上標了「需登入 Claude 帳號」）：
   前者整個遊戲用真實球團來玩；後者要用 Claude 平台的資料庫與登入，搬不過來。
+
+## 互動地圖 PIN 規則（老闆 2026-12-15）
+
+- 地圖上的漫畫圖層已改名「PIN」。PIN 的 Shorts 上架、`map/comics.json` 該筆填好 `shortYoutubeId` 之後才會顯示在地圖上；只做好漫畫、Shorts 還沒上架的，可以先加進 comics.json，但地圖不會顯示（`map/index.html` 載入時會過濾）。點地點後一樣看得到四格漫畫。
+- PIN Shorts 上架後要回來把 `shortYoutubeId` 補上，地點才會出現。

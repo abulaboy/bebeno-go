@@ -647,7 +647,7 @@ Promise.all([
   fetch('spots.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {spots:[]}})
 ]).then(function(res){
   DATA=(res[0].episodes||[]).filter(function(e){return isFinite(e.lat)&&isFinite(e.lng)});
-  COMICS=(res[1].comics||[]).filter(function(c){return isFinite(c.lat)&&isFinite(c.lng)});
+  COMICS=(res[1].comics||[]).filter(function(c){return isFinite(c.lat)&&isFinite(c.lng)&&/^[\w-]{11}$/.test(c.shortYoutubeId||'')});/* 老闆 2026-12-15：PIN Shorts 上架（shortYoutubeId 有值）才標到地圖；只有漫畫先不上 */
   SPOTS=((res[2]&&res[2].spots)||[]).filter(function(s){return isFinite(s.lat)&&isFinite(s.lng)});
   SPOTS.forEach(function(s){
     L.marker([s.lat,s.lng],{icon:spotIcon(s),title:s.ep+' '+s.title,zIndexOffset:950}).addTo(spotLayer).on('click',function(){if(!wishMode)showSpot(s.id)});
