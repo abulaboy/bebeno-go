@@ -359,6 +359,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-21",
+      "no": 21,
+      "ep": "PIN.21",
+      "title": "烏拉圭・卡波波洛尼奧：沒電網沒自來水、私家車也禁入？！要搭巨型沙丘卡車才能到的海獅秘境",
+      "title_en": "Cabo Polonio, Uruguay: No Power Grid, No Paved Roads—A Sea Lion Village Reached Only by 4x4 Dune Truck!",
+      "location": "Cabo Polonio, Rocha, Uruguay",
+      "country_code": "uy",
+      "lat": -34.4054,
+      "lng": -53.7778,
+      "summary": "烏拉圭・卡波波洛尼奧\n無電網柏油・4x4沙丘卡車\n來回470披索・台灣需簽證",
+      "summary_en": "Cabo Polonio, Uruguay | Off-Grid\n4x4 Dune Truck UYU 470 Round-Trip\n1881 Lighthouse · Taiwan Visa Req.",
+      "pages": 2,
+      "dir": "../works/comic/travel/21",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
