@@ -413,6 +413,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-24",
+      "no": 24,
+      "ep": "PIN.24",
+      "title": "亞塞拜然・納夫塔蘭：全身泡進黑漆漆「原油」浴缸？！每次限泡10分鐘的全球唯一石油溫泉",
+      "title_en": "Naftalan, Azerbaijan: Bathing in Pitch-Black Crude Oil?! The World's Only 10-Minute Oil Spa",
+      "location": "Naftalan, Azerbaijan",
+      "country_code": "az",
+      "lat": 40.5067,
+      "lng": 46.825,
+      "summary": "亞塞拜然・納夫塔蘭\n單泡~$30・限泡10分鐘\n台灣無電子簽・先備紙本",
+      "summary_en": "Naftalan, Azerbaijan\nBath ~$30 · 10m Max\nNo TW E-Visa (Apply)",
+      "pages": 2,
+      "dir": "../works/comic/travel/24",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

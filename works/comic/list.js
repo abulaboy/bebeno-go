@@ -34,7 +34,8 @@ window.JIO_COMICS = [
       [20, 2, '紐西蘭・旺加莫莫納：不滿改劃區就宣布獨立？！159人小鎮連山羊與貴賓犬都當過總統', 0, 'Whangamomona, NZ: The 159-Person Republic That Elected a Goat and a Poodle as President!'],
       [21, 2, '烏拉圭・卡波波洛尼奧：沒電網沒自來水、私家車也禁入？！要搭巨型沙丘卡車才能到的海獅秘境', 0, 'Cabo Polonio, Uruguay: No Power Grid, No Paved Roads—A Sea Lion Village Reached Only by 4x4 Dune Truck!'],
       [22, 2, '塞內加爾・法久特：整座島全用貝殼堆成？！零汽車還跨宗教共用墓園', 0, 'Fadiouth, Senegal: An Island Built of Seashells—Zero Cars & Shared Cemetery!'],
-      [23, 2, '愛沙尼亞・基赫努島：阿嬤穿條紋裙騎重機邊車？！歐洲最後「女生當家」秘境小島', 0, 'Kihnu, Estonia: Grandmas Ride Sidecars in Striped Skirts on Europe\'s Last Matriarchal Island!']
+      [23, 2, '愛沙尼亞・基赫努島：阿嬤穿條紋裙騎重機邊車？！歐洲最後「女生當家」秘境小島', 0, 'Kihnu, Estonia: Grandmas Ride Sidecars in Striped Skirts on Europe\'s Last Matriarchal Island!'],
+      [24, 2, '亞塞拜然・納夫塔蘭：全身泡進黑漆漆「原油」浴缸？！每次限泡10分鐘的全球唯一石油溫泉', 0, 'Naftalan, Azerbaijan: Bathing in Pitch-Black Crude Oil?! The World\'s Only 10-Minute Oil Spa']
     ]
   },
   {
