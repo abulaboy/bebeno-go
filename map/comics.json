@@ -395,6 +395,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-23",
+      "no": 23,
+      "ep": "PIN.23",
+      "title": "愛沙尼亞・基赫努島：阿嬤穿條紋裙騎重機邊車？！歐洲最後「女生當家」秘境小島",
+      "title_en": "Kihnu, Estonia: Grandmas Ride Sidecars in Striped Skirts on Europe's Last Matriarchal Island!",
+      "location": "Kihnu Island, Pärnu County, Estonia",
+      "country_code": "ee",
+      "lat": 58.13,
+      "lng": 23.99,
+      "summary": "愛沙尼亞・基赫努島\n渡輪單程€4・景點€5\n6~8月最穩・免簽90天",
+      "summary_en": "Kihnu Island, Estonia\nFerry €4 · Sights €5\nBest Jun–Aug · Visa-Free",
+      "pages": 2,
+      "dir": "../works/comic/travel/23",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-15', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 23 集〈愛沙尼亞・基赫努島：阿嬤穿條紋裙騎重機邊車？！歐洲最後「女生當家」秘境小島〉',
+   en:'New Offbeat Travel Four-Panel comic #23: Kihnu, Estonia: Grandmas Ride Sidecars in Striped Skirts on Europe\'s Last Matriarchal Island!'},
+  {d:'2026-12-15', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 22 集〈塞內加爾・法久特：整座島全用貝殼堆成？！零汽車還跨宗教共用墓園〉',
    en:'New Offbeat Travel Four-Panel comic #22: Fadiouth, Senegal: An Island Built of Seashells—Zero Cars & Shared Cemetery!'},
   {d:'2026-12-14', href:'map/#spot-01',
