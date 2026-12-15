@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-15', href:'map/#spot-02',
+   zh:'SPOT 系列第 2 集上架：〈墨西哥・奈卡水晶洞：沙漠地底 300 公尺的巨型水晶洞，現在誰也進不去？！〉，到互動地圖點 SPOT 圖層就能看',
+   en:'SPOT episode 2 is live: Mexico\'s Cave of the Crystals, a giant crystal cave 300 m under the desert, now sealed?! Watch it on the interactive map\'s SPOT layer'},
   {d:'2026-12-15', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 23 集〈愛沙尼亞・基赫努島：阿嬤穿條紋裙騎重機邊車？！歐洲最後「女生當家」秘境小島〉',
    en:'New Offbeat Travel Four-Panel comic #23: Kihnu, Estonia: Grandmas Ride Sidecars in Striped Skirts on Europe\'s Last Matriarchal Island!'},

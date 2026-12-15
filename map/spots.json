@@ -1,6 +1,6 @@
 {
   "_說明": "《這是哪裡啦？！》SPOT 系列（一支 Short 講一個景點：空景＋旁白深度介紹）互動地圖資料。新集數加一筆到 spots 最後面。status: making＝製作中（沒有影片時顯示「製作中」）；live＝已上架（填 shortYoutubeId，11 碼 YouTube 影片 ID）。座標用十進位度數。",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "spots": [
     {
       "id": "spot-01",
@@ -29,8 +29,8 @@
       "lng": -105.4964,
       "summary": "墨西哥・奈卡水晶洞｜2000 年礦工意外打穿的地底洞穴，最大石膏水晶長約 11 公尺、重約 12 公噸，洞內 58 度；2015 年停止抽水後又被水淹回去",
       "summary_en": "Naica, Mexico | Found by miners in 2000, its largest gypsum crystal is about 11 m long and 12 tonnes; 58°C inside, reflooded after pumping stopped in 2015",
-      "status": "making",
-      "shortYoutubeId": ""
+      "status": "live",
+      "shortYoutubeId": "uvJLqH8aLKY"
     }
   ]
 }
