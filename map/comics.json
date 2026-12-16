@@ -431,6 +431,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-25",
+      "no": 25,
+      "ep": "PIN.25",
+      "title": "加拿大・邱吉爾鎮：全鎮車門故意不上鎖？！只為躲北極熊，還有「北極熊監獄」",
+      "title_en": "Churchill, Canada: Why Everyone Leaves Car Doors Unlocked?! Plus a Real \"Polar Bear Jail\"",
+      "location": "Churchill, Manitoba, Canada",
+      "country_code": "ca",
+      "lat": 58.7808,
+      "lng": -94.1869,
+      "summary": "加拿大・邱吉爾鎮\n不鎖車門・關30天\n火車$170起・eTA$7",
+      "summary_en": "Churchill, Canada\nUnlocked Cars · 30d Jail\nTrain $170+ · eTA $7",
+      "pages": 2,
+      "dir": "../works/comic/travel/25",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

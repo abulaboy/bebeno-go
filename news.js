@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-16', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 25 集〈加拿大・邱吉爾鎮：全鎮車門故意不上鎖？！只為躲北極熊，還有「北極熊監獄」〉',
+   en:'New Offbeat Travel Four-Panel comic #25: Churchill, Canada: Why Everyone Leaves Car Doors Unlocked?! Plus a Real "Polar Bear Jail"'},
+  {d:'2026-12-16', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 24 集〈亞塞拜然・納夫塔蘭：全身泡進黑漆漆「原油」浴缸？！每次限泡10分鐘的全球唯一石油溫泉〉',
    en:'New Offbeat Travel Four-Panel comic #24: Naftalan, Azerbaijan: Bathing in Pitch-Black Crude Oil?! The World\'s Only 10-Minute Oil Spa'},
   {d:'2026-12-15', href:'map/#spot-02',
