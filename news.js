@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-16', href:'team/',
+   zh:'新增「籃球隊」專頁：BEBENO go 籃球隊成立，四位創始球員換上主客場球衣，還有球隊公布欄和球員名單',
+   en:'New Basketball page: the BEBENO go team is founded, with home and away kits, a team news board and the roster'},
   {d:'2026-12-16', href:'#works',
    zh:'作品集新增「品牌設計」分類：員工普普風肖像、拉度表情表、品牌標誌、球衣與世界地圖球場',
    en:'Works now has a Brand Design tab: pop-art portraits, Ladu expression sheets, logos, jerseys and the world-map court'},

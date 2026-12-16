@@ -11548,5 +11548,14 @@ try{new MutationObserver(texts).observe(document.documentElement,{attributes:tru
 }catch(e){try{console.warn('m23',e)}catch(_){}}
 })();
 </script>
+<!-- ===== 導覽列加「籃球隊」（2026-12-16）：放在 作品集 和 關於 BEBENO公司 中間，連到 team/ ===== -->
+<script id="jio-m30-team-nav">
+(function(){function go(){try{var nav=document.getElementById('nav');if(!nav||document.getElementById('jio-m30-team'))return;
+var a=document.createElement('a');a.id='jio-m30-team';a.href='team/';a.className='jio-h-keep';
+function txt(){var l=(document.documentElement.getAttribute('data-lang')||'zh').toLowerCase();a.textContent=l.indexOf('en')===0?'Basketball':'籃球隊'}txt();
+var about=nav.querySelector('a[href="#about"]');if(about)nav.insertBefore(a,about);else nav.appendChild(a);
+new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
 </body>
 </html>
