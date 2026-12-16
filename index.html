@@ -11513,5 +11513,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){try{console.warn('m22',e)}catch(_){}}
 })();
 </script>
+<style id="jio-m23-brand-style">
+.jio-m18 .brand-sec{margin:0 0 1.4rem}
+.jio-m18 .brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
+.jio-m18 .brand-grid.w{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+@media(max-width:620px){.jio-m18 .brand-grid.w{grid-template-columns:1fr}}
+</style>
+<script id="jio-m23-brand-script">
+(function(){
+'use strict';
+try{
+var sec=document.getElementById('works');if(!sec)return;
+var tabs=sec.querySelector('.jio-m18-tabs');if(!tabs||sec.querySelector('[data-pane="brand"]'))return;
+var D='works/brand/';
+var G=[
+ {k:'ppl',cls:'',items:[['pop-rudy','Rudy','Rudy'],['pop-teju','Teju','Teju'],['pop-idhu','Idhu','Idhu'],['pop-kazi','Kazi','Kazi']]},
+ {k:'ladu',cls:'w',items:[['ladu-traditional','拉度 Ladu 表情表（傳統顏色版）','Ladu expression sheet (traditional colors)'],['ladu-hologram','拉度 Ladu 表情表（全息投影版）','Ladu expression sheet (hologram)']]},
+ {k:'logo',cls:'w',items:[['brand-system','BEBENO go 品牌標誌系統','BEBENO go brand identity system'],['meme-drake','Rudy 梗圖：舊的 Beno vs. BEBENO go','Rudy meme: old "Beno" vs. BEBENO go']]},
+ {k:'gear',cls:'w',items:[['jersey','主場、客場球衣設計','Home and away jersey design'],['court-a','BEBENO go 世界地圖球場（中圈版）','BEBENO go world-map court (center-circle version)'],['court-b','BEBENO go 世界地圖球場（logo 置中版）','BEBENO go world-map court (floating-logo version)']]}
+];
+var T={zh:{tab:'品牌設計',h:'品牌設計',sub:'BEBENO go 的角色、標誌、球衣與球場設計。點圖可以放大。',ppl:'員工普普風肖像',ladu:'拉度 Ladu 表情表',logo:'標誌與梗圖',gear:'球衣與球場'},
+ en:{tab:'Brand Design',h:'Brand Design',sub:'Character, logo, jersey and court designs for BEBENO go. Click an image to enlarge.',ppl:'Pop-art portraits of the team',ladu:'Ladu expression sheets',logo:'Logo and meme',gear:'Jerseys and court'}};
+function lang(){var r=(document.documentElement.getAttribute('data-lang')||document.documentElement.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var btn=document.createElement('button');btn.setAttribute('data-w','brand');btn.type='button';tabs.appendChild(btn);
+var pane=document.createElement('div');pane.className='jio-m18-pane';pane.setAttribute('data-pane','brand');
+var h='<h3 class="b-h"></h3><p class="sub b-sub"></p>';
+G.forEach(function(g){h+='<div class="brand-sec"><h3 class="b-g" data-g="'+g.k+'"></h3><div class="brand-grid '+g.cls+'">'+g.items.map(function(it){return '<figure><img loading="lazy" src="'+D+it[0]+'.jpg" alt="'+it[1]+'"><figcaption data-zh="'+it[1]+'" data-en="'+it[2]+'"></figcaption></figure>'}).join('')+'</div></div>'});
+pane.innerHTML=h;sec.appendChild(pane);
+function texts(){var L=lang(),d=T[L];btn.textContent=d.tab;pane.querySelector('.b-h').textContent=d.h;pane.querySelector('.b-sub').textContent=d.sub;
+ pane.querySelectorAll('.b-g').forEach(function(e){e.textContent=d[e.getAttribute('data-g')]});
+ pane.querySelectorAll('figcaption').forEach(function(e){var s=e.getAttribute('data-'+L);e.textContent=s;var im=e.previousSibling;if(im&&im.alt!==undefined)im.alt=s})}
+texts();
+try{new MutationObserver(texts).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+}catch(e){try{console.warn('m23',e)}catch(_){}}
+})();
+</script>
 </body>
 </html>

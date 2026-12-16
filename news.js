@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-16', href:'#works',
+   zh:'作品集新增「品牌設計」分類：員工普普風肖像、拉度表情表、品牌標誌、球衣與世界地圖球場',
+   en:'Works now has a Brand Design tab: pop-art portraits, Ladu expression sheets, logos, jerseys and the world-map court'},
   {d:'2026-12-16', href:'map/#spot-05',
    zh:'SPOT 系列第 5 集上架：〈美國・德州布拉索斯郡：台積電下一座美國廠〉，到互動地圖點 SPOT 圖層就能看',
    en:'SPOT episode 5 is live: Brazos County, Texas, TSMC\'s next U.S. fab. Watch it on the interactive map\'s SPOT layer'},
