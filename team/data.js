@@ -22,10 +22,11 @@ window.TEAM_PLAYERS = [
    nick:{zh:'藍帽遊俠',en:'The Blue-Hat Ranger'},
    stats:[[{zh:'每場抄截',en:'Steals/G'},'2.3'],[{zh:'帽子掉落次數',en:'Hat drops'},'0'],[{zh:'跑過的國家',en:'Countries visited'},'12']],
    bio:{zh:'從不脫帽的神祕前鋒，跑遍世界各地找新戰術。帽子從來沒有在比賽中掉下來過。',en:'A mysterious forward who never takes off his hat and travels the world for new plays. The hat has never fallen off mid-game.'}},
-  {id:'migo', num:8, color:'#cfd6db', img:'img/migo.jpg', kit:'away', isNew:true,
+  {id:'migo', num:8, gallery:[['img/news/migo-track.jpg',{zh:'海拔 5,800 公尺的暴風雪裡，雪地上出現一排巨大的赤腳腳印，遠方山脊有個黑影。',en:'At 5,800 m in a blizzard: giant bare footprints, and a shadow on the ridge.'}],['img/news/migo-cave.jpg',{zh:'冰洞前第一次見面：Rudy 遞上合約，其他三位躲在石頭後面偷拍。',en:'First meeting at the ice cave: Rudy offers the contract while the others hide.'}],['img/team-migo.jpg',{zh:'入隊合照：只有 Rudy 笑得出來。',en:'Welcome photo: only Rudy is smiling.'}]],
+    color:'#cfd6db', img:'img/migo.jpg', kit:'away', isNew:true,
    name:{zh:'MIGO',en:'MIGO'}, pos:{zh:'中鋒',en:'Center'},
    nick:{zh:'喜馬拉雅雪山野人',en:'The Himalayan Wild Man'},
-   stats:[[{zh:'身高',en:'Height'},'8 ft（約 244 cm）'],[{zh:'每場火鍋',en:'Blocks/G'},'7.7'],[{zh:'隊友靠近他的距離',en:'Teammates’ safe distance'},'3 m']],
+   stats:[[{zh:'身高（約 244 cm）',en:'Height (≈244 cm)'},'8 ft'],[{zh:'每場火鍋',en:'Blocks/G'},'7.7'],[{zh:'隊友靠近他的距離',en:'Teammates’ safe distance'},'3 m']],
    bio:{zh:'球隊在喜馬拉雅雪山深處找到的巨人，從小在雪山長大，名字取自藏語 Migoi（意思是「野人」），只有這一個名字。白灰色亂髮和大鬍子、滿身濃密體毛、力大無窮、脾氣火爆，一聲低吼就能讓整個禁區清空。隊友到現在都不敢單獨跟他待在更衣室。',en:'A giant of a man the team found deep in the Himalayan snow, raised in the mountains. His name comes from the Tibetan Migoi ("wild man") and he has no other name. With wild gray hair, a huge beard and thick body hair, he is unbelievably strong and short-tempered; one growl clears the whole paint. His teammates still refuse to be alone with him in the locker room.'}}
 ];
 
@@ -53,8 +54,10 @@ window.TEAM_NEWS = [
      'Negotiations lasted three full hours. According to Kazi, who was there, the deal was sealed by the last bag of yak jerky Rudy had carried up the mountain. When he had finished it, the giant dipped a finger in mud and pressed a fingerprint bigger than a sheet of A4 paper onto the contract. He has no family name and needs no first name. From that day on, he is MIGO.',
      'Under the contract MIGO wears #8 and plays center. On the helicopter ride home he took up four seats while everyone else squeezed into the cargo hold. Fans are reminded that MIGO is still adjusting to life below the snow line: please do not feed him at practice, and do not try to steal the ball from him. Asked what comes next, Rudy smiled: "The next one is already on the way."']}},
   {d:'2026-12-16', img:'img/team-front.jpg',
-   zh:{t:'BEBENO go 籃球隊正式成立',b:'BEBENO go 籃球隊今天成立！四位創始球員 Rudy（7 號）、Teju（3 號）、Idhu（11 號）、Kazi（18 號）穿上主客場球衣拍下第一張球隊合照，主場就在世界地圖木地板球場。'},
-   en:{t:'BEBENO go basketball team is founded',b:'The BEBENO go basketball team is officially founded! Founding players Rudy (#7), Teju (#3), Idhu (#11) and Kazi (#18) took the first team photo in home and away kits. Home court: the world-map hardwood.'}}
+   gallery:[['img/team-front.jpg',{zh:'創隊合照：四個人都還笑得很開心。',en:'Founding photo: all four are still smiling.'}],['img/team-back.jpg',{zh:'背面照：主場奶油白、客場孔雀藍，背上印著名字和背號。',en:'From behind: names and numbers on cream home and peacock-blue away kits.'}],['../works/brand/court-b.jpg',{zh:'主場：世界地圖木地板球場。',en:'Home court: the world-map hardwood.'}]],
+   
+   zh:{body:['【BEBENO go 籃球隊新聞稿／2026-12-16】走遍世界拍《這是哪裡啦？！》的四個人，今天在世界地圖木地板上宣布成立 BEBENO go 籃球隊。','隊長兼控球後衛 Rudy 穿 7 號，大前鋒 Teju 穿 3 號，得分後衛 Idhu 穿 11 號，小前鋒 Kazi 穿 18 號。主場球衣是奶油白配彩色 BEBENO，客場是深孔雀藍配金字，領口和球褲都有印度花紋鑲邊。','拍完創隊合照，Rudy 在記者會上只說了一句：「四個人還不夠。」其他三位當時還不知道這句話是什麼意思。'],t:'BEBENO go 籃球隊正式成立',b:'BEBENO go 籃球隊今天成立！四位創始球員 Rudy（7 號）、Teju（3 號）、Idhu（11 號）、Kazi（18 號）穿上主客場球衣拍下第一張球隊合照，主場就在世界地圖木地板球場。'},
+   en:{body:['[BEBENO go press release / 2026-12-16] The four travelers behind Where on Earth?! announced today, on the world-map hardwood, that the BEBENO go basketball team is founded.','Captain and point guard Rudy wears #7, power forward Teju #3, shooting guard Idhu #11 and small forward Kazi #18. The home kit is cream with a multicolor BEBENO; the away kit is deep peacock blue with gold lettering, both with Indian-pattern trim.','After the founding photo, Rudy said only one thing at the press conference: "Four is not enough." The other three did not yet know what he meant.'],t:'BEBENO go basketball team is founded',b:'The BEBENO go basketball team is officially founded! Founding players Rudy (#7), Teju (#3), Idhu (#11) and Kazi (#18) took the first team photo in home and away kits. Home court: the world-map hardwood.'}}
 ];
 
 /* 創隊理念與延攬球員的門路 */

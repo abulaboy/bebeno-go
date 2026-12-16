@@ -41,7 +41,9 @@ h2{font-size:1.4rem;margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5re
 h2::before{content:"";width:8px;height:1.3em;background:var(--saffron);border-radius:3px}
 .news{display:grid;gap:1rem}
 .post{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:1rem;background:var(--paper);border:1px solid #e6d3ae;border-radius:14px;overflow:hidden}
-.post img{width:100%;height:100%;object-fit:cover;display:block;min-height:180px}
+.post img{width:100%;height:100%;object-fit:cover;display:block;min-height:180px;max-height:260px}
+.post{cursor:pointer;align-items:start}
+.post:hover .txt h3{color:var(--saffron)}
 .post .txt{padding:1rem 1.1rem 1rem 0}
 .post time{font-size:.85rem;color:var(--brown2)}
 .post h3{margin:.25rem 0 .4rem;font-size:1.15rem}
@@ -76,6 +78,9 @@ h2::before{content:"";width:8px;height:1.3em;background:var(--saffron);border-ra
 .stat .num{font-size:1.4rem;display:block}
 .stat small{font-size:.78rem}
 .player p{line-height:1.8}
+.pgal{grid-column:1/-1;padding:0 1.2rem 1.2rem}
+.pgal h4{margin:.2rem 0 .6rem}
+.player .gal img{height:auto}
 .close{font:inherit;border:1px solid var(--brown2);background:transparent;border-radius:999px;padding:.35rem .9rem;cursor:pointer}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .about figure{margin:0;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid #e6d3ae}
@@ -107,7 +112,7 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
 @media (max-width:720px){
  .post,.player,.photos,.about{grid-template-columns:1fr}
  .post .txt,.player .info{padding:0 1rem 1rem}
- .post img{min-height:0;aspect-ratio:16/9}
+ .post img{min-height:0;max-height:none;height:auto;aspect-ratio:16/9}
  nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto}
  nav a{padding:.35rem .6rem;font-size:.85rem;white-space:nowrap}
  .lang{margin-left:auto}
@@ -167,11 +172,11 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
 <footer><span data-t="foot"></span> · <a href="../" data-t="navBack"></a></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""></div>
 
-<script src="data.js?v=20261216d"></script>
+<script src="data.js?v=20261216e"></script>
 <script>
 (function(){
 var T={
- zh:{navHome:'球隊首頁',navCreed:'創隊理念',creedT:'創隊理念',more:'閱讀全文',less:'收起',navNews:'公布欄',navRoster:'球員',navAbout:'關於球隊',navBack:'回 BEBENO go',
+ zh:{navHome:'球隊首頁',navCreed:'創隊理念',adv:'冒險紀錄',creedT:'創隊理念',more:'閱讀全文',less:'收起',navNews:'公布欄',navRoster:'球員',navAbout:'關於球隊',navBack:'回 BEBENO go',
   heroT:'BEBENO go 籃球隊',heroS:'WHERE ON EARTH · 主場：世界地圖木地板球場',
   newsT:'球隊公布欄',photosT:'球隊合照',rosterT:'球員名單',aboutT:'關於球隊',
   capFront:'2026-12-16 創隊合照：Rudy 7、Teju 3、Idhu 11、Kazi 18',capBack:'背面合照：主場奶油白、客場孔雀藍',capMigo:'2026-12-17 MIGO 入隊合照：只有 Rudy 笑得出來',
@@ -180,7 +185,7 @@ var T={
   rec:'<span>成立 <b>2026</b></span><span>球員 <b>{n}</b> 人</span><span>戰績 <b>0 勝 0 敗</b></span><span>下一場：<b>賽程公布中</b></span>',
   found:'球隊成立',big:'重磅',newP:'新秀',close:'關閉',home:'主場',away:'客場',
   foot:'這是虛構的好玩球隊，球員、數據與消息都是創作內容。'},
- en:{navHome:'Team Home',navCreed:'Our Story',creedT:'Our Story',more:'Read more',less:'Show less',navNews:'News',navRoster:'Roster',navAbout:'About',navBack:'Back to BEBENO go',
+ en:{navHome:'Team Home',navCreed:'Our Story',adv:'Expedition photos',creedT:'Our Story',more:'Read more',less:'Show less',navNews:'News',navRoster:'Roster',navAbout:'About',navBack:'Back to BEBENO go',
   heroT:'BEBENO go Basketball',heroS:'WHERE ON EARTH · Home court: the world-map hardwood',
   newsT:'Team News',photosT:'Team Photos',rosterT:'Roster',aboutT:'About the Team',
   capFront:'2026-12-16 founding photo: Rudy 7, Teju 3, Idhu 11, Kazi 18',capBack:'From behind: cream home kit and peacock-blue away kit',capMigo:'2026-12-17 MIGO joins: only Rudy is smiling',
@@ -200,7 +205,7 @@ function render(){
  document.title=t.heroT;
  document.getElementById('record').innerHTML=t.rec.replace('{n}',P.length);
  document.getElementById('newsList').innerHTML=N.map(function(n,i){var x=n[l];
-  return '<article class="post'+(n.big?' big':'')+'"><img src="'+esc(n.img)+'" alt="" loading="lazy"><div class="txt"><time datetime="'+n.d+'">'+n.d+'</time><h3>'+(n.big?'<span class="tag">'+t.big+'</span>':(i===N.length-1?'<span class="tag found">'+t.found+'</span>':''))+esc(x.t)+'</h3><p>'+esc(x.b)+'</p>'+(x.body?'<button type="button" class="more" data-i="'+i+'">'+(openN[i]?t.less:t.more)+'</button>':'')+'</div>'+(x.body?'<div class="article">'+x.body.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+(n.gallery?'<div class="gal">'+n.gallery.map(function(g){return '<figure><img src="'+esc(g[0])+'" alt="" loading="lazy"><figcaption>'+esc(g[1][l])+'</figcaption></figure>'}).join('')+'</div>':'')+'</div>':'')+'</article>'}).join('');
+  return '<article class="post'+(n.big?' big':'')+'" data-i="'+i+'"><img src="'+esc(n.img)+'" alt="" loading="lazy"><div class="txt"><time datetime="'+n.d+'">'+n.d+'</time><h3>'+(n.big?'<span class="tag">'+t.big+'</span>':(i===N.length-1?'<span class="tag found">'+t.found+'</span>':''))+esc(x.t)+'</h3><p>'+esc(x.b)+'</p>'+(x.body?'<button type="button" class="more" data-i="'+i+'">'+(openN[i]?t.less:t.more)+'</button>':'')+'</div>'+(x.body?'<div class="article">'+x.body.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+(n.gallery?'<div class="gal">'+n.gallery.map(function(g){return '<figure><img src="'+esc(g[0])+'" alt="" loading="lazy"><figcaption>'+esc(g[1][l])+'</figcaption></figure>'}).join('')+'</div>':'')+'</div>':'')+'</article>'}).join('');
  document.querySelectorAll('#newsList .post').forEach(function(a,i){a.classList.toggle('open',!!openN[i])});
  var S=(window.TEAM_STORY||{})[l];
  if(S)document.getElementById('creedBox').innerHTML='<p class="motto">'+esc(S.motto)+'</p>'+S.creed.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+'<h3>'+esc(S.stepsT)+'</h3><ol class="steps">'+S.steps.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>'}).join('')+'</ol>';
@@ -212,16 +217,17 @@ function showPlayer(id,scroll){
  var p=P.filter(function(x){return x.id===id})[0],box=document.getElementById('player'),l=L(),t=T[l];
  if(!p){box.classList.remove('on');cur=null;return}
  cur=id;
- box.innerHTML='<img src="'+esc(p.img)+'" alt=""><div class="info"><div class="head"><span class="big-num" style="color:'+(p.id==='migo'?'#7a8a96':p.color)+'">#'+p.num+'</span><h3>'+esc(p.name[l])+'</h3></div><div class="nick">'+esc(p.pos[l])+' · '+esc(p.nick[l])+' · '+(p.kit==='home'?t.home:t.away)+'</div><div class="stats">'+p.stats.map(function(s){return '<div class="stat"><span class="num">'+esc(s[1])+'</span><small>'+esc(s[0][l])+'</small></div>'}).join('')+'</div><p>'+esc(p.bio[l])+'</p><button type="button" class="close">'+t.close+'</button></div>';
+ box.innerHTML='<img src="'+esc(p.img)+'" alt=""><div class="info"><div class="head"><span class="big-num" style="color:'+(p.id==='migo'?'#7a8a96':p.color)+'">#'+p.num+'</span><h3>'+esc(p.name[l])+'</h3></div><div class="nick">'+esc(p.pos[l])+' · '+esc(p.nick[l])+' · '+(p.kit==='home'?t.home:t.away)+'</div><div class="stats">'+p.stats.map(function(s){return '<div class="stat"><span class="num">'+esc(s[1])+'</span><small>'+esc(s[0][l])+'</small></div>'}).join('')+'</div><p>'+esc(p.bio[l])+'</p><button type="button" class="close">'+t.close+'</button></div>'+(p.gallery?'<div class="pgal"><h4>'+t.adv+'</h4><div class="gal">'+p.gallery.map(function(g){return '<figure><img src="'+esc(g[0])+'" alt="" loading="lazy"><figcaption>'+esc(g[1][l])+'</figcaption></figure>'}).join('')+'</div></div>':'');
  box.classList.add('on');
  if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.addEventListener('click',function(e){
- var mo=e.target.closest('.more');if(mo){var k=mo.getAttribute('data-i');openN[k]=!openN[k];render();if(!openN[k])mo.closest('.post').scrollIntoView({block:'start'});return}
+ var gi=e.target.closest('.gal img');if(gi){var lb=document.getElementById('lb');lb.querySelector('img').src=gi.src;lb.classList.add('on');return}
+ var po=e.target.closest('#newsList .post');if(po&&!e.target.closest('.article')){var k=po.getAttribute('data-i');if(po.querySelector('.article')){openN[k]=!openN[k];render();var np=document.querySelector('#newsList .post[data-i="'+k+'"]');if(np)np.scrollIntoView({block:'start',behavior:'smooth'})}return}
  var c=e.target.closest('.card');if(c){showPlayer(c.getAttribute('data-id'),true);return}
  if(e.target.closest('#player .close')){showPlayer(null);document.getElementById('roster').scrollIntoView({behavior:'smooth'});return}
  var b=e.target.closest('.lang button');if(b){setLang(b.getAttribute('data-l'));return}
- var im=e.target.closest('.photos img, .post img, .gal img');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on');return}
+ var im=e.target.closest('.photos img');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on');return}
  if(e.target.closest('#lb'))document.getElementById('lb').classList.remove('on');
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
