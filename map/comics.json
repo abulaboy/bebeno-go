@@ -449,6 +449,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-26",
+      "no": 26,
+      "ep": "PIN.26",
+      "title": "義大利・維加內拉：冬天 83 天照不到太陽？！全村直接上山裝一片 40 平方公尺巨鏡",
+      "title_en": "Viganella, Italy: No Sun for 83 Winter Days?! So They Put a Giant Mirror on the Mountain",
+      "location": "Viganella, Piedmont, Italy",
+      "country_code": "it",
+      "lat": 46.0527,
+      "lng": 8.1953,
+      "summary": "義大利・維加內拉\n83天無日照・大鏡子\n火車€10起・免簽90天",
+      "summary_en": "Viganella, Italy\n83 Sunless Days · Mirror\nTrain €10+ · 90d Free",
+      "pages": 2,
+      "dir": "../works/comic/travel/26",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

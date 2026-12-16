@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-17', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 26 集〈義大利・維加內拉：冬天 83 天照不到太陽？！全村直接上山裝一片 40 平方公尺巨鏡〉',
+   en:'New Offbeat Travel Four-Panel comic #26: Viganella, Italy: No Sun for 83 Winter Days?! So They Put a Giant Mirror on the Mountain'},
   {d:'2026-12-16', href:'team/',
    zh:'新增「籃球隊」專頁：BEBENO go 籃球隊成立，四位創始球員換上主客場球衣，還有球隊公布欄和球員名單',
    en:'New Basketball page: the BEBENO go team is founded, with home and away kits, a team news board and the roster'},
