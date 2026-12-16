@@ -181,14 +181,14 @@ function render(){
  document.getElementById('newsList').innerHTML=N.map(function(n,i){var x=n[l];
   return '<article class="post'+(n.big?' big':'')+'"><img src="'+esc(n.img)+'" alt="" loading="lazy"><div class="txt"><time datetime="'+n.d+'">'+n.d+'</time><h3>'+(n.big?'<span class="tag">'+t.big+'</span>':(i===N.length-1?'<span class="tag found">'+t.found+'</span>':''))+esc(x.t)+'</h3><p>'+esc(x.b)+'</p></div></article>'}).join('');
  document.getElementById('roster-grid').innerHTML=P.map(function(p){
-  return '<button type="button" class="card" data-id="'+p.id+'"><div class="band" style="background:'+p.color+'"></div><img src="'+esc(p.img)+'" alt="" loading="lazy"'++'><span class="big-num">'+p.num+'</span>'+(p.isNew?'<span class="tag new">'+t.newP+'</span>':'')+'<div class="meta"><div class="nm">'+esc(p.name[l])+'</div><div class="ps">'+esc(p.pos[l])+' · '+esc(p.nick[l])+'</div></div></button>'}).join('');
+  return '<button type="button" class="card" data-id="'+p.id+'"><div class="band" style="background:'+p.color+'"></div><img src="'+esc(p.img)+'" alt="" loading="lazy"><span class="big-num">'+p.num+'</span>'+(p.isNew?'<span class="tag new">'+t.newP+'</span>':'')+'<div class="meta"><div class="nm">'+esc(p.name[l])+'</div><div class="ps">'+esc(p.pos[l])+' · '+esc(p.nick[l])+'</div></div></button>'}).join('');
  if(cur)showPlayer(cur,false);
 }
 function showPlayer(id,scroll){
  var p=P.filter(function(x){return x.id===id})[0],box=document.getElementById('player'),l=L(),t=T[l];
  if(!p){box.classList.remove('on');cur=null;return}
  cur=id;
- box.innerHTML='<img src="'+esc(p.img)+'" alt=""'++'><div class="info"><div class="head"><span class="big-num" style="color:'+(p.id==='migo'?'#7a8a96':p.color)+'">#'+p.num+'</span><h3>'+esc(p.name[l])+'</h3></div><div class="nick">'+esc(p.pos[l])+' · '+esc(p.nick[l])+' · '+(p.kit==='home'?t.home:t.away)+'</div><div class="stats">'+p.stats.map(function(s){return '<div class="stat"><span class="num">'+esc(s[1])+'</span><small>'+esc(s[0][l])+'</small></div>'}).join('')+'</div><p>'+esc(p.bio[l])+'</p><button type="button" class="close">'+t.close+'</button></div>';
+ box.innerHTML='<img src="'+esc(p.img)+'" alt=""><div class="info"><div class="head"><span class="big-num" style="color:'+(p.id==='migo'?'#7a8a96':p.color)+'">#'+p.num+'</span><h3>'+esc(p.name[l])+'</h3></div><div class="nick">'+esc(p.pos[l])+' · '+esc(p.nick[l])+' · '+(p.kit==='home'?t.home:t.away)+'</div><div class="stats">'+p.stats.map(function(s){return '<div class="stat"><span class="num">'+esc(s[1])+'</span><small>'+esc(s[0][l])+'</small></div>'}).join('')+'</div><p>'+esc(p.bio[l])+'</p><button type="button" class="close">'+t.close+'</button></div>';
  box.classList.add('on');
  if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
 }
