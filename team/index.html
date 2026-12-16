@@ -81,6 +81,22 @@ h2::before{content:"";width:8px;height:1.3em;background:var(--saffron);border-ra
 .about figure{margin:0;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid #e6d3ae}
 .about img{width:100%;display:block}
 .about figcaption{padding:.6rem .9rem;line-height:1.7;font-size:.92rem}
+.creed{background:var(--paper);border:1px solid #e6d3ae;border-radius:14px;padding:1.1rem 1.3rem}
+.creed .motto{font-size:1.35rem;font-weight:700;color:var(--saffron);margin:0 0 .6rem}
+.creed p{line-height:1.85;margin:.5rem 0}
+.steps{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem;counter-reset:st}
+.steps li{background:var(--cream);border-radius:12px;padding:.8rem .9rem;counter-increment:st;position:relative}
+.steps li b{display:block;margin-bottom:.25rem}
+.steps li b::before{content:counter(st);display:inline-flex;width:1.6em;height:1.6em;border-radius:50%;background:var(--brown);color:#ffd97d;align-items:center;justify-content:center;font-family:Oswald,sans-serif;margin-right:.4rem;font-size:.85rem}
+.steps li span{font-size:.92rem;line-height:1.7}
+.more{font:inherit;font-weight:700;margin-top:.6rem;border:0;background:var(--saffron);color:#fff;border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+.article{grid-column:1/-1;padding:0 1.2rem 1.2rem;display:none}
+.post.open .article{display:block}
+.article p{line-height:1.9;margin:.7rem 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 0}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:10px;display:block;cursor:zoom-in;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{font-size:.85rem;margin-top:.3rem;color:var(--brown2)}
 footer{background:var(--brown);color:var(--cream);text-align:center;padding:1.2rem 1rem;font-size:.85rem}
 footer a{color:#ffd97d}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem}
@@ -108,6 +124,7 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
   <a class="brand" href="../"><img src="../logo.png" alt=""><span>BEBENO go</span></a>
   <nav>
    <a href="#top" data-t="navHome"></a>
+   <a href="#creed" data-t="navCreed"></a>
    <a href="#news" data-t="navNews"></a>
    <a href="#roster" data-t="navRoster"></a>
    <a href="#about" data-t="navAbout"></a>
@@ -124,6 +141,9 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
  </section>
  <div class="record" id="record"></div>
 
+ <h2 id="creed" data-t="creedT"></h2>
+ <div class="creed" id="creedBox"></div>
+
  <h2 id="news" data-t="newsT"></h2>
  <div class="news" id="newsList"></div>
 
@@ -131,6 +151,7 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
  <div class="photos">
   <figure><img src="img/team-front.jpg" alt="" loading="lazy"><figcaption data-t="capFront"></figcaption></figure>
   <figure><img src="img/team-back.jpg" alt="" loading="lazy"><figcaption data-t="capBack"></figcaption></figure>
+  <figure><img src="img/team-migo.jpg" alt="" loading="lazy"><figcaption data-t="capMigo"></figcaption></figure>
  </div>
 
  <h2 id="roster" data-t="rosterT"></h2>
@@ -146,30 +167,30 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
 <footer><span data-t="foot"></span> · <a href="../" data-t="navBack"></a></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""></div>
 
-<script src="data.js?v=20261216c"></script>
+<script src="data.js?v=20261216d"></script>
 <script>
 (function(){
 var T={
- zh:{navHome:'球隊首頁',navNews:'公布欄',navRoster:'球員',navAbout:'關於球隊',navBack:'回 BEBENO go',
+ zh:{navHome:'球隊首頁',navCreed:'創隊理念',creedT:'創隊理念',more:'閱讀全文',less:'收起',navNews:'公布欄',navRoster:'球員',navAbout:'關於球隊',navBack:'回 BEBENO go',
   heroT:'BEBENO go 籃球隊',heroS:'WHERE ON EARTH · 主場：世界地圖木地板球場',
   newsT:'球隊公布欄',photosT:'球隊合照',rosterT:'球員名單',aboutT:'關於球隊',
-  capFront:'創始四人正面合照：Rudy 7、Teju 3、Idhu 11、Kazi 18',capBack:'背面合照：主場奶油白、客場孔雀藍',
+  capFront:'2026-12-16 創隊合照：Rudy 7、Teju 3、Idhu 11、Kazi 18',capBack:'背面合照：主場奶油白、客場孔雀藍',capMigo:'2026-12-17 MIGO 入隊合照：只有 Rudy 笑得出來',
   capJersey:'主場球衣是奶油白底配彩色 BEBENO，客場是深孔雀藍配金字；領口、袖口和球褲都有印度花紋鑲邊。',
   capCourt:'主場地板是一整張世界地圖，兩邊禁區一橘一紫，中圈放 BEBENO go 標誌。每場客場比賽，就是一趟《這是哪裡啦？！》的旅行。',
   rec:'<span>成立 <b>2026</b></span><span>球員 <b>{n}</b> 人</span><span>戰績 <b>0 勝 0 敗</b></span><span>下一場：<b>賽程公布中</b></span>',
   found:'球隊成立',big:'重磅',newP:'新秀',close:'關閉',home:'主場',away:'客場',
   foot:'這是虛構的好玩球隊，球員、數據與消息都是創作內容。'},
- en:{navHome:'Team Home',navNews:'News',navRoster:'Roster',navAbout:'About',navBack:'Back to BEBENO go',
+ en:{navHome:'Team Home',navCreed:'Our Story',creedT:'Our Story',more:'Read more',less:'Show less',navNews:'News',navRoster:'Roster',navAbout:'About',navBack:'Back to BEBENO go',
   heroT:'BEBENO go Basketball',heroS:'WHERE ON EARTH · Home court: the world-map hardwood',
   newsT:'Team News',photosT:'Team Photos',rosterT:'Roster',aboutT:'About the Team',
-  capFront:'The four founders, front: Rudy 7, Teju 3, Idhu 11, Kazi 18',capBack:'From behind: cream home kit and peacock-blue away kit',
+  capFront:'2026-12-16 founding photo: Rudy 7, Teju 3, Idhu 11, Kazi 18',capBack:'From behind: cream home kit and peacock-blue away kit',capMigo:'2026-12-17 MIGO joins: only Rudy is smiling',
   capJersey:'The home kit is cream with a multicolor BEBENO; the away kit is deep peacock blue with gold lettering. Collars, armholes and shorts carry Indian-pattern trim.',
   capCourt:'The home floor is one big world map, with an orange lane on one end and a purple lane on the other, and the BEBENO go logo at center court. Every away game is a trip in Where on Earth?!',
   rec:'<span>Founded <b>2026</b></span><span><b>{n}</b> players</span><span>Record <b>0-0</b></span><span>Next game: <b>schedule coming soon</b></span>',
   found:'Founded',big:'Breaking',newP:'New',close:'Close',home:'Home',away:'Away',
   foot:'A just-for-fun fictional team. Players, stats and news are all made up.'}
 };
-var H=document.documentElement,P=window.TEAM_PLAYERS||[],N=window.TEAM_NEWS||[],cur=null;
+var openN={},H=document.documentElement,P=window.TEAM_PLAYERS||[],N=window.TEAM_NEWS||[],cur=null;
 function L(){return H.getAttribute('data-lang')==='en'?'en':'zh'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){
@@ -179,7 +200,10 @@ function render(){
  document.title=t.heroT;
  document.getElementById('record').innerHTML=t.rec.replace('{n}',P.length);
  document.getElementById('newsList').innerHTML=N.map(function(n,i){var x=n[l];
-  return '<article class="post'+(n.big?' big':'')+'"><img src="'+esc(n.img)+'" alt="" loading="lazy"><div class="txt"><time datetime="'+n.d+'">'+n.d+'</time><h3>'+(n.big?'<span class="tag">'+t.big+'</span>':(i===N.length-1?'<span class="tag found">'+t.found+'</span>':''))+esc(x.t)+'</h3><p>'+esc(x.b)+'</p></div></article>'}).join('');
+  return '<article class="post'+(n.big?' big':'')+'"><img src="'+esc(n.img)+'" alt="" loading="lazy"><div class="txt"><time datetime="'+n.d+'">'+n.d+'</time><h3>'+(n.big?'<span class="tag">'+t.big+'</span>':(i===N.length-1?'<span class="tag found">'+t.found+'</span>':''))+esc(x.t)+'</h3><p>'+esc(x.b)+'</p>'+(x.body?'<button type="button" class="more" data-i="'+i+'">'+(openN[i]?t.less:t.more)+'</button>':'')+'</div>'+(x.body?'<div class="article">'+x.body.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+(n.gallery?'<div class="gal">'+n.gallery.map(function(g){return '<figure><img src="'+esc(g[0])+'" alt="" loading="lazy"><figcaption>'+esc(g[1][l])+'</figcaption></figure>'}).join('')+'</div>':'')+'</div>':'')+'</article>'}).join('');
+ document.querySelectorAll('#newsList .post').forEach(function(a,i){a.classList.toggle('open',!!openN[i])});
+ var S=(window.TEAM_STORY||{})[l];
+ if(S)document.getElementById('creedBox').innerHTML='<p class="motto">'+esc(S.motto)+'</p>'+S.creed.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+'<h3>'+esc(S.stepsT)+'</h3><ol class="steps">'+S.steps.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>'}).join('')+'</ol>';
  document.getElementById('roster-grid').innerHTML=P.map(function(p){
   return '<button type="button" class="card" data-id="'+p.id+'"><div class="band" style="background:'+p.color+'"></div><img src="'+esc(p.img)+'" alt="" loading="lazy"><span class="big-num">'+p.num+'</span>'+(p.isNew?'<span class="tag new">'+t.newP+'</span>':'')+'<div class="meta"><div class="nm">'+esc(p.name[l])+'</div><div class="ps">'+esc(p.pos[l])+' · '+esc(p.nick[l])+'</div></div></button>'}).join('');
  if(cur)showPlayer(cur,false);
@@ -193,10 +217,11 @@ function showPlayer(id,scroll){
  if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.addEventListener('click',function(e){
+ var mo=e.target.closest('.more');if(mo){var k=mo.getAttribute('data-i');openN[k]=!openN[k];render();if(!openN[k])mo.closest('.post').scrollIntoView({block:'start'});return}
  var c=e.target.closest('.card');if(c){showPlayer(c.getAttribute('data-id'),true);return}
  if(e.target.closest('#player .close')){showPlayer(null);document.getElementById('roster').scrollIntoView({behavior:'smooth'});return}
  var b=e.target.closest('.lang button');if(b){setLang(b.getAttribute('data-l'));return}
- var im=e.target.closest('.photos img, .post img');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on');return}
+ var im=e.target.closest('.photos img, .post img, .gal img');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on');return}
  if(e.target.closest('#lb'))document.getElementById('lb').classList.remove('on');
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
