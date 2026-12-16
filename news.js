@@ -2,6 +2,15 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-16', href:'map/#spot-05',
+   zh:'SPOT 系列第 5 集上架：〈美國・德州布拉索斯郡：台積電下一座美國廠〉，到互動地圖點 SPOT 圖層就能看',
+   en:'SPOT episode 5 is live: Brazos County, Texas, TSMC\'s next U.S. fab. Watch it on the interactive map\'s SPOT layer'},
+  {d:'2026-12-16', href:'map/#spot-04',
+   zh:'SPOT 系列第 4 集上架：〈美國・飛翔間歇泉：人類不小心挖出來的彩色噴泉？！〉，到互動地圖點 SPOT 圖層就能看',
+   en:'SPOT episode 4 is live: Fly Geyser, Nevada, an accidental rainbow geyser?! Watch it on the interactive map\'s SPOT layer'},
+  {d:'2026-12-16', href:'map/#spot-03',
+   zh:'SPOT 系列第 3 集上架：〈挪威・萊達爾隧道：全世界最長的公路隧道，竟然每 6 公里挖一個藍光洞穴？！〉，到互動地圖點 SPOT 圖層就能看',
+   en:'SPOT episode 3 is live: Norway\'s Lærdal Tunnel, the world\'s longest road tunnel with a blue-lit cave every 6 km?! Watch it on the interactive map\'s SPOT layer'},
   {d:'2026-12-16', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 25 集〈加拿大・邱吉爾鎮：全鎮車門故意不上鎖？！只為躲北極熊，還有「北極熊監獄」〉',
    en:'New Offbeat Travel Four-Panel comic #25: Churchill, Canada: Why Everyone Leaves Car Doors Unlocked?! Plus a Real "Polar Bear Jail"'},

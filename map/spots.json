@@ -1,6 +1,6 @@
 {
   "_說明": "《這是哪裡啦？！》SPOT 系列（一支 Short 講一個景點：空景＋旁白深度介紹）互動地圖資料。新集數加一筆到 spots 最後面。status: making＝製作中（沒有影片時顯示「製作中」）；live＝已上架（填 shortYoutubeId，11 碼 YouTube 影片 ID）。座標用十進位度數。",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "spots": [
     {
       "id": "spot-01",
@@ -31,6 +31,51 @@
       "summary_en": "Naica, Mexico | Found by miners in 2000, its largest gypsum crystal is about 11 m long and 12 tonnes; 58°C inside, reflooded after pumping stopped in 2015",
       "status": "live",
       "shortYoutubeId": "uvJLqH8aLKY"
+    },
+    {
+      "id": "spot-03",
+      "no": 3,
+      "ep": "SPOT.03",
+      "title": "挪威・萊達爾隧道：全世界最長的公路隧道，竟然每 6 公里挖一個藍光洞穴？！",
+      "title_en": "Norway's Lærdal Tunnel: The World's Longest Road Tunnel Has a Blue-Lit Cave Every 6 km?!",
+      "location": "Lærdal Tunnel, Vestland, Norway",
+      "country_code": "no",
+      "lat": 60.9719,
+      "lng": 7.3683,
+      "summary": "挪威・萊達爾隧道｜全長 24.5 公里的世界最長公路隧道，2000 年通車；每隔約 6 公里有一座藍光洞穴，讓駕駛休息、對抗開長隧道的疲勞",
+      "summary_en": "Lærdal, Norway | At 24.5 km the world's longest road tunnel, opened in 2000; three blue-lit caverns about every 6 km help drivers fight fatigue",
+      "status": "live",
+      "shortYoutubeId": "Uc3fhBdgtkA"
+    },
+    {
+      "id": "spot-04",
+      "no": 4,
+      "ep": "SPOT.04",
+      "title": "美國・飛翔間歇泉：人類不小心挖出來的彩色噴泉？！",
+      "title_en": "Fly Geyser, USA: An Accidental Rainbow Geyser?!",
+      "location": "Fly Geyser, Fly Ranch, Nevada, USA",
+      "country_code": "us",
+      "lat": 40.8594,
+      "lng": -119.3319,
+      "summary": "美國・飛翔間歇泉｜1964 年地熱井封口沒封好，90 度以上的熱水噴了半世紀，礦物堆出彩色小山；2016 年火人祭主辦單位買下，只開放小團導覽",
+      "summary_en": "Fly Geyser, Nevada | A badly sealed 1964 geothermal well has sprayed 90°C+ water for half a century, building colorful mineral mounds; bought by Burning Man in 2016, small tours only",
+      "status": "live",
+      "shortYoutubeId": "WwMMZgX_YjA"
+    },
+    {
+      "id": "spot-05",
+      "no": 5,
+      "ep": "SPOT.05",
+      "title": "美國・德州布拉索斯郡：台積電下一座美國廠",
+      "title_en": "Brazos County, Texas: TSMC's Next U.S. Fab",
+      "location": "Brazos County, Texas, USA",
+      "country_code": "us",
+      "lat": 30.52,
+      "lng": -96.328,
+      "summary": "美國・德州布拉索斯郡｜台積電投資 226 億美元的新晶圓廠預定地，預計 2031 年啟用；德州農工大學、午夜吶喊、老布希圖書館的柏林圍牆，廠區旁現在只有牛和鄉間小路",
+      "summary_en": "Brazos County, Texas | Site of TSMC's planned US$22.6B fab, opening 2031; home of Texas A&M, Midnight Yell and a Berlin Wall piece at the Bush Library — for now the site is cows and a country road",
+      "status": "live",
+      "shortYoutubeId": "-Aa2iHi8RRw"
     }
   ]
 }
