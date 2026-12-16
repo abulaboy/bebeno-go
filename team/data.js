@@ -22,7 +22,7 @@ window.TEAM_PLAYERS = [
    nick:{zh:'藍帽遊俠',en:'The Blue-Hat Ranger'},
    stats:[[{zh:'每場抄截',en:'Steals/G'},'2.3'],[{zh:'帽子掉落次數',en:'Hat drops'},'0'],[{zh:'跑過的國家',en:'Countries visited'},'12']],
    bio:{zh:'從不脫帽的神祕前鋒，跑遍世界各地找新戰術。帽子從來沒有在比賽中掉下來過。',en:'A mysterious forward who never takes off his hat and travels the world for new plays. The hat has never fallen off mid-game.'}},
-  {id:'migo', num:8, color:'#cfd6db', img:'img/team-migo.jpg', kit:'away', isNew:true,
+  {id:'migo', num:8, color:'#cfd6db', img:'img/migo.jpg', kit:'away', isNew:true,
    name:{zh:'MIGO',en:'MIGO'}, pos:{zh:'中鋒',en:'Center'},
    nick:{zh:'喜馬拉雅雪山巨怪',en:'The Himalayan Snow Giant'},
    stats:[[{zh:'身高',en:'Height'},'8 ft（約 244 cm）'],[{zh:'每場火鍋',en:'Blocks/G'},'7.7'],[{zh:'隊友靠近他的距離',en:'Teammates’ safe distance'},'3 m']],
