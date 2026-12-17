@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-17', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 27 集〈智利南極・星星村：想長住竟要先割掉盲腸？！只有 80 人留守的南極郵局小鎮〉',
+   en:'New Offbeat Travel Four-Panel comic #27: Villa Las Estrellas, Antarctica: Residents Must Remove Their Appendix?! A Town of 80'},
+  {d:'2026-12-17', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 26 集〈義大利・維加內拉：冬天 83 天照不到太陽？！全村直接上山裝一片 40 平方公尺巨鏡〉',
    en:'New Offbeat Travel Four-Panel comic #26: Viganella, Italy: No Sun for 83 Winter Days?! So They Put a Giant Mirror on the Mountain'},
   {d:'2026-12-16', href:'team/',
