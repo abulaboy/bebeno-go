@@ -85,6 +85,7 @@ h2::before{content:"";width:8px;height:1.3em;background:var(--saffron);border-ra
 .about{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .about figure{margin:0;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid #e6d3ae}
 .about img{width:100%;display:block}
+.about .wide{grid-column:1/-1}
 .about figcaption{padding:.6rem .9rem;line-height:1.7;font-size:.92rem}
 .creed{background:var(--paper);border:1px solid #e6d3ae;border-radius:14px;padding:1.1rem 1.3rem}
 .creed .motto{font-size:1.35rem;font-weight:700;color:var(--saffron);margin:0 0 .6rem}
@@ -167,6 +168,7 @@ html[data-lang="zh"] [data-en-only],html[data-lang="en"] [data-zh-only]{display:
  <div class="about">
   <figure><img src="../works/brand/jersey.jpg" alt="" loading="lazy"><figcaption data-t="capJersey"></figcaption></figure>
   <figure><img src="img/court.jpg" alt="" loading="lazy"><figcaption data-t="capCourt"></figcaption></figure>
+  <figure class="wide"><img src="../works/brand/brand-system.jpg" alt="" loading="lazy"><figcaption data-t="capBrand"></figcaption></figure>
  </div>
 </main>
 <footer><span data-t="foot"></span> · <a href="../" data-t="navBack"></a></footer>
@@ -181,7 +183,7 @@ var T={
   newsT:'球隊公布欄',photosT:'球隊合照',rosterT:'球員名單',aboutT:'關於球隊',
   capFront:'2026-12-16 創隊合照：Rudy 7、Teju 3、Idhu 11、Kazi 18',capBack:'背面合照：主場奶油白、客場孔雀藍',capMigo:'2026-12-17 MIGO 入隊合照：只有 Rudy 笑得出來',
   capJersey:'主場球衣是奶油白底配彩色 BEBENO，客場是深孔雀藍配金字；領口、袖口和球褲都有印度花紋鑲邊。',
-  capCourt:'主場地板是一整張世界地圖，三分線內換成淺色人字拼木地板、跟外圈的黃色直條木紋分開，兩邊禁區一橘一紫，中圈放 BEBENO go 標誌。每場客場比賽，就是一趟《這是哪裡啦？！》的旅行。',
+  capBrand:'BEBENO go 品牌標誌系統：主標、字標、字標加 go、圓頂副標、圓形徽章（WHERE ON EARTH）、B 字帽徽。球衣、帽子和臂章都從這套延伸。',capCourt:'主場地板是一整張世界地圖，三分線內換成淺色人字拼木地板、跟外圈的黃色直條木紋分開，兩邊禁區一橘一紫，中圈放 BEBENO go 標誌。每場客場比賽，就是一趟《這是哪裡啦？！》的旅行。',
   rec:'<span>成立 <b>2026</b></span><span>球員 <b>{n}</b> 人</span><span>戰績 <b>0 勝 0 敗</b></span><span>下一場：<b>賽程公布中</b></span>',
   found:'球隊成立',big:'重磅',newP:'新秀',close:'關閉',home:'主場',away:'客場',
   foot:'這是虛構的好玩球隊，球員、數據與消息都是創作內容。'},
@@ -190,7 +192,7 @@ var T={
   newsT:'Team News',photosT:'Team Photos',rosterT:'Roster',aboutT:'About the Team',
   capFront:'2026-12-16 founding photo: Rudy 7, Teju 3, Idhu 11, Kazi 18',capBack:'From behind: cream home kit and peacock-blue away kit',capMigo:'2026-12-17 MIGO joins: only Rudy is smiling',
   capJersey:'The home kit is cream with a multicolor BEBENO; the away kit is deep peacock blue with gold lettering. Collars, armholes and shorts carry Indian-pattern trim.',
-  capCourt:'The home floor is one big world map. Inside the arc the wood switches to light herringbone, set apart from the golden straight-plank outer floor, with an orange lane on one end and a purple lane on the other, and the BEBENO go logo at center court. Every away game is a trip in Where on Earth?!',
+  capBrand:'The BEBENO go brand identity system: primary logo, wordmark, wordmark with go, dome mark, the WHERE ON EARTH roundel and the B cap logo. Kits, caps and patches all grow from it.',capCourt:'The home floor is one big world map. Inside the arc the wood switches to light herringbone, set apart from the golden straight-plank outer floor, with an orange lane on one end and a purple lane on the other, and the BEBENO go logo at center court. Every away game is a trip in Where on Earth?!',
   rec:'<span>Founded <b>2026</b></span><span><b>{n}</b> players</span><span>Record <b>0-0</b></span><span>Next game: <b>schedule coming soon</b></span>',
   found:'Founded',big:'Breaking',newP:'New',close:'Close',home:'Home',away:'Away',
   foot:'A just-for-fun fictional team. Players, stats and news are all made up.'}
@@ -227,7 +229,7 @@ document.addEventListener('click',function(e){
  var c=e.target.closest('.card');if(c){showPlayer(c.getAttribute('data-id'),true);return}
  if(e.target.closest('#player .close')){showPlayer(null);document.getElementById('roster').scrollIntoView({behavior:'smooth'});return}
  var b=e.target.closest('.lang button');if(b){setLang(b.getAttribute('data-l'));return}
- var im=e.target.closest('.photos img');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on');return}
+ var im=e.target.closest('.photos img, .about img');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on');return}
  if(e.target.closest('#lb'))document.getElementById('lb').classList.remove('on');
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
