@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-18', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 28 集〈密克羅尼西亞・雅浦島：錢太重搬不動？！全島拿 4 噸巨石當比特幣，沉進海底照樣花〉',
+   en:'New Offbeat Travel Four-Panel comic #28: Yap, Micronesia: Money Too Heavy to Lift?! 4-Ton Stones Spent Even Under the Sea'},
   {d:'2026-12-17', href:'map/#spot-06',
    zh:'SPOT 景點系列第 6 集上架：〈玻利維亞・烏尤尼火車墓場：上百節火車被丟在鹽沼旁，鏽成一整片墓場？！〉',
    en:'SPOT episode 6 is live: Bolivia\'s Uyuni Train Cemetery — 100+ trains left to rust beside a salt flat?!'},

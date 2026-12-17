@@ -38,7 +38,8 @@ window.JIO_COMICS = [
       [24, 2, '亞塞拜然・納夫塔蘭：全身泡進黑漆漆「原油」浴缸？！每次限泡10分鐘的全球唯一石油溫泉', 0, 'Naftalan, Azerbaijan: Bathing in Pitch-Black Crude Oil?! The World\'s Only 10-Minute Oil Spa'],
       [25, 2, '加拿大・邱吉爾鎮：全鎮車門故意不上鎖？！只為躲北極熊，還有「北極熊監獄」', 0, 'Churchill, Canada: Why Everyone Leaves Car Doors Unlocked?! Plus a Real "Polar Bear Jail"'],
       [26, 2, '義大利・維加內拉：冬天 83 天照不到太陽？！全村直接上山裝一片 40 平方公尺巨鏡', 0, 'Viganella, Italy: No Sun for 83 Winter Days?! So They Put a Giant Mirror on the Mountain'],
-      [27, 2, '智利南極・星星村：想長住竟要先割掉盲腸？！只有 80 人留守的南極郵局小鎮', 0, 'Villa Las Estrellas, Antarctica: Residents Must Remove Their Appendix?! A Town of 80']
+      [27, 2, '智利南極・星星村：想長住竟要先割掉盲腸？！只有 80 人留守的南極郵局小鎮', 0, 'Villa Las Estrellas, Antarctica: Residents Must Remove Their Appendix?! A Town of 80'],
+      [28, 2, '密克羅尼西亞・雅浦島：錢太重搬不動？！全島拿 4 噸巨石當比特幣，沉進海底照樣花', 0, 'Yap, Micronesia: Money Too Heavy to Lift?! 4-Ton Stones Spent Even Under the Sea']
     ]
   },
   {

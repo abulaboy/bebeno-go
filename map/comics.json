@@ -485,6 +485,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-28",
+      "no": 28,
+      "ep": "PIN.28",
+      "title": "密克羅尼西亞・雅浦島：錢太重搬不動？！全島拿 4 噸巨石當比特幣，沉進海底照樣花",
+      "title_en": "Yap, Micronesia: Money Too Heavy to Lift?! 4-Ton Stones Spent Even Under the Sea",
+      "location": "Yap, Federated States of Micronesia",
+      "country_code": "fm",
+      "lat": 9.5589,
+      "lng": 138.1631,
+      "summary": "密克羅尼西亞・雅浦島\n4噸石幣・沉海也能花\n關島轉機・免簽30天",
+      "summary_en": "Yap, Micronesia\n4-Ton Coins · Sunken Cash\nVia Guam · 30d Free",
+      "pages": 2,
+      "dir": "../works/comic/travel/28",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
