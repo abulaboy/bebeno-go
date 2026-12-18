@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-19', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 30 集〈韓國・新安紫島：穿紫色進島竟然 0 元？！全村屋頂木橋連白飯全塗紫的百人漁村〉',
+   en:'New Offbeat Travel Four-Panel comic #30: Purple Island, South Korea: Free Entry If You Wear Purple?! The All-Purple Fishing Village'},
   {d:'2026-12-18', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 29 集〈羅馬尼亞・圖爾達鹽礦：地下 120 公尺竟蓋了摩天輪？！二戰防空洞＆起司倉庫變身科幻地下樂園〉',
    en:'New Offbeat Travel Four-Panel comic #29: Salina Turda, Romania: A Ferris Wheel 120m Underground?! Ancient Salt Mine Turned Theme Park'},

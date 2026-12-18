@@ -521,6 +521,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-30",
+      "no": 30,
+      "ep": "PIN.30",
+      "title": "韓國・新安紫島：穿紫色進島竟然 0 元？！全村屋頂木橋連白飯全塗紫的百人漁村",
+      "title_en": "Purple Island, South Korea: Free Entry If You Wear Purple?! The All-Purple Fishing Village",
+      "location": "Purple Island (Banwol & Bakji), Shinan, South Korea",
+      "country_code": "kr",
+      "lat": 34.7875,
+      "lng": 126.3533,
+      "summary": "韓國・新安紫島\n穿紫免費・沒穿五千\n1.4公里橋・免簽90天",
+      "summary_en": "Purple Island, Korea\nFree in Purple · 5k KRW\n1.4km Bridge · 90d Free",
+      "pages": 2,
+      "dir": "../works/comic/travel/30",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
