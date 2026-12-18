@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-18', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 29 集〈羅馬尼亞・圖爾達鹽礦：地下 120 公尺竟蓋了摩天輪？！二戰防空洞＆起司倉庫變身科幻地下樂園〉',
+   en:'New Offbeat Travel Four-Panel comic #29: Salina Turda, Romania: A Ferris Wheel 120m Underground?! Ancient Salt Mine Turned Theme Park'},
+  {d:'2026-12-18', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 28 集〈密克羅尼西亞・雅浦島：錢太重搬不動？！全島拿 4 噸巨石當比特幣，沉進海底照樣花〉',
    en:'New Offbeat Travel Four-Panel comic #28: Yap, Micronesia: Money Too Heavy to Lift?! 4-Ton Stones Spent Even Under the Sea'},
   {d:'2026-12-17', href:'map/#spot-06',

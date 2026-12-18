@@ -503,6 +503,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-29",
+      "no": 29,
+      "ep": "PIN.29",
+      "title": "羅馬尼亞・圖爾達鹽礦：地下 120 公尺竟蓋了摩天輪？！二戰防空洞＆起司倉庫變身科幻地下樂園",
+      "title_en": "Salina Turda, Romania: A Ferris Wheel 120m Underground?! Ancient Salt Mine Turned Theme Park",
+      "location": "Salina Turda, Transylvania, Romania",
+      "country_code": "ro",
+      "lat": 46.5877,
+      "lng": 23.7873,
+      "summary": "羅馬尼亞・圖爾達鹽礦\n地底120米・恆溫11度\n75列伊起・免簽90天",
+      "summary_en": "Salina Turda, Romania\n120m Deep · 11°C\n75 Lei Entry · 90d Free",
+      "pages": 2,
+      "dir": "../works/comic/travel/29",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
