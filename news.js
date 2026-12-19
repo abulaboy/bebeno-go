@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-19', href:'#home',
+   zh:'首頁改版：一進來就是《這是哪裡啦？！》互動地圖，下面接最新動態；公司介紹、值班室、工坊日常等搬到「關於 BEBENO公司 › 工坊日常」',
+   en:'Homepage refresh: the Where on Earth?! map now comes first, followed by Latest Updates; studio intro, duty room and studio life moved to About BEBENO › Studio life'},
   {d:'2026-12-19', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 30 集〈韓國・新安紫島：穿紫色進島竟然 0 元？！全村屋頂木橋連白飯全塗紫的百人漁村〉',
    en:'New Offbeat Travel Four-Panel comic #30: Purple Island, South Korea: Free Entry If You Wear Purple?! The All-Purple Fishing Village'},

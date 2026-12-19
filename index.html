@@ -11557,5 +11557,85 @@ var about=nav.querySelector('a[href="#about"]');if(about)nav.insertBefore(a,abou
 new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
+<!-- ===== 首頁聚焦（2026-12-19 老闆）：首頁只放《這是哪裡啦？！》互動地圖（最上面、加大）＋最新動態；頻道影片首頁不放（作品集有）；其他首頁內容（介紹、值班室、承諾、客戶怎麼說、工坊日常、辦公室小劇場、開發日記）搬到「關於 BEBENO公司」新分頁「工坊日常」（#life） ===== -->
+<style id="jio-m31-home-style">
+#home .jio-h22{margin:0 0 22px}
+#home .jio-h22-v,#home .jio-h22-d{display:none!important}
+.jio-m31-diary{margin:26px 0 0}
+.jio-m31-diary a{font-weight:700;font-size:.92rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--brown2,#5a2f12);background:var(--saffron,#e8782a);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
+#home .jio-h22-m{margin-top:0!important}
+#home .jio-h22-m h2{margin:0 0 4px}
+#home .jio-h22-m .sub{margin:0 0 10px}
+#home .jio-h22 .mapbox iframe{height:min(74vh,760px);min-height:420px}
+#home .jn-board{margin:0 0 30px}
+#life .hero{margin-top:0}
+@media (max-width:640px){#home .jio-h22 .mapbox iframe{height:72vh;min-height:380px}#home .jio-h22-m h2{font-size:1.25rem}}
+</style>
+<script id="jio-m31-home-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var T={tab:{zh:'工坊日常',en:'Studio life'},diary:{zh:'開發日記・心得 →',en:'Dev diary & notes →'}};
+var main=document.querySelector('main'),home=document.getElementById('home'),life;
+if(!main||!home)return;
+function ensureLife(){
+ life=document.getElementById('life');
+ if(!life){life=document.createElement('section');life.className='page';life.id='life';
+  var about=document.getElementById('about');
+  if(about&&about.parentNode===main)about.insertAdjacentElement('afterend',life);else main.appendChild(life)}
+}
+// 首頁只留：地圖、最新動態、背景裝飾
+function keep(n){
+ if(n.nodeType!==1)return true;
+ if(n.id==='jn-board'||n.id==='jio-h22')return true;
+ if(/\bjio-home-ambience\b|\bjio-oil-lamp-glow\b/.test(n.className||''))return true;
+ return false;
+}
+function sweep(){
+ ensureLife();
+ // 地圖（m22 的 #jio-h22 整塊；裡面的頻道影片與開發日記在首頁用 CSS 藏起來，影片在作品集「頻道影片」看得到）放最上面
+ var mapWrap=document.getElementById('jio-h22');
+ if(mapWrap&&home.firstElementChild!==mapWrap)home.insertBefore(mapWrap,home.firstChild);
+ var board=document.getElementById('jn-board');
+ if(board&&mapWrap&&mapWrap.nextElementSibling!==board)mapWrap.insertAdjacentElement('afterend',board);
+ // 開發日記連結 → #life 最下面
+ if(!life.querySelector('.jio-m31-diary')){var dd=document.createElement('p');dd.className='jio-m31-diary';dd.innerHTML='<a href="diary/"></a>';life.appendChild(dd)}
+ // 其他全部搬到 #life（照原本順序）
+ Array.prototype.slice.call(home.childNodes).forEach(function(n){
+  if(n.nodeType===3){if(!n.textContent.trim())return;}
+  if(!keep(n))life.insertBefore(n,life.querySelector('.jio-m31-diary'));
+ });
+}
+function tab(){
+ document.querySelectorAll('.jio-hub-tabs').forEach(function(tabs){
+  var a=tabs.querySelector('a[data-k2="life"]');
+  if(!a){a=document.createElement('a');a.href='#life';a.setAttribute('data-k2','life');
+   var first=tabs.querySelector('a[data-k2="about"]');
+   if(first)first.insertAdjacentElement('afterend',a);else tabs.insertBefore(a,tabs.firstChild)}
+  a.textContent=T.tab[L()];
+ });
+ var da=document.querySelector('.jio-m31-diary a');if(da)da.textContent=T.diary[L()];
+}
+function route(){
+ var on=(location.hash||'')==='#life';
+ if(on){
+  main.querySelectorAll('section.page').forEach(function(s){s.classList.toggle('on',s===life)});
+  document.body.classList.add('jio-hub-on');
+  var ab=document.querySelector('#nav a[href="#about"]');if(ab)ab.classList.add('on');
+  var hm=document.querySelector('#nav a[href="#home"]');if(hm)hm.classList.remove('on');
+  var bar=document.querySelector('.jio-hub-title');if(bar)bar.textContent=L()==='en'?'About BEBENO':'關於 BEBENO公司';
+ }else if(life){life.classList.remove('on')}
+ document.querySelectorAll('.jio-hub-tabs a[data-k2="life"]').forEach(function(a){a.classList.toggle('on',on)});
+ if(on)document.querySelectorAll('.jio-hub-tabs a:not([data-k2="life"])').forEach(function(a){a.classList.remove('on')});
+}
+function run(){sweep();tab();route()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('hashchange',function(){tab();route();setTimeout(route,0)});
+window.addEventListener('load',run);
+setTimeout(run,1200);setTimeout(run,3000);
+try{new MutationObserver(function(){tab()}).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+}catch(e){try{console.warn('m31',e)}catch(_){}}
+})();
+</script>
 </body>
 </html>
