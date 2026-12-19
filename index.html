@@ -11493,7 +11493,7 @@ function render(){
  var gl=vid.querySelector('.jio-h22-golab');
  if(gl)gl.addEventListener('click',function(e){e.preventDefault();openWorksLab()});
  var m=wrap.querySelector('.jio-h22-m');
- if(!m.querySelector('iframe')){m.innerHTML='<h2></h2><p class="sub"></p><div class="mapbox"><iframe loading="lazy" src="map/" title="Where on Earth?! map"></iframe><div class="maplinks"><a class="chbtn" href="map/"></a></div></div>'}
+ if(!m.querySelector('iframe')){m.innerHTML='<h2></h2><p class="sub"></p><div class="mapbox"><iframe loading="lazy" src="map/?embed=1" title="Where on Earth?! map"></iframe><div class="maplinks"><a class="chbtn" href="map/"></a><a class="chbtn" style="background:#dc2626;border-color:#dc2626" href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a></div></div>'}
  var dd=wrap.querySelector('.jio-h22-d');dd.innerHTML='<a class="chbtn" href="diary/">'+S.diary[L()]+' →</a>';
  m.querySelector('h2').textContent=S.mt[L()];m.querySelector('.sub').textContent=S.ms[L()];m.querySelector('.maplinks a').textContent=S.full[L()]+' ↗';
  renderWorksYt(V);

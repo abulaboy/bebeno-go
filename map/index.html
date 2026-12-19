@@ -25,6 +25,9 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 .lang-btn{background:rgba(217,160,43,.18);font-weight:700}
 .hdr-nav a.yt-sub{background:var(--yt);border-color:var(--yt);color:#fff;font-weight:700}
 .hdr-nav a.yt-sub:hover{background:var(--yt2)}
+body.embed>header{display:none}
+.cl-pin{width:40px;height:40px;border-radius:50%;background:var(--brown);border:3px solid var(--gold);color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
+.cl-pin:hover{background:var(--saffron)}
 #toolbar{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;background:var(--paper);border-bottom:1px solid var(--gold);flex:none;flex-wrap:wrap}
 .layer-toggles{display:flex;align-items:center;gap:.35rem;flex:none;padding-right:.45rem;border-right:1px solid #e2c997}
 .lt-btn{font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:.28rem .72rem;cursor:pointer;border:1.5px solid #c9b183;background:#f5ead2;color:#7a5a36;white-space:nowrap;transition:all .15s}
@@ -204,7 +207,10 @@ var ltVideos=document.getElementById('lt-videos'),ltComics=document.getElementBy
 var epLayer=L.layerGroup().addTo(map),lineLayer=L.layerGroup().addTo(map),legLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map),comicLayer=L.layerGroup().addTo(map),spotLayer=L.layerGroup().addTo(map),wishLayer=L.layerGroup().addTo(map);
 var DATA=[],COMICS=[],SPOTS=[],curSpot=null,cur=null,curComic=null,curComicPg=1,curRoute='all',ptMeta=[],wishMode=false;
 var showVideos=true,showComics=true,showSpots=true;
-var lang=(function(){try{var p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='zh')return p;var s=localStorage.getItem('bebeno-map-lang');if(s==='en'||s==='zh')return s;}catch(e){}return 'zh'})();
+var EMBED=(function(){try{return new URLSearchParams(location.search).get('embed')==='1'||window.self!==window.top}catch(e){return true}})();
+function parentLang(){try{var l=(window.parent.document.documentElement.getAttribute('data-lang')||'').toLowerCase();return l.indexOf('en')===0?'en':(l?'zh':null)}catch(e){return null}}
+if(EMBED){document.body.classList.add('embed');document.querySelectorAll('a[href^="../"]').forEach(function(a){a.target='_top'})}
+var lang=(function(){try{if(EMBED){var pl=parentLang();if(pl)return pl}var p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='zh')return p;var s=localStorage.getItem('bebeno-map-lang');if(s==='en'||s==='zh')return s;}catch(e){}return 'zh'})();
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
@@ -259,6 +265,7 @@ function syncLayers(){
   if(showSpots){if(!map.hasLayer(spotLayer))spotLayer.addTo(map)}
   else{map.removeLayer(spotLayer)}
   buildToolbarChips();
+  setTimeout(clusterTops,0);
   if(!cur&&!curComic&&!curSpot)overview();
 }
 ltVideos.addEventListener('click',function(){showVideos=!showVideos;if(!showVideos&&cur){cur=null;overview()}syncLayers()});
@@ -470,6 +477,36 @@ function drawRoutesAndFilter(routeName){
 
 map.on('zoomend',spreadMarkers);
 
+// 標記太近會疊在一起：拉遠時把重疊的影片／PIN／SPOT 標記合併成數字圓點，點圓點就放大到分得開（老闆 12/19）
+var clusterLayer=L.layerGroup().addTo(map);
+function clusterTops(){
+  clusterLayer.clearLayers();
+  var items=[];
+  [[epLayer,46,40],[comicLayer,84,32],[spotLayer,94,32]].forEach(function(g){
+    var on=map.hasLayer(g[0]);
+    g[0].eachLayer(function(m){var el=m.getElement&&m.getElement();if(el)el.style.display='';
+      if(on)items.push({m:m,p:map.latLngToLayerPoint(m.getLatLng()),w:g[1],h:g[2]})});
+  });
+  var used=new Array(items.length);
+  for(var i=0;i<items.length;i++){
+    if(used[i])continue;var grp=[items[i]];used[i]=true;
+    for(var j=i+1;j<items.length;j++){
+      if(used[j])continue;
+      var a=items[i],o=items[j];
+      if(Math.abs(a.p.x-o.p.x)<(a.w+o.w)/2&&Math.abs(a.p.y-o.p.y)<(a.h+o.h)/2){grp.push(o);used[j]=true}
+    }
+    if(grp.length<2)continue;
+    var ll=grp.map(function(o){return o.m.getLatLng()});
+    grp.forEach(function(o){var el=o.m.getElement();if(el)el.style.display='none'});
+    var b=L.latLngBounds(ll),c=b.getCenter();
+    L.marker(c,{zIndexOffset:3000,icon:L.divIcon({className:'',html:'<div class="cl-pin">'+grp.length+'</div>',iconSize:[40,40],iconAnchor:[20,20]}),title:(lang==='en'?'Zoom in to see ':'放大看這 ')+grp.length+(lang==='en'?' places':' 個地點')})
+     .addTo(clusterLayer).on('click',(function(b,c){return function(){
+       var z=map.getBoundsZoom(b.pad(0.6));
+       if(z<=map.getZoom())z=map.getZoom()+2;
+       map.setView(c,Math.min(z,16),{animate:true});
+     }})(b,c));
+  }
+}
 function overview(){
   cur=null;curComic=null;curSpot=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
   buildToolbarChips();
@@ -691,6 +728,8 @@ Promise.all([
   COMICS.forEach(function(c){
     L.marker([c.lat,c.lng],{icon:comicIcon(c),title:c.ep+' '+c.title,zIndexOffset:900}).addTo(comicLayer).on('click',function(){if(!wishMode)showComic(c.id,1)});
   });
+  map.on('zoomend',clusterTops);setTimeout(clusterTops,0);
+  if(EMBED){try{new MutationObserver(function(){var pl=parentLang();if(pl&&pl!==lang){lang=pl;updateLangUI()}}).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-lang']})}catch(e){}}
   updateLangUI();
   var id=location.hash.slice(1);
   if(id&&DATA.some(function(e){return e.id===id}))show(id);
