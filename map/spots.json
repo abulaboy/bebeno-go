@@ -138,12 +138,13 @@
       "country_code": "et",
       "lat": 14.2417,
       "lng": 40.3,
-      "status": "making",
+      "status": "live",
       "wiki": "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_system)",
       "title": "衣索比亞・達洛爾：看起來像外星球，卻是地球最酸最熱的地方？！",
       "title_en": "Ethiopia's Dallol: Looks Like an Alien Planet, Yet It's Earth's Most Acidic Land?!",
       "summary": "衣索比亞・達洛爾｜達納基爾窪地裡海平面以下一百多公尺的彩色大地；岩漿加熱的熱水帶著鹽和鐵冒出，超過攝氏 108 度、酸鹼值低於零，鐵氧化把鹽殼染成螢光黃綠橘；2019 年科學家發現最酸最鹹的水池什麼都活不了",
-      "summary_en": "Dallol, Ethiopia | A neon land 100+ m below sea level in the Danakil Depression. Magma-heated water carrying salt and iron rises at over 108°C with a pH below zero; oxidizing iron paints the salt crust yellow, green and orange. In 2019 scientists found nothing survives in the most acidic, saltiest pools"
+      "summary_en": "Dallol, Ethiopia | A neon land 100+ m below sea level in the Danakil Depression. Magma-heated water carrying salt and iron rises at over 108°C with a pH below zero; oxidizing iron paints the salt crust yellow, green and orange. In 2019 scientists found nothing survives in the most acidic, saltiest pools",
+      "shortYoutubeId": "9pFTuUWJRCU"
     },
     {
       "id": "spot-10",
@@ -153,12 +154,13 @@
       "country_code": "cl",
       "lat": -46.6586,
       "lng": -72.6275,
-      "status": "making",
+      "status": "live",
       "wiki": "https://en.wikipedia.org/wiki/Marble_Caves",
       "title": "智利・大理石洞穴：藍到像顏料的湖，岸邊大理石被浪挖成教堂？！",
       "title_en": "Chile's Marble Caves: A Lake Blue as Paint, Marble Carved into Cathedrals?!",
       "summary": "智利・大理石洞穴｜巴塔哥尼亞的卡雷拉將軍湖約 1,850 平方公里、最深 586 公尺，冰河岩粉讓湖水藍得像顏料；西岸的大理石被湖浪拍打好幾千年，掏出「大教堂」「小禮拜堂」等洞穴拱門，只能從里約特蘭基洛港坐船或划獨木舟去",
-      "summary_en": "Marble Caves, Chile | General Carrera Lake in Patagonia (~1,850 km², 586 m deep) glows paint-blue from glacial rock flour. On its western shore, waves have carved marble into caves and arches like the Cathedral and the Chapel over thousands of years — reachable only by boat or kayak from Puerto Río Tranquilo"
+      "summary_en": "Marble Caves, Chile | General Carrera Lake in Patagonia (~1,850 km², 586 m deep) glows paint-blue from glacial rock flour. On its western shore, waves have carved marble into caves and arches like the Cathedral and the Chapel over thousands of years — reachable only by boat or kayak from Puerto Río Tranquilo",
+      "shortYoutubeId": "Xb99FlID2TA"
     }
   ]
 }
