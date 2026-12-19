@@ -11730,12 +11730,13 @@ try{new MutationObserver(texts).observe(H,{attributes:true,attributeFilter:['dat
 </script>
 <!-- ===== 首頁只放影片地圖（2026-12-19 晚 老闆）：導覽列只留「首頁」；作品集、籃球隊、探險手冊、茶水間都收進「關於 BEBENO公司」；「關於」入口藏到頁面最下面、字淡淡的；關於頁最上面加一句網站說明 ===== -->
 <style id="jio-m33-style">
-#jio-m18-nav,#jio-m30-team,#nav a[href="#about"]{display:none!important}
+nav#nav a#jio-m18-nav,nav#nav a#jio-m30-team,nav#nav a[href="#about"],#jio-m18-nav,#jio-m30-team{display:none!important}
 .jio-m32-foot a[data-x="works"],.jio-m32-foot a[data-x="contact"]{display:none!important}
 body:not(.jio-hub-on) .jio-m3-pantry-wrap{display:none!important}
 .jio-m33-about{display:block;text-align:center;margin:10px auto 0;font-size:.74rem;opacity:.45}
 .jio-m33-about a{color:#cdb48a;text-decoration:none}
 .jio-m33-about a:hover{opacity:1;text-decoration:underline}
+@media (max-width:640px){#home .jio-h22 .mapbox iframe{height:84vh!important;min-height:520px!important}}
 .jio-m33-note{margin:0 0 .9rem;padding:.55rem .85rem;border-radius:10px;background:#f3e7cf;border:1px dashed #c9b183;color:#6a4a2c;font-size:.88rem;line-height:1.6}
 .jio-hub-tabs a.jio-m33-ext::after{content:" ↗";font-size:.8em}
 </style>

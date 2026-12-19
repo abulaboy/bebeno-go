@@ -2,6 +2,7 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-19', href:'map/', zh:'互動地圖新增「🛰️ 衛星」切換，可以看真實衛星照片；手機版地圖加大、點標記會自動捲到影片', en:'The map now has a 🛰️ Satellite view; on phones the map is bigger and tapping a marker scrolls straight to the video'},
   {d:'2026-12-19', href:'map/', zh:'首頁只留《這是哪裡啦？！》影片地圖：地圖上直接顯示全部正片、SPOT、PIN 標籤；補上 PIN.10 阿曼、PIN.11 萬那杜的 Shorts；英文介面播 SPOT 會自動開英文字幕', en:'The home page is now all about the Where on Earth?! map: every episode, SPOT and PIN label shown at once; PIN.10 Oman and PIN.11 Vanuatu Shorts added; SPOT videos turn on English subtitles in the English view'},
   {d:'2026-12-19', href:'#home',
    zh:'網站修補：首頁一打開就看得到、加上新手說明；最新動態的漫畫連結直接打開那一集；成員名字統一成 Rudy／Kazi／Idhu／Teju；頁尾加 YouTube 與聯絡入口',
