@@ -42,7 +42,8 @@ window.JIO_COMICS = [
       [28, 2, '密克羅尼西亞・雅浦島：錢太重搬不動？！全島拿 4 噸巨石當比特幣，沉進海底照樣花', 0, 'Yap, Micronesia: Money Too Heavy to Lift?! 4-Ton Stones Spent Even Under the Sea'],
       [29, 2, '羅馬尼亞・圖爾達鹽礦：地下 120 公尺竟蓋了摩天輪？！二戰防空洞＆起司倉庫變身科幻地下樂園', 0, 'Salina Turda, Romania: A Ferris Wheel 120m Underground?! Ancient Salt Mine Turned Theme Park'],
       [30, 2, '韓國・新安紫島：穿紫色進島竟然 0 元？！全村屋頂木橋連白飯全塗紫的百人漁村', 0, 'Purple Island, South Korea: Free Entry If You Wear Purple?! The All-Purple Fishing Village'],
-      [31, 2, '埃及・錫瓦綠洲：下雨會融化的鹽巴城堡？！跳進沙漠翡翠鹽湖不會游泳也沉不下去', 0, 'Siwa Oasis, Egypt: A Salt-Mud Castle That Melts in Rain?! Float Effortlessly in Desert Salt Lakes']
+      [31, 2, '埃及・錫瓦綠洲：下雨會融化的鹽巴城堡？！跳進沙漠翡翠鹽湖不會游泳也沉不下去', 0, 'Siwa Oasis, Egypt: A Salt-Mud Castle That Melts in Rain?! Float Effortlessly in Desert Salt Lakes'],
+      [32, 2, '荷屬沙巴島：世界最短 400 公尺機場跑道，兩端就是懸崖和大海？！', 0, 'Saba Island: World\'s Shortest 400m Runway Perched Between Sea Cliffs?!']
     ]
   },
   {

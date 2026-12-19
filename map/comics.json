@@ -609,6 +609,24 @@
       "postUrl": "",
       "wiki": "https://en.wikipedia.org/wiki/Siwa_Oasis",
       "wikiZh": "https://zh.wikipedia.org/zh-tw/%E9%94%A1%E7%93%A6%E7%BB%BF%E6%B4%B2"
+    },
+    {
+      "id": "comic-32",
+      "no": 32,
+      "ep": "PIN.32",
+      "title": "荷屬沙巴島：世界最短 400 公尺機場跑道，兩端就是懸崖和大海？！",
+      "title_en": "Saba Island: World's Shortest 400m Runway Perched Between Sea Cliffs?!",
+      "location": "Saba, Caribbean Netherlands",
+      "country_code": "nl",
+      "lat": 17.6325,
+      "lng": -63.2375,
+      "summary": "荷屬沙巴島 Saba\n世界最短 400m 跑道\n免簽30天・通用美金",
+      "summary_en": "Saba, Caribbean NL\n400m Cliffside Runway\nVisa-Free 30d · USD",
+      "pages": 2,
+      "dir": "../works/comic/travel/32",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
