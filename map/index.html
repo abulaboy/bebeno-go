@@ -380,7 +380,7 @@ map.on('click',function(ev){
   var text='許願 Ladu 下一集把定位針丟到這裡！座標：'+lat+', '+lng+' 📍';
   var vid=latestVid();
   var ytUrl=vid?'https://www.youtube.com/watch?v='+vid:CHANNEL_SUB;
-  var pop='<div class="wish-pop"><strong>📍 已鎖定許願座標！</strong><br><code>'+lat+', '+lng+'</code><div class="wish-actions"><button type="button" class="wish-copy" data-copy="'+esc(text)+'">📋 一鍵複製許願留言</button><a class="wish-go" href="'+ytUrl+'" target="_blank" rel="noopener">💬 去最新一集留言許願 ↗</a></div></div>';
+  var pop='<div class="wish-pop"><strong>📍 已鎖定許願座標！</strong><br><code>'+lat+', '+lng+'</code><p style="margin:.35rem 0;font-size:.8rem;line-height:1.5">'+(lang==='en'?'How to wish: ① copy the message ② open the latest episode on YouTube ③ paste it in the comments.':'許願方式：① 按「複製許願留言」② 到 YouTube 最新一集 ③ 在留言區貼上送出，我們就看得到。')+'</p><div class="wish-actions"><button type="button" class="wish-copy" data-copy="'+esc(text)+'">📋 '+(lang==='en'?'Copy wish message':'① 複製許願留言')+'</button><a class="wish-go" href="'+ytUrl+'" target="_blank" rel="noopener">💬 '+(lang==='en'?'Paste it under the latest episode ↗':'② 到最新一集留言區貼上 ↗')+'</a></div></div>';
   var wm=L.marker([+lat,+lng],{icon:wishIcon(),zIndexOffset:2000}).addTo(wishLayer).bindPopup(pop);
   wm.openPopup();
 });
