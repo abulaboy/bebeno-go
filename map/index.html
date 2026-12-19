@@ -257,7 +257,19 @@ if(EMBED){document.body.classList.add('embed');document.querySelectorAll('a[href
 var lang=(function(){try{if(EMBED){var pl=parentLang();if(pl)return pl}var p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='zh')return p;var s=localStorage.getItem('bebeno-map-lang');if(s==='en'||s==='zh')return s;}catch(e){}return 'zh'})();
 
 // 英文介面：YouTube 嵌入自動開英文字幕、播放器介面英文（老闆 12/19）
-function ccq(){return lang==='en'?'&hl=en&cc_lang_pref=en&cc_load_policy=1':''}
+function ccq(){return lang==='en'?'&hl=en&cc_lang_pref=en&cc_load_policy=1':'&enablejsapi=1&cc_load_policy=0&hl=zh-TW'}
+// 中文介面：影片不要自己跳出字幕（EP.02 的中文字幕被設成預設會自動出現；老闆 12/19：中文不用顯示，英文介面才開英文字幕）
+// 做法：YouTube 播放器開始播放時，送指令把字幕模組關掉
+window.addEventListener('message',function(ev){
+  if(lang==='en'||!/youtube(-nocookie)?\.com$/.test((ev.origin||'').replace(/^https?:\/\//,'')))return;
+  var d;try{d=typeof ev.data==='string'?JSON.parse(ev.data):ev.data}catch(e){return}
+  if(!d)return;var st=d.info&&d.info.playerState;
+  if(d.event==='onReady'||st===1||st===3||d.event==='apiInfoDelivery'){
+    document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){try{if(f.contentWindow===ev.source){f.contentWindow.postMessage(JSON.stringify({event:'command',func:'unloadModule',args:['captions']}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'unloadModule',args:['cc']}),'*')}}catch(e){}});
+  }
+});
+// 新的 YouTube iframe 載入後，告訴它「我在聽」，它才會回傳播放狀態
+new MutationObserver(function(){if(lang==='en')return;document.querySelectorAll('iframe[src*="enablejsapi=1"]').forEach(function(f){if(f.__cc)return;f.__cc=1;f.addEventListener('load',function(){var n=0,t=setInterval(function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'bb'+Date.now()}),'*')}catch(e){}if(++n>6)clearInterval(t)},700)})})}).observe(document.body,{childList:true,subtree:true});
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
 function fmtTime(sec){var s=Math.max(0,Math.floor(sec));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
