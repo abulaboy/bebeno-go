@@ -174,7 +174,7 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
   <div id="comic-lb-bar">
     <b id="comic-lb-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
     <div style="display:flex;gap:.32rem;flex:none">
-      <button type="button" id="comic-lb-mode">切單頁</button>
+      <button type="button" id="comic-lb-mode">看整頁</button>
       <button type="button" id="comic-lb-prev">‹</button>
       <button type="button" id="comic-lb-next">›</button>
       <button type="button" id="comic-lb-close">✕</button>
@@ -322,12 +322,12 @@ document.addEventListener('click',function(ev){
 
 // Lightbox for full-size comic reading inside map (Webtoon full-width scroll on mobile!)
 var lb=document.getElementById('comic-lb'),lbBody=document.getElementById('comic-lb-body'),lbTitle=document.getElementById('comic-lb-title'),lbModeBtn=document.getElementById('comic-lb-mode'),lbPrev=document.getElementById('comic-lb-prev'),lbNext=document.getElementById('comic-lb-next');
-var lbScroll=window.innerWidth<=760;
+var lbScroll=true; // 老闆 12/19：預設就是放大直滑，比較好讀
 function renderComicLb(){
   if(!curComic)return;
   var en=lang==='en';
   lb.classList.toggle('flip-mode',!lbScroll);
-  lbModeBtn.textContent=en?(lbScroll?'Flip':'Scroll'):(lbScroll?'切單頁':'切直滑');
+  lbModeBtn.textContent=en?(lbScroll?'Fit page':'🔍 Zoom'):(lbScroll?'看整頁':'🔍 放大');
   lbPrev.style.display=lbScroll?'none':'';
   lbNext.style.display=lbScroll?'none':'';
   if(lbScroll){
@@ -502,7 +502,7 @@ function showComic(id,pg,keepView,tabMode){
     for(var i=1;i<=c.pages;i++){
       h+='<button type="button" data-cpg="'+i+'" class="'+(i===curComicPg?'on':'')+'">'+(en?'Page '+i:'第 '+i+' 頁')+'</button>';
     }
-    h+='</div><button type="button" class="comic-zoom-btn" id="c-zoom-btn">'+(en?'🔍 Fullscreen':'🔍 全螢幕滿版')+'</button></div>';
+    h+='</div><button type="button" class="comic-zoom-btn" id="c-zoom-btn">'+(en?'🔍 Zoom in':'🔍 放大看')+'</button></div>';
     h+='<img id="c-view-img" src="'+esc(comicPageUrl(c,curComicPg))+'" alt="'+esc(comicTitle(c))+'">';
     h+='</div>';
   }
