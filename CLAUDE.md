@@ -1,6 +1,6 @@
 # BEBENO go 網站（bebeno-go）
 
-網址：https://abulaboy.github.io/bebeno-go/ 。（2026-11-24 由 jio-studio 改名；舊網址已失效、不轉址）GitHub Pages 直接發布 `main` 分支，推上去 1～2 分鐘後就會上線。
+網址：https://bebenogo.com/ （2026-12-19 起正式網址；網域在 Cloudflare，DNS only，repo 的 CNAME 檔別刪；舊網址 abulaboy.github.io/bebeno-go 會自動轉過來）。GitHub Pages 直接發布 `main` 分支，推上去 1～2 分鐘後就會上線。
 全程用繁體中文（台灣用語）回覆老闆。
 
 ## 開工前
