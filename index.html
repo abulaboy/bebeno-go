@@ -11251,7 +11251,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var now=Date.now(), latest=list.length?list[0].n.d:'';
     var html='<div class="jn-head"><h2>'+T.title+'</h2></div><ul class="jn-list">';
     list.forEach(function(o,k){
-      var n=o.n, txt=esc(n[L]||n.zh), isNew=n.d===latest&&(now-new Date(n.d+'T00:00:00+08:00').getTime())<3*864e5;
+      var n=o.n, txt=esc(n[L]||n.zh), isNew=k<3&&n.d===latest&&(now-new Date(n.d+'T00:00:00+08:00').getTime())<3*864e5;
       var t=n.href?'<a href="'+esc(n.href)+'">'+txt+'</a>':txt;
       html+='<li class="jn-item"'+(k>=SHOW&&!open?' hidden':'')+'><span class="jn-t">'+t+(isNew?'<span class="jn-new">NEW</span>':'')+'</span><span class="jn-d">'+n.d.replace(/-/g,'.')+'</span></li>';
     });
