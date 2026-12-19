@@ -2,6 +2,12 @@
    報告圖必須使用新名稱 BEBENO go 與新 logo；帶「JIO」字樣的舊圖不得放上公開網站。 */
 window.JIO_REPORTS = [
   {
+    date: "2026-12-19",
+    quota: "reports/2026-12-19_quota.jpg",
+    daily: "reports/2026-12-19_daily.jpg",
+    note: { zh: "這九天（中間兩期停刊）：「冷門旅遊漫畫」從 PIN.14 上架到 PIN.30，共 17 集；新系列 SPOT 景點 Shorts 上架 SPOT.01～06，互動地圖新增 SPOT 圖層；作品集新增「品牌設計」分類，並開了籃球隊專頁。員工約一週前都參與了公司對外名稱的討論，之後只有 Rudy 有新對話。本週額度四位都是 0%。", en: "The last nine days (two reports were skipped): the offbeat travel comic series went from PIN.14 to PIN.30, seventeen new episodes; the new SPOT landmark Shorts series launched with SPOT.01–06 and its own layer on the interactive map; Works gained a Brand Design section, and a basketball team page opened. About a week ago all four staff joined the discussion on the company's public name; since then only Rudy has had new chats. Weekly quota used: 0% for all four." }
+  },
+  {
     date: "2026-12-10",
     quota: "reports/2026-12-10_quota.jpg",
     daily: "reports/2026-12-10_daily.jpg",
