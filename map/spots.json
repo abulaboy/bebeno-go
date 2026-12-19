@@ -1,6 +1,6 @@
 {
   "_說明": "《這是哪裡啦？！》SPOT 系列（一支 Short 講一個景點：空景＋旁白深度介紹）互動地圖資料。新集數加一筆到 spots 最後面。status: making＝製作中（沒有影片時顯示「製作中」）；live＝已上架（填 shortYoutubeId，11 碼 YouTube 影片 ID）。座標用十進位度數。",
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "spots": [
     {
       "id": "spot-01",
@@ -15,7 +15,8 @@
       "summary": "土庫曼・地獄之門｜卡拉庫姆沙漠中直徑 60～70 公尺的天然氣火坑，最常聽說 1971 年燒到現在；2022 年總統下令滅火，2025 年火勢只剩零星幾團",
       "summary_en": "Darvaza, Turkmenistan | A 60–70 m gas crater in the Karakum Desert, said to have burned since 1971; ordered extinguished in 2022, only small pockets of fire left by 2025",
       "status": "live",
-      "shortYoutubeId": "VgPjzYBB9pw"
+      "shortYoutubeId": "VgPjzYBB9pw",
+      "wiki": "https://en.wikipedia.org/wiki/Darvaza_gas_crater"
     },
     {
       "id": "spot-02",
@@ -30,7 +31,8 @@
       "summary": "墨西哥・奈卡水晶洞｜2000 年礦工意外打穿的地底洞穴，最大石膏水晶長約 11 公尺、重約 12 公噸，洞內 58 度；2015 年停止抽水後又被水淹回去",
       "summary_en": "Naica, Mexico | Found by miners in 2000, its largest gypsum crystal is about 11 m long and 12 tonnes; 58°C inside, reflooded after pumping stopped in 2015",
       "status": "live",
-      "shortYoutubeId": "uvJLqH8aLKY"
+      "shortYoutubeId": "uvJLqH8aLKY",
+      "wiki": "https://en.wikipedia.org/wiki/Cave_of_the_Crystals"
     },
     {
       "id": "spot-03",
@@ -45,7 +47,8 @@
       "summary": "挪威・萊達爾隧道｜全長 24.5 公里的世界最長公路隧道，2000 年通車；每隔約 6 公里有一座藍光洞穴，讓駕駛休息、對抗開長隧道的疲勞",
       "summary_en": "Lærdal, Norway | At 24.5 km the world's longest road tunnel, opened in 2000; three blue-lit caverns about every 6 km help drivers fight fatigue",
       "status": "live",
-      "shortYoutubeId": "Uc3fhBdgtkA"
+      "shortYoutubeId": "Uc3fhBdgtkA",
+      "wiki": "https://en.wikipedia.org/wiki/L%C3%A6rdal_Tunnel"
     },
     {
       "id": "spot-04",
@@ -60,7 +63,8 @@
       "summary": "美國・飛翔間歇泉｜1964 年地熱井封口沒封好，90 度以上的熱水噴了半世紀，礦物堆出彩色小山；2016 年火人祭主辦單位買下，只開放小團導覽",
       "summary_en": "Fly Geyser, Nevada | A badly sealed 1964 geothermal well has sprayed 90°C+ water for half a century, building colorful mineral mounds; bought by Burning Man in 2016, small tours only",
       "status": "live",
-      "shortYoutubeId": "WwMMZgX_YjA"
+      "shortYoutubeId": "WwMMZgX_YjA",
+      "wiki": "https://en.wikipedia.org/wiki/Fly_Geyser"
     },
     {
       "id": "spot-05",
@@ -75,7 +79,8 @@
       "summary": "美國・德州布拉索斯郡｜台積電投資 226 億美元的新晶圓廠預定地，預計 2031 年啟用；德州農工大學、午夜吶喊、老布希圖書館的柏林圍牆，廠區旁現在只有牛和鄉間小路",
       "summary_en": "Brazos County, Texas | Site of TSMC's planned US$22.6B fab, opening 2031; home of Texas A&M, Midnight Yell and a Berlin Wall piece at the Bush Library — for now the site is cows and a country road",
       "status": "live",
-      "shortYoutubeId": "-Aa2iHi8RRw"
+      "shortYoutubeId": "-Aa2iHi8RRw",
+      "wiki": "https://en.wikipedia.org/wiki/Brazos_County,_Texas"
     },
     {
       "id": "spot-06",
@@ -90,7 +95,8 @@
       "summary": "玻利維亞・烏尤尼火車墓場｜1888 年英國資本的鐵路通到烏尤尼，運礦到太平洋；1940 年代礦業垮掉，火車被丟在鎮外，被鹽風鏽成一片紅，現在是去烏尤尼鹽沼的第一站",
       "summary_en": "Uyuni Train Cemetery, Bolivia | A British-funded railway reached Uyuni in 1888 to haul ore to the Pacific; when mining collapsed in the 1940s the trains were abandoned outside town and rusted red in the salty wind — now the first stop on Uyuni salt-flat tours",
       "status": "live",
-      "shortYoutubeId": "FP1xCJ5CEdM"
+      "shortYoutubeId": "FP1xCJ5CEdM",
+      "wiki": "https://en.wikipedia.org/wiki/Uyuni"
     },
     {
       "id": "spot-07",
@@ -104,7 +110,9 @@
       "lng": 123.2028,
       "summary": "澳洲・希利爾粉紅湖｜西澳外海中島上長約 600 公尺的鹽湖，鹽度接近死海，杜氏鹽藻和嗜鹽菌的色素把湖水染成粉紅；1802 年弗林德斯首次記錄，現為自然保護區，近年多雨顏色變淡",
       "summary_en": "Lake Hillier, Western Australia | A ~600 m salt lake on Middle Island, about as salty as the Dead Sea; pigments from Dunaliella salina algae and salt-loving bacteria turn it pink. First recorded by Flinders in 1802, now a nature reserve — recent rains have faded the color",
-      "status": "making"
+      "status": "live",
+      "wiki": "https://en.wikipedia.org/wiki/Lake_Hillier",
+      "shortYoutubeId": "AQkjxcyy1v8"
     },
     {
       "id": "spot-08",
@@ -118,7 +126,39 @@
       "lng": 12.1139,
       "summary": "義大利・白露里治奧古城｜伊特拉斯坎人 2500 多年前建在凝灰岩山頂的小城，被侵蝕和 17 世紀末大地震弄得一直崩塌，外號「快要死掉的城市」；只能走 1965 年的步橋進城，常住約十幾人，2017 年卻有約 85 萬遊客",
       "summary_en": "Civita di Bagnoregio, Italy | An Etruscan hilltop town over 2,500 years old, crumbling from erosion and a late-17th-century quake — 'the dying city.' Reached only by a 1965 footbridge, home to about a dozen residents, yet ~850,000 visitors came in 2017",
-      "status": "making"
+      "status": "live",
+      "wiki": "https://en.wikipedia.org/wiki/Civita_di_Bagnoregio",
+      "shortYoutubeId": "r9TE7VpKoJU"
+    },
+    {
+      "id": "spot-09",
+      "no": 9,
+      "ep": "SPOT.09",
+      "location": "Dallol, Danakil Depression, Afar, Ethiopia",
+      "country_code": "et",
+      "lat": 14.2417,
+      "lng": 40.3,
+      "status": "making",
+      "wiki": "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_system)",
+      "title": "衣索比亞・達洛爾：看起來像外星球，卻是地球最酸最熱的地方？！",
+      "title_en": "Ethiopia's Dallol: Looks Like an Alien Planet, Yet It's Earth's Most Acidic Land?!",
+      "summary": "衣索比亞・達洛爾｜達納基爾窪地裡海平面以下一百多公尺的彩色大地；岩漿加熱的熱水帶著鹽和鐵冒出，超過攝氏 108 度、酸鹼值低於零，鐵氧化把鹽殼染成螢光黃綠橘；2019 年科學家發現最酸最鹹的水池什麼都活不了",
+      "summary_en": "Dallol, Ethiopia | A neon land 100+ m below sea level in the Danakil Depression. Magma-heated water carrying salt and iron rises at over 108°C with a pH below zero; oxidizing iron paints the salt crust yellow, green and orange. In 2019 scientists found nothing survives in the most acidic, saltiest pools"
+    },
+    {
+      "id": "spot-10",
+      "no": 10,
+      "ep": "SPOT.10",
+      "location": "Capillas de Mármol, General Carrera Lake, Aysén, Chile",
+      "country_code": "cl",
+      "lat": -46.6586,
+      "lng": -72.6275,
+      "status": "making",
+      "wiki": "https://en.wikipedia.org/wiki/Marble_Caves",
+      "title": "智利・大理石洞穴：藍到像顏料的湖，岸邊大理石被浪挖成教堂？！",
+      "title_en": "Chile's Marble Caves: A Lake Blue as Paint, Marble Carved into Cathedrals?!",
+      "summary": "智利・大理石洞穴｜巴塔哥尼亞的卡雷拉將軍湖約 1,850 平方公里、最深 586 公尺，冰河岩粉讓湖水藍得像顏料；西岸的大理石被湖浪拍打好幾千年，掏出「大教堂」「小禮拜堂」等洞穴拱門，只能從里約特蘭基洛港坐船或划獨木舟去",
+      "summary_en": "Marble Caves, Chile | General Carrera Lake in Patagonia (~1,850 km², 586 m deep) glows paint-blue from glacial rock flour. On its western shore, waves have carved marble into caves and arches like the Cathedral and the Chapel over thousands of years — reachable only by boat or kayak from Puerto Río Tranquilo"
     }
   ]
 }

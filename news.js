@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-19', href:'map/#spot-10',
+   zh:'🗺️ 互動地圖更新：SPOT.09 衣索比亞・達洛爾、SPOT.10 智利・大理石洞穴今晚 19:00 上架；每個景點卡片新增「Google 地圖看真實照片／維基百科」，圖層按鈕加上簡短說明',
+   en:'🗺️ Map update: SPOT.09 Dallol (Ethiopia) and SPOT.10 Marble Caves (Chile) go live tonight at 7 PM; every SPOT card now links to real photos on Google Maps and Wikipedia, and layer buttons have short descriptions'},
   {d:'2026-12-19', href:'https://bebenogo.com/',
    zh:'📢 公告：BEBENO go 官網今天起正式網址改為 bebenogo.com！舊網址會自動轉過來，歡迎加入書籤',
    en:'📢 Announcement: our official site is now bebenogo.com! The old address redirects automatically. Bookmark us!'},

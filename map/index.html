@@ -148,6 +148,15 @@ body.embed>header{display:none}
   #map-box{height:43vh;min-height:265px;flex:none}
   #panel{width:100%;height:auto;overflow:visible;border-left:0;border-top:2px solid var(--gold);padding:.8rem .85rem 1.8rem}
 }
+.lt-btn .lt-main{display:block;line-height:1.15}
+.lt-btn .lt-sub{display:block;font-size:.66rem;font-weight:500;opacity:.85;line-height:1.1;margin-top:1px}
+.lt-btn{text-align:left}
+.real-box{margin:.7rem 0 .2rem;padding:.55rem .7rem;border:1px dashed #c9b183;border-radius:10px;background:#fffaf0}
+.real-box b{display:block;font-size:.85rem;margin-bottom:.15rem}
+#eps{scrollbar-width:thin;-ms-overflow-style:auto;padding-bottom:3px;scroll-behavior:smooth}
+#eps::-webkit-scrollbar{display:block;height:6px}
+#eps::-webkit-scrollbar-thumb{background:#c9b183;border-radius:99px}
+@media (max-width:760px){.layer-toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}.layer-toggles .lt-btn{white-space:normal;padding:.24rem .45rem;min-width:0}.lt-btn .lt-main{font-size:.74rem}.lt-btn .lt-sub{font-size:.6rem}}
 </style>
 </head>
 <body>
@@ -232,9 +241,12 @@ function updateLangUI(){
   var en=lang==='en';
   document.documentElement.lang=en?'en':'zh-Hant';
   langBtn.textContent=en?'中文':'EN';
-  ltVideos.textContent=(en?'🎬 Videos':'🎬 影片')+' ('+DATA.length+')';
-  ltComics.textContent=(en?'📌 PIN':'📌 PIN')+' ('+COMICS.length+')';
-  ltSpots.textContent=(en?'📍 SPOT':'📍 景點 SPOT')+' ('+SPOTS.length+')';
+  ltVideos.innerHTML='<span class="lt-main">'+(en?'🎬 Main Episodes':'🎬 正片')+' ('+DATA.length+')</span><span class="lt-sub">'+(en?'4 crew dropped somewhere on Earth':'四人被丟到世界某處的冒險')+'</span>';
+  ltComics.innerHTML='<span class="lt-main">'+(en?'📌 PIN · Offbeat Towns':'📌 PIN 冷門小鎮')+' ('+COMICS.length+')</span><span class="lt-sub">'+(en?'1-page comic + Short':'一頁漫畫＋短片')+'</span>';
+  ltSpots.innerHTML='<span class="lt-main">'+(en?'📍 SPOT · 1-Min Places':'📍 SPOT 一分鐘景點')+' ('+SPOTS.length+')</span><span class="lt-sub">'+(en?'One Short, one amazing place':'一支短片講透一個奇景')+'</span>';
+  ltVideos.title=en?'Where on Earth?! main episodes: the four crew are dropped somewhere in the world':'《這是哪裡啦？！》正片：四位員工被定位針丟到世界某處的旅遊冒險';
+  ltComics.title=en?'PIN: offbeat towns you have never heard of, as a one-page bilingual comic plus a Short':'PIN：你沒聽過的冷門小鎮，一頁中英雙語漫畫＋Shorts 短片';
+  ltSpots.title=en?'SPOT: one Short explains one strange place in about a minute':'SPOT：一支約一分鐘的短片，講透一個奇特景點';
   wishBtn.textContent=en?'📍 Wish Next Pin':'📍 許願下一集';
   document.getElementById('nav-works').textContent=en?'📖 Comics':'📖 漫畫書架';
   document.getElementById('nav-app').textContent=en?'📱 Guide App':'📱 探險手冊';
@@ -511,7 +523,7 @@ function overview(){
   cur=null;curComic=null;curSpot=null;curRoute='all';ptLayer.clearLayers();lineLayer.clearLayers();legLayer.clearLayers();ptMeta=[];
   buildToolbarChips();
   var en=lang==='en';
-  var h='<h2>'+(en?'World Map Overview':'全部集數與 PIN')+'</h2><p class="muted">'+(en?'Toggle Videos (orange pins), PIN offbeat towns (green pins) and SPOT deep dives (purple tags) above. Click any pin to watch episodes, Shorts or bilingual comics!':'上方可分別開關「🎬 影片（橘針）」、「📌 PIN（綠標）」與「📍 景點 SPOT（紫標）」圖層。點地圖定位針或下方清單，直接看影片、Shorts 或中英雙語漫畫！')+'</p>';
+  var h='<h2>'+(en?'World Map Overview':'全部集數與 PIN')+'</h2><p class="muted">'+(en?'Toggle Main Episodes (orange pins), PIN offbeat towns (green tags) and SPOT 1-minute places (purple tags) above. Click any pin to watch episodes, Shorts or bilingual comics!':'上方可分別開關「🎬 正片（橘針）」、「📌 PIN 冷門小鎮（綠標）」與「📍 SPOT 一分鐘景點（紫標）」圖層。點地圖定位針或下方清單，直接看影片、Shorts 或中英雙語漫畫！')+'</p>';
   h+='<button type="button" class="btn-wish-inline" id="wish-inline-btn">'+(en?'📍 Click map to wish next coordinates!':'📍 點世界地圖，許願下一集座標！')+'</button>';
   var pts=[];
   if(showComics&&COMICS.length){
@@ -613,7 +625,7 @@ function showSpot(id,keepView){
   }else{
     h+='<div class="spot-making">🎬 '+(en?'In production — the Short is coming soon!':'製作中，Shorts 即將上架！')+'</div>';
   }
-  h+='<div class="cta-row"><a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">🗺️ Google Maps ↗</a></div>';
+  h+='<div class="real-box"><b>🔍 '+(en?'See the real place':'想看真實樣貌？自己驗證')+'</b><div class="cta-row"><a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">📷 '+(en?'Real photos on Google Maps ↗':'Google 地圖看真實照片 ↗')+'</a>'+(s.wiki?'<a class="btn-sub" href="'+esc(s.wiki)+'" target="_blank" rel="noopener">📖 '+(en?'Wikipedia ↗':'維基百科 ↗')+'</a>':'')+'</div></div>';
   panel.innerHTML=h;panel.scrollTop=0;
   if(!keepView){map.setView([s.lat,s.lng],6,{animate:true})}
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
@@ -745,6 +757,11 @@ window.addEventListener('hashchange',function(){
   else if(id&&SPOTS.some(function(s){return s.id===id})&&(!curSpot||curSpot.id!==id))showSpot(id);
 });
 })();
+</script>
+<script id="map-eps-scroll">
+/* 工具列集數按鈕列：電腦上滑鼠滾輪改成左右捲動、顯示細捲軸（老闆 12/19：要能滑動） */
+(function(){var b=document.getElementById('eps');if(!b)return;b.addEventListener('wheel',function(e){if(b.scrollWidth<=b.clientWidth)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){b.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+var down=false,sx=0,sl=0;b.addEventListener('mousedown',function(e){down=true;sx=e.pageX;sl=b.scrollLeft});window.addEventListener('mouseup',function(){down=false});b.addEventListener('mousemove',function(e){if(down&&Math.abs(e.pageX-sx)>4){b.scrollLeft=sl-(e.pageX-sx)}})})();
 </script>
 </body>
 </html>
