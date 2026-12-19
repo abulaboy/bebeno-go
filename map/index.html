@@ -164,10 +164,8 @@ body.embed>header{display:none}
 @media (max-width:760px){
   .lt-btn .lt-sub{display:none}
   #map-box{height:52vh;min-height:300px}
-  body.embed{height:100vh;display:flex;flex-direction:column;overflow:hidden}
-  body.embed #wrap{flex:1;min-height:0}
-  body.embed #map-box{height:auto;flex:0 0 56%;min-height:0}
-  body.embed #panel{flex:1;min-height:0;overflow-y:auto}
+  body.embed{height:auto!important;overflow:visible!important}
+  body.embed #map-box{height:440px}
 }
 </style>
 </head>
@@ -238,9 +236,11 @@ var mapEl=document.getElementById('map'),wishBtn=document.getElementById('wish-b
 
 // 手機（非嵌入）：點了地圖上的標記，自動捲到下方看影片／漫畫（老闆 12/19）
 document.addEventListener('click',function(e){
-  if(EMBED||window.innerWidth>760)return;
+  if(window.innerWidth>760)return;
   if(!e.target.closest('.leaflet-marker-icon'))return;
-  setTimeout(function(){var p=document.getElementById('panel');if(p&&!/全部集數|World Map Overview/.test((p.querySelector('h2')||{}).textContent||''))p.scrollIntoView({behavior:'smooth',block:'start'})},350);
+  setTimeout(function(){var p=document.getElementById('panel');if(!p||/全部集數|World Map Overview/.test((p.querySelector('h2')||{}).textContent||''))return;
+    if(EMBED){try{var fr=window.frameElement;if(fr){var top=fr.getBoundingClientRect().top+window.parent.scrollY+p.offsetTop-70;window.parent.scrollTo({top:top,behavior:'smooth'})}}catch(err){}}
+    else p.scrollIntoView({behavior:'smooth',block:'start'})},450);
 },true);
 var ltVideos=document.getElementById('lt-videos'),ltComics=document.getElementById('lt-comics'),ltSpots=document.getElementById('lt-spots'),langBtn=document.getElementById('lang-btn');
 var epLayer=L.layerGroup().addTo(map),lineLayer=L.layerGroup().addTo(map),legLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map),comicLayer=L.layerGroup().addTo(map),spotLayer=L.layerGroup().addTo(map),wishLayer=L.layerGroup().addTo(map);

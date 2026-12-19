@@ -11666,7 +11666,7 @@ function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').t
 var T={
  w:{zh:'<b>第一次來？</b> BEBENO go 是四位員工的 3D 旅遊動畫《這是哪裡啦？！》。<span>🟠 橘針＝正片</span><span>🟢 綠標 PIN＝冷門小鎮漫畫</span><span>🟣 紫標 SPOT＝一分鐘景點短片</span>點地圖上的標記就能看。',
     en:'<b>New here?</b> BEBENO go makes the 3D travel comedy "Where on Earth?!". <span>🟠 Orange = episodes</span><span>🟢 Green PIN = offbeat-town comics</span><span>🟣 Purple SPOT = 1-minute place Shorts</span>Tap any marker on the map.'},
- tour:{zh:'🧭 讓 Rudy 帶你逛',en:'🧭 Tour with Rudy'},ok:{zh:'知道了',en:'Got it'},
+ tour:{zh:'🧭 使用說明',en:'🧭 How to use'},ok:{zh:'知道了',en:'Got it'},
  yt:{zh:'▶ YouTube 訂閱',en:'▶ Subscribe on YouTube'},map:{zh:'🗺️ 互動地圖',en:'🗺️ Map'},works:{zh:'📚 作品集',en:'📚 Works'},contact:{zh:'✉️ 聯絡我們',en:'✉️ Contact'}
 };
 // ---- 1. 最新動態的漫畫連結：#works/<作品>/<話數> → 打開作品集並直接開那一話
@@ -11736,7 +11736,6 @@ body:not(.jio-hub-on) .jio-m3-pantry-wrap{display:none!important}
 .jio-m33-about{display:block;text-align:center;margin:10px auto 0;font-size:.74rem;opacity:.45}
 .jio-m33-about a{color:#cdb48a;text-decoration:none}
 .jio-m33-about a:hover{opacity:1;text-decoration:underline}
-@media (max-width:640px){#home .jio-h22 .mapbox iframe{height:84vh!important;min-height:520px!important}}
 .jio-m33-note{margin:0 0 .9rem;padding:.55rem .85rem;border-radius:10px;background:#f3e7cf;border:1px dashed #c9b183;color:#6a4a2c;font-size:.88rem;line-height:1.6}
 .jio-hub-tabs a.jio-m33-ext::after{content:" ↗";font-size:.8em}
 </style>
@@ -11810,5 +11809,106 @@ try{new MutationObserver(lab).observe(H,{attributes:true,attributeFilter:['data-
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ddc186816940495cb1798a5f5b9c0a5a"}'></script><!-- End Cloudflare Web Analytics -->
+
+<!-- ===== 首頁使用說明（2026-12-19 老闆）：「讓 Rudy 帶你逛」原本介紹舊公司頁、內容搞笑沒用 → 改成 7 步實用說明，直接指出地圖上的按鈕（地圖 iframe 同網域，可以把框框畫進地圖裡） ===== -->
+<style id="jio-m34-style">
+.jio-m34-hl{outline:3px solid #e8782a!important;outline-offset:3px!important;border-radius:8px;box-shadow:0 0 0 6px rgba(232,120,42,.25)!important}
+.jio-m14-tour-bubble.jio-m34{bottom:18px}
+@media (max-width:640px){.jio-m14-tour-bubble.jio-m34{bottom:10px;padding:10px 12px}.jio-m34 .jio-m14-tour-body{font-size:.88rem}}
+</style>
+<script id="jio-m34-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+function frameDoc(){try{var f=document.querySelector('#jio-h22 iframe');return f&&f.contentDocument}catch(e){return null}}
+// t: 目標（f: 開頭表示在地圖裡面）
+var STEPS=[
+ {t:'#jio-h22 .mapbox',zh:['互動地圖','地圖上每一個標記都是一支影片：🟠 橘色針＝《這是哪裡啦？！》正片、🟢 綠色 PIN＝冷門小鎮（四格漫畫＋Shorts）、🟣 紫色 SPOT＝一分鐘景點短片。'],en:['The map','Every marker is a video: 🟠 orange pins = main episodes, 🟢 green PIN = offbeat towns (comic + Short), 🟣 purple SPOT = one-minute place Shorts.']},
+ {t:'f:.layer-toggles',zh:['圖層開關','只想看某一種？點這三顆按鈕可以分別開關正片、PIN、SPOT。地圖可以用滑鼠滾輪或兩指縮放、拖曳。'],en:['Layer buttons','Turn episodes, PIN and SPOT on or off. Zoom with the mouse wheel or two fingers, and drag to move.']},
+ {t:'f:.base-sw',zh:['衛星圖','右上角可以在一般地圖和「🛰️ 衛星」照片之間切換，看看這個地方真實長什麼樣子。'],en:['Satellite view','Switch between the map and 🛰️ satellite photos to see what the place really looks like.']},
+ {t:'f:#panel',zh:['看影片和漫畫','點任何一個標記，這裡（手機在地圖下方）就會出現影片或漫畫，還有「Google 地圖看真實照片」「維基百科」可以自己查證。也可以直接點清單裡的集數。'],en:['Watch & read','Tap a marker and the video or comic appears here (below the map on phones), with Google Maps photos and Wikipedia links to check for yourself. You can also tap any item in the list.']},
+ {t:'f:#wish-btn',zh:['許願下一集','想看我們去哪裡？按「許願下一集」，再點地圖上任何一個地方，就是你許願的座標。'],en:['Wish the next spot','Want us to go somewhere? Press "Wish Next Pin", then tap anywhere on the map.']},
+ {t:'#jio-h22 .maplinks',zh:['全螢幕與訂閱','「全螢幕開啟地圖」用整個畫面看地圖比較清楚；喜歡的話按 YouTube 訂閱，新片一上架就會通知你。'],en:['Full screen & subscribe','Open the map full screen for a bigger view, and subscribe on YouTube to hear about new videos.']},
+ {t:'#jn-board',zh:['最新動態','新影片上架、地圖新增景點、網站更新，都會貼在這裡。'],en:['Latest updates','New videos, new map spots and site changes are posted here.']},
+ {t:'#lang-switch',zh:['語言','可以切換繁中／English。切到英文時，SPOT 影片會自動打開英文字幕。'],en:['Language','Switch between 繁中 and English. In English, SPOT videos turn on English subtitles automatically.']}
+];
+var UI={zh:{badge:'使用說明',skip:'關閉 (Esc)',next:'下一步',done:'完成',btn:'🧭 使用說明'},en:{badge:'How to use',skip:'Close (Esc)',next:'Next',done:'Done',btn:'🧭 How to use'}};
+var i=0,on=false,bub=null,hlEl=null;
+function target(st){var t=st.t;if(t.indexOf('f:')===0){var d=frameDoc();return d?d.querySelector(t.slice(2)):null}return document.querySelector(t)}
+function clearHl(){if(hlEl){hlEl.classList.remove('jio-m34-hl');hlEl.style.outline='';hlEl.style.outlineOffset='';hlEl.style.boxShadow='';}hlEl=null}
+function hl(){clearHl();var st=STEPS[i],el=target(st);
+ var frame=document.querySelector('#jio-h22 iframe');
+ if(st.t.indexOf('f:')===0){
+  if(frame)frame.scrollIntoView({behavior:'smooth',block:'center'});
+  if(el){el.style.outline='3px solid #e8782a';el.style.outlineOffset='2px';el.style.boxShadow='0 0 0 6px rgba(232,120,42,.3)';el.scrollIntoView({block:'nearest'});hlEl=el}
+ }else if(el){el.classList.add('jio-m34-hl');el.scrollIntoView({behavior:'smooth',block:'center'});hlEl=el}
+}
+function render(){
+ if(!bub){bub=document.createElement('aside');bub.className='jio-m14-tour-bubble jio-m34';bub.setAttribute('role','dialog');document.body.appendChild(bub)}
+ var l=L(),u=UI[l],st=STEPS[i],c=st[l],dots='';
+ for(var k=0;k<STEPS.length;k++)dots+='<span class="jio-m14-tour-dot'+(k===i?' is-active':'')+'"></span>';
+ bub.innerHTML='<div class="jio-m14-tour-top"><div class="jio-m14-tour-speaker"><div class="jio-m14-avatar" data-member="rudy" aria-hidden="true"></div><div class="jio-m14-speaker-meta"><div class="jio-m14-speaker-name"><span>'+c[0]+'</span></div></div></div><span class="jio-m14-step-badge">'+u.badge+' '+(i+1)+'/'+STEPS.length+'</span></div><div class="jio-m14-tour-body">'+c[1]+'</div><div class="jio-m14-tour-actions"><div class="jio-m14-tour-dots" aria-hidden="true">'+dots+'</div><div class="jio-m14-tour-btns"><button type="button" class="jio-m14-btn-skip" data-a="x">'+u.skip+'</button><button type="button" class="jio-m14-btn-next" data-a="n">'+(i===STEPS.length-1?u.done:u.next)+'</button></div></div>';
+ bub.hidden=false;
+ bub.querySelector('[data-a="x"]').onclick=end;
+ bub.querySelector('[data-a="n"]').onclick=function(){if(i<STEPS.length-1){i++;hl();render()}else end()};
+}
+function start(){if(location.hash&&location.hash!=='#home'&&location.hash!=='#'){location.hash='#home'}i=0;on=true;setTimeout(function(){hl();render()},80)}
+function end(){on=false;clearHl();if(bub)bub.hidden=true;try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
+function install(){window.__jioStartTour=start;
+ // 首頁新手框與手機版按鈕的文字改成「使用說明」
+ document.querySelectorAll('#jio-m32-welcome .go,.jio-slim-tour,[data-slim-tour]').forEach(function(b){b.textContent=UI[L()].btn});
+}
+document.addEventListener('keydown',function(e){if(on&&(e.key==='Escape'||e.key==='Esc'))end()});
+window.addEventListener('hashchange',function(){if(on&&location.hash&&location.hash!=='#home')end()});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+window.addEventListener('load',install);setTimeout(install,1500);setTimeout(install,3500);
+try{new MutationObserver(function(){install();if(on)render()}).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+}catch(e){try{console.warn('m34',e)}catch(_){}}
+})();
+</script>
+
+<!-- ===== 手機首頁地圖（2026-12-19 老闆：手機上 Shorts 只露一截）：手機寬度時地圖 iframe 高度跟著內容長，整頁一起捲，不在框框裡面捲 ===== -->
+<script id="jio-m35-script">
+(function(){try{
+function fit(){var f=document.querySelector('#jio-h22 iframe');if(!f)return;
+ if(window.innerWidth>640){f.style.removeProperty('height');f.style.removeProperty('min-height');return}
+ try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h>200){f.style.setProperty('height',h+'px','important');f.style.setProperty('min-height','0','important')}}catch(e){}}
+setInterval(fit,700);window.addEventListener('resize',fit);
+}catch(e){}})();
+</script>
+
+<!-- ===== 最新動態預設收起來（2026-12-19 老闆：太佔版面）：只露一行最新一則＋「展開」按鈕，需要的人再點開 ===== -->
+<style id="jio-m36-style">
+#jn-board:not(.jio-m36-open){padding:8px 12px!important;border-width:4px!important;background-image:none!important}
+#jn-board:not(.jio-m36-open) .jn-head{margin-bottom:6px}
+#jn-board:not(.jio-m36-open) .jn-head h2{font-size:1.05rem!important;color:#fff8e8!important;margin:0}
+#jn-board:not(.jio-m36-open) .jn-head h2::before,#jn-board:not(.jio-m36-open) .jn-head h2::after{display:none!important}
+#jn-board:not(.jio-m36-open) .jn-item:not(:first-child),#jn-board:not(.jio-m36-open) .jn-more{display:none!important}
+#jn-board:not(.jio-m36-open) .jn-item:first-child{flex-direction:row!important;align-items:center;padding:6px 10px 6px 26px}
+#jn-board:not(.jio-m36-open) .jn-item:first-child .jn-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}
+#jn-board:not(.jio-m36-open) .jn-item:first-child .jn-d{font-size:.75rem}
+#jn-board:not(.jio-m36-open) .jn-list{display:block}
+#jn-board:not(.jio-m36-open) .jn-item:first-child{overflow:hidden;max-width:100%;box-sizing:border-box;gap:8px}
+#jn-board:not(.jio-m36-open) .jn-item:first-child .jn-t{display:block;flex:1 1 auto;min-width:0}
+#jn-board:not(.jio-m36-open) .jn-item:first-child .jn-t a{white-space:nowrap}
+@media(max-width:600px){#jn-board:not(.jio-m36-open) .jn-item:first-child .jn-d{display:none}}
+#jn-board:not(.jio-m36-open) .jn-item::before{left:9px!important}
+.jio-m36-tg{font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:.25rem .8rem;min-height:32px;cursor:pointer;border:1.5px solid var(--gold,#d9a02b);background:var(--cream,#fbf1dc);color:var(--brown,#3b1d0b);white-space:nowrap}
+</style>
+<script id="jio-m36-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var T={zh:['展開全部 ▾','收起 ▴'],en:['Show all ▾','Collapse ▴']};
+function put(){var b=document.getElementById('jn-board');if(!b)return;var h=b.querySelector('.jn-head');if(!h)return;
+ var g=h.querySelector('.jio-m36-tg');
+ if(!g){g=document.createElement('button');g.type='button';g.className='jio-m36-tg';g.onclick=function(){b.classList.toggle('jio-m36-open');put()};h.appendChild(g)}
+ var t=T[L()][b.classList.contains('jio-m36-open')?1:0];if(g.textContent!==t)g.textContent=t;
+ if(!b.__m36){b.__m36=1;new MutationObserver(function(){setTimeout(put,0)}).observe(b,{childList:true})}
+}
+setInterval(put,800);if(document.readyState!=='loading')put();else document.addEventListener('DOMContentLoaded',put);
+try{new MutationObserver(put).observe(H,{attributes:true,attributeFilter:['data-lang']})}catch(e){}
+}catch(e){}})();
+</script>
 </body>
 </html>

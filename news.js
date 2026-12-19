@@ -2,6 +2,7 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-19', href:'#home', zh:'首頁改版：「使用說明」改成 8 步實用教學（直接指出地圖上的按鈕）；手機看地圖時 Shorts 可以完整顯示；最新動態預設收起來', en:'Home page: a practical 8-step "How to use" guide that points at the map buttons; Shorts now show in full on phones; the updates board is collapsed by default'},
   {d:'2026-12-19', href:'#team',
    zh:'小修補一批：Kazi、Idhu、Teju 的打招呼語音改用新名字重錄；頁尾、按鈕文字、籃球隊說明等細節整理',
    en:'Small fixes: Kazi, Idhu and Teju greeting voices re-recorded with their new names; tidier footer, button labels and basketball-team notes'},
