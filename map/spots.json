@@ -161,6 +161,38 @@
       "summary": "智利・大理石洞穴｜巴塔哥尼亞的卡雷拉將軍湖約 1,850 平方公里、最深 586 公尺，冰河岩粉讓湖水藍得像顏料；西岸的大理石被湖浪拍打好幾千年，掏出「大教堂」「小禮拜堂」等洞穴拱門，只能從里約特蘭基洛港坐船或划獨木舟去",
       "summary_en": "Marble Caves, Chile | General Carrera Lake in Patagonia (~1,850 km², 586 m deep) glows paint-blue from glacial rock flour. On its western shore, waves have carved marble into caves and arches like the Cathedral and the Chapel over thousands of years — reachable only by boat or kayak from Puerto Río Tranquilo",
       "shortYoutubeId": "Xb99FlID2TA"
+    },
+    {
+      "id": "spot-11",
+      "no": 11,
+      "ep": "SPOT.11",
+      "location": "Fujian Tulou, Fujian, China",
+      "country_code": "cn",
+      "lat": 25.0231,
+      "lng": 117.6858,
+      "status": "making",
+      "wiki": "https://en.wikipedia.org/wiki/Fujian_tulou",
+      "title": "中國・福建土樓：整片山谷都是巨大甜甜圈，裡面住了800人？！",
+      "title_en": "China's Fujian Tulou: Giant Earthen Doughnuts That Housed 800 People?!",
+      "summary": "中國・福建土樓｜客家人蓋給整個家族住的夯土大樓，福建超過兩萬座、2008 年其中 46 座列入世界遺產；牆腳厚約兩公尺、一二樓不開窗、頂樓開槍孔，大門一關就是堡壘。最大的承啟樓（1709）四圈同心圓共 370 個房間，南靖田螺坑五座土樓被叫做「四菜一湯」",
+      "summary_en": "Fujian Tulou, China | Rammed-earth homes the Hakka built for whole clans — over 20,000 in Fujian, 46 listed as World Heritage in 2008. Walls ~2 m thick at the base, no windows on the lower floors, gun holes up top: shut the gate and it's a fortress. Chengqi Lou (1709) has four rings and 370 rooms; Tianluokeng's five tulou are nicknamed \"four dishes and a soup\"",
+      "shortYoutubeId": ""
+    },
+    {
+      "id": "spot-12",
+      "no": 12,
+      "ep": "SPOT.12",
+      "location": "The Wave, Coyote Buttes North, Arizona, USA",
+      "country_code": "us",
+      "lat": 36.9961,
+      "lng": -112.0061,
+      "status": "making",
+      "wiki": "https://en.wikipedia.org/wiki/The_Wave_(Arizona)",
+      "title": "美國・波浪岩：像被凍結的海浪，一天只准64人進去？！",
+      "title_en": "The Wave, USA: Frozen Sea Waves in Stone, Only 64 Visitors a Day?!",
+      "summary": "美國・波浪岩｜亞利桑那與猶他交界的紅白條紋砂岩，原本是侏羅紀沙丘、壓成納瓦霍砂岩，先被水切出溝槽、再被風磨成 U 字形，最大溝槽約 36×19 公尺；每天只發 64 張許可證全靠抽籤，抽中還要在無步道荒野來回走將近十公里",
+      "summary_en": "The Wave, USA | Red-and-white striped Navajo Sandstone on the Arizona–Utah border, once Jurassic dunes. Water cut the troughs, wind polished them into U shapes; the largest is ~36×19 m. Only 64 permits a day, all by lottery — and winners hike nearly 10 km round trip with no trail",
+      "shortYoutubeId": ""
     }
   ]
 }
