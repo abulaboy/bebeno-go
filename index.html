@@ -11728,5 +11728,60 @@ try{new MutationObserver(texts).observe(H,{attributes:true,attributeFilter:['dat
 }catch(e){try{console.warn('m32',e)}catch(_){}}
 })();
 </script>
+<!-- ===== 首頁只放影片地圖（2026-12-19 晚 老闆）：導覽列只留「首頁」；作品集、籃球隊、探險手冊、茶水間都收進「關於 BEBENO公司」；「關於」入口藏到頁面最下面、字淡淡的；關於頁最上面加一句網站說明 ===== -->
+<style id="jio-m33-style">
+#jio-m18-nav,#jio-m30-team,#nav a[href="#about"]{display:none!important}
+.jio-m32-foot a[data-x="works"],.jio-m32-foot a[data-x="contact"]{display:none!important}
+body:not(.jio-hub-on) .jio-m3-pantry-wrap{display:none!important}
+.jio-m33-about{display:block;text-align:center;margin:10px auto 0;font-size:.74rem;opacity:.45}
+.jio-m33-about a{color:#cdb48a;text-decoration:none}
+.jio-m33-about a:hover{opacity:1;text-decoration:underline}
+.jio-m33-note{margin:0 0 .9rem;padding:.55rem .85rem;border-radius:10px;background:#f3e7cf;border:1px dashed #c9b183;color:#6a4a2c;font-size:.88rem;line-height:1.6}
+.jio-hub-tabs a.jio-m33-ext::after{content:" ↗";font-size:.8em}
+</style>
+<script id="jio-m33-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var T={
+ about:{zh:'關於 BEBENO公司',en:'About BEBENO'},
+ note:{zh:'這是由一位中年大叔獨自完成的網站，目前還不夠成熟，會盡量持續修正，請多包涵。',en:'This site is built single-handedly by a middle-aged guy. It is still a work in progress and will keep improving.'},
+ works:{zh:'作品集',en:'Works'},team:{zh:'籃球隊',en:'Basketball'},app:{zh:'探險手冊',en:'Explorer guide'}
+};
+var EXTRA=[['works','#works',0],['team','team/',1],['app','app/',1]];
+function footer(){
+ var f=document.querySelector('body>footer');if(!f)return;
+ var p=f.querySelector('.jio-m33-about');
+ if(!p){p=document.createElement('span');p.className='jio-m33-about';p.innerHTML='<a href="#about"></a>';f.appendChild(p)}
+ p.firstChild.textContent=T.about[L()];
+}
+function hub(){
+ document.querySelectorAll('.jio-hub-bar').forEach(function(bar){
+  var n=bar.querySelector('.jio-m33-note');
+  if(!n){n=document.createElement('p');n.className='jio-m33-note';var t=bar.querySelector('.jio-hub-title');if(t)t.insertAdjacentElement('afterend',n);else bar.insertBefore(n,bar.firstChild)}
+  n.textContent=T.note[L()];
+  var tabs=bar.querySelector('.jio-hub-tabs');if(!tabs)return;
+  EXTRA.forEach(function(x){
+   var a=tabs.querySelector('a[data-m32="'+x[0]+'"]');
+   if(!a){a=document.createElement('a');a.href=x[1];a.setAttribute('data-m32',x[0]);if(x[2])a.className='jio-m33-ext';tabs.appendChild(a)}
+   a.textContent=T[x[0]][L()];
+  });
+ });
+}
+// 作品集也算「關於」底下：顯示分頁列、茶水間
+function route(){
+ var w=(location.hash||'')==='#works';
+ if(w){document.body.classList.add('jio-hub-on');
+  document.querySelectorAll('.jio-hub-tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-m32')==='works')})}
+ else document.querySelectorAll('.jio-hub-tabs a[data-m32="works"]').forEach(function(a){a.classList.remove('on')});
+}
+function run(){footer();hub();route()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',run);setTimeout(run,1500);setTimeout(run,3200);
+window.addEventListener('hashchange',function(){setTimeout(run,0);setTimeout(route,50)});
+try{new MutationObserver(function(){footer();hub()}).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+}catch(e){try{console.warn('m33',e)}catch(_){}}
+})();
+</script>
 </body>
 </html>

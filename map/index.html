@@ -165,8 +165,6 @@ body.embed>header{display:none}
   <nav class="hdr-nav" aria-label="導覽">
     <button type="button" class="lang-btn" id="lang-btn">EN / 中文</button>
     <a class="yt-sub" href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
-    <a href="../#works" id="nav-works">📖 漫畫書架</a>
-    <a href="../app/" id="nav-app">📱 探險手冊</a>
     <a href="../" id="nav-home">← 首頁</a>
   </nav>
 </header>
@@ -221,6 +219,8 @@ function parentLang(){try{var l=(window.parent.document.documentElement.getAttri
 if(EMBED){document.body.classList.add('embed');document.querySelectorAll('a[href^="../"]').forEach(function(a){a.target='_top'})}
 var lang=(function(){try{if(EMBED){var pl=parentLang();if(pl)return pl}var p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='zh')return p;var s=localStorage.getItem('bebeno-map-lang');if(s==='en'||s==='zh')return s;}catch(e){}return 'zh'})();
 
+// 英文介面：YouTube 嵌入自動開英文字幕、播放器介面英文（老闆 12/19）
+function ccq(){return lang==='en'?'&hl=en&cc_lang_pref=en&cc_load_policy=1':''}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
 function fmtTime(sec){var s=Math.max(0,Math.floor(sec));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
@@ -248,8 +248,6 @@ function updateLangUI(){
   ltComics.title=en?'PIN: offbeat towns you have never heard of, as a one-page bilingual comic plus a Short':'PIN：你沒聽過的冷門小鎮，一頁中英雙語漫畫＋Shorts 短片';
   ltSpots.title=en?'SPOT: one Short explains one strange place in about a minute':'SPOT：一支約一分鐘的短片，講透一個奇特景點';
   wishBtn.textContent=en?'📍 Wish Next Pin':'📍 許願下一集';
-  document.getElementById('nav-works').textContent=en?'📖 Comics':'📖 漫畫書架';
-  document.getElementById('nav-app').textContent=en?'📱 Guide App':'📱 探險手冊';
   document.getElementById('nav-home').textContent=en?'← Home':'← 首頁';
   document.getElementById('comic-lb-prev').textContent=en?'‹ Prev':'‹ 上一頁';
   document.getElementById('comic-lb-next').textContent=en?'Next ›':'下一頁 ›';
@@ -493,6 +491,9 @@ map.on('zoomend',spreadMarkers);
 var clusterLayer=L.layerGroup().addTo(map);
 function clusterTops(){
   clusterLayer.clearLayers();
+  // 老闆 12/19 晚：不要合併成數字圓點，直接顯示所有 SPOT／PIN／正片標籤（比較豐富）
+  [epLayer,comicLayer,spotLayer].forEach(function(g){g.eachLayer(function(m){var el=m.getElement&&m.getElement();if(el)el.style.display=''})});
+  if(!window.__CLUSTER_ON)return;
   var items=[];
   [[epLayer,46,40],[comicLayer,84,32],[spotLayer,94,32]].forEach(function(g){
     var on=map.hasLayer(g[0]);
@@ -576,7 +577,7 @@ function showComic(id,pg,keepView,tabMode){
     h+='<div class="mode-tabs" role="tablist"><button type="button" data-mt="comic" class="'+(mode==='comic'?'on':'')+'">📖 '+(en?'Read Comic':'看四格漫畫')+'</button><button type="button" data-mt="short" class="'+(mode==='short'?'on':'')+'">▶ '+(en?'Watch Shorts':'看 Shorts 短片')+'</button></div>';
   }
   if(mode==='short'&&sid){
-    h+='<div class="short-box"><iframe src="https://www.youtube-nocookie.com/embed/'+sid+'?rel=0" title="'+esc(comicTitle(c))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    h+='<div class="short-box"><iframe src="https://www.youtube-nocookie.com/embed/'+sid+'?rel=0'+ccq()+'" title="'+esc(comicTitle(c))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
     h+='<div class="cta-row"><a class="btn-yt" href="https://www.youtube.com/shorts/'+sid+'" target="_blank" rel="noopener">▶ '+(en?'Open Shorts on YouTube ↗':'在 YouTube 看這支 Shorts ↗')+'</a>'+(purl?'<a class="btn-sub" href="'+esc(purl)+'" target="_blank" rel="noopener">💬 '+(en?'Post ↗':'去貼文留言 ↗')+'</a>':'')+'</div>';
   }else{
     h+='<div class="comic-viewer">';
@@ -588,7 +589,8 @@ function showComic(id,pg,keepView,tabMode){
     h+='<img id="c-view-img" src="'+esc(comicPageUrl(c,curComicPg))+'" alt="'+esc(comicTitle(c))+'">';
     h+='</div>';
   }
-  h+='<div class="cta-row"><a class="btn-comic-go" href="../#works">'+(en?'📖 Open Comic Shelf ↗':'📖 去官網漫畫書架 ↗')+'</a>'+(purl&&mode!=='short'?'<a class="btn-sub" href="'+esc(purl)+'" target="_blank" rel="noopener">💬 '+(en?'YT Post ↗':'YT 貼文 ↗')+'</a>':'')+'<a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">🗺️ Google Maps ↗</a></div>';
+  var wq=String(c.location||'').split(',')[0].split('/')[0].trim();var wurl=c.wiki?safeUrl(c.wiki):(en?'https://en.wikipedia.org/w/index.php?search=':'https://zh.wikipedia.org/w/index.php?search=')+encodeURIComponent(wq);
+  h+='<div class="real-box"><b>🔍 '+(en?'See the real place':'想看真實樣貌？自己驗證')+'</b><div class="cta-row"><a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">📷 '+(en?'Real photos on Google Maps ↗':'Google 地圖看真實照片 ↗')+'</a><a class="btn-sub" href="'+esc(wurl)+'" target="_blank" rel="noopener">📖 '+(en?'Wikipedia ↗':'維基百科 ↗')+'</a>'+(purl&&mode!=='short'?'<a class="btn-sub" href="'+esc(purl)+'" target="_blank" rel="noopener">💬 '+(en?'YT Post ↗':'YT 貼文 ↗')+'</a>':'')+'</div></div>';
   h+='<button type="button" class="btn-wish-inline" id="wish-comic-btn">'+(en?'📍 Wish next offbeat coordinate on the map!':'📍 想看哪個冷門小鎮？點地圖許願下一組座標！')+'</button>';
   panel.innerHTML=h;panel.scrollTop=0;
 
@@ -620,7 +622,7 @@ function showSpot(id,keepView){
   h+='<p class="muted">📍 '+esc(s.location)+'（'+s.lat+', '+s.lng+'）</p>';
   if(spotSummary(s))h+='<p class="muted">'+esc(spotSummary(s))+'</p>';
   if(sid){
-    h+='<div class="short-box"><iframe src="https://www.youtube-nocookie.com/embed/'+sid+'?rel=0" title="'+esc(spotTitle(s))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    h+='<div class="short-box"><iframe src="https://www.youtube-nocookie.com/embed/'+sid+'?rel=0'+ccq()+'" title="'+esc(spotTitle(s))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
     h+='<div class="cta-row"><a class="btn-yt" href="https://www.youtube.com/shorts/'+sid+'" target="_blank" rel="noopener">▶ '+(en?'Open Shorts on YouTube ↗':'在 YouTube 看這支 Shorts ↗')+'</a></div>';
   }else{
     h+='<div class="spot-making">🎬 '+(en?'In production — the Short is coming soon!':'製作中，Shorts 即將上架！')+'</div>';
@@ -682,7 +684,7 @@ function show(id){
   panel.innerHTML=h;panel.scrollTop=0;
 
   var mb=panel.querySelector('#media button');
-  if(mb)mb.addEventListener('click',function(){document.getElementById('media').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1" title="'+esc(e.ep+' '+e.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
+  if(mb)mb.addEventListener('click',function(){document.getElementById('media').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1'+ccq()+'" title="'+esc(e.ep+' '+e.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
   var we=document.getElementById('wish-ep-btn');
   if(we)we.addEventListener('click',function(){setWishMode(true)});
   [].forEach.call(panel.querySelectorAll('.rf-btn'),function(btn){
