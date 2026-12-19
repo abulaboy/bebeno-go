@@ -166,6 +166,7 @@ body.embed>header{display:none}
   #map-box{height:52vh;min-height:300px}
   body.embed{height:auto!important;overflow:visible!important}
   body.embed #map-box{height:440px}
+  body.embed .short-box{max-height:none;width:min(100%,calc(var(--short-max,520px) * 9 / 16));margin-left:auto;margin-right:auto}
 }
 </style>
 </head>
@@ -239,9 +240,13 @@ document.addEventListener('click',function(e){
   if(window.innerWidth>760)return;
   if(!e.target.closest('.leaflet-marker-icon'))return;
   setTimeout(function(){var p=document.getElementById('panel');if(!p||/全部集數|World Map Overview/.test((p.querySelector('h2')||{}).textContent||''))return;
-    if(EMBED){try{var fr=window.frameElement;if(fr){var top=fr.getBoundingClientRect().top+window.parent.scrollY+p.offsetTop-70;window.parent.scrollTo({top:top,behavior:'smooth'})}}catch(err){}}
+    if(EMBED){try{var fr=window.frameElement;if(fr){var hd=window.parent.document.querySelector('header'),hh=hd?hd.getBoundingClientRect().height:0;var tg=p.querySelector('.short-box')||p.querySelector('.comic-viewer')||p;var y=tg.getBoundingClientRect().top+(document.scrollingElement||document.documentElement).scrollTop;var top=fr.getBoundingClientRect().top+window.parent.scrollY+y-hh-8;window.parent.scrollTo({top:top,behavior:'smooth'})}}catch(err){}}
     else p.scrollIntoView({behavior:'smooth',block:'start'})},450);
 },true);
+
+// 手機嵌入：Shorts 框的高度不超過首頁扣掉頂端導覽列後看得到的高度（老闆 12/19）
+function fitShortMax(){if(!EMBED||window.innerWidth>760)return;try{var P=window.parent,hd=P.document.querySelector('header'),hh=hd?hd.getBoundingClientRect().height:0;var avail=Math.max(320,P.innerHeight-hh-24);document.documentElement.style.setProperty('--short-max',avail+'px')}catch(e){}}
+fitShortMax();setInterval(fitShortMax,1500);
 var ltVideos=document.getElementById('lt-videos'),ltComics=document.getElementById('lt-comics'),ltSpots=document.getElementById('lt-spots'),langBtn=document.getElementById('lang-btn');
 var epLayer=L.layerGroup().addTo(map),lineLayer=L.layerGroup().addTo(map),legLayer=L.layerGroup().addTo(map),ptLayer=L.layerGroup().addTo(map),comicLayer=L.layerGroup().addTo(map),spotLayer=L.layerGroup().addTo(map),wishLayer=L.layerGroup().addTo(map);
 var DATA=[],COMICS=[],SPOTS=[],curSpot=null,cur=null,curComic=null,curComicPg=1,curRoute='all',ptMeta=[],wishMode=false;
