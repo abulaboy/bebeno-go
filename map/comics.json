@@ -539,6 +539,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-31",
+      "no": 31,
+      "ep": "PIN.31",
+      "title": "埃及・錫瓦綠洲：下雨會融化的鹽巴城堡？！跳進沙漠翡翠鹽湖不會游泳也沉不下去",
+      "title_en": "Siwa Oasis, Egypt: A Salt-Mud Castle That Melts in Rain?! Float Effortlessly in Desert Salt Lakes",
+      "location": "Siwa Oasis, Western Desert, Egypt",
+      "country_code": "eg",
+      "lat": 29.2053,
+      "lng": 25.5194,
+      "summary": "埃及・錫瓦綠洲\n鹽湖城堡全免費\n夜巴10h・可落地簽",
+      "summary_en": "Siwa Oasis, Egypt\nFree Salt Lakes & Shali\n10h Bus · e-Visa / VOA",
+      "pages": 2,
+      "dir": "../works/comic/travel/31",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
