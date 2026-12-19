@@ -2,6 +2,7 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-19', href:'https://www.youtube.com/post/UgkxQz_Mn-EjBqI4Y02j2b3cQK7Vh96JczaM', zh:'📍 YouTube「許願池」開張！在互動地圖點一個地方、把座標貼到許願池，讚數最多的地點優先拍；另外每天晚上 7 點固定上架新影片', en:'📍 Our YouTube Wish Pool is open: tap a spot on the map and paste it there — the most-liked wishes go first. New videos every night at 7 PM.'},
   {d:'2026-12-19', href:'#home', zh:'首頁改版：「使用說明」改成 8 步實用教學（直接指出地圖上的按鈕）；手機看地圖時 Shorts 可以完整顯示；最新動態預設收起來', en:'Home page: a practical 8-step "How to use" guide that points at the map buttons; Shorts now show in full on phones; the updates board is collapsed by default'},
   {d:'2026-12-19', href:'#team',
    zh:'小修補一批：Kazi、Idhu、Teju 的打招呼語音改用新名字重錄；頁尾、按鈕文字、籃球隊說明等細節整理',
