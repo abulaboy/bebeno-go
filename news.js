@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-20', href:'map/#spot-11',
+   zh:'🗺️ SPOT.11 中國・福建土樓上架：整片山谷都是巨大甜甜圈，一座樓住 800 人？！互動地圖已可點開看影片',
+   en:'🗺️ SPOT.11 Fujian Tulou (China) is live: giant round earthen fortresses that once housed up to 800 people — watch it on the interactive map'},
   {d:'2026-12-20', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 32 集〈荷屬沙巴島：世界最短 400 公尺機場跑道，兩端就是懸崖和大海？！〉',
    en:'New Offbeat Travel Four-Panel comic #32: Saba Island: World\'s Shortest 400m Runway Perched Between Sea Cliffs?!'},
