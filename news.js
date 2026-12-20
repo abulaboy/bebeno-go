@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-21', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 34 集〈智利・奇洛埃島：16座世界遺產木教堂零鐵釘？！當地搬家竟然把整棟房子拖下海〉',
+   en:'New Offbeat Travel Four-Panel comic #34: Chiloé Island, Chile: 16 Zero-Nail Churches & Houses Towed Across the Sea?!'},
   {d:'2026-12-20', href:'map/#spot-11',
    zh:'🗺️ SPOT.11 中國・福建土樓上架：整片山谷都是巨大甜甜圈，一座樓住 800 人？！互動地圖已可點開看影片',
    en:'🗺️ SPOT.11 Fujian Tulou (China) is live: giant round earthen fortresses that once housed up to 800 people — watch it on the interactive map'},

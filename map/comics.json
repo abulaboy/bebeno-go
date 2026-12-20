@@ -627,6 +627,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-34",
+      "no": 34,
+      "ep": "PIN.34",
+      "title": "智利・奇洛埃島：16座世界遺產木教堂零鐵釘？！當地搬家竟然把整棟房子拖下海",
+      "title_en": "Chiloé Island, Chile: 16 Zero-Nail Churches & Houses Towed Across the Sea?!",
+      "location": "Castro, Chiloé Island, Chile",
+      "country_code": "cl",
+      "lat": -42.4814,
+      "lng": -73.7639,
+      "summary": "智利・奇洛埃島\n0鐵釘教堂・整棟拖屋\n免簽90天・留入境單",
+      "summary_en": "Chiloé Island, Chile\n0-Nail Churches & House-Haul\nVisa-Free 90d · Keep Slip",
+      "pages": 2,
+      "dir": "../works/comic/travel/34",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
