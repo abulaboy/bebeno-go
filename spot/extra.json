@@ -178,5 +178,30 @@
     "https://en.wikipedia.org/wiki/Canfranc_International_railway_station"
    ]
   ]
+ },
+ "SPOT.07": {
+  "id": "spot-07",
+  "hero": "Lake_Hillier_2_Middle_Island_Recherche_Archipelago_NR_IV-2011.JPG",
+  "similarTitle": "世界上其他「粉紅色的湖」",
+  "similar": [
+   [
+    "塞內加爾・玫瑰湖 Lac Rose",
+    "",
+    "離首都達卡不遠的鹽湖，乾季時湖水會變成明顯的粉紅色，當地人在湖裡採鹽。",
+    "https://en.wikipedia.org/wiki/Lake_Retba"
+   ],
+   [
+    "澳洲・赫特潟湖 Hutt Lagoon",
+    "",
+    "同樣在西澳，湖裡的藻類讓整片潟湖呈現粉紅到紫色，從空中看最明顯。",
+    "https://en.wikipedia.org/wiki/Hutt_Lagoon"
+   ],
+   [
+    "玻利維亞・紅湖 Laguna Colorada",
+    "",
+    "安地斯高原上的淺鹽湖，紅色藻類把湖水染紅，湖邊常有成群紅鶴。",
+    "https://en.wikipedia.org/wiki/Laguna_Colorada"
+   ]
+  ]
  }
 }

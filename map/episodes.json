@@ -102,7 +102,8 @@
           "t": 1023,
           "map": "https://www.google.com/maps/search/?api=1&query=Svalbard%20Airport%2C%20Longyearbyen%2C%20Norway"
         }
-      ]
+      ],
+      "page": "../ep/02.html"
     },
     {
       "id": "ep01",
@@ -207,7 +208,8 @@
           "lng": -71.6287,
           "map": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Turri%2C%20Valpara%C3%ADso%2C%20Chile"
         }
-      ]
+      ],
+      "page": "../ep/01.html"
     },
     {
       "id": "ep00",
@@ -315,7 +317,8 @@
           "lng": 115.2547,
           "map": "https://www.google.com/maps/search/?api=1&query=Murni%27s%20Warung%2C%20Ubud%2C%20Bali"
         }
-      ]
+      ],
+      "page": "../ep/00.html"
     }
   ]
 }
