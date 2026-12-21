@@ -44,7 +44,8 @@ window.JIO_COMICS = [
       [30, 2, '韓國・新安紫島：穿紫色進島竟然 0 元？！全村屋頂木橋連白飯全塗紫的百人漁村', 0, 'Purple Island, South Korea: Free Entry If You Wear Purple?! The All-Purple Fishing Village'],
       [31, 2, '埃及・錫瓦綠洲：下雨會融化的鹽巴城堡？！跳進沙漠翡翠鹽湖不會游泳也沉不下去', 0, 'Siwa Oasis, Egypt: A Salt-Mud Castle That Melts in Rain?! Float Effortlessly in Desert Salt Lakes'],
       [32, 2, '荷屬沙巴島：世界最短 400 公尺機場跑道，兩端就是懸崖和大海？！', 0, 'Saba Island: World\'s Shortest 400m Runway Perched Between Sea Cliffs?!'],
-      [34, 2, '智利・奇洛埃島：16座世界遺產木教堂零鐵釘？！當地搬家竟然把整棟房子拖下海', 0, 'Chiloé Island, Chile: 16 Zero-Nail Churches & Houses Towed Across the Sea?!']
+      [34, 2, '智利・奇洛埃島：16座世界遺產木教堂零鐵釘？！當地搬家竟然把整棟房子拖下海', 0, 'Chiloé Island, Chile: 16 Zero-Nail Churches & Houses Towed Across the Sea?!'],
+      [36, 2, '哈薩克・凱恩迪湖：水面像枯木墓園，水底竟然藏著百年不腐的綠色森林？！', 0, 'Kaindy Lake, Kazakhstan: Bleached Trunks Above—A 100-Year-Old Green Forest Underwater?!']
     ]
   },
   {

@@ -672,6 +672,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-36",
+      "no": 36,
+      "ep": "PIN.36",
+      "title": "哈薩克・凱恩迪湖：水面像枯木墓園，水底竟然藏著百年不腐的綠色森林？！",
+      "title_en": "Kaindy Lake, Kazakhstan: Bleached Trunks Above—A 100-Year-Old Green Forest Underwater?!",
+      "location": "Kaindy Lake, Saty, Kazakhstan",
+      "country_code": "kz",
+      "lat": 42.9875,
+      "lng": 78.4639,
+      "summary": "哈薩克・凱恩迪湖\n1911強震水底林・4°C\n需邀請函・帶護照現金",
+      "summary_en": "Kaindy Lake, Kazakhstan\n1911 Sunken Forest · 4°C\nInvite e-Visa · Passport",
+      "pages": 2,
+      "dir": "../works/comic/travel/36",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
