@@ -6,6 +6,16 @@ D=os.path.dirname(os.path.abspath(__file__))
 EX=json.load(open(os.path.join(D,'extra.json'),encoding='utf-8'))
 SP=json.load(open(os.path.join(D,'..','map','spots.json'),encoding='utf-8'))
 SP=SP if isinstance(SP,list) else SP['spots']; SPM={s['id']:s for s in SP}
+CR=json.load(open(os.path.join(D,'credits.json'),encoding='utf-8'))
+def lic_url(l):
+    m=re.match(r'CC (BY(?:-SA)?) ([\d.]+)(?: (\w+))?$',l)
+    if not m: return ''
+    return 'https://creativecommons.org/licenses/'+m.group(1).lower()+'/'+m.group(2)+'/'+(m.group(3).lower()+'/' if m.group(3) else '')
+def credit(name):
+    a,l=CR.get(name.replace('_',' '),['',''])
+    who=esc(a) if a else '作者見原檔'
+    lu=lic_url(l); lic=(f'<a href="{lu}" target="_blank" rel="noopener license">{esc(l)}</a>' if lu else esc(l or '授權見原檔'))
+    return f'<a href="{esc(fpage(name))}" target="_blank" rel="noopener">照片</a>：{who}／{lic}／Wikimedia Commons'
 def fp(name,w=1200): return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(name.replace(' ','_'))+'?width='+str(w)
 def fpage(name): return 'https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_'))
 def esc(s): return html.escape(s,quote=True)
@@ -59,7 +69,7 @@ h2{font-size:1.35rem;margin:2.4rem 0 1rem;display:flex;align-items:center;gap:.5
 .sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(59,29,11,.1);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s}
 .card:hover{transform:translateY(-3px)}.card img{width:100%;height:150px;object-fit:cover;background:#e9dcc0}.card div{padding:.75rem .9rem 1rem}.card b{display:block;font-size:.98rem;margin-bottom:.25rem}.card span{font-size:.86rem;color:#5a2f12}
-.note{font-size:.8rem;color:#7a5a36;margin-top:.7rem}
+.cr{display:block;margin-top:.4rem;font-size:.7rem;color:#9a7a55}.credits{font-size:.75rem;color:#7a5a36;margin-top:.8rem}.credits ul{margin:.3rem 0 0;padding-left:1.2rem}.credits a{color:#6d28d9}.note{font-size:.8rem;color:#7a5a36;margin-top:.7rem}
 .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.2rem}.cta a{background:#7c3aed;color:#fff;text-decoration:none;border-radius:999px;padding:.5rem 1.1rem;font-weight:700}.cta a.alt{background:#3b1d0b}
 footer{text-align:center;font-size:.78rem;color:#7a5a36;padding:1.4rem;border-top:1px solid #e2c997}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}.list .card img{height:180px}"""
@@ -76,7 +86,7 @@ def page(code,title,intro,facts,coord,ex):
     '<header class="top"><b>📍 SPOT 景點</b><nav><a href="../map/#'+ex['id']+'">🗺️ 回互動地圖</a> <a href="./">全部景點</a></nav></header>',
     f'<section class="hero" style="background-image:url(\'{esc(fp(ex["hero"],1600))}\')"><div class="in"><span class="ep">{esc(code)}</span><h1>{esc(t1)}</h1>',
     f'<div class="chips"><span>📍 {esc(s.get("location",""))}</span><span>🧭 {lat}, {lng}</span></div></div>',
-    f'<div class="credit">照片：<a href="{esc(fpage(ex["hero"]))}" target="_blank" rel="noopener">Wikimedia Commons</a></div></section>',
+    f'<div class="credit">{credit(ex["hero"])}</div></section>',
     '<main><div class="grid"><div class="intro">']
     out+=[f'<p>{inline(p)}</p>' for p in intro]
     out.append('</div><aside class="video">')
@@ -86,8 +96,8 @@ def page(code,title,intro,facts,coord,ex):
         out.append(f'<div class="fact"><span class="n">{i}</span>'+(f'<h3>{inline(h)}</h3>' if h else '')+f'<p>{inline(b)}</p>'+(f'<a class="src" href="{esc(src)}" target="_blank" rel="noopener">出處 ↗</a>' if src else '')+'</div>')
     out.append(f'</div><h2>{esc(ex["similarTitle"])}</h2><div class="sim">')
     for name,img,desc,url in ex['similar']:
-        out.append(f'<a class="card" href="{esc(url)}" target="_blank" rel="noopener"><img src="{esc(fp(img,600))}" alt="{esc(name)}" loading="lazy"><div><b>{esc(name)}</b><span>{esc(desc)}</span></div></a>')
-    out.append('</div><p class="note">類似地點不一定是 SPOT 系列的集數，點卡片看維基百科介紹；照片皆來自 Wikimedia Commons，授權請見原檔頁。</p>')
+        out.append(f'<a class="card" href="{esc(url)}" target="_blank" rel="noopener"><img src="{esc(fp(img,600))}" alt="{esc(name)}" loading="lazy"><div><b>{esc(name)}</b><span>{esc(desc)}</span><small class="cr">{esc(CR.get(img.replace("_"," "),["",""])[0] or "作者見原檔")}／{esc(CR.get(img.replace("_"," "),["",""])[1] or "授權見原檔")}</small></div></a>')
+    out.append('</div><p class="note">類似地點不一定是 SPOT 系列的集數，點卡片看維基百科介紹；照片皆來自 Wikimedia Commons，依各圖授權（CC BY／CC BY-SA 或公有領域）標示作者，未經修改；點卡片照片可看維基介紹。</p><div class="credits"><b>圖片來源</b><ul>'+''.join(f'<li>{esc(n)}：{credit(i)}</li>' for n,i,_,_ in ex['similar'])+'</ul></div>')
     gm=f'https://www.google.com/maps?q={lat},{lng}'
     out.append(f'<div class="cta"><a href="../map/#{ex["id"]}">🗺️ 在互動地圖上看</a><a class="alt" href="{gm}" target="_blank" rel="noopener">📷 Google 地圖看真實照片 ↗</a><a class="alt" href="./">📍 全部 SPOT 景點</a></div>')
     out.append('</main><footer>BEBENO go｜《這是哪裡啦？！》SPOT 系列｜影片畫面為 AI 生成示意，介紹內容依公開資料整理</footer></body></html>')
@@ -100,7 +110,7 @@ for path in sorted(glob.glob(os.path.join(D,'src','SPOT.*.md'))):
     h,t1=page(code,title,intro,facts,coord,ex)
     no=code.split('.')[1]; open(os.path.join(D,no+'.html'),'w',encoding='utf-8').write(h)
     items.append((code,no,t1,ex,intro[0])); print('built',no+'.html',len(facts),'facts')
-cards='\n'.join(f'<a class="card" href="{no}.html"><img src="{esc(fp(ex["hero"],700))}" alt="{esc(t1)}" loading="lazy"><div><b>{esc(code)}　{esc(t1)}</b><span>{esc(intro[:60])}…</span></div></a>' for code,no,t1,ex,intro in items)
+cards='\n'.join(f'<a class="card" href="{no}.html"><img src="{esc(fp(ex["hero"],700))}" alt="{esc(t1)}" loading="lazy"><div><b>{esc(code)}　{esc(t1)}</b><span>{esc(intro[:60])}…</span><small class="cr">照片：{esc(CR.get(ex["hero"].replace("_"," "),["",""])[0] or "作者見原檔")}／{esc(CR.get(ex["hero"].replace("_"," "),["",""])[1])}／Wikimedia Commons</small></div></a>' for code,no,t1,ex,intro in items)
 idx=f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPOT 景點介紹｜BEBENO go</title>
 <meta name="description" content="《這是哪裡啦？！》SPOT 系列：一支 Shorts 講透一個世界奇景，這裡是每一集的景點介紹、冷知識與世界上類似的地方。"><link rel="canonical" href="https://bebenogo.com/spot/"><link rel="icon" href="../icon-64.png"><style>{CSS}</style></head><body>
 <header class="top"><b>📍 SPOT 景點介紹</b><nav><a href="../map/">🗺️ 互動地圖</a> <a href="../">BEBENO go</a></nav></header>

@@ -146,5 +146,5 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
   - **不可放到首頁或主導覽列**：首頁維持只有影片互動地圖，主導覽列不新增入口。
   - **互動地圖進入**：景點頁只從互動地圖（`map/`，`map/spots.json`）上對應的座標點進入。
   - **頁尾低調索引**：在頁尾「關於」區附近放一個不顯眼的「SPOT 景點」索引頁連結（維持淡色小字低調風格），供集中瀏覽所有 SPOT 景點頁。
-- **做法（2026-12-21 起）**：文稿複製到 `spot/src/SPOT.xx.md`，在 `spot/extra.json` 補該集的主圖（Wikimedia Commons 檔名）與「世界上類似的地方」3～5 個（名稱、Commons 圖檔名、一句介紹、維基網址；不一定是 SPOT 有做的地方），再跑 `python3 spot/build.py` 產生 `spot/NN.html` 與索引頁 `spot/index.html`；`map/spots.json` 該筆加 `"page": "../spot/NN.html"`，地圖卡片就會出現「看景點介紹頁」按鈕。老闆要求：稍微美工、至少一張圖（網路圖或我們自己做的圖都可以）、要有「世界上類似的地方」。
+- **做法（2026-12-21 起）**：文稿複製到 `spot/src/SPOT.xx.md`，在 `spot/extra.json` 補該集的主圖（Wikimedia Commons 檔名）與「世界上類似的地方」3～5 個（名稱、Commons 圖檔名、一句介紹、維基網址；不一定是 SPOT 有做的地方），再跑 `python3 spot/build.py` 產生 `spot/NN.html` 與索引頁 `spot/index.html`；`map/spots.json` 該筆加 `"page": "../spot/NN.html"`，地圖卡片就會出現「看景點介紹頁」按鈕。圖片一律用 Commons 自由授權圖（CC BY／CC BY-SA／公有領域），每張要在 `spot/credits.json` 補「作者、授權」，頁面會自動標示作者＋授權連結＋原檔連結（只寫「出處」不夠，CC 授權要求標作者與授權）；不用有人臉特寫、商標、看板字的圖；文稿要用自己的話寫，不整段照抄來源。老闆要求：稍微美工、至少一張圖（網路圖或我們自己做的圖都可以）、要有「世界上類似的地方」。
 - **上架後歸檔**：推送上線並確認正式網站（`https://bebenogo.com/`）更新後，將該份 `.md` 文稿移至 `網站待上傳\SPOT景點頁\已上傳\` 子資料夾（已移入者不再重複處理）。
