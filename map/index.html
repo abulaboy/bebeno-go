@@ -677,6 +677,7 @@ function showSpot(id,keepView){
   }else{
     h+='<div class="spot-making">🎬 '+(en?'In production — the Short is coming soon!':'製作中，Shorts 即將上架！')+'</div>';
   }
+  if(/^\.\.\/spot\/[\w-]+\.html$/.test(s.page||''))h+='<div class="cta-row"><a class="btn-yt" style="background:#7c3aed" href="'+esc(s.page)+'">📘 '+(en?'Read the full spot guide':'看景點介紹頁（冷知識＋世界上類似的地方）')+'</a></div>';
   h+='<div class="real-box"><b>🔍 '+(en?'See the real place':'想看真實樣貌？自己驗證')+'</b><div class="cta-row"><a class="btn-sub" href="'+gmap+'" target="_blank" rel="noopener">📷 '+(en?'Real photos on Google Maps ↗':'Google 地圖看真實照片 ↗')+'</a>'+(s.wiki?'<a class="btn-sub" href="'+esc(safeUrl((!en&&s.wikiZh)||s.wiki))+'" target="_blank" rel="noopener">📖 '+(en?'Wikipedia ↗':'維基百科 ↗')+'</a>':'')+'</div></div>';
   panel.innerHTML=h;panel.scrollTop=0;
   if(!keepView){map.setView([s.lat,s.lng],6,{animate:true})}

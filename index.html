@@ -11754,8 +11754,8 @@ var EXTRA=[['works','#works',0],['team','team/',1],['app','app/',1]];
 function footer(){
  var f=document.querySelector('body>footer');if(!f)return;
  var p=f.querySelector('.jio-m33-about');
- if(!p){p=document.createElement('span');p.className='jio-m33-about';p.innerHTML='<a href="#about"></a>';f.appendChild(p)}
- p.firstChild.textContent=T.about[L()];
+ if(!p){p=document.createElement('span');p.className='jio-m33-about';p.innerHTML='<a href="#about"></a> · <a href="spot/"></a>';f.appendChild(p)}
+ p.firstChild.textContent=T.about[L()];var sp=p.querySelector('a[href="spot/"]');if(sp)sp.textContent=L()==='en'?'SPOT guides':'SPOT 景點';
 }
 function hub(){
  document.querySelectorAll('.jio-hub-bar').forEach(function(bar){

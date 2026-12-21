@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-21', href:'spot/',
+   zh:'📘 SPOT 景點介紹頁上線：地獄之門、奈卡水晶洞、萊達爾隧道、飛翔間歇泉、烏尤尼火車墓場，附冷知識和世界上類似的地方',
+   en:'📘 SPOT spot guides are live: five world wonders with fun facts and similar places around the globe'},
   {d:'2026-12-21', href:'map/#spot-12',
    zh:'🗺️ SPOT.12 美國・波浪岩上架：像被凍結的海浪，一天只准 64 人進去？！互動地圖已可點開看影片',
    en:'🗺️ SPOT.12 The Wave (USA) is live: sandstone frozen like ocean waves, only 64 visitors a day — watch it on the interactive map'},
