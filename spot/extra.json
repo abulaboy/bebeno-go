@@ -1,26 +1,182 @@
 {
-"SPOT.01":{"id":"spot-01","hero":"Darvasa_gas_crater_panorama.jpg","similarTitle":"世界上其他「燒不完的火」","similar":[
- ["亞塞拜然・燃燒山 Yanar Dag","Yanar_Dagh.JPG","巴庫近郊的山坡縫隙不斷冒出天然氣，形成一道長年不熄的火牆。","https://en.wikipedia.org/wiki/Yanar_Dag"],
- ["土耳其・奇美拉火焰 Yanartaş","Chimaera-Yanartas,_SW_Turkey,_8_Aug_2005.jpg","岩縫冒出的甲烷燒了兩千多年，被認為是希臘神話噴火怪物奇美拉的由來之一。","https://en.wikipedia.org/wiki/Chimaera_(geography)"],
- ["伊拉克・巴巴古爾古爾 Baba Gurgur","Eternal_Fire_of_Baba_Gurgur,_Kirkuk,_Iraq_-_P3110004.jpg","基爾庫克油田上方的天然氣從地面竄出，當地人稱為「永恆之火」。","https://en.wikipedia.org/wiki/Baba_Gurgur"],
- ["美國・森特勒利亞 Centralia","Graffiti Highway - Centralia, Pennsylvania (2019).jpg","1962 年地下煤層起火延燒至今，整座小鎮幾乎搬空，路面還會冒煙。","https://en.wikipedia.org/wiki/Centralia,_Pennsylvania"],
- ["印度・賈里亞煤田 Jharia","Jharia_coalfield,_Jharkhand.jpg","地底煤火從 1916 年左右燒到現在，是世界上燒最久的煤田火災之一。","https://en.wikipedia.org/wiki/Jharia_coalfield"]]},
-"SPOT.02":{"id":"spot-02","hero":"Cristales_cueva_de_Naica.JPG","similarTitle":"世界上其他「水晶洞」","similar":[
- ["西班牙・普爾皮晶洞 Geoda de Pulpí","Centro de interpretación de la Geoda de Pulpí 001.jpg","1999 年在廢棄礦坑發現的巨大晶洞，內壁長滿透明石膏晶體，2019 年起開放預約參觀。","https://en.wikipedia.org/wiki/Geode_of_Pulp%C3%AD"],
- ["美國・水晶洞 Crystal Cave（俄亥俄）","Crystal_Cave_Ohio.JPG","伊利湖小島上一間酒莊地下，被認為是世界最大的天青石晶洞之一。","https://en.wikipedia.org/wiki/Crystal_Cave_(Ohio)"],
- ["美國・萊楚吉耶洞 Lechuguilla Cave","Lechuguilla_Chandelier_Ballroom.jpg","新墨西哥州的超深洞穴，長滿巨大石膏結晶，只開放給研究人員。","https://en.wikipedia.org/wiki/Lechuguilla_Cave"]]},
-"SPOT.03":{"id":"spot-03","hero":"Lærdalstunnelen_Norway.JPG","similarTitle":"世界上其他「超長隧道」","similar":[
- ["台灣・雪山隧道","Hsuehshan-tunnel-east.jpg","全長約 12.9 公里，台灣最長的公路隧道，連接新北坪林與宜蘭頭城。","https://en.wikipedia.org/wiki/Hsuehshan_Tunnel"],
- ["中國・秦嶺終南山公路隧道","柞水_秦岭终南山公路隧道南口.jpg","全長約 18 公里，世界最長的公路隧道之一，裡面也有打燈的特殊照明段。","https://en.wikipedia.org/wiki/Zhongnanshan_Tunnel"],
- ["瑞士・聖哥達基線隧道","20141120_gotthard-basistunnel02-wikipedia-hannes-ortlieb.jpg","全長約 57 公里，2016 年通車，目前世界最長的鐵路隧道。","https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel"],
- ["日本・青函隧道","Inside_seikan_tunnel.JPG","約 53.9 公里的海底鐵路隧道，從海峽底下連接本州與北海道。","https://en.wikipedia.org/wiki/Seikan_Tunnel"]]},
-"SPOT.04":{"id":"spot-04","hero":"Fly_geyser.jpg","similarTitle":"世界上其他「彩色溫泉地形」","similar":[
- ["美國・大稜鏡溫泉 Grand Prismatic","Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_south).jpg","黃石公園最大的溫泉，外圈的彩虹色一樣來自嗜熱細菌。","https://en.wikipedia.org/wiki/Grand_Prismatic_Spring"],
- ["土耳其・棉堡 Pamukkale","Pamukkale,_Denizli_2026_68.jpg","溫泉沉積的雪白石灰華梯田，一層層像凝固的瀑布。","https://en.wikipedia.org/wiki/Pamukkale"],
- ["衣索比亞・達洛爾 Dallol","Ethiopia - Dallol.jpg","地表最熱的地方之一，硫磺與鹽把熱泉染成螢光黃綠色。","https://en.wikipedia.org/wiki/Dallol_(hydrothermal_field)"],
- ["中國・黃龍","Huanglong Mountain, Sichuan - 4069833045.jpg","四川山谷裡數千個鈣華彩池，像一條金黃色的巨龍。","https://en.wikipedia.org/wiki/Huanglong"]]},
-"SPOT.06":{"id":"spot-06","hero":"02-Train-Cemetery-Uyuni-nX-2.jpg","similarTitle":"世界上其他「被遺忘的鐵道」","similar":[
- ["英國・巴里火車頭墳場","Woodhamsscrapyeard.jpg","威爾斯一間廢料場曾堆放兩百多輛待拆的蒸汽火車頭，後來大多被愛好者買回修復。","https://en.wikipedia.org/wiki/Woodham_Brothers"],
- ["法國・巴黎小環線 Petite Ceinture","Pc_charonne_jms.jpg","1934 年停駛客運的環城鐵路，荒廢軌道變成城市秘境，部分已改成步道。","https://en.wikipedia.org/wiki/Petite_Ceinture"],
- ["西班牙・坎夫蘭克國際車站","Canfranc_new_and_old_station_April_2021.jpg","1928 年啟用的巨大邊境車站，1970 年停用後荒廢半世紀，2023 年改建成飯店重新開放。","https://en.wikipedia.org/wiki/Canfranc_International_railway_station"]]}
+ "SPOT.01": {
+  "id": "spot-01",
+  "hero": "Darvasa_gas_crater_panorama.jpg",
+  "similarTitle": "世界上其他「燒不完的火」",
+  "similar": [
+   [
+    "亞塞拜然・燃燒山 Yanar Dag",
+    "Yanar_Dagh.JPG",
+    "巴庫近郊的山坡縫隙不斷冒出天然氣，形成一道長年不熄的火牆。",
+    "https://en.wikipedia.org/wiki/Yanar_Dag"
+   ],
+   [
+    "土耳其・奇美拉火焰 Yanartaş",
+    "Chimaera-Yanartas,_SW_Turkey,_8_Aug_2005.jpg",
+    "岩縫冒出的甲烷燒了兩千多年，被認為是希臘神話噴火怪物奇美拉的由來之一。",
+    "https://en.wikipedia.org/wiki/Chimaera_(geography)"
+   ],
+   [
+    "伊拉克・巴巴古爾古爾 Baba Gurgur",
+    "Eternal_Fire_of_Baba_Gurgur,_Kirkuk,_Iraq_-_P3110004.jpg",
+    "基爾庫克油田上方的天然氣從地面竄出，當地人稱為「永恆之火」。",
+    "https://en.wikipedia.org/wiki/Baba_Gurgur"
+   ],
+   [
+    "美國・森特勒利亞 Centralia",
+    "Graffiti Highway - Centralia, Pennsylvania (2019).jpg",
+    "1962 年地下煤層起火延燒至今，整座小鎮幾乎搬空，路面還會冒煙。",
+    "https://en.wikipedia.org/wiki/Centralia,_Pennsylvania"
+   ],
+   [
+    "印度・賈里亞煤田 Jharia",
+    "Jharia_coalfield,_Jharkhand.jpg",
+    "地底煤火從 1916 年左右燒到現在，是世界上燒最久的煤田火災之一。",
+    "https://en.wikipedia.org/wiki/Jharia_coalfield"
+   ]
+  ]
+ },
+ "SPOT.02": {
+  "id": "spot-02",
+  "hero": "Cristales_cueva_de_Naica.JPG",
+  "similarTitle": "世界上其他「水晶洞」",
+  "similar": [
+   [
+    "西班牙・普爾皮晶洞 Geoda de Pulpí",
+    "Centro de interpretación de la Geoda de Pulpí 001.jpg",
+    "1999 年在廢棄礦坑發現的巨大晶洞，內壁長滿透明石膏晶體，2019 年起開放預約參觀。",
+    "https://en.wikipedia.org/wiki/Geode_of_Pulp%C3%AD"
+   ],
+   [
+    "美國・水晶洞 Crystal Cave（俄亥俄）",
+    "Crystal_Cave_Ohio.JPG",
+    "伊利湖小島上一間酒莊地下，被認為是世界最大的天青石晶洞之一。",
+    "https://en.wikipedia.org/wiki/Crystal_Cave_(Ohio)"
+   ],
+   [
+    "美國・萊楚吉耶洞 Lechuguilla Cave",
+    "Lechuguilla_Chandelier_Ballroom.jpg",
+    "新墨西哥州的超深洞穴，長滿巨大石膏結晶，只開放給研究人員。",
+    "https://en.wikipedia.org/wiki/Lechuguilla_Cave"
+   ]
+  ]
+ },
+ "SPOT.03": {
+  "id": "spot-03",
+  "hero": "Lærdalstunnelen_Norway.JPG",
+  "similarTitle": "世界上其他「超長隧道」",
+  "similar": [
+   [
+    "台灣・雪山隧道",
+    "Hsuehshan-tunnel-east.jpg",
+    "全長約 12.9 公里，台灣最長的公路隧道，連接新北坪林與宜蘭頭城。",
+    "https://en.wikipedia.org/wiki/Hsuehshan_Tunnel"
+   ],
+   [
+    "中國・秦嶺終南山公路隧道",
+    "柞水_秦岭终南山公路隧道南口.jpg",
+    "全長約 18 公里，世界最長的公路隧道之一，裡面也有打燈的特殊照明段。",
+    "https://en.wikipedia.org/wiki/Zhongnanshan_Tunnel"
+   ],
+   [
+    "瑞士・聖哥達基線隧道",
+    "20141120_gotthard-basistunnel02-wikipedia-hannes-ortlieb.jpg",
+    "全長約 57 公里，2016 年通車，目前世界最長的鐵路隧道。",
+    "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel"
+   ],
+   [
+    "日本・青函隧道",
+    "Inside_seikan_tunnel.JPG",
+    "約 53.9 公里的海底鐵路隧道，從海峽底下連接本州與北海道。",
+    "https://en.wikipedia.org/wiki/Seikan_Tunnel"
+   ]
+  ]
+ },
+ "SPOT.04": {
+  "id": "spot-04",
+  "hero": "Fly_geyser.jpg",
+  "similarTitle": "世界上其他「彩色溫泉地形」",
+  "similar": [
+   [
+    "美國・大稜鏡溫泉 Grand Prismatic",
+    "Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_south).jpg",
+    "黃石公園最大的溫泉，外圈的彩虹色一樣來自嗜熱細菌。",
+    "https://en.wikipedia.org/wiki/Grand_Prismatic_Spring"
+   ],
+   [
+    "土耳其・棉堡 Pamukkale",
+    "Pamukkale,_Denizli_2026_68.jpg",
+    "溫泉沉積的雪白石灰華梯田，一層層像凝固的瀑布。",
+    "https://en.wikipedia.org/wiki/Pamukkale"
+   ],
+   [
+    "衣索比亞・達洛爾 Dallol",
+    "Ethiopia - Dallol.jpg",
+    "地表最熱的地方之一，硫磺與鹽把熱泉染成螢光黃綠色。",
+    "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_field)"
+   ],
+   [
+    "中國・黃龍",
+    "Huanglong Mountain, Sichuan - 4069833045.jpg",
+    "四川山谷裡數千個鈣華彩池，像一條金黃色的巨龍。",
+    "https://en.wikipedia.org/wiki/Huanglong"
+   ]
+  ]
+ },
+ "SPOT.05": {
+  "id": "spot-05",
+  "hero": "Kyle_Field_Panorama.jpg",
+  "similarTitle": "世界上其他「晶片城」",
+  "similar": [
+   [
+    "台灣・新竹科學園區",
+    "TSMC fabs in Hsinchu 01.jpg",
+    "1980 年設立的科學園區，台積電 1987 年在這裡創立，總部到現在還在新竹。",
+    "https://en.wikipedia.org/wiki/Hsinchu_Science_Park"
+   ],
+   [
+    "美國・台積電亞利桑那（鳳凰城）",
+    "231105-1_TSMC_Fab_21_construction.jpg",
+    "2020 年宣布的台積電第一個美國基地，沙漠裡蓋起的晶圓廠已經開始量產先進晶片。",
+    "https://en.wikipedia.org/wiki/TSMC_Arizona"
+   ],
+   [
+    "日本・熊本 JASM",
+    "JASM_Kumamoto.JPG",
+    "台積電在日本的第一座工廠，2024 年在熊本縣菊陽町開幕，帶動整個地區的發展。",
+    "https://en.wikipedia.org/wiki/Japan_Advanced_Semiconductor_Manufacturing"
+   ],
+   [
+    "美國・德州泰勒",
+    "Downtown_Taylor_Texas_Wiki.jpg",
+    "同樣在德州，三星選在這個人口幾萬人的小鎮蓋大型晶圓廠。",
+    "https://en.wikipedia.org/wiki/Taylor,_Texas"
+   ]
+  ]
+ },
+ "SPOT.06": {
+  "id": "spot-06",
+  "hero": "02-Train-Cemetery-Uyuni-nX-2.jpg",
+  "similarTitle": "世界上其他「被遺忘的鐵道」",
+  "similar": [
+   [
+    "英國・巴里火車頭墳場",
+    "Woodhamsscrapyeard.jpg",
+    "威爾斯一間廢料場曾堆放兩百多輛待拆的蒸汽火車頭，後來大多被愛好者買回修復。",
+    "https://en.wikipedia.org/wiki/Woodham_Brothers"
+   ],
+   [
+    "法國・巴黎小環線 Petite Ceinture",
+    "Pc_charonne_jms.jpg",
+    "1934 年停駛客運的環城鐵路，荒廢軌道變成城市秘境，部分已改成步道。",
+    "https://en.wikipedia.org/wiki/Petite_Ceinture"
+   ],
+   [
+    "西班牙・坎夫蘭克國際車站",
+    "Canfranc_new_and_old_station_April_2021.jpg",
+    "1928 年啟用的巨大邊境車站，1970 年停用後荒廢半世紀，2023 年改建成飯店重新開放。",
+    "https://en.wikipedia.org/wiki/Canfranc_International_railway_station"
+   ]
+  ]
+ }
 }
