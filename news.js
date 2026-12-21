@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-21', href:'map/#spot-12',
+   zh:'🗺️ SPOT.12 美國・波浪岩上架：像被凍結的海浪，一天只准 64 人進去？！互動地圖已可點開看影片',
+   en:'🗺️ SPOT.12 The Wave (USA) is live: sandstone frozen like ocean waves, only 64 visitors a day — watch it on the interactive map'},
   {d:'2026-12-21', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 34 集〈智利・奇洛埃島：16座世界遺產木教堂零鐵釘？！當地搬家竟然把整棟房子拖下海〉',
    en:'New Offbeat Travel Four-Panel comic #34: Chiloé Island, Chile: 16 Zero-Nail Churches & Houses Towed Across the Sea?!'},
