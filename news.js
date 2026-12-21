@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-22', href:'spot/index_en.html',
+   zh:'🌐 介紹頁英文版上線：SPOT、PIN、正片共 22 頁都能切換中／英文',
+   en:'🌐 English versions of 22 guide pages (SPOT, PIN towns and main episodes) are now live'},
   {d:'2026-12-21', href:'spot/',
    zh:'📘 介紹頁一次上線 22 頁：SPOT 景點、PIN 小鎮、正片三集（含這集去了哪些景點與餐廳），每頁都有冷知識和世界上類似的地方',
    en:'📘 22 new guide pages: SPOT spots, PIN towns and all three main episodes, with fun facts and similar places around the world'},

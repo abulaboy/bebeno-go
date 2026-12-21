@@ -30,83 +30,112 @@ def fp(n,w=1200): return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+
 def fpage(n): return 'https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(n.strip().replace(' ','_'))
 def esc(s): return html.escape(str(s),quote=True)
 def inline(s): return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',esc(s))
+def norm_lic(l):
+    l=(l or '').strip()
+    m=re.search(r'CC (BY(?:-SA)?) ([\d.]+)(?: (de))?\b',l)
+    if m: return 'CC '+m.group(1)+' '+m.group(2)+(' de' if m.group(3) else '')
+    if 'CC0' in l: return 'CC0'
+    if l.lower().startswith('public domain'): return 'Public domain'
+    return l
 def lic_url(l):
-    m=re.match(r'CC (BY(?:-SA)?) ([\d.]+)(?: (\w+))?$',(l or '').strip())
+    l=norm_lic(l); m=re.match(r'CC (BY(?:-SA)?) ([\d.]+)(?: (\w+))?$',l)
     if m: return 'https://creativecommons.org/licenses/'+m.group(1).lower()+'/'+m.group(2)+'/'+(m.group(3).lower()+'/' if m.group(3) else '')
-    if (l or '').strip().upper()=='CC0': return 'https://creativecommons.org/publicdomain/zero/1.0/'
+    if l=='CC0': return 'https://creativecommons.org/publicdomain/zero/1.0/'
     return ''
-def credit(n,a,l):
-    lu=lic_url(l); lic=f'<a href="{lu}" target="_blank" rel="noopener license">{esc(l)}</a>' if lu else esc(l or '授權見原檔')
-    return f'<a href="{esc(fpage(n))}" target="_blank" rel="noopener">照片</a>：{esc(a) if a else "作者見原檔"}／{lic}／Wikimedia Commons'
-OUT={'SPOT':'spot','PIN':'pin','EP':'ep'}; LABEL={'SPOT':'SPOT 景點','PIN':'PIN 小鎮','EP':'正片《這是哪裡啦？！》'}
-def build(code,path):
-    d=parse(path); m=META.get(code)
+def credit(n,a,l,L=None):
+    L=L or T['zh']; lu=lic_url(l); l=norm_lic(l); lic=f'<a href="{lu}" target="_blank" rel="noopener license">{esc(l)}</a>' if lu else esc(l or L['licna'])
+    sep='：' if L is T['zh'] else ': '; sl='／' if L is T['zh'] else ' / '
+    return f'<a href="{esc(fpage(n))}" target="_blank" rel="noopener">{L["photo"]}</a>{sep}{esc(a) if a else L["authorna"]}{sl}{lic}{sl}Wikimedia Commons'
+OUT={'SPOT':'spot','PIN':'pin','EP':'ep'}
+T={'zh':dict(SPOT='SPOT 景點',PIN='PIN 小鎮',EP='正片《這是哪裡啦？！》',back='🗺️ 回互動地圖',all='全部介紹頁',shorts='▶ 本集 Shorts',soon='🎬 影片即將上架',epcap='🎬 《這是哪裡啦？！》{c} 正片',eproute='在互動地圖看四位員工各自的路線 →',comic='四格漫畫',facts='冷知識',src='出處 ↗',stops='這集去了哪裡',food='餐廳',spot='景點',stopnote='餐廳沒有自由授權照片的就不放圖；不使用店家、地圖平台或他人影片的畫面。',sim='世界上類似的地方',simnote='類似地點不一定是我們拍過的地方，點卡片看維基百科介紹。',cred='圖片來源（皆為 Wikimedia Commons 自由授權照片，依授權標示作者，未經修改）',photo='照片',authorna='作者見原檔',licna='授權見原檔',onmap='🗺️ 在互動地圖上看',gm='📷 Google 地圖看真實照片 ↗',foot='BEBENO go｜《這是哪裡啦？！》｜影片畫面為 AI 生成示意，介紹內容依公開資料整理',sw='English',page_p='第 {p} 頁'),
+'en':dict(SPOT='SPOT',PIN='PIN Towns',EP='Main episodes · Where on Earth?!',back='🗺️ Back to the map',all='All guides',shorts='▶ Watch the Short',soon='🎬 Video coming soon',epcap='🎬 Where on Earth?! {c} full episode',eproute='See each reporter\'s route on the interactive map →',comic='Comic',facts='Fun facts',src='Source ↗',stops='Where we went in this episode',food='Food',spot='Sight',stopnote='Restaurants without a freely licensed photo are shown as text only; we never use shop, map-service or other creators\' images.',sim='Similar places around the world',simnote='Similar places are not necessarily ones we have filmed. Tap a card to read more on Wikipedia.',cred='Image credits (all freely licensed photos from Wikimedia Commons, credited as their licenses require, unmodified)',photo='Photo',authorna='author on file page',licna='license on file page',onmap='🗺️ View on the map',gm='📷 Real photos on Google Maps ↗',foot='BEBENO go · Where on Earth?! · Video footage is AI-generated illustration; text is based on public sources',sw='中文',page_p='page {p}')}
+LABEL=T['zh']
+def build(code,path,lang='zh'):
+    d=parse(path); m=META.get(code); L=T[lang]; en=lang=='en'
     if not m: print('no meta',code); return None
     kind=m['kind']; no=code.split('.')[1]; ex=EX.get(code)
-    hero=d['hero']; sim=d['sim']; simT=d['simTitle']
-    if not hero and ex:
+    hero=d['hero']; sim=d['sim']; simT=d['simTitle'] if (d['sim'] or en) else ''
+    if not hero and ex and not en:
         a,l=CR.get(ex['hero'].replace('_',' '),['',''])
         hero=(ex['hero'],a,l); simT=ex['similarTitle']
         sim=[{'name':n,'img':i,'artist':CR.get(i.replace('_',' '),['',''])[0] if i else '','lic':CR.get(i.replace('_',' '),['',''])[1] if i else '','desc':ds,'url':u} for n,i,ds,u in ex['similar']]
+    if en and simT in ('','世界上類似的地方'): simT=L['sim']
+    if not en and not simT: simT=L['sim']
     t1=d['title'].split(' ',1)[1] if ' ' in d['title'] else d['title']
     t1=re.sub(r'^(SPOT|PIN|EP)\.\d+\s*','',t1)
-    up='../'; maph=f"{up}map/#{m['id']}"
-    o=[f'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-      f'<title>{esc(code)} {esc(t1)}｜{LABEL[kind]}｜BEBENO go</title>',
-      f'<meta name="description" content="{esc((d["intro"] or [""])[0][:110])}">',
-      f'<link rel="canonical" href="https://bebenogo.com/{OUT[kind]}/{no}.html"><link rel="icon" href="../icon-64.png">',
-      (f'<meta property="og:image" content="{esc(fp(hero[0]))}">' if hero else ''),f'<style>{CSS}</style></head><body>',
-      f'<header class="top"><b>📍 {LABEL[kind]}</b><nav><a href="{maph}">🗺️ 回互動地圖</a> <a href="../spot/">全部介紹頁</a></nav></header>']
-    bg=f"background-image:url('{esc(fp(hero[0],1600))}')" if hero else 'background:linear-gradient(135deg,#3b1d0b,#7c3aed)'
-    o.append(f'<section class="hero" style="{bg}"><div class="in"><span class="ep">{esc(code)}</span><h1>{esc(t1)}</h1><div class="chips"><span>📍 {esc(m["loc"])}</span><span>🧭 {m["lat"]}, {m["lng"]}</span></div></div>'+(f'<div class="credit">{credit(*hero)}</div>' if hero else '')+'</section><main>')
     yt=m['yt'] if re.match(r'^[\w-]{11}$',m.get('yt') or '') else ''
+    pub=bool(yt) or kind!='PIN'
+    fn=no+('_en' if en else '')+'.html'; other=no+('' if en else '_en')+'.html'
+    has_other=os.path.exists(os.path.join(D,'src',code+('.md' if en else '_en.md')))
+    up='../'; maph=f"{up}map/#{m['id']}"; idx='../spot/'+('index_en.html' if en else '')
+    loc=m['loc'] if not (en and kind=='EP') else ''
+    o=[f'<!doctype html><html lang="{"en" if en else "zh-Hant"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+      f'<title>{esc(code)} {esc(t1)}｜{L[kind]}｜BEBENO go</title>',
+      f'<meta name="description" content="{esc((d["intro"] or [""])[0][:150 if en else 110])}">',
+      ('' if pub else '<meta name="robots" content="noindex">'),
+      f'<link rel="canonical" href="https://bebenogo.com/{OUT[kind]}/{fn}"><link rel="icon" href="../icon-64.png">',
+      (f'<link rel="alternate" hreflang="{"zh-Hant" if en else "en"}" href="https://bebenogo.com/{OUT[kind]}/{other}">' if has_other else ''),
+      (f'<meta property="og:image" content="{esc(fp(hero[0]))}">' if hero else ''),f'<style>{CSS}</style></head><body>',
+      f'<header class="top"><b>📍 {L[kind]}</b><nav><a href="{maph}">{L["back"]}</a> <a href="{idx}">{L["all"]}</a>'+(f' <a href="{other}" lang="{"zh-Hant" if en else "en"}">🌐 {L["sw"]}</a>' if has_other else '')+'</nav></header>']
+    bg=f"background-image:url('{esc(fp(hero[0],1600))}')" if hero else 'background:linear-gradient(135deg,#3b1d0b,#7c3aed)'
+    o.append(f'<section class="hero" style="{bg}"><div class="in"><span class="ep">{esc(code)}</span><h1>{esc(t1)}</h1><div class="chips">'+(f'<span>📍 {esc(loc)}</span>' if loc else '')+f'<span>🧭 {m["lat"]}, {m["lng"]}</span></div></div>'+(f'<div class="credit">{credit(*hero,L)}</div>' if hero else '')+'</section><main>')
     if kind=='EP' and yt: o.append(f'<div class="wide"><div class="ratio"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" title="{esc(code)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>')
     o.append('<div class="grid"><div class="intro">'+''.join(f'<p>{inline(p)}</p>' for p in d['intro'])+'</div><aside class="video">')
-    if kind!='EP' and yt: o.append(f'<div class="ratio"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" title="{esc(code)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="cap">▶ 本集 Shorts</p>')
-    elif kind!='EP': o.append('<p class="cap">🎬 影片即將上架</p>')
-    else: o.append(f'<p class="cap">🎬 《這是哪裡啦？！》{esc(code)} 正片</p><p class="cap"><a href="{maph}">在互動地圖看四位員工各自的路線 →</a></p>')
+    if kind!='EP' and yt: o.append(f'<div class="ratio"><iframe src="https://www.youtube-nocookie.com/embed/{yt}?rel=0" title="{esc(code)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="cap">{L["shorts"]}</p>')
+    elif kind!='EP': o.append(f'<p class="cap">{L["soon"]}</p>')
+    else: o.append(f'<p class="cap">{L["epcap"].format(c=esc(code))}</p><p class="cap"><a href="{maph}">{L["eproute"]}</a></p>')
     o.append('</aside></div>')
-    if kind=='PIN' and m.get('dir') and m.get('pages'):
-        o.append('<h2>四格漫畫</h2><div class="comic">'+''.join(f'<img src="{esc(m["dir"])}/{p:02d}.jpg" alt="{esc(code)} 第 {p} 頁" loading="lazy">' for p in range(1,int(m['pages'])+1))+'</div>')
-    o.append('<h2>冷知識</h2><div class="facts">')
+    if kind=='PIN' and m.get('dir') and m.get('pages') and pub:
+        o.append(f'<h2>{L["comic"]}</h2><div class="comic">'+''.join(f'<img src="{esc(m["dir"])}/{p:02d}.jpg" alt="{esc(code)} {L["page_p"].format(p=p)}" loading="lazy">' for p in range(1,int(m['pages'])+1))+'</div>')
+    o.append(f'<h2>{L["facts"]}</h2><div class="facts">')
     for i,(h,b,src) in enumerate(d['facts'],1):
-        o.append(f'<div class="fact"><span class="n">{i}</span>'+(f'<h3>{inline(h)}</h3>' if h else '')+f'<p>{inline(b)}</p>'+(f'<a class="src" href="{esc(src)}" target="_blank" rel="noopener">出處 ↗</a>' if src.startswith('http') else '')+'</div>')
+        o.append(f'<div class="fact"><span class="n">{i}</span>'+(f'<h3>{inline(h)}</h3>' if h else '')+f'<p>{inline(b)}</p>'+(f'<a class="src" href="{esc(src)}" target="_blank" rel="noopener">{L["src"]}</a>' if src.startswith('http') else '')+'</div>')
     o.append('</div>'); credits=[]
     if d['stops']:
-        o.append('<h2>這集去了哪裡</h2><div class="stops">')
+        o.append(f'<h2>{L["stops"]}</h2><div class="stops">')
         for s in d['stops']:
-            food=('餐' in s['kind']) or ('咖啡' in s['kind'])
+            k=s['kind'].lower(); food=('餐' in k) or ('咖啡' in k) or any(w in k for w in ('restaurant','food','cafe','café','bar'))
             img=f'<img src="{esc(fp(s["img"],600))}" alt="{esc(s["name"])}" loading="lazy">' if s['img'] else f'<div class="noimg">{"🍽️" if food else "📍"}</div>'
             if s['img']: credits.append((s['name'],s['img'],s['artist'],s['lic']))
-            o.append(f'<div class="stop">{img}<div class="t"><span class="tag{" food" if food else ""}">{"餐廳" if food else "景點"}</span><b style="display:block">{esc(s["name"])}</b><span style="font-size:.88rem">{esc(s["desc"])}</span></div></div>')
-        o.append('</div><p class="note">餐廳沒有自由授權照片的就不放圖；不使用店家、地圖平台或他人影片的畫面。</p>')
+            o.append(f'<div class="stop">{img}<div class="t"><span class="tag{" food" if food else ""}">{L["food"] if food else L["spot"]}</span><b style="display:block">{esc(s["name"])}</b><span style="font-size:.88rem">{esc(s["desc"])}</span></div></div>')
+        o.append(f'</div><p class="note">{L["stopnote"]}</p>')
     if sim:
         o.append(f'<h2>{esc(simT)}</h2><div class="sim">')
         for s in sim:
             img=f'<img src="{esc(fp(s["img"],600))}" alt="{esc(s["name"])}" loading="lazy">' if s['img'] else '<div class="noimg">🌍</div>'
             if s['img']: credits.append((s['name'],s['img'],s['artist'],s['lic']))
             o.append(f'<a class="card" href="{esc(s["url"])}" target="_blank" rel="noopener">{img}<div><b>{esc(s["name"])}</b><span>{esc(s["desc"])}</span></div></a>')
-        o.append('</div><p class="note">類似地點不一定是我們拍過的地方，點卡片看維基百科介紹。</p>')
+        o.append(f'</div><p class="note">{L["simnote"]}</p>')
     if credits:
-        o.append('<div class="credits"><b>圖片來源（皆為 Wikimedia Commons 自由授權照片，依授權標示作者，未經修改）</b><ul>'+''.join(f'<li>{esc(n)}：{credit(i,a,l)}</li>' for n,i,a,l in credits)+'</ul></div>')
+        o.append(f'<div class="credits"><b>{L["cred"]}</b><ul>'+''.join(f'<li>{esc(n)}{"：" if not en else ": "}{credit(i,a,l,L)}</li>' for n,i,a,l in credits)+'</ul></div>')
     gm=f'https://www.google.com/maps?q={m["lat"]},{m["lng"]}'
-    o.append(f'<div class="cta"><a href="{maph}">🗺️ 在互動地圖上看</a><a class="alt" href="{gm}" target="_blank" rel="noopener">📷 Google 地圖看真實照片 ↗</a><a class="alt" href="../spot/">📍 全部介紹頁</a></div></main>')
-    o.append('<footer>BEBENO go｜《這是哪裡啦？！》｜影片畫面為 AI 生成示意，介紹內容依公開資料整理</footer></body></html>')
+    o.append(f'<div class="cta"><a href="{maph}">{L["onmap"]}</a><a class="alt" href="{gm}" target="_blank" rel="noopener">{L["gm"]}</a><a class="alt" href="{idx}">📍 {L["all"]}</a></div></main>')
+    o.append(f'<footer>{L["foot"]}</footer></body></html>')
     os.makedirs(os.path.join(R,OUT[kind]),exist_ok=True)
-    open(os.path.join(R,OUT[kind],no+'.html'),'w',encoding='utf-8').write('\n'.join(x for x in o if x))
-    return dict(code=code,kind=kind,no=no,t1=t1,hero=hero,intro=(d['intro'] or [''])[0],id=m['id'])
+    open(os.path.join(R,OUT[kind],fn),'w',encoding='utf-8').write('\n'.join(x for x in o if x))
+    return dict(code=code,kind=kind,no=no,t1=t1,hero=hero,intro=(d['intro'] or [''])[0],id=m['id'],lang=lang,fn=fn,pub=pub)
 items=[]
 for p in sorted(glob.glob(os.path.join(D,'src','*.md'))):
-    r=build(os.path.basename(p)[:-3],p)
+    b=os.path.basename(p)[:-3]; lang='en' if b.endswith('_en') else 'zh'
+    r=build(b[:-3] if lang=='en' else b,p,lang)
     if r: items.append(r)
-def card(it):
-    h=it['hero']; img=f'<img src="{esc(fp(h[0],700))}" alt="{esc(it["t1"])}" loading="lazy">' if h else '<div class="noimg">📍</div>'
-    cr=f'<small class="cr">照片：{esc(h[1] or "作者見原檔")}／{esc(h[2])}／Wikimedia Commons</small>' if h else ''
-    return f'<a class="card" href="../{OUT[it["kind"]]}/{it["no"]}.html">{img}<div><b>{esc(it["code"])}　{esc(it["t1"])}</b><span>{esc(it["intro"][:56])}…</span>{cr}</div></a>'
-secs=''.join(f'<h2 class="sec-h">{LABEL[k]}</h2><div class="list">'+''.join(card(i) for i in items if i['kind']==k)+'</div>' for k in ['EP','SPOT','PIN'] if any(i['kind']==k for i in items))
-open(os.path.join(D,'index.html'),'w',encoding='utf-8').write(f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>景點與小鎮介紹｜BEBENO go</title>
-<meta name="description" content="《這是哪裡啦？！》正片、SPOT 景點與 PIN 小鎮的介紹頁：冷知識、這集去了哪裡、世界上類似的地方。"><link rel="canonical" href="https://bebenogo.com/spot/"><link rel="icon" href="../icon-64.png"><style>{CSS}</style></head><body>
-<header class="top"><b>📍 景點與小鎮介紹</b><nav><a href="../map/">🗺️ 互動地圖</a> <a href="../">BEBENO go</a></nav></header>
-<main><p>《這是哪裡啦？！》每一集去過的地方都有一頁介紹：冷知識、這集去了哪裡，還有世界上類似的地方。</p>{secs}</main><footer>BEBENO go</footer></body></html>''')
-json.dump([{'kind':i['kind'],'no':i['no'],'id':i['id']} for i in items],open(os.path.join(D,'built.json'),'w'),ensure_ascii=False)
-print('built',len(items),{k:sum(1 for i in items if i['kind']==k) for k in OUT})
+def card(it,lang):
+    L=T[lang]; h=it['hero']; img=f'<img src="{esc(fp(h[0],700))}" alt="{esc(it["t1"])}" loading="lazy">' if h else '<div class="noimg">📍</div>'
+    cr=f'<small class="cr">{L["photo"]}{"：" if lang=="zh" else ": "}{esc(h[1] or L["authorna"])} / {esc(norm_lic(h[2]))} / Wikimedia Commons</small>' if h else ''
+    return f'<a class="card" href="../{OUT[it["kind"]]}/{it["fn"]}">{img}<div><b>{esc(it["code"])}　{esc(it["t1"])}</b><span>{esc(it["intro"][:56 if lang=="zh" else 110])}…</span>{cr}</div></a>'
+def index(lang):
+    L=T[lang]; en=lang=='en'; its=[i for i in items if i['lang']==lang and i['pub']]
+    secs=''.join(f'<h2 class="sec-h">{L[k]}</h2><div class="list">'+''.join(card(i,lang) for i in its if i['kind']==k)+'</div>' for k in ['EP','SPOT','PIN'] if any(i['kind']==k for i in its))
+    title='Places & towns guide｜BEBENO go' if en else '景點與小鎮介紹｜BEBENO go'
+    desc='Guides to every place in Where on Earth?!: main episodes, SPOT sights and PIN towns — fun facts, where we went and similar places around the world.' if en else '《這是哪裡啦？！》正片、SPOT 景點與 PIN 小鎮的介紹頁：冷知識、這集去了哪裡、世界上類似的地方。'
+    lead='Every place we visit in Where on Earth?! has its own guide page: fun facts, where we went, and similar places around the world.' if en else '《這是哪裡啦？！》每一集去過的地方都有一頁介紹：冷知識、這集去了哪裡，還有世界上類似的地方。'
+    sw='<a href="./" lang="zh-Hant">🌐 中文</a>' if en else '<a href="index_en.html" lang="en">🌐 English</a>'
+    fn='index_en.html' if en else 'index.html'
+    open(os.path.join(D,fn),'w',encoding='utf-8').write(f"""<!doctype html><html lang="{'en' if en else 'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
+<meta name="description" content="{desc}"><link rel="canonical" href="https://bebenogo.com/spot/{'' if not en else fn}"><link rel="icon" href="../icon-64.png"><style>{CSS}</style></head><body>
+<header class="top"><b>📍 {'Places & towns' if en else '景點與小鎮介紹'}</b><nav><a href="../map/">🗺️ {'Map' if en else '互動地圖'}</a> <a href="../">BEBENO go</a> {sw}</nav></header>
+<main><p>{lead}</p>{secs}</main><footer>BEBENO go</footer></body></html>""")
+index('zh'); index('en')
+json.dump([{'kind':i['kind'],'no':i['no'],'id':i['id'],'lang':i['lang'],'pub':i['pub'],'fn':i['fn']} for i in items],open(os.path.join(D,'built.json'),'w'),ensure_ascii=False)
+from collections import Counter
+print('built',len(items),Counter((i['kind'],i['lang'],i['pub']) for i in items))
