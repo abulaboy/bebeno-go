@@ -28,6 +28,11 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 body.embed>header{display:none}
 .cl-pin{width:40px;height:40px;border-radius:50%;background:var(--brown);border:3px solid var(--gold);color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
 .cl-pin:hover{background:var(--saffron)}
+/* 手機拉遠時只顯示小色點，放大才出現集數（老闆 2026-12-22 同意） */
+#map.dots .spot-pin,#map.dots .comic-pin{display:block;font-size:0;min-width:0;width:16px;height:16px;padding:0;border-width:2px;border-radius:50%;margin:7px 0 0 calc(50% - 8px)}
+#map.dots .ep-pin{width:20px!important;height:20px!important;border-width:2px;margin-top:18px}
+#map.dots .ep-pin span{font-size:0}
+#map.dots::after{content:attr(data-dots-hint);position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:650;background:rgba(59,29,11,.86);color:#fff;font-size:.78rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;white-space:nowrap;pointer-events:none}
 #toolbar{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;background:var(--paper);border-bottom:1px solid var(--gold);flex:none;flex-wrap:wrap}
 .layer-toggles{display:flex;align-items:center;gap:.35rem;flex:none;padding-right:.45rem;border-right:1px solid #e2c997}
 .lt-btn{font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:.28rem .72rem;cursor:pointer;border:1.5px solid #c9b183;background:#f5ead2;color:#7a5a36;white-space:nowrap;transition:all .15s}
@@ -536,6 +541,10 @@ function drawRoutesAndFilter(routeName){
 }
 
 map.on('zoomend',spreadMarkers);
+// 手機（寬 640 以下）拉遠到看不清楚時，標籤改成小色點；放大到 3 級以上才出現集數（老闆 2026-12-22 同意）
+function dotMode(){var el=map.getContainer();var on=window.innerWidth<=640&&map.getZoom()<3;el.classList.toggle('dots',on);
+  el.setAttribute('data-dots-hint',(typeof lang!=='undefined'&&lang==='en')?'🔍 Zoom in to see episode numbers':'🔍 放大地圖就會出現集數');}
+map.on('zoomend',dotMode);window.addEventListener('resize',dotMode);setTimeout(dotMode,0);setTimeout(dotMode,1500);
 
 // 標記太近會疊在一起：拉遠時把重疊的影片／PIN／SPOT 標記合併成數字圓點，點圓點就放大到分得開（老闆 12/19）
 var clusterLayer=L.layerGroup().addTo(map);

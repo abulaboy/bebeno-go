@@ -156,3 +156,4 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **統計碼**：Cloudflare Web Analytics 那一行每一頁都要有。介紹頁由 `spot/build.py` 的 `BEACON` 自動帶入；新增其他獨立頁面時，把 index.html 最後那行統計碼貼到 `</body>` 前。
 - **首頁減重**：導覽列與頁尾用 `logo-120.png`、開場畫面用 `logo-320.png`（`logo.png` 是原檔，別直接放在一進站就會載入的地方）；模組 `jio-m37-lazy-script` 讓帶 `data-jio-lazy` 的圖等到真的顯示才下載；印地文字型已不載入；每日報告圖一律延後載入。
 - **首頁介紹文字**：`<meta name="description">`、`og:description` 與 `home.hero.title／desc`（中英）已改成「世界冷門景點互動地圖」的定位，不要再寫回「四位員工的作品集」。
+- **手機地圖小色點**（老闆 2026-12-22 同意，會改外觀）：`map/index.html` 的 `dotMode()` 在螢幕寬 640 以下、地圖縮放小於 3 級時，把正片／PIN／SPOT 標籤改成小色點並顯示「放大地圖就會出現集數」提示；放大到 3 級以上恢復集數標籤。電腦版不受影響。這不是合併成數字圓點（那個 12/19 已決定不做）。
