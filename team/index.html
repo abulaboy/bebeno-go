@@ -76,7 +76,7 @@ h1,h2,h3,p,figure{margin:0}
 
 /* 首頁主視覺 */
 .hero{position:relative;background:#000}
-.hero-img{width:100%;height:min(74vh,54vw);min-height:400px;object-fit:cover;object-position:50% 16%}
+.hero-img{width:100%;height:min(74vh,54vw);min-height:400px;object-fit:cover;object-position:50% 16%;background:#7b7b79 50% 16%/cover no-repeat}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.6) 62%,#000 100%)}
 .hero-txt{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(18px,3.4vw,44px)}
 .dateline{font-size:.86rem;font-weight:700;color:var(--gold)}
@@ -95,6 +95,13 @@ html[data-lang="en"] .hero h1{font-family:var(--f-d);font-weight:800;font-stretc
 .rec .line a{font-weight:700;text-underline-offset:.25em}
 .rec .fic{color:var(--gold);margin-left:auto}
 .rec.slim .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nextbar{background:var(--night)}
+.nb{display:flex;align-items:center;gap:.5rem clamp(12px,2.4vw,32px);padding-block:14px;flex-wrap:wrap}
+.nb .k{font-weight:900;color:var(--gold);white-space:nowrap}
+.nb .w{flex:1 1 18em;min-width:0}
+.nb .w b{display:block}
+.nb .w span{font-size:.92rem;color:#c9d3d7}
+.nb .ha{color:var(--gold);font-size:.86rem;font-weight:700;margin-right:.5rem}
 
 /* 區塊 */
 .sec{padding-block:clamp(34px,6vw,78px)}
@@ -283,7 +290,8 @@ html[data-lang="en"] .pp h1{font-family:var(--f-d);font-weight:800;font-stretch:
 .night .prod .sub{color:var(--mute-d)}
 .price{display:inline-flex;align-items:center;gap:.32rem;font:800 1.08rem/1.4 "Anek Latin",var(--f-b);font-stretch:112%}
 .price svg{width:.95em;height:.95em;flex:none}
-.price small{font:700 .78rem/1 var(--f-b);color:var(--mute)}
+.price small{font:700 .78rem/1 var(--f-b);color:var(--mute);white-space:nowrap}
+.night .price small{color:var(--mute-d)}
 .pd{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:start}
 .pd h1{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:900;line-height:1.2;margin:.3rem 0 .2rem}
 .pd .sub{color:var(--mute);font-weight:700}
@@ -441,7 +449,7 @@ noscript p{padding:2rem 1rem;text-align:center}
 <div class="lb" id="lb" role="dialog" aria-modal="true" data-act="close"><img alt=""><p></p></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261223b"></script>
+<script src="data.js?v=20261223c"></script>
 <script>
 (function(){
 'use strict';
@@ -562,23 +570,24 @@ function pim(p,lazy){var lz=lazy===false?'':' loading="lazy"';
  if(p.imgs)return '<div class="im '+(p.frame||'')+'">'+p.imgs.map(function(s){return '<img src="'+esc(s)+'" alt=""'+lz+'>'}).join('')+'</div>';
  return '<div class="im '+(p.frame||'')+'"><img src="'+esc(p.img)+'" alt=""'+lz+'></div>'}
 function tagOf(p){var k=p.stock||p.tag;return k?'<span class="tagc '+k+'">'+esc(t('tags')[k])+'</span>':''}
-function prodCard(p,big){return '<a class="prod'+(big===true?' big':'')+'" href="#/shop/'+p.id+'"><div style="position:relative">'+tagOf(p)+pim(p)+'</div><h3>'+esc(x(p.name))+'</h3><div class="sub">'+esc(x(p.sub))+'</div>'+price(p.price)+'</a>'}
+function prodCard(p,big){return '<a class="prod'+(big===true?' big':'')+'" href="#/shop/'+p.id+'"><div style="position:relative">'+tagOf(p)+pim(p)+'</div><h3>'+esc(x(p.name))+'</h3><div class="sub">'+esc(x(p.sub))+'</div>'+price(p.price,true)+'</a>'}
 
 /* ---------- 各頁 ---------- */
 function ptile(p){return '<a class="ptile" href="#/player/'+p.id+'" style="--c:'+p.color+'"><div class="pic"><img src="'+esc(p.img)+'" alt="" loading="lazy" width="600" height="600"></div><span class="no num">'+p.num+'</span>'+(p.isNew?'<span class="newp">'+esc(t('newP'))+'</span>':'')+'<div class="meta"><div class="nm">'+esc(x(p.name))+'</div><div class="ps">'+esc(x(p.pos))+'</div></div></a>'}
-function ncard(n){return '<a class="ncard" href="#/news/'+n.id+'"><figure><img src="'+esc(n.img)+'" alt="" loading="lazy"></figure><div><time datetime="'+n.d+'">'+n.d+'</time><h3>'+esc(x(n).t)+'</h3><p>'+esc(x(n).b)+'</p></div></a>'}
+function ncard(n){return '<a class="ncard" href="#/news/'+n.id+'"><figure><img src="'+esc(n.img)+'" alt="" loading="lazy"></figure><div><time datetime="'+n.d+'">'+n.d+'</time><h3>'+esc(x(n).s||x(n).t)+'</h3><p>'+esc(x(n).b)+'</p></div></a>'}
 function recStrip(slim){var r=record();
  return '<section class="rec'+(slim?' slim':'')+'" aria-label="'+esc(t('rW')+t('rL'))+'"><div class="wrap">'+(slim?'':'<div class="big num">'+r.w+'–'+r.l+'</div>')+
  [['rPct',r.pct],['rPpg',r.ppg],['rOpp',r.opp],['rMin',r.min]].map(function(a){return '<dl><dt>'+esc(t(a[0]))+'</dt><dd class="num">'+a[1]+'</dd></dl>'}).join('')+
  '<p class="line"><span>'+esc(t('recLine'))+'</span>'+(slim?'':'<a href="#/schedule">'+esc(t('recHow'))+'</a>')+'<span class="chip fic">'+esc(t('fiction'))+'</span></p></div></section>'}
 
 var V={};
-V.home=function(){var ld=lead(),lx=x(ld),rest=N.filter(function(n){return n!==ld}).slice(0,3);
+V.home=function(){var ld=lead(),lx=x(ld),rest=N.filter(function(n){return n!==ld}).slice(0,3),nxt=G.filter(function(g){return g.open})[0];
  var picks=['jersey-migo','court-poster','migo-ball'].map(function(i){return by(PR,i)}).filter(Boolean);
- return '<section class="hero"><img class="hero-img" src="'+esc(ld.hero||ld.img)+'" alt="'+esc(x(ld.heroAlt))+'" width="1600" height="900" fetchpriority="high"><div class="shade"></div>'+
+ return '<section class="hero"><img class="hero-img" src="'+esc(ld.hero||ld.img)+'" alt="'+esc(x(ld.heroAlt))+'" width="1600" height="900" fetchpriority="high"'+(ld.heroLq?' style="background-image:url('+ld.heroLq+')"':'')+'><div class="shade"></div>'+
   '<div class="hero-txt"><div class="wrap"><div class="dateline"><time datetime="'+ld.d+'">'+ld.d+'</time></div><h1>'+esc(lx.t)+'</h1><p>'+esc(lx.b)+'</p>'+
   '<div class="btns"><a class="btn btn-pri" href="#/news/'+ld.id+'">'+esc(t('read'))+'</a><a class="btn btn-line" href="#/schedule">'+esc(t('toSched'))+'</a></div></div></div></section>'+
   recStrip()+
+  (nxt?'<section class="nextbar"><div class="wrap"><div class="nb"><span class="k">'+esc(t('nextG'))+'</span><div class="w"><b><span class="ha">'+esc(t(nxt.home?'homeG':'awayG'))+'</span>'+esc(t('wanted'))+'</b><span>'+esc(x(nxt.note))+'</span></div><button type="button" class="btn btn-pri" data-act="opp">'+esc(t('apply'))+'</button></div></div></section>':'')+
   '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('latest'))+'</h2><a class="more" href="#/news">'+esc(t('allNews'))+'</a></div><div class="ngrid">'+rest.map(ncard).join('')+'</div></div></section>'+
   '<section class="sec"><div class="wrap"><div class="sec-h"><h2>'+esc(t('rosterH'))+'</h2><p>'+esc(t('rosterP'))+'</p><a class="more" href="#/roster">'+esc(t('rosterAll'))+'</a></div><div class="rgrid">'+P.map(ptile).join('')+'</div></div></section>'+
   '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('shopH'))+'</h2><p>'+esc(t('shopP'))+'</p><a class="more" href="#/shop">'+esc(t('shopGo'))+'</a></div>'+
