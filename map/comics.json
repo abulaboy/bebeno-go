@@ -286,7 +286,8 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": "",
-      "wiki": "https://en.wikipedia.org/wiki/Ganvie"
+      "wiki": "https://en.wikipedia.org/wiki/Ganvie",
+      "page": "../pin/14.html"
     },
     {
       "id": "comic-15",
@@ -449,7 +450,8 @@
       "shortYoutubeId": "",
       "postUrl": "",
       "wiki": "https://en.wikipedia.org/wiki/Joal-Fadiouth",
-      "wikiZh": "https://zh.wikipedia.org/zh-tw/%E8%8B%A5%E9%98%BF%E5%8B%92-%E6%B3%95%E4%B9%85%E7%89%B9"
+      "wikiZh": "https://zh.wikipedia.org/zh-tw/%E8%8B%A5%E9%98%BF%E5%8B%92-%E6%B3%95%E4%B9%85%E7%89%B9",
+      "page": "../pin/22.html"
     },
     {
       "id": "comic-23",
@@ -613,7 +615,8 @@
       "dir": "../works/comic/travel/30",
       "bilingual": true,
       "shortYoutubeId": "",
-      "postUrl": ""
+      "postUrl": "",
+      "page": "../pin/30.html"
     },
     {
       "id": "comic-31",

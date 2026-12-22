@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-22', href:'spot/16.html',
+   zh:'📘 介紹頁更新：新增 SPOT.16 越南・韓松洞（中／英文），並補齊 SPOT.07～10、14、15 英文介紹頁（共 16 集 SPOT 全雙語上線）',
+   en:'📘 Guide pages updated: added SPOT.16 Hang Sơn Đoòng (ZH/EN) and English guides for SPOT.07–10, 14 & 15 (all 16 SPOT guides now bilingual)'},
   {d:'2026-12-22', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 36 集〈哈薩克・凱恩迪湖：水面像枯木墓園，水底竟然藏著百年不腐的綠色森林？！〉',
    en:'New Offbeat Travel Four-Panel comic #36: Kaindy Lake, Kazakhstan: Bleached Trunks Above—A 100-Year-Old Green Forest Underwater?!'},

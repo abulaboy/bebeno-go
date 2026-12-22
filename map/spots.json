@@ -1,6 +1,6 @@
 {
   "_說明": "《這是哪裡啦？！》SPOT 系列（一支 Short 講一個景點：空景＋旁白深度介紹）互動地圖資料。新集數加一筆到 spots 最後面。status: making＝製作中（沒有影片時顯示「製作中」）；live＝已上架（填 shortYoutubeId，11 碼 YouTube 影片 ID）。座標用十進位度數。",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "spots": [
     {
       "id": "spot-01",
@@ -266,6 +266,24 @@
       "summary_en": "Sassi di Matera, Italy | A cave city carved into a canyon in southern Italy, dug from soft tufo and inhabited since the Paleolithic. Emptied in the 1950s over inhumane living conditions, it was later restored into cave hotels and restaurants — a World Heritage Site since 1993 and European Capital of Culture in 2019",
       "shortYoutubeId": "",
       "page": "../spot/15.html"
+    },
+    {
+      "id": "spot-16",
+      "no": 16,
+      "ep": "SPOT.16",
+      "location": "Hang Sơn Đoòng, Phong Nha-Kẻ Bàng National Park, Quảng Bình, Vietnam",
+      "country_code": "vn",
+      "lat": 17.4569,
+      "lng": 106.2875,
+      "status": "making",
+      "wiki": "https://en.wikipedia.org/wiki/Hang_S%C6%A1n_%C4%90o%C3%B2ng",
+      "wikiZh": "https://zh.wikipedia.org/zh-tw/%E9%9F%93%E6%9D%BE%E6%B4%9E",
+      "title": "越南・韓松洞：藏著叢林與河流的世界最大洞穴",
+      "title_en": "Vietnam's Hang Sơn Đoòng: The World's Largest Cave, with a Jungle and River Inside",
+      "summary": "越南・韓松洞｜藏在峰牙—己榜國家公園的世界已知體積最大天然洞穴通道，主通道長逾 5 公里、高約 200 公尺；兩處洞頂塌陷形成天窗，養出地下叢林與地下河，1990 年由當地居民胡克發現、2009 年完成探勘，2013 年起採限量許可探險團進入",
+      "summary_en": "Hang Sơn Đoòng, Vietnam | The largest known natural cave passage by volume in Phong Nha-Ke Bang National Park, over 5 km long and ~200 m high. Two roof collapses act as skylights feeding an underground jungle and river; found in 1990, surveyed in 2009, open only to permitted expeditions since 2013",
+      "shortYoutubeId": "",
+      "page": "../spot/16.html"
     }
   ]
 }
