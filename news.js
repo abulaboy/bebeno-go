@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-23', href:'spot/12.html',
+   zh:'📍 景點介紹頁最後的「下一站」：下一集影片還沒上架時，先放那個地方的照片',
+   en:'📍 The "Next stop" cards on guide pages now show a photo of the place while its video is still on the way'},
   {d:'2026-12-23', href:'map/',
    zh:'🗺️ 地圖一打開就把所有地點排滿整個畫面，不再全部擠在中間；手機上也更好點、開得更快',
    en:'🗺️ The map now opens with every place spread across the whole frame instead of bunched in the middle, and loads faster on phones'},

@@ -170,9 +170,14 @@ def next_html(it):
     if not picks: return ''
     cs=[]
     for why,x in picks:
+        cr=''
         if x['yt']: img=f'<img src="https://i.ytimg.com/vi/{x["yt"]}/hqdefault.jpg" alt="{esc(x["code"])} {esc(x["t1"])}" loading="lazy">'
+        elif x.get('hero'):
+            # 影片還沒上架、沒有 YouTube 縮圖時，改用那一頁的主圖（Commons 自由授權圖，所以卡片上要標作者與授權）（2026-12-23）
+            h=x['hero']; img=f'<img src="{esc(fp(h[0],700))}" alt="{esc(x["code"])} {esc(x["t1"])}" loading="lazy">'
+            cr=f'<small class="cr">{L["photo"]}{"：" if it["lang"]=="zh" else ": "}{esc(h[1] or L["authorna"])} / {esc(norm_lic(h[2]))} / Wikimedia Commons</small>'
         else: img='<div class="noimg">📍</div>'
-        cs.append(f'<a class="card" href="../{OUT[x["kind"]]}/{x["fn"]}">{img}<span class="why">{why}</span><div><b>{esc(x["code"])}　{esc(x["t1"])}</b><span>{esc(x["intro"][:48 if it["lang"]=="zh" else 100])}…</span></div></a>')
+        cs.append(f'<a class="card" href="../{OUT[x["kind"]]}/{x["fn"]}">{img}<span class="why">{why}</span><div><b>{esc(x["code"])}　{esc(x["t1"])}</b><span>{esc(x["intro"][:48 if it["lang"]=="zh" else 100])}…</span>{cr}</div></a>')
     return f'<h2>{L["next"]}</h2><div class="sim next">'+''.join(cs)+f'</div><div class="subs"><span>{L["subt"]}</span><a href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">{L["subb"]}</a></div>'
 for it in items:
     os.makedirs(os.path.join(R,OUT[it['kind']]),exist_ok=True)

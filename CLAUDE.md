@@ -180,5 +180,7 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **404 頁**：`404.html`（GitHub Pages 會自動用它）。網址少打 0 或副檔名（`/spot/5`、`/pin/7.html`）會自動帶到正確的介紹頁。連結一律用 `/` 開頭的絕對路徑，因為這一頁會出現在任何網址底下。
 - **「關於 BEBENO 公司」分頁列的錯誤**：`jio-m21-script` 的 `hubTexts()` 遇到後來模組加的分頁（工坊日常、作品集、籃球隊、探險手冊）會丟錯誤，從首頁頁尾點「關於」時整條分頁列不會出現。已改成找不到文字就跳過。以後再往 `.jio-hub-tabs` 加分頁，不用動 m21。
 - **首頁不再預先下載四張員工定裝照**：`<head>` 裡的 `jio-m38-lazy-style` 讓首頁（body 沒有 `jio-hub-on`）的頭像不帶圖，點進「關於」才下載（省約 370 KB）。首頁如果新增會顯示頭像的東西，class 名稱避開 `avatar`，或把它加進那條規則的例外（像 `jio-m14-avatar`）。
+- **「下一站」卡片沒有影片縮圖時**：`spot/build.py` 的 `next_html()` 改用那一頁的主圖（Commons 圖），並在卡片上標「照片：作者／授權／Wikimedia Commons」；有 YouTube 縮圖就照舊。SPOT 介紹頁會比影片早上線，原本下一集的卡片只有一個圖釘佔位。
+- **公司簡介最下面那行註記**：`about.note` 從「※ 以上為示範文案，可依實際公司資料替換。」改成「※ 以上為示範文案。」（後半句是留給建站的人看的；Gemini 與 Muse 複查時都以為網站沒做完）。
 - **PIN 上架後網站要補的三樣**：`map/comics.json` 的 `shortYoutubeId`、`postUrl`（YouTube 社群貼文網址），和 `spot/published.json` 的上架時間；補完跑 `python3 spot/build.py`。PIN.04 就是漏了這一步，影片 12/20 上架、地圖卻一直沒有。
 - YouTube 說明欄、播放清單說明、預設上傳範本裡的網址已全部從 `abulaboy.github.io/bebeno-go` 換成 `bebenogo.com`（2026-12-23）；新影片一律寫 `https://bebenogo.com/map/`。
