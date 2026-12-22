@@ -141,7 +141,7 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **首頁會自動抓的欄位**：主視覺是 `TEAM_NEWS` 裡第一則有 `big:true` 的新聞，大圖用它的 `hero`（沒寫就用 `img`）、`heroAlt`（圖片說明，中英）、`heroLq`（很小的模糊預覽圖，data URI，大圖載入前先墊著）。新聞卡片標題先用 `zh`／`en` 裡的短標題 `s`，沒寫才用完整標題 `t`（完整標題太長會把卡片撐高）。「下一場」橫條抓 `TEAM_GAMES` 裡第一筆 `open:true`。首頁商店區的三件商品寫死在 `V.home` 的 `picks`（`jersey-migo`、`court-poster`、`migo-ball`），要換就改那一行。
 - **主梗**：開季全勝，但每一場都是對手開賽前棄賽（照國際籃球規則記 20:0），所以一場都沒打、沒有球員出手過。之後加比賽就在 `TEAM_GAMES` 加一筆並寫棄賽原因；真的要讓球隊打一場，是老闆才能決定的劇情。
 - **球探部**：`TEAM_SCOUT` 是 Rudy 的「全球傳說追蹤名單」。傳說的描述只寫查得到的內容，Rudy 筆記與隊友意見是創作。追蹤照用 `python3 team/tools/sightings.py` 產生（程式畫的，故意很糊，設定是 Kazi 邊跑邊拍）。名單上的人簽下來時，照雲端「BEBENO go 籃球隊_專案資料」的「怎麼加一位新球員」做，並從 `TEAM_SCOUT` 移到 `TEAM_PLAYERS`。
-- **球隊商店是概念店**：還沒有真的在賣。標價用「拉度幣」，結帳只會跳出 Ladu 的彩蛋，不收任何資料。不要加姓名、地址、電話、付款欄位；要真的開賣得老闆決定，而且要另外做。商品圖用 `python3 team/tools/crops.py` 從定稿圖裁出來；有正式商品照時用同檔名蓋掉 `team/img/shop/` 裡的圖。
+- **球隊商店是概念店**：還沒有真的在賣。標價用「拉度幣」，結帳只會跳出 Ladu 的彩蛋，不收任何資料。不要加姓名、地址、電話、付款欄位；要真的開賣得老闆決定，而且要另外做。商品圖用 `python3 team/tools/crops.py` 從定稿圖裁出來；有正式商品照時用同檔名蓋掉 `team/img/shop/` 裡的圖。球隊帽、紀念 T、Ladu 玩偶三張是 2026-12-23 請 Gemini（Neon）畫的商品圖，原圖在雲端「BEBENO go 籃球隊」資料夾。
 - **字型**：數字和英文用 `team/fonts/anek-latin-var.woff2`（Anek Latin，OFL 授權，授權文字在同資料夾）；中文用 Google Fonts 的 Noto Sans TC。
 - 不用真實球隊、聯盟、運動品牌的名稱與商標；對手一律用虛構的業餘隊伍。
 
