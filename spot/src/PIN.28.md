@@ -20,4 +20,4 @@
 小標題：世界上其他「不用金屬的錢」
 1. 貝殼錢（非洲與亞洲多地）｜A handful of cowries 01.jpg｜Queen Murja10｜CC BY-SA 4.0｜寶螺貝殼曾是跨洲通用貨幣｜https://en.wikipedia.org/wiki/Shell_money
 2. 貝珠帶（北美原住民）｜Canada, grandi laghi, mohawks, polsini wampum, xviii secolo.jpg｜Sailko｜CC BY 3.0｜貝殼串珠兼具貨幣與盟約信物｜https://en.wikipedia.org/wiki/Wampum
-3. 雅浦石幣（密克羅尼西亞・雅浦）｜Ancient Yapese stone money.jpg｜Scot Nelson｜CC0｜巨石錢幣的本尊｜https://en.wikipedia.org/wiki/Rai_stones
+3. 可可豆（中美洲）｜Container of Theobroma cacao seeds in Altamira, Dominican Republic.jpg｜Yuet Man Lee｜CC BY-SA 4.0｜可可豆曾在中美洲當貨幣使用｜https://en.wikipedia.org/wiki/Cocoa_bean

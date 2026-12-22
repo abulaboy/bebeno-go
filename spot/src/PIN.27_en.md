@@ -20,7 +20,7 @@ The town has changed, though. Its F-50 elementary school operated for 33 years a
 - Author: Stone Monki
 - License: CC BY 3.0
 ## 世界上類似的地方
-Other "polar towns" around the world
+Subtitle: Other "polar towns" around the world
 1. Esperanza Base (Argentina・Antarctic Peninsula)｜Hope Bay-2016-Trinity Peninsula–Esperanza Station 03.jpg｜Godot13｜CC BY-SA 4.0｜Antarctica's other civilian settlement, a little red town where Argentine families live year-round.｜https://en.wikipedia.org/wiki/Esperanza_Base
 2. Longyearbyen (Norway・Svalbard)｜Longyearbyen4.jpg｜Michael Haferkamp｜CC BY-SA 3.0｜The administrative center inside the Arctic Circle, its colorful houses lined up between valley and fjord.｜https://en.wikipedia.org/wiki/Longyearbyen
 3. Pyramiden (Norway・Svalbard)｜Pyramiden Svalbard.jpg｜Dmitrii Rusanov｜CC BY-SA 4.0｜A Soviet-era coal-mining town abandoned in 1998, now an Arctic ghost town.｜https://en.wikipedia.org/wiki/Pyramiden

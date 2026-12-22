@@ -5,9 +5,9 @@ Longyearbyen sits on Svalbard above 78 degrees north, one of the northernmost pe
 This episode starts in the town center, visits the seed vault that backs up the world's crops and the Arctic World Archive hidden in an old mine, then sails to Pyramiden, a Soviet-era mining town. Along the way there are husky kennels, a café, and a small mall — everyday life in a very unusual place.
 
 ## 冷知識
-1. **Cats are banned**: Svalbard prohibits keeping cats to protect local birds and wildlife, and Longyearbyen is no exception. Source: https://en.wikipedia.org/wiki/Longyearbyen
+1. **Cats are banned**: Mainland Norway's pet-entry rules do not apply to Svalbard, but no permits are issued for keeping cats or ferrets there, so Longyearbyen has no pet cats. Source: https://www.norden.org/en/info-norden/travelling-dogs-or-cats-norway
 2. **A global seed backup**: The Svalbard Global Seed Vault is built into permafrost, storing seed backups sent by countries as a last insurance for food crops. Source: https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault
-3. **Pyramiden once held over a thousand people**: Pyramiden was a Soviet coal-mining settlement; after the mine closed in 1998, residents left behind a cultural palace, a hotel, and a Lenin statue. Source: https://en.wikipedia.org/wiki/Pyramiden,_Svalbard
+3. **A Soviet coal town closed in 1998**: Pyramiden was a Soviet coal-mining settlement; after the mine closed in 1998, residents left behind a cultural palace, a hotel, and a Lenin statue. Source: https://en.wikipedia.org/wiki/Pyramiden
 ## 這集去了哪裡
 1. Longyearbyen town center｜景點｜The main street of colorful houses and shops, the heart of town life｜2025 Longyearbyen - by 2eight - 9SC0095.jpg｜Stefan Brending (2eight)｜CC BY-SA 3.0 de
 2. Svalbard Global Seed Vault｜景點｜A global seed backup inside the mountain, its entrance the most striking building on the ice｜Entrance to the Seed Vault.jpg｜Subiet｜CC BY-SA 4.0

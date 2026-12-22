@@ -28,7 +28,7 @@ The most eye-catching space today is the Rudolf Mine: this trapezoidal hall, 80 
 
 ## 世界上類似的地方
 
-Other "underground salt mines converted into attractions" around the world
+Subtitle: Other "underground salt mines converted into attractions" around the world
 
 1. Wieliczka Salt Mine (Wieliczka, Poland)｜Saint Anthony Chapel in Wieliczka Salt Mine IMG 7296.jpg｜Bjoertvedt｜CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International)｜Miners carved chapels and statues into the salt walls, making this a World Heritage-level underground salt mine.｜https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine
 2. Salt Cathedral of Zipaquirá (Zipaquirá, Colombia)｜Catedral de Sal (Salt Cathedral).JPG｜BCSmith｜CC BY-SA 3.0 (Creative Commons Attribution-ShareAlike 3.0 Unported)｜An underground cathedral built in the tunnels of an old salt mine, with a huge salt cross at its main altar.｜https://en.wikipedia.org/wiki/Salt_Cathedral_of_Zipaquir%C3%A1

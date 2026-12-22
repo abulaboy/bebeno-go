@@ -6,7 +6,7 @@ Ubud became an arts center partly thanks to foreign artists who settled here in 
 
 ## 冷知識
 1. **Ubud's name comes from "medicine"**: The most common explanation is that it derives from the Balinese word ubad, meaning medicine or medicinal herbs, because the area was known early on for its medicinal plants. 出處：https://en.wikipedia.org/wiki/Ubud
-2. **The Sacred Monkey Forest has over a thousand monkeys**: According to official figures, the sanctuary covers about 12.5 hectares and is home to more than a thousand long-tailed macaques, divided into seven groups, each with its own territory. 出處：https://monkeyforestubud.com/monkeys/
+2. **The Sacred Monkey Forest has over a thousand monkeys**: According to official figures, the sanctuary is home to more than a thousand long-tailed macaques, divided into seven groups, each with its own territory. 出處：https://monkeyforestubud.com/monkeys/
 3. **The Tegallalang terraces are not on the UNESCO list**: What was inscribed as a World Heritage Site in 2012 was five of Bali's subak irrigation cultural landscapes. Tegallalang uses the same tradition, but it is not itself within the inscribed area. 出處：https://whc.unesco.org/en/list/1194
 
 ## 這集去了哪裡

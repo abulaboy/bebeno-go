@@ -20,4 +20,4 @@ When stone money changes hands, nobody moves it: once everyone agrees ownership 
 Subtitle: Other "money that isn't metal" around the world
 1. Shell money (across Africa and Asia)｜A handful of cowries 01.jpg｜Queen Murja10｜CC BY-SA 4.0｜Cowrie shells once served as currency across continents｜https://en.wikipedia.org/wiki/Shell_money
 2. Wampum (Indigenous North America)｜Canada, grandi laghi, mohawks, polsini wampum, xviii secolo.jpg｜Sailko｜CC BY 3.0｜Shell beads that were both currency and treaty record｜https://en.wikipedia.org/wiki/Wampum
-3. Rai stones (Yap, Micronesia)｜Ancient Yapese stone money.jpg｜Scot Nelson｜CC0｜The giant stone money itself｜https://en.wikipedia.org/wiki/Rai_stones
+3. Cacao beans (Mesoamerica)｜Container of Theobroma cacao seeds in Altamira, Dominican Republic.jpg｜Yuet Man Lee｜CC BY-SA 4.0｜Cacao beans were once used as currency in Mesoamerica｜https://en.wikipedia.org/wiki/Cocoa_bean

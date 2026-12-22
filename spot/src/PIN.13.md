@@ -10,7 +10,7 @@
 
 1. **橋是種出來的**：卡西族把橡膠榕氣根穿過挖空的檳榔樹幹引導過溪，約 10–15 年後根系交纏成可通行的橋。出處：https://indianexpress.com/article/north-east-india/meghalaya/meghalaya-root-bridges-unesco-tentative-list-world-heritage-site-7842244/
 2. **雙層是被水逼出來的**：印度官方旅遊網站說，雙層橋是因為有一季河水漲高淹過原橋，才在上方多做一層。出處：https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee/double-decker-living-root-bridge
-3. **全邦約百座根橋**：梅加拉亞邦已知約 100 座活樹根橋、分布在 72 個村落，2022 年以「Jingkieng Jri」之名列入 UNESCO 世界遺產預備名單。出處：https://whc.unesco.org/en/tentativelists/6606/
+3. **全邦約百座根橋**：梅加拉亞邦已知約 100 座活樹根橋、分布在 72 個村落，2022 年以「Jingkieng Jri」之名列入 UNESCO 世界遺產預備名單。出處：https://indianexpress.com/article/north-east-india/meghalaya/meghalaya-root-bridges-unesco-tentative-list-world-heritage-site-7842244/ ；https://whc.unesco.org/en/tentativelists/6606/
 
 ## 座標
 
@@ -26,7 +26,7 @@
 
 ## 世界上類似的地方
 
-世界上其他「用植物做成的橋」
+小標題：世界上其他「用植物做成的橋」
 
 1. 里懷單層活樹根橋（印度・梅加拉亞邦里懷村）｜Single Decker Living Root Bridge at Riwai.jpg｜Arindambasu2｜CC BY-SA 4.0｜毛林農附近最容易抵達的單層根橋，跨過溪流僅一層。｜https://en.wikipedia.org/wiki/Living_root_bridges
 2. 根橋 Jembatan Akar（印尼・西蘇門答臘）｜Minang Jembatan Akar.jpg｜Meutia Chaerani / Indradi Soemardjan｜CC BY 2.5｜兩棵樹的根在溪上相接，1890 年開始養、1916 年可用。｜http://en.wikipedia.org/wiki/Jembatan_akar

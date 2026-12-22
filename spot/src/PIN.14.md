@@ -26,7 +26,7 @@
 
 ## 世界上類似的地方
 
-世界上其他「住在水上的村鎮」
+小標題：世界上其他「住在水上的村鎮」
 
 1. 馬科科（奈及利亞・拉各斯）｜Makoko 3.jpg｜Ayorinde Ogundele｜CC BY-SA 4.0｜拉各斯潟湖邊的木樁聚落，居民多以捕魚維生。｜https://en.wikipedia.org/wiki/Makoko
 2. 甘榜亞逸（汶萊・斯里巴卡旺）｜Kampong Ayer, the world's largest water village (18404445838).jpg｜Jorge Láscar from Melbourne, Australia｜CC BY 2.0｜汶萊河上的水上聚落，房屋、學校與清真寺都立於木樁。｜https://en.wikipedia.org/wiki/Kampong_Ayer

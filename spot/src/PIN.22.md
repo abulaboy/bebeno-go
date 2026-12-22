@@ -26,7 +26,7 @@
 
 ## 世界上類似的地方
 
-世界上其他「吃剩的殼堆成的地方」
+小標題：世界上其他「吃剩的殼堆成的地方」
 
 1. 薩盧姆三角洲（塞內加爾・法蒂克區）｜Saloum.gif｜USGS｜Public domain｜紅樹林水道間有 218 座貝殼丘，2011 年列入世界遺產。｜https://en.wikipedia.org/wiki/Saloum_Delta
 2. 加曾利貝塚（日本・千葉市）｜Kasori_midden.jpg｜Namazu-tron｜CC BY-SA 3.0｜繩文時代兩座相連的環狀貝塚，是日本最大級的貝塚之一。｜https://en.wikipedia.org/wiki/Kasori_Shell_Mound

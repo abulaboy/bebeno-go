@@ -1,19 +1,23 @@
-# SPOT.05 美國・德州布拉索斯郡：台積電下一座美國廠
+# SPOT.05 美國・德州布拉索斯郡（Brazos County, Texas）
 
 ## 景點簡介
 
-布拉索斯郡（Brazos County）位在德州中東部，往東南到休士頓、往西到奧斯汀都大約 160 公里。郡裡最有名的是德州農工大學（Texas A&M University）所在的大學城 College Station。2026 年 12 月 17 日，台積電正式宣布要在這裡蓋一座先進晶圓廠，總投資約 226 億美元，是台積電在美國的第三個製造基地。
+布拉索斯郡位於美國德州東南部，郡治布萊恩（Bryan）與大學城（College Station）相連成雙子城，是德州農工大學（Texas A&M University）的所在地。2026 年 12 月，台積電宣布在布拉索斯郡興建新的半導體製造園區，投資金額約 226 億美元，預計生產 2 奈米製程晶片；依其向德州政府提交的申請文件，廠區約 3,232 英畝，施工期預估為 2027 至 2031 年，2031 年開始商業運轉。換句話說，這一集拍到的還不是晶圓廠，而是它落腳前的土地——樹、牛與一條鄉間道路（Koppe Bridge 一帶）。
 
-預定地在郡的南邊，大約在 Koppe Bridge Road 以北、I&GN Road 以西，是一塊超過 3,200 英畝（約 1,300 公頃）的土地，現在多半還是牧場和鄉間小路。依照台積電向德州申請稅務優惠時提出的文件，工廠預計 2027 年動工、2031 年完工，要生產 2 奈米或更先進製程的晶片，供 AI、高效能運算和手機使用。
-
-在晶圓廠來之前，這裡最熱鬧的是大學：德州農工的美式足球場 Kyle Field 能坐超過十萬人，主場比賽前一晚，學生會擠在球場裡參加傳統的「午夜吶喊」（Midnight Yell）；城外的老布希總統圖書館，館前還有一座馬群越過柏林圍牆碎片的雕塑。牛仔、大學生和全世界最先進的晶片，接下來要住在同一個郡。
+除了未來的晶圓廠，這裡本來就有兩張全國級名片：一是德州農工大學美式足球主場 Kyle Field，座位數 102,733 人，是全美最大的大學足球場之一；二是喬治・H・W・布希總統圖書館，館外立著五匹青銅馬躍過柏林圍牆殘塊的雕塑《The Day the Wall Came Down》。一座以大學與足球聞名的郡，正在變成先進製程的新據點，這正是 SPOT.05 的看點。
 
 ## 冷知識
 
-1. **平均年薪約 13.3 萬美元**：台積電的申請文件寫，第一期預計創造 2,099 個直接工作機會，平均年薪約 133,000 美元。出處：https://www.trendforce.com/news/2026/11/24/news-tsmc-reportedly-eyes-us22-6b-fab-for-2nm-and-beyond-in-brazos/
-2. **宣布時土地才剛開始買**：11 月提出申請時，郡的紀錄顯示土地還沒過戶、合約也不具約束力；12 月正式宣布時，台積電表示已開始購地，並先向供應商下單訂製設備和長交期的廠務零件。出處：https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000878/a20261217.htm
-3. **差點落腳德州北部**：申請期間，郡官員曾說台積電也在評估德州北部的 Sherman，那裡已經有德州儀器的 300 毫米晶圓廠。出處：https://datacenterdynamics.com/en/news/tsmc-files-application-for-proposed-2nm-chip-fab-in-brazos-county-texas
+1. **台積電園區投資約 226 億美元**：台積電布拉索斯郡園區投資約 226 億美元、生產 2 奈米晶片，申請文件預估 2027 年動工、2031 年商業運轉。出處：https://chipdispatch.com/articles/tsmc-plans-22-6-billion-brazos-county-fab-after-council-backing
+2. **全美最大的大學足球場之一**：Kyle Field 自 1905 年起就是德州農工大學足球隊主場，2015 年改建後座位數 102,733 人，是大學美式足球最大的球場之一。出處：https://12thman.com/facilities/kyle-field
+3. **五匹馬躍過柏林圍牆殘塊意象**：布希總統圖書館外的《The Day the Wall Came Down》由雕塑家 Veryl Goodnight 創作，五匹馬躍過柏林圍牆殘塊意象，1997 年 10 月 11 日在此揭幕；另一座鑄件在柏林。出處：https://www.bush41library.gov/visit/grounds
 
 ## 座標
 
-30.52, -96.328
+30.520, -96.328
+
+## YouTube
+
+https://www.youtube.com/shorts/-Aa2iHi8RRw
+
+

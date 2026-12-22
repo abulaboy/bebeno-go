@@ -18,7 +18,7 @@
 - 作者：Andrew Filer
 - 授權：CC BY-SA 2.0
 ## 世界上類似的地方
-世界上其他「快要消失的小鎮」
+小標題：世界上其他「快要消失的小鎮」
 1. 格羅斯（美國・內布拉斯加州）｜Gross, Nebraska downtown 2.JPG｜Ammodramus｜Public domain｜同在博伊德郡，2020 年普查只剩 3 人。｜https://en.wikipedia.org/wiki/Gross,_Nebraska
 2. 洛斯特斯普林斯（美國・懷俄明州）｜Lost Springs, Wyoming.jpg｜Idunno00923 at English Wikipedia｜Public domain｜煤礦關閉後沒落，2020 年普查 6 人。｜https://en.wikipedia.org/wiki/Lost_Springs,_Wyoming
 3. 申特勒利亞（美國・賓夕法尼亞州）｜Centralia Skyline.jpg｜Tom Vazquez｜Public domain｜地下煤火自 1962 年燒至今，居民幾乎全數遷離。｜https://en.wikipedia.org/wiki/Centralia,_Pennsylvania

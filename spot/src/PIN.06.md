@@ -18,7 +18,7 @@ https://www.youtube.com/shorts/ov03T73_2h8
 - 作者：Madereugeneandrew
 - 授權：CC BY-SA 4.0
 ## 世界上類似的地方
-世界上其他「被國界切開、要借道鄰國的小鎮」
+小標題：世界上其他「被國界切開、要借道鄰國的小鎮」
 1. 西北角（美國・明尼蘇達州西北角）｜Canada-United States Border, Northwest Angle, Minnesota (43068998805).jpg｜Ken Lund from Reno, Nevada, USA｜CC BY-SA 2.0｜美國本土最北端，開車要先進加拿大才能回到明尼蘇達。｜https://en.wikipedia.org/wiki/Northwest_Angle
 2. 巴勒（荷蘭／比利時・巴勒）｜B-NL International Border at Baarle.jpg｜Jack Soley｜CC BY-SA 4.0｜一座小鎮被荷比國界切成許多碎塊，街道上就畫著國界。｜https://en.wikipedia.org/wiki/Baarle
 3. 坎皮奧內（義大利・坎皮奧內）｜Campioned'Italia.JPG｜Massimo Macconi｜Public domain｜義大利小鎮被瑞士包圍，位在盧加諾湖畔。｜https://en.wikipedia.org/wiki/Campione_d%27Italia

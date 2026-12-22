@@ -18,7 +18,7 @@ https://www.youtube.com/shorts/RbWQWfJyyuA
 - 作者：Diego Delso
 - 授權：CC BY-SA 4.0
 ## 世界上類似的地方
-世界上其他「沙漠綠洲村鎮」
+小標題：世界上其他「沙漠綠洲村鎮」
 1. 錫瓦綠洲（埃及・西部沙漠）｜Siwa Oasis, Western Desert, Egypt.jpg｜Vyacheslav Argenberg｜CC BY 4.0｜棕櫚與鹽湖環繞的古老綠洲鎮，以阿蒙神諭殿聞名。｜https://en.wikipedia.org/wiki/Siwa_Oasis
 2. 謝比卡（突尼西亞・托澤爾）｜Chebika oasis2.jpg｜Elcèd77｜CC BY-SA 3.0 Unported｜山腳泉水滋養的棕櫚峽谷綠洲，有瀑布與舊村遺跡。｜https://en.wikipedia.org/wiki/Chebika,_Tozeur
 3. 月牙泉（中國・甘肅敦煌）｜Mingsha Mountain and Crescent Moon Spring (54532735143).jpg｜xiquinhosilva｜CC BY 2.0｜鳴沙山環抱的新月形泉湖，沙與水相依的綠洲奇景。｜https://en.wikipedia.org/wiki/Crescent_Lake_(Dunhuang)

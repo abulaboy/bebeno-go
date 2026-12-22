@@ -5,7 +5,7 @@
 這幅拼圖源自中世紀布拉班特公爵與布雷達領主之間逐塊劃分的土地歸屬。1843年《馬斯垂克條約》劃定荷比邊界時，巴勒的土地狀態被原樣保留；最後一塊歸屬未定的草地，直到1995年才正式定案。今日小鎮有兩位市長、兩套市政與警察系統，卻共享同一片街區生活；申根區讓跨界變得無感，真正提醒你身在何國的，往往只是門牌角落那面小小的國旗。
 ## 冷知識
 1. **大門決定國籍**：房子被邊界切開時，依「前門規則」，地址歸前門所在的那一國，門牌上還會標上對應國旗。出處：https://en.wikipedia.org/wiki/Baarle
-2. **一扇門、兩個門牌**：Loveren 街有一戶前門正好壓在國境線上，同時擁有比利時2號與荷蘭19號兩個地址。出處：https://focusonbelgium.be/en/facts/beer-bar-belgium-toilet-netherlands
+2. **一扇門、兩個門牌**：Loveren 街有一戶前門正好壓在國境線上，同時擁有比利時2號與荷蘭19號兩個地址。出處：https://en.wikipedia.org/wiki/Baarle
 3. **換桌子就換國家**：過去荷蘭餐廳打烊時間較早，坐在邊界線旁的客人只要移到比利時那一側的桌子，就能繼續用餐。出處：https://www.iflscience.com/this-is-the-most-bizarre-international-border-in-the-world-80163
 ## 座標
 51.444, 4.9184

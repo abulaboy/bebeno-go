@@ -6,16 +6,18 @@ So the villagers "whistle" entire sentences in Turkish. They call it kuş dili, 
 
 With mobile phones now everywhere, the need to whistle has dropped sharply, and younger people have lost interest. In 2017, UNESCO placed Turkey's whistled language on its List of Intangible Cultural Heritage in Need of Urgent Safeguarding, naming mobile phones as one of the main threats. Since 1997 the village has held an annual "Bird Language Culture and Arts Festival" where people compete to see who whistles most accurately, and since 2014 the local primary school has also offered classes teaching children — this battery-free "telephone" now survives on festivals and classrooms.
 
+(Main image note: no freely licensed photo of Kuşköy itself could be found on Commons, so the main image shows a hazelnut orchard hillside in Espiye, in the same province, as an illustration of its mountain-farming landscape.)
+
 ## 冷知識
 1. **Whistling uses both sides of the brain**: A 2015 study tested 31 people who could both speak and whistle Turkish and found that whistled syllables were received almost equally by both ears, meaning the left and right hemispheres process them together, unlike ordinary speech, which leans heavily on one side. Source: https://elsewhereonce.com/stories/kuskoy-whistled-bird-language/
 2. **Mobile phones are the number-one threat**: In 2017 UNESCO added the whistled language to its urgent safeguarding list, citing the shrinking number of users, declining interest among the young, and the fact that phones have made shouting across mountains unnecessary. Source: https://ich.unesco.org/en/decisions/12.COM/11.A.5
-3. **The village name is its own instruction manual**: Kuşköy literally means "Bird Village." An annual bird language festival has been held since 1997, where villagers compete in whistling messages to one another, and since 2014 the primary school has run classes to pass the skill on. Source: https://www.hurriyetdailynews.com/un-moves-to-protect-whistled-bird-language-in-turkeys-black-sea-region-123671
+3. **The village name is its own instruction manual**: Kuşköy literally means "Bird Village." An annual bird language festival has been held since 1997, where villagers compete in whistling messages to one another, and in recent years the primary school has run classes to pass the skill on. Source: https://www.hurriyetdailynews.com/un-moves-to-protect-whistled-bird-language-in-turkeys-black-sea-region-123671
 ## 座標
 40.8764, 39.0256
 ## YouTube
 
 ## 主圖
-- Filename: Hazelnut orchard, Giresun 01.jpg (a hazelnut orchard hillside in Espiye, in the same province; no freely licensed photo of Kuşköy itself could be found on Commons, so this mountain-farming landscape from the same province is shown as an illustration)
+- Filename: Hazelnut orchard, Giresun 01.jpg
 - Author: Zeynel Cebeci
 - License: CC BY-SA 4.0
 ## 世界上類似的地方

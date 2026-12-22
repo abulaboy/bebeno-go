@@ -6,7 +6,7 @@
 
 ## 冷知識
 1. **烏布的名字來自「藥」**：最常見的說法是源自峇里語 ubad，意為藥物、藥草，因為當地早期以藥用植物聞名。出處：https://en.wikipedia.org/wiki/Ubud
-2. **聖猴森林的猴子逾千隻**：官方資料稱園區約 12.5 公頃，住著逾千隻長尾獼猴，分成 7 個群體，各有自己的地盤。出處：https://monkeyforestubud.com/monkeys/
+2. **聖猴森林的猴子逾千隻**：官方資料稱園區住著逾千隻長尾獼猴，分成 7 個群體，各有自己的地盤。出處：https://monkeyforestubud.com/monkeys/
 3. **德哥拉朗梯田不在 UNESCO 名單裡**：2012 年列入世界遺產的是峇里島五處 subak 灌溉文化景觀，德哥拉朗用的是同一套傳統，但本身不在列名範圍內。出處：https://whc.unesco.org/en/list/1194
 
 ## 這集去了哪裡

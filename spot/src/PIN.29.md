@@ -28,7 +28,7 @@
 
 ## 世界上類似的地方
 
-世界上其他「改建為景點的地下鹽礦」
+小標題：世界上其他「改建為景點的地下鹽礦」
 
 1. 維利奇卡鹽礦（波蘭・維利奇卡）｜Saint Anthony Chapel in Wieliczka Salt Mine IMG 7296.jpg｜Bjoertvedt｜CC BY-SA 4.0（Creative Commons Attribution-ShareAlike 4.0 International）｜礦工在鹽壁間鑿出禮拜堂與雕像，是世界遺產級的地下鹽礦。｜https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine
 2. 錫帕基拉鹽教堂（哥倫比亞・錫帕基拉）｜Catedral de Sal (Salt Cathedral).JPG｜BCSmith｜CC BY-SA 3.0（Creative Commons Attribution-ShareAlike 3.0 Unported）｜在舊鹽礦隧道裡建成的地下教堂，主祭壇有巨大的鹽十字架。｜https://en.wikipedia.org/wiki/Salt_Cathedral_of_Zipaquir%C3%A1

@@ -18,7 +18,7 @@ https://www.youtube.com/shorts/QENM39fkJ8I
 - 作者：Johan Jönsson (Julle)
 - 授權：CC BY-SA 4.0
 ## 世界上類似的地方
-世界上其他「被沙與礦業遺棄的鬼鎮」
+小標題：世界上其他「被沙與礦業遺棄的鬼鎮」
 1. 伊莉莎白灣（納米比亞・呂德里茨南方）｜Elisabethbucht Namibia Geisterstadt.jpg｜Druschba 4｜CC BY-SA 4.0｜同在鑽石禁區的海岸礦鎮，廢墟需許可才能參觀。｜https://en.wikipedia.org/wiki/Elizabeth_Bay,_Namibia
 2. 阿爾馬達姆鬼村（阿拉伯聯合大公國・沙迦）｜Madam Ghost Town.jpg｜Alexandermcnabb｜CC BY-SA 4.0｜兩排房屋與清真寺被移動沙丘半埋，房間灌滿沙。｜https://en.wikipedia.org/wiki/Al_Madam
 3. 亨伯斯通（智利・塔拉帕卡）｜Oficinas salitreras de Humberstone y Santa Laura, Chile, 2016-02-11, DD 51.jpg｜Diego Delso｜CC BY-SA 4.0｜阿他加馬沙漠硝石礦鎮，1960年廢棄，現為世遺。｜https://en.wikipedia.org/wiki/Humberstone,_Chile

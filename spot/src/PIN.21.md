@@ -8,13 +8,13 @@
 
 ## 冷知識
 1. **地名來自船難船長**：最常見的說法是，1753 年一艘西班牙船在此擱淺，船長名叫 José Poloní，海岬便以他的姓氏得名。出處：https://loveuruguay.com/cabo-polonio
-2. **燈塔要爬 132 階**：1881 年啟用的燈塔 1976 年列為烏拉圭歷史紀念物，登頂 132 階可俯瞰聚落、托雷斯群島、海獅保護區與沙丘。出處：https://turismorocha.gub.uy/atractivos/faros/faro-de-cabo-polonio
+2. **燈塔要爬 132 階**：燈塔 1976 年列為烏拉圭歷史紀念物，登頂 132 階可俯瞰聚落、托雷斯群島、海獅保護區與沙丘。出處：https://turismorocha.gub.uy/atractivos/faros/faro-de-cabo-polonio
 3. **村子就在國家公園裡**：卡波波洛尼奧國家公園面積 25,820 公頃，私家車禁止進入，只能搭指定車輛從 10 號公路入口穿越沙丘入園。出處：https://www.ambiente.gub.uy/oan/snap/cabo-polonio/
 
 ## 座標
 -34.4054, -53.7778
 ## YouTube
-（空白）
+
 ## 主圖
 - 檔名：Faro de Cabo Polonio, Uruguay 01.jpg
 - 作者：Braveheart

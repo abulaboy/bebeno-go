@@ -20,7 +20,7 @@
 - 作者：Stone Monki
 - 授權：CC BY 3.0
 ## 世界上類似的地方
-世界上其他「極地小鎮」
+小標題：世界上其他「極地小鎮」
 1. 埃斯佩蘭薩基地（阿根廷・南極半島）｜Hope Bay-2016-Trinity Peninsula–Esperanza Station 03.jpg｜Godot13｜CC BY-SA 4.0｜南極另一個平民聚落，阿根廷家庭長住的紅色小鎮。｜https://en.wikipedia.org/wiki/Esperanza_Base
 2. 朗伊爾城（挪威・斯瓦巴）｜Longyearbyen4.jpg｜Michael Haferkamp｜CC BY-SA 3.0｜北極圈內的行政中心，彩色房屋排在山谷與峽灣之間。｜https://en.wikipedia.org/wiki/Longyearbyen
 3. 皮拉米登（挪威・斯瓦巴）｜Pyramiden Svalbard.jpg｜Dmitrii Rusanov｜CC BY-SA 4.0｜蘇聯時代煤礦鎮，1998 年廢棄後成了北極鬼城。｜https://en.wikipedia.org/wiki/Pyramiden

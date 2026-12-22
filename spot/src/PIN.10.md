@@ -18,7 +18,7 @@ https://www.youtube.com/shorts/ZtUGKKCKWDk
 - 作者：Broc
 - 授權：Public domain（CC0 1.0）
 ## 世界上類似的地方
-世界上其他「泥土蓋的山城」
+小標題：世界上其他「泥土蓋的山城」
 1. 希巴姆（葉門・哈德拉毛河谷）｜Shibam Wadi Hadhramaut Yemen.jpg｜Jialiang Gao｜CC BY-SA 3.0｜泥磚高樓密集成城，被稱作沙漠中的曼哈頓。｜https://en.wikipedia.org/wiki/Shibam
 2. 艾特本哈杜（摩洛哥・瓦爾扎扎特）｜Aït Benhaddou-de.jpg｜Hans Peter Schaefer｜CC BY-SA 3.0｜夯土築成的防禦村落，沿山丘層層堆疊。｜https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou
 3. 哈姆拉老城（阿曼・哈姆拉）｜Al Hamra Oman 1.jpg｜Albinfo｜CC BY 4.0｜同在山腳的四百年泥磚老城，巷弄保存完整。｜https://en.wikipedia.org/wiki/Al_Hamra,_Oman

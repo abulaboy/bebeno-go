@@ -18,7 +18,7 @@ https://www.youtube.com/shorts/ZtUGKKCKWDk
 - Author: Broc
 - License: Public domain（CC0 1.0）
 ## 世界上類似的地方
-Other "mud-built mountain towns" around the world
+Subtitle: Other "mud-built mountain towns" around the world
 1. Shibam (Yemen · Wadi Hadhramaut)｜Shibam Wadi Hadhramaut Yemen.jpg｜Jialiang Gao｜CC BY-SA 3.0｜Mud-brick towers packed into a city, nicknamed the Manhattan of the desert.｜https://en.wikipedia.org/wiki/Shibam
 2. Aït Benhaddou (Morocco · Ouarzazate)｜Aït Benhaddou-de.jpg｜Hans Peter Schaefer｜CC BY-SA 3.0｜A fortified village of rammed earth, stacked layer upon layer up a hill.｜https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou
 3. Old Al Hamra (Oman · Al Hamra)｜Al Hamra Oman 1.jpg｜Albinfo｜CC BY 4.0｜A four-hundred-year-old mud-brick old town at the foot of the same mountains, its alleys well preserved.｜https://en.wikipedia.org/wiki/Al_Hamra,_Oman

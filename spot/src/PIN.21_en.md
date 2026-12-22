@@ -8,7 +8,7 @@ Cabo Polonio is best known for the fact that its homes are still not connected t
 
 ## 冷知識
 1. **The name comes from a shipwrecked captain**: The most common account is that a Spanish ship ran aground here in 1753, and the cape took its name from the surname of its captain, José Poloní. Source: https://loveuruguay.com/cabo-polonio
-2. **132 steps up the lighthouse**: The lighthouse, in service since 1881 and designated a Uruguayan historic monument in 1976, has 132 steps to the top, from where you can look out over the settlement, the Islas de Torres, the sea lion reserve, and the dunes. Source: https://turismorocha.gub.uy/atractivos/faros/faro-de-cabo-polonio
+2. **132 steps up the lighthouse**: The lighthouse, designated a Uruguayan historic monument in 1976, has 132 steps to the top, from where you can look out over the settlement, the Islas de Torres, the sea lion reserve, and the dunes. Source: https://turismorocha.gub.uy/atractivos/faros/faro-de-cabo-polonio
 3. **The village sits inside a national park**: Cabo Polonio National Park covers 25,820 hectares; private cars are banned, and the only way in is by designated vehicles crossing the dunes from the Route 10 entrance. Source: https://www.ambiente.gub.uy/oan/snap/cabo-polonio/
 
 ## 座標

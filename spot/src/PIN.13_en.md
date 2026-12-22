@@ -10,7 +10,7 @@ The most commonly told explanation for its two levels is that the original lower
 
 1. **The bridge is grown, not built**: The Khasi people guide rubber fig aerial roots through hollowed-out betel nut trunks across the stream, and after about 10–15 years the roots intertwine into a bridge people can walk on. Source: https://indianexpress.com/article/north-east-india/meghalaya/meghalaya-root-bridges-unesco-tentative-list-world-heritage-site-7842244/
 2. **The second deck was forced by the water**: India's official tourism website says the double-decker bridge gained its upper level after the river rose one season and flooded the original bridge. Source: https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee/double-decker-living-root-bridge
-3. **About a hundred root bridges across the state**: Meghalaya has about 100 known living root bridges spread across 72 villages, and in 2022 they were added to UNESCO's World Heritage Tentative List under the name "Jingkieng Jri". Source: https://whc.unesco.org/en/tentativelists/6606/
+3. **About a hundred root bridges across the state**: Meghalaya has about 100 known living root bridges spread across 72 villages, and in 2022 they were added to UNESCO's World Heritage Tentative List under the name "Jingkieng Jri". Source: https://indianexpress.com/article/north-east-india/meghalaya/meghalaya-root-bridges-unesco-tentative-list-world-heritage-site-7842244/ ; https://whc.unesco.org/en/tentativelists/6606/
 
 ## 座標
 
@@ -26,7 +26,7 @@ The most commonly told explanation for its two levels is that the original lower
 
 ## 世界上類似的地方
 
-Other "bridges made from plants" around the world
+Subtitle: Other "bridges made from plants" around the world
 
 1. Riwai Single Decker Living Root Bridge (Riwai Village, Meghalaya, India)｜Single Decker Living Root Bridge at Riwai.jpg｜Arindambasu2｜CC BY-SA 4.0｜The most easily reached single-level root bridge near Mawlynnong, crossing the stream on just one level.｜https://en.wikipedia.org/wiki/Living_root_bridges
 2. Jembatan Akar Root Bridge (West Sumatra, Indonesia)｜Minang Jembatan Akar.jpg｜Meutia Chaerani / Indradi Soemardjan｜CC BY 2.5｜The roots of two trees meet over a stream; growing began in 1890 and the bridge was usable by 1916.｜http://en.wikipedia.org/wiki/Jembatan_akar

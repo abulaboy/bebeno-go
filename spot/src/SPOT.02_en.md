@@ -10,7 +10,7 @@ It is beautiful beyond anything on Earth, yet far too dangerous to linger in. Th
 2. **As hot as a steam room**: When the chamber was drained, its air temperature could reach 58°C with humidity of 90 to 99 percent, and researchers had to wear cooling protective gear to enter even briefly. Source: https://en.wikipedia.org/wiki/Cave_of_the_Crystals
 3. **Ancient microbes may be sealed inside the crystals**: In 2017, a team led by Penelope Boston, director of NASA's Astrobiology Institute, reported culturing microbes from fluid inclusions trapped inside the crystals, estimated to have lain dormant for about 10,000 to 50,000 years; the result had not yet passed peer review at the time, and some scientists questioned the risk of contamination, so it remains unsettled. Source: https://www.nationalgeographic.com/science/article/crystal-caves-mine-microbes-mexico-boston-aaas-aliens-science
 ## 座標
-27.85083, -105.49639 (Naica mining district, Chihuahua, Mexico, about 300 meters underground)
+27.85083, -105.49639
 ## YouTube
 https://www.youtube.com/shorts/uvJLqH8aLKY
 ## 主圖

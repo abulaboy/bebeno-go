@@ -5,9 +5,9 @@
 這一集從鎮中心出發，走訪保存全球種子的種子庫、藏在舊礦坑裡的北極世界檔案館，再搭船前往蘇聯時期留下的金字塔鎮。沿途有哈士奇犬舍、咖啡店與商場，呈現極地小鎮既日常又不尋常的生活面貌。
 
 ## 冷知識
-1. **全島禁止養貓**：斯瓦巴為保護當地鳥類與野生動物，禁止飼養貓咪，朗伊爾城也不例外。出處：https://en.wikipedia.org/wiki/Longyearbyen
+1. **全島禁止養貓**：挪威本土的寵物入境規定不適用於斯瓦巴，但貓與雪貂在斯瓦巴不發給飼養許可，朗伊爾城也養不了貓。出處：https://www.norden.org/en/info-norden/travelling-dogs-or-cats-norway
 2. **種子庫是全球備份**：斯瓦巴全球種子庫建在永凍土山體內，存放各國送來的種子備份，作為糧食作物的最後保險。出處：https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault
-3. **金字塔鎮曾住上千人**：金字塔鎮是蘇聯煤礦聚落，1998 年礦場關閉後居民撤離，留下文化宮、旅館與列寧像。出處：https://en.wikipedia.org/wiki/Pyramiden,_Svalbard
+3. **1998 年關閉的蘇聯煤礦鎮**：金字塔鎮是蘇聯煤礦聚落，1998 年礦場關閉後居民撤離，留下文化宮、旅館與列寧像。出處：https://en.wikipedia.org/wiki/Pyramiden
 ## 這集去了哪裡
 1. 朗伊爾城鎮中心｜景點｜彩色木屋與商店聚集的主街，是極地小鎮的生活核心｜2025 Longyearbyen - by 2eight - 9SC0095.jpg｜Stefan Brending (2eight)｜CC BY-SA 3.0 de
 2. 斯瓦巴全球種子庫｜景點｜山體內的全球種子備份庫，入口是冰原上最醒目的建築｜Entrance to the Seed Vault.jpg｜Subiet｜CC BY-SA 4.0

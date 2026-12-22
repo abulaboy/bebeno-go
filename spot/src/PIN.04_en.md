@@ -18,7 +18,7 @@ Only three buildings in the village are still in use: the Monowi Tavern she runs
 - Author: Andrew Filer
 - License: CC BY-SA 2.0
 ## 世界上類似的地方
-Other "towns on the verge of disappearing" around the world
+Subtitle: Other "towns on the verge of disappearing" around the world
 1. Gross (USA · Nebraska)｜Gross, Nebraska downtown 2.JPG｜Ammodramus｜Public domain｜Also in Boyd County, down to three residents in the 2020 census.｜https://en.wikipedia.org/wiki/Gross,_Nebraska
 2. Lost Springs (USA · Wyoming)｜Lost Springs, Wyoming.jpg｜Idunno00923 at English Wikipedia｜Public domain｜Faded after its coal mine closed; six residents in the 2020 census.｜https://en.wikipedia.org/wiki/Lost_Springs,_Wyoming
 3. Centralia (USA · Pennsylvania)｜Centralia Skyline.jpg｜Tom Vazquez｜Public domain｜An underground coal fire has burned since 1962, and nearly all residents have left.｜https://en.wikipedia.org/wiki/Centralia,_Pennsylvania
