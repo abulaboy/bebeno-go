@@ -40,7 +40,7 @@ window.TEAM_NEWS = [
      '最受矚目的是 MIGO 的 8 號客場球衣。這件球衣只出一個尺寸：8XL。商店提醒，一般人穿起來會像洋裝，也可以四個人一起穿。',
      '「傳說限定」區有一顆 MIGO 握過的籃球，全球只有一顆，形狀已經不太圓。它目前還在 MIGO 手上，所以標示為售完。另外還有 3 公尺的「隊友安全距離捲尺」，長度由 Teju、Idhu、Kazi 三位共同測定。',
      '商店使用球隊自己發行的「拉度幣」計價，由吉祥物 Ladu 擔任店長。要先說清楚的是：這是一間概念店，商品都還沒有真的開賣，結帳也不會收任何錢。如果你真的想要哪一件做成實體，歡迎到 BEBENO go 的聯絡頁告訴我們。']},
-   en:{s:'The team store is open', t:'The team store opens: home and away kits, MIGO’s 8XL, and a basketball he once held',
+   en:{s:'Team store opens: home, away and one 8XL', t:'The team store opens: home and away kits, MIGO’s 8XL, and a basketball he once held',
     b:'The BEBENO go team store opened today with cream home and peacock-blue away kits, MIGO’s one-size 8XL jersey, a world-map court poster and a Legend Series. Everything is priced in Ladu coins, the team’s own currency.',
     body:['[BEBENO go press release / 2026-12-23] The BEBENO go team store opened today with 13 items in three sections: Kits, Collectibles and the Legend Series.',
      'The headline item is MIGO’s #8 away jersey. It comes in one size only: 8XL. The store notes that it fits most people as a dress, or four people at once.',
