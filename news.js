@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-22', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 37 集〈波蘭・蘇沃紹瓦：全村數千人全住同一條 9 公里馬路？空拍像巨型彩色葉片！〉',
+   en:'New Offbeat Travel Four-Panel comic #37: Suloszowa, Poland: Thousands Living Along One 9 km Street?!'},
   {d:'2026-12-22', href:'map/',
    zh:'📱 手機看地圖更清楚：拉遠時先顯示小色點，放大後才出現集數，標籤不再疊成一團',
    en:'📱 Clearer map on phones: zoomed out you see small dots, zoom in and the episode labels appear'},

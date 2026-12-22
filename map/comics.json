@@ -693,6 +693,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-37",
+      "no": 37,
+      "ep": "PIN.37",
+      "title": "波蘭・蘇沃紹瓦：全村數千人全住同一條 9 公里馬路？空拍像巨型彩色葉片！",
+      "title_en": "Suloszowa, Poland: Thousands Living Along One 9 km Street?!",
+      "location": "Suloszowa, Lesser Poland, Poland",
+      "country_code": "pl",
+      "lat": 50.2694,
+      "lng": 19.725,
+      "summary": "波蘭・蘇沃紹瓦\n9公里一條街・彩帶農田\n每日4班公車・週一休館",
+      "summary_en": "Suloszowa, Poland\n9km Single-Street Village\nBus from Kraków · Mon Closed",
+      "pages": 2,
+      "dir": "../works/comic/travel/37",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
