@@ -13,7 +13,7 @@ window.JIO_NEWS = [
    en:'🏀 The basketball team site is rebuilt as a pro-franchise site: a 4–0 start with zero games played, the scouting Legend Board, and a team store'},
   {d:'2026-12-23', href:'team/#/shop',
    zh:'🧢 籃球隊商店上新：球隊帽、Ladu 玩偶上架，「一場都沒打」紀念 T 換上商品圖',
-   en:'🧢 New in the team store: the team cap and the Ladu plush, plus a product photo for the “Undefeated, Unplayed” tee'},
+   en:'🧢 New in the team store: the team cap and the Ladu plush, plus a product photo for the “4–0, Unplayed” tee'},
   {d:'2026-12-22', href:'spot/',
    zh:'📘 介紹頁校正：37 份中英文稿修正出處與內容',
    en:'📘 Guide pages revised: sources and facts corrected on 37 pages'},

@@ -297,7 +297,7 @@ window.TEAM_PRODUCTS = [
    desc:{zh:'孔雀藍帽身，正面是金色刺繡的 BEBENO。可調式，創始四人都戴得下。MIGO 試戴過一次，那一頂現在是杯墊。',en:'Peacock blue with BEBENO embroidered in gold on the front. Adjustable, and it fits all four founding players. MIGO tried one on once. That one is now a coaster.'}},
   {id:'ladu-plush', cat:'collect', price:520, img:'img/shop/ladu-plush.jpg',
    name:{zh:'Ladu 玩偶',en:'Ladu Plush'}, sub:{zh:'翻白眼款',en:'Eye-roll edition'},
-   desc:{zh:'店長 Ladu 親自監製。表情只有一種：翻白眼。按肚子不會發出聲音，因為 Ladu 覺得沒什麼好說的。',en:'Made under the personal supervision of Ladu, the store manager. It comes in one expression: the eye-roll. Squeeze it and it makes no sound, because Ladu feels there is nothing to add.'}},
+   desc:{zh:'店長 Ladu 親自監製。表情只有一種：翻白眼。捏一下不會發出聲音，因為 Ladu 覺得沒什麼好說的。',en:'Made under the personal supervision of Ladu, the store manager. It comes in one expression: the eye-roll. Squeeze it and it makes no sound, because Ladu feels there is nothing to add.'}},
   {id:'migo-ball', cat:'legend', price:8888, img:'img/shop/migo-ball.jpg', stock:'out',
    name:{zh:'MIGO 握過的籃球',en:'A Basketball MIGO Once Held'}, sub:{zh:'全球 1 顆',en:'1 of 1'},
    desc:{zh:'簽約那天他單手抓起來、砸過冰壁的那一顆，現在已經不太圓了。全球只有一顆，後來被他自己撿回去，到現在都不還，所以售完。',en:'The one he picked up with one hand on signing day and threw at an ice wall. It is no longer quite round. There is only one in the world. He went and got it back himself and will not hand it over, so it is sold out.'}},
@@ -308,6 +308,6 @@ window.TEAM_PRODUCTS = [
    name:{zh:'談判用犛牛肉乾',en:'Negotiation Yak Jerky'}, sub:{zh:'簽下 MIGO 的那一款',en:'The one that signed MIGO'},
    desc:{zh:'三個小時的談判，靠的就是最後這一包。目前補貨中，因為 Rudy 又把庫存全部帶上山了。',en:'Three hours of negotiation came down to the last bag of this. Restocking, because Rudy took the whole inventory up a mountain again.'}},
   {id:'unplayed-tee', cat:'legend', price:420, img:'img/shop/unplayed-tee.jpg', sizes:['S','M','L','XL','2XL'],
-   name:{zh:'「一場都沒打」全勝紀念 T',en:'“Undefeated, Unplayed” Tee'}, sub:{zh:'開季 4 勝 0 敗',en:'4–0 to open the season'},
-   desc:{zh:'紀念開季四連勝。正面印著戰績，背面印著總比賽時間 0:00。',en:'Marks the 4–0 start. The record is on the front and the total playing time, 0:00, is on the back.'}}
+   name:{zh:'「一場都沒打」全勝紀念 T',en:'“4–0, Unplayed” Tee'}, sub:{zh:'開季 4 勝 0 敗',en:'4–0 to open the season'},
+   desc:{zh:'紀念開季四連勝。胸前印著戰績 4–0，下面那行小字是總比賽時間：0:00。',en:'Marks the 4–0 start. The record is across the chest, and the small line under it is the total playing time: 0:00.'}}
 ];
