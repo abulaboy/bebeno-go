@@ -2,6 +2,12 @@
    報告圖必須使用新名稱 BEBENO go 與新 logo；帶「JIO」字樣的舊圖不得放上公開網站。 */
 window.JIO_REPORTS = [
   {
+    date: "2026-12-22",
+    quota: "reports/2026-12-22_quota.jpg",
+    daily: "reports/2026-12-22_daily.jpg",
+    note: { zh: "這三天半網站推了約 50 次更新：正式網址換成 bebenogo.com，首頁只留「世界冷門景點互動地圖」；SPOT.07～12 與 SPOT.15 上架，地圖加了衛星圖切換；SPOT、PIN、正片介紹頁一次上線並全部有中英文；冷門旅遊四格更新到第 37 集。Rudy、Idn 昨天各有新對話，Kaz、Tidal 沒有；本週額度最多只用到 2%。", en: "About 50 site updates in three and a half days: the official address is now bebenogo.com and the homepage is just the interactive map of offbeat places; SPOT.07–12 and SPOT.15 went live and the map gained a satellite view; guide pages for SPOT, PIN and the main episodes launched, all in Chinese and English; the offbeat travel comic reached episode 37. Rudy and Idn each had new chats yesterday, Kaz and Tidal had none; weekly quota used is 2% at most." }
+  },
+  {
     date: "2026-12-19",
     quota: "reports/2026-12-19_quota.jpg",
     daily: "reports/2026-12-19_daily.jpg",
