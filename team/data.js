@@ -1,6 +1,8 @@
-/* BEBENO go 籃球隊的資料。
-   新增球員：在 TEAM_PLAYERS 加一筆；新增球隊消息：在 TEAM_NEWS 最前面加一筆（新的在前）。
-   文字一律 zh、en 兩份。 */
+/* BEBENO go 籃球隊的資料。文字一律 zh、en 兩份。
+   球員 TEAM_PLAYERS：加一筆。
+   球隊消息 TEAM_NEWS：最前面加一筆（新的在前），要有 id（網址用，英文小寫加連字號）。
+   賽程 TEAM_GAMES、數據王 TEAM_LEADERS、傷兵 TEAM_INJURY、球探部 TEAM_SCOUT、商店 TEAM_PRODUCTS 在檔案後半。
+   改完記得把 index.html 裡的 data.js?v= 版本號換掉。 */
 window.TEAM_PLAYERS = [
   {id:'rudy', num:7, color:'#e8782a', img:'img/pop-rudy.jpg', kit:'home',
    name:{zh:'Rudy',en:'Rudy'}, pos:{zh:'控球後衛',en:'Point Guard'},
@@ -15,7 +17,7 @@ window.TEAM_PLAYERS = [
   {id:'idhu', num:11, color:'#3f8a4a', img:'img/pop-idhu.jpg', kit:'away',
    name:{zh:'Idhu',en:'Idhu'}, pos:{zh:'得分後衛',en:'Shooting Guard'},
    nick:{zh:'綠色程式手',en:'The Green Coder'},
-   stats:[[{zh:'三分命中率',en:'3PT%'},'41.2%'],[{zh:'每場寫出程式行數',en:'Lines of code/G'},'1,024'],[{zh:'眼鏡被撞歪次數',en:'Glasses knocked askew'},'6']],
+   stats:[[{zh:'三分命中率',en:'3PT%'},'41.2%'],[{zh:'每場寫出程式行數',en:'Lines of code/G'},'1,024'],[{zh:'眼鏡被撞歪次數',en:'Glasses knocked askew'},'7']],
    bio:{zh:'隊上的工程師，投籃前會先在腦中算好拋物線。出手很準，但眼鏡常常被撞歪。',en:'The team engineer, who calculates the arc in his head before every shot. Deadly accurate, though his glasses keep getting knocked askew.'}},
   {id:'kazi', num:18, color:'#1f4f7a', img:'img/pop-kazi.jpg', kit:'away',
    name:{zh:'Kazi',en:'Kazi'}, pos:{zh:'小前鋒',en:'Small Forward'},
@@ -31,7 +33,59 @@ window.TEAM_PLAYERS = [
 ];
 
 window.TEAM_NEWS = [
-  {d:'2026-12-17', big:true, img:'img/news/migo-cave.jpg', player:'migo',
+  {id:'team-store', d:'2026-12-23', img:'../works/brand/jersey.jpg', go:'#/shop',
+   zh:{t:'球隊商店開幕：主客場球衣、MIGO 的 8XL，還有一顆他握過的籃球',
+    b:'BEBENO go 球隊商店今天開幕。除了主場奶油白、客場孔雀藍球衣，還有只出一個尺寸的 MIGO 8XL 球衣、世界地圖球場海報和「傳說限定」系列。全店使用球隊自己發行的拉度幣。',
+    body:['【BEBENO go 籃球隊新聞稿／2026-12-23】BEBENO go 球隊商店今天正式開幕。開幕商品共 13 件，分成「球衣球褲」「收藏」和「傳說限定」三區。',
+     '最受矚目的是 MIGO 的 8 號客場球衣。這件球衣只出一個尺寸：8XL。商店提醒，一般人穿起來會像洋裝，也可以四個人一起穿。',
+     '「傳說限定」區有一顆 MIGO 握過的籃球，全球只有一顆，形狀已經不太圓。它目前還在 MIGO 手上，所以標示為售完。另外還有 3 公尺的「隊友安全距離捲尺」，長度由 Teju、Idhu、Kazi 三位共同測定。',
+     '商店使用球隊自己發行的「拉度幣」計價，由吉祥物 Ladu 擔任店長。要先說清楚的是：這是一間概念店，商品都還沒有真的開賣，結帳也不會收任何錢。如果你真的想要哪一件做成實體，歡迎到 BEBENO go 的聯絡頁告訴我們。']},
+   en:{t:'The team store opens: home and away kits, MIGO’s 8XL, and a basketball he once held',
+    b:'The BEBENO go team store opened today with cream home and peacock-blue away kits, MIGO’s one-size 8XL jersey, a world-map court poster and a Legend Series. Everything is priced in Ladu coins, the team’s own currency.',
+    body:['[BEBENO go press release / 2026-12-23] The BEBENO go team store opened today with 13 items in three sections: Kits, Collectibles and the Legend Series.',
+     'The headline item is MIGO’s #8 away jersey. It comes in one size only: 8XL. The store notes that it fits most people as a dress, or four people at once.',
+     'The Legend Series includes a basketball MIGO once held. There is only one in the world and it is no longer quite round. It is still in MIGO’s hands, so it is listed as sold out. There is also a 3-meter Teammate Safe Distance tape measure, with the length agreed on by Teju, Idhu and Kazi.',
+     'Prices are in Ladu coins, the team’s own currency, and the mascot Ladu runs the shop. To be clear: this is a concept store. Nothing is actually on sale yet and checkout takes no money. If you would really like one of these made for real, tell us through the BEBENO go contact page.']}},
+  {id:'scouting-board', d:'2026-12-23', img:'img/scout/sasquatch.jpg', go:'#/scout',
+   gallery:[['img/scout/sasquatch.jpg',{zh:'北美洲的森林。紅圈是球探部畫的。',en:'A North American forest. The red circle was added by the scouting department.'}],
+            ['img/scout/orangpendek.jpg',{zh:'蘇門答臘。草比追蹤對象高。',en:'Sumatra. The grass is taller than the prospect.'}],
+            ['img/scout/greyman.jpg',{zh:'蘇格蘭。Kazi 說他就在霧裡。',en:'Scotland. Kazi says he is in the fog.'}]],
+   zh:{t:'球探部公開「全球傳說追蹤名單」：六位人選，六張很糊的照片',
+    b:'MIGO 入隊之後，隊長 Rudy 說「下一位已經在路上了」。球探部今天公開他的追蹤名單：從北美洲的森林到蘇格蘭的山頂，一共六位。照片都是 Kazi 拍的，他習慣邊跑邊拍。',
+    body:['【BEBENO go 籃球隊新聞稿／2026-12-23】BEBENO go 籃球隊今天成立球探部，並公開第一份「全球傳說追蹤名單」。名單上的六位，都是四位創始球員跑遍世界拍《這是哪裡啦？！》的時候，一路聽當地人說起的傳說。',
+     '名單包括北美洲森林裡的 Sasquatch、佛羅里達沼澤的 Skunk Ape、蘇門答臘山區的 Orang Pendek、亞馬遜雨林的 Mapinguari、日本廣島比婆山的 Hibagon，以及蘇格蘭本麥克杜伊山的灰色巨人 Am Fear Liath Mòr。',
+     '每一位都附上追蹤照、Rudy 的球探筆記，以及其他三位隊友的意見。球探部坦承，目前所有照片都很糊。負責攝影的 Kazi 表示：「我每一張都有對焦，只是對焦的時候我已經在跑了。」',
+     '隊友的意見大多是反對。唯一獲得贊成票的是身高傳說只有 80 到 150 公分的 Orang Pendek。投下贊成票的 Idhu 說：「終於有比我矮的了。」',
+     'Rudy 表示，名單會持續更新，簽約順序「看誰先把合約吃掉」。']},
+   en:{t:'Scouting department publishes its Legend Board: six prospects, six very blurry photos',
+    b:'After MIGO signed, captain Rudy said the next one was “already on the way”. Today the scouting department published his list: six prospects, from the forests of North America to a Scottish summit. Kazi took every photo, and he takes photos while running.',
+    body:['[BEBENO go press release / 2026-12-23] The BEBENO go basketball team opened its scouting department today and published its first Legend Board. All six names are local legends the four founders heard about while traveling the world for Where on Earth?!',
+     'The list: Sasquatch in the forests of North America, the Skunk Ape of the Florida swamps, Orang Pendek in the mountains of Sumatra, the Mapinguari of the Amazon rainforest, Hibagon of Mount Hiba in Hiroshima, Japan, and Am Fear Liath Mòr, the Big Grey Man of Ben Macdui in Scotland.',
+     'Each entry comes with a tracking photo, Rudy’s scouting note and a comment from the other three. The department admits every photo so far is blurry. Kazi, the photographer, explains: “I focused every single shot. I was just already running when I did.”',
+     'The teammates mostly voted no. The only yes went to Orang Pendek, said to stand just 80 to 150 cm tall. Idhu, who cast it, said: “Finally, someone shorter than me.”',
+     'Rudy says the board will keep growing, and the signing order depends on “who eats the contract first”.']}},
+  {id:'undefeated', d:'2026-12-22', big:true, img:'img/court.jpg', hero:'img/team-migo.jpg', heroAlt:{zh:'球隊合照：MIGO 站在中間，四位隊友裡只有 Rudy 在笑',en:'Team photo: MIGO towers in the middle, and of his four teammates only Rudy is smiling'}, go:'#/schedule',
+   gallery:[['img/court.jpg',{zh:'比賽結束後的主場，跟開賽前一模一樣。',en:'The home court after the game. It looks exactly like it did before.'}],
+            ['img/team-migo.jpg',{zh:'四支對手在棄賽前看到的畫面。',en:'What all four opponents saw before forfeiting.'}]],
+   zh:{t:'開季四連勝！BEBENO go 到現在還沒有打過任何一場比賽',
+    b:'BEBENO go 籃球隊開季四戰全勝，四場都是對手在開賽前棄賽。照國際籃球規則，棄賽一律記 20 比 0，所以球隊目前場均得 20 分、失 0 分，而且沒有任何球員出手過。',
+    body:['【BEBENO go 籃球隊新聞稿／2026-12-22】BEBENO go 籃球隊今天宣布，球隊開季拿下四連勝，勝率百分之百。比較特別的是，這四場比賽加起來的比賽時間是 0 分 0 秒。',
+     '第一戰（12/18）對上河堤晨跑阿伯聯隊。阿伯們提早一個小時到場熱身，MIGO 也在熱身。他伸了一個懶腰，手指碰到記分板的頂端。阿伯隊長抬頭看了很久，說家裡瓦斯好像沒關，全隊就上車了。',
+     '第二戰（12/19）作客山腳社區巡守隊。球隊的遊覽車開進停車場，MIGO 下車的時候，車身彈高了三十公分。巡守隊長隔著鐵門說，今晚臨時要加班巡守，而且要去很遠的地方巡。',
+     '第三戰（12/20）對上科技園區工程師聯隊。對方先派一位隊員來看場地，他拍了一張 MIGO 的照片傳回群組，群組在四十秒內解散。Idhu 賽後表示理解：「我算過了，他們的決定在數學上完全正確。」',
+     '第四戰（12/21）本來是最有機會開打的一場。假日菜市場攤商隊已經站上球場，但 MIGO 賽前練習灌籃，籃框到現在還在他手上。攤商隊同意改記棄賽，條件是「不用進去拿球」。',
+     '照國際籃球規則，棄賽的比數記為 20 比 0。也就是說，球隊目前場均得 20 分、失 0 分，隊史 80 分全部由技術台代為取得，沒有任何一位球員出手過。隊長 Rudy 認為這正好證明他的理論：「防守做到極致，就是讓對手連球場都不想進來。身材就是戰術。」其他三位創始球員則說，非常感謝對手，希望這個紀錄可以一直保持下去。',
+     '球隊即日起公開徵求下一場的對手。條件很簡單：敢來就好。現場供應便當，MIGO 會盡量坐在板凳上。']},
+   en:{t:'4–0 to open the season, and BEBENO go still has not played a single game',
+    b:'The BEBENO go basketball team is 4–0. All four opponents forfeited before tip-off. Under international rules a forfeit goes down as 20–0, so the team averages 20 points scored and 0 allowed, and no player has taken a shot.',
+    body:['[BEBENO go press release / 2026-12-22] The BEBENO go basketball team announced today that it has opened the season with four straight wins, a perfect record. The unusual part: total playing time across those four games is 0 minutes 0 seconds.',
+     'Game one (Dec 18) was against the Riverside Morning Joggers. The joggers arrived an hour early to warm up. So did MIGO. He stretched, and his fingertips touched the top of the scoreboard. The joggers’ captain looked up for a long time, said he might have left the gas on at home, and the whole team got back in the van.',
+     'Game two (Dec 19) was away at the Foothill Neighborhood Watch. When the team bus pulled into the parking lot and MIGO stepped off, the bus bounced up thirty centimeters. Through a closed gate, the Watch captain explained that they had an extra patrol that night, somewhere very far away.',
+     'Game three (Dec 20) was against the Tech Park Engineers. They sent one player ahead to check the gym. He took a photo of MIGO and posted it to the team group chat. The group chat was deleted within forty seconds. Idhu understood: “I ran the numbers. Their decision was mathematically correct.”',
+     'Game four (Dec 21) came closest to happening. The Weekend Market Vendors were already on the court, but MIGO practiced a dunk in warm-ups and is still holding the rim. The Vendors agreed to a forfeit on one condition: nobody had to go in and get the ball.',
+     'Under international rules, a forfeited game is scored 20–0. So the team averages 20 points scored and 0 allowed, and all 80 points in franchise history were entered by the scorer’s table. No player has attempted a shot. Captain Rudy says this proves his theory: “Perfect defense is when the opponent does not even want to enter the gym. Size is strategy.” The other three founders say they are very grateful to the opponents and hope the streak goes on forever.',
+     'The team is now openly looking for its next opponent. The only requirement is showing up. Lunch boxes are provided, and MIGO will try to stay on the bench.']}},
+  {id:'migo', d:'2026-12-17', img:'img/news/migo-cave.jpg', player:'migo',
    gallery:[['img/news/migo-track.jpg',{zh:'海拔 5,800 公尺的暴風雪裡，Rudy 發現一排巨大的赤腳腳印。',en:'At 5,800 m in a blizzard, Rudy spots a trail of giant bare footprints.'}],
             ['img/news/migo-cave.jpg',{zh:'冰洞前的第一次接觸：Rudy 遞上合約，其他三位躲在石頭後面。',en:'First contact at the ice cave: Rudy offers the contract while the other three hide behind a rock.'}],
             ['img/team-migo.jpg',{zh:'入隊合照：Rudy 笑得合不攏嘴，其他三位還在發抖。',en:'Welcome photo: Rudy can’t stop grinning; the other three are still shaking.'}]],
@@ -53,7 +107,7 @@ window.TEAM_NEWS = [
      'The giant grabbed the ball with one hand, stared at it for a long time, then hurled it at an ice wall twenty meters away. The whole wall split in two. Rudy turned to his shaking teammates and shouted: "Did you see that? That’s a block!"',
      'Negotiations lasted three full hours. According to Kazi, who was there, the deal was sealed by the last bag of yak jerky Rudy had carried up the mountain. When he had finished it, the giant dipped a finger in mud and pressed a fingerprint bigger than a sheet of A4 paper onto the contract. He has no family name and needs no first name. From that day on, he is MIGO.',
      'Under the contract MIGO wears #8 and plays center. On the helicopter ride home he took up four seats while everyone else squeezed into the cargo hold. Fans are reminded that MIGO is still adjusting to life below the snow line: please do not feed him at practice, and do not try to steal the ball from him. Asked what comes next, Rudy smiled: "The next one is already on the way."']}},
-  {d:'2026-12-16', img:'img/team-front.jpg',
+  {id:'founded', d:'2026-12-16', img:'img/team-front.jpg',
    gallery:[['img/team-front.jpg',{zh:'創隊合照：四個人都還笑得很開心。',en:'Founding photo: all four are still smiling.'}],['img/team-back.jpg',{zh:'背面照：主場奶油白、客場孔雀藍，背上印著名字和背號。',en:'From behind: names and numbers on cream home and peacock-blue away kits.'}],['img/court.jpg',{zh:'主場：世界地圖木地板球場。',en:'Home court: the world-map hardwood.'}]],
    
    zh:{body:['【BEBENO go 籃球隊新聞稿／2026-12-16】走遍世界拍《這是哪裡啦？！》的四個人，今天在世界地圖木地板上宣布成立 BEBENO go 籃球隊。','隊長兼控球後衛 Rudy 穿 7 號，大前鋒 Teju 穿 3 號，得分後衛 Idhu 穿 11 號，小前鋒 Kazi 穿 18 號。主場球衣是奶油白配彩色 BEBENO，客場是深孔雀藍配金字，領口和球褲都有印度花紋鑲邊。','拍完創隊合照，Rudy 在記者會上只說了一句：「四個人還不夠。」其他三位當時還不知道這句話是什麼意思。'],t:'BEBENO go 籃球隊正式成立',b:'BEBENO go 籃球隊今天成立！四位創始球員 Rudy（7 號）、Teju（3 號）、Idhu（11 號）、Kazi（18 號）穿上主客場球衣拍下第一張球隊合照，主場就在世界地圖木地板球場。'},
@@ -87,3 +141,167 @@ window.TEAM_STORY = {
    ['Sign','Signatures, handprints and paw prints are all valid. Snacks are usually the deciding factor.'],
    ['Team photo','Every new player gets a team photo. So far the record holds: each new player adds one more frightened teammate, and Rudy is grinning in every single shot.']]}
 };
+
+/* ===== 2026-12-23 新增：賽程戰績、數據王、傷兵名單、球探部、球隊商店 =====
+   梗的主軸：開季全勝，但每一場都是對手開賽前棄賽，所以一場都沒打。
+   戰績不另外存，頁面會從 TEAM_GAMES 自己算。 */
+
+/* 賽程：打完的照日期由舊到新排；open:true 是「下一場」（對手徵求中）。
+   棄賽照國際籃球規則記 20:0。新增一場就加一筆，res 寫 'W' 或 'L'。 */
+window.TEAM_GAMES = [
+  {id:'g1', d:'2026-12-18', home:true, res:'W', score:[20,0], forfeit:true,
+   opp:{zh:'河堤晨跑阿伯聯隊',en:'Riverside Morning Joggers'},
+   note:{zh:'開賽前 12 分鐘棄賽。MIGO 熱身時伸了一個懶腰，手指碰到記分板的頂端，阿伯隊長說家裡瓦斯好像沒關。',
+         en:'Forfeited 12 minutes before tip-off. MIGO stretched in warm-ups and touched the top of the scoreboard. Their captain remembered he might have left the gas on.'},
+   quote:{who:'rudy', zh:'防守強度很好，對手一次出手機會都沒有。',en:'Great defensive intensity. They did not get a single shot off.'}},
+  {id:'g2', d:'2026-12-19', home:false, res:'W', score:[20,0], forfeit:true,
+   opp:{zh:'山腳社區巡守隊',en:'Foothill Neighborhood Watch'},
+   note:{zh:'球隊遊覽車開進停車場時棄賽。MIGO 下車，車身彈高三十公分，巡守隊表示今晚要去很遠的地方巡守。',
+         en:'Forfeited when the team bus arrived. MIGO stepped off and the bus bounced up thirty centimeters. The Watch had a patrol somewhere very far away.'},
+   quote:{who:'kazi', zh:'我連鞋帶都還沒綁好。',en:'I had not even tied my shoes.'}},
+  {id:'g3', d:'2026-12-20', home:true, res:'W', score:[20,0], forfeit:true,
+   opp:{zh:'科技園區工程師聯隊',en:'Tech Park Engineers'},
+   note:{zh:'賽前場勘時棄賽。對方隊員拍了一張 MIGO 的照片傳回群組，群組在四十秒內解散。',
+         en:'Forfeited during the gym check. One player posted a photo of MIGO to the group chat, which was deleted within forty seconds.'},
+   quote:{who:'idhu', zh:'我算過了，他們的決定在數學上完全正確。',en:'I ran the numbers. Their decision was mathematically correct.'}},
+  {id:'g4', d:'2026-12-21', home:true, res:'W', score:[20,0], forfeit:true,
+   opp:{zh:'假日菜市場攤商隊',en:'Weekend Market Vendors'},
+   note:{zh:'跳球前棄賽。MIGO 賽前練習灌籃，籃框到現在還在他手上；對手同意棄賽，條件是不用進去拿球。',
+         en:'Forfeited just before the jump ball. MIGO practiced a dunk and is still holding the rim. The Vendors agreed to forfeit as long as nobody had to fetch the ball.'},
+   quote:{who:'teju', zh:'感謝對手。真的，衷心感謝。',en:'Thank you to our opponents. Truly, from the heart.'}},
+  {id:'g5', open:true, home:true,
+   note:{zh:'對手徵求中。敢來就好，現場供應便當，MIGO 會盡量坐在板凳上。',
+         en:'Opponent wanted. Just show up. Lunch boxes provided, and MIGO will try to stay on the bench.'}}
+];
+
+/* 數據王：who 寫球員 id 或 {zh,en} 文字。 */
+window.TEAM_LEADERS = [
+  {k:{zh:'得分',en:'Points'}, who:{zh:'技術台',en:'Scorer’s table'}, v:'80',
+   note:{zh:'四場棄賽，每場代得 20 分。沒有球員出手過。',en:'Four forfeits at 20 points each. No player has taken a shot.'}},
+  {k:{zh:'籃板',en:'Rebounds'}, who:'migo', v:'1',
+   note:{zh:'他把整塊籃板拿下來了，技術台決定算一個。',en:'He took the entire backboard down. The table counted it as one.'}},
+  {k:{zh:'助攻',en:'Assists'}, who:'rudy', v:'4',
+   note:{zh:'幫四支對手叫了回程的車。',en:'Called a ride home for all four opponents.'}},
+  {k:{zh:'抄截',en:'Steals'}, who:'kazi', v:'0',
+   note:{zh:'對手沒有帶球進場。',en:'No opponent has brought a ball onto the court.'}},
+  {k:{zh:'上場時間',en:'Minutes'}, who:{zh:'全隊',en:'Whole team'}, v:'0:00',
+   note:{zh:'隊史最佳體能保存紀錄。',en:'A franchise record for saving energy.'}}
+];
+
+/* 傷兵名單：lv 0 可出賽、1 觀察、2 出賽成疑。 */
+window.TEAM_INJURY = [
+  {p:'teju', lv:1, what:{zh:'閃到腰（MIGO 打呵欠時，他剛好站在旁邊）',en:'Tweaked back (was standing next to MIGO when he yawned)'},
+   st:{zh:'每日觀察',en:'Day-to-day'}},
+  {p:'idhu', lv:1, what:{zh:'眼鏡又歪了（本季第 7 次）',en:'Glasses bent again (7th time this season)'},
+   st:{zh:'可出賽，但看不清楚',en:'Available, but cannot see well'}},
+  {p:'kazi', lv:2, what:{zh:'著涼（堅持在停車場換球衣）',en:'Caught a chill (insists on changing in the parking lot)'},
+   st:{zh:'出賽成疑',en:'Questionable'}},
+  {p:'rudy', lv:0, what:{zh:'臉頰痠痛（笑太久）',en:'Sore cheeks (too much smiling)'},
+   st:{zh:'可出賽',en:'Available'}},
+  {p:'migo', lv:0, what:{zh:'無',en:'None'},
+   st:{zh:'健康。他是這份名單上其他人的原因',en:'Healthy. He is the reason for everyone else on this list'}}
+];
+
+/* 球探部：全球傳說追蹤名單。pct 是簽約進度（0～100）。
+   照片用 team/tools/sightings.py 產生（程式畫的，故意很糊）。
+   傳說的描述只寫查得到的內容；Rudy 和隊友的話是創作。 */
+window.TEAM_SCOUT = [
+  {id:'sasquatch', name:'Sasquatch', aka:{zh:'大腳',en:'Bigfoot'}, img:'img/scout/sasquatch.jpg', pct:60,
+   where:{zh:'北美洲太平洋西北岸的森林',en:'Forests of the Pacific Northwest, North America'},
+   fact:{zh:'北美洲流傳很久的森林巨人傳說，最有名的是那些巨大的腳印。',en:'North America’s long-running legend of a forest giant, best known for its enormous footprints.'},
+   pos:{zh:'大前鋒',en:'Power forward'}, snack:{zh:'煙燻鮭魚',en:'Smoked salmon'},
+   rudy:{zh:'腳掌比籃球還大，卡位一定穩。',en:'Feet bigger than a basketball. Nobody boxes him out.'},
+   mate:{who:'teju', zh:'我們已經有一個很大的了。',en:'We already have a very big one.'},
+   st:{zh:'合約放在樹下三天，被吃掉了。Rudy 認定這是口頭同意。',en:'The contract sat under a tree for three days and got eaten. Rudy is treating that as a verbal yes.'},
+   cap:{zh:'清晨的森林。Kazi 說他按快門的時候，已經在往回跑了。',en:'A forest at dawn. Kazi says he was already running back when he pressed the shutter.'}},
+  {id:'skunkape', name:'Skunk Ape', aka:{zh:'臭鼬猿',en:''}, img:'img/scout/skunkape.jpg', pct:25,
+   where:{zh:'美國佛羅里達州的沼澤',en:'The swamps of Florida, USA'},
+   fact:{zh:'因為傳說中味道很重而得名，skunk 就是臭鼬。',en:'Named for the smell it is said to carry.'},
+   pos:{zh:'小前鋒',en:'Small forward'}, snack:{zh:'還不知道，沒有人能靠近到問他',en:'Unknown. Nobody has gotten close enough to ask'},
+   rudy:{zh:'這種味道，全場沒有人敢貼身防守他。',en:'With that smell, nobody will ever guard him tight.'},
+   mate:{who:'kazi', zh:'這張我是閉氣拍的。',en:'I held my breath for this one.'},
+   st:{zh:'球探組第三次被臭回來。',en:'The scouting crew has been smelled back to the car three times.'},
+   cap:{zh:'傍晚的沼澤。右上角那團黃黃的不是光，是味道。',en:'A swamp at dusk. The yellowish patch at top right is not light. It is the smell.'}},
+  {id:'orangpendek', name:'Orang Pendek', aka:{zh:'矮個子的人',en:'“Short person”'}, img:'img/scout/orangpendek.jpg', pct:45,
+   where:{zh:'印尼蘇門答臘島的山區森林',en:'Mountain forests of Sumatra, Indonesia'},
+   fact:{zh:'名字是印尼語「矮個子的人」，傳說身高只有 80 到 150 公分。',en:'The name is Indonesian for “short person”. It is said to stand only 80 to 150 cm tall.'},
+   pos:{zh:'控球後衛',en:'Point guard'}, snack:{zh:'山上的水果（還在試哪一種）',en:'Mountain fruit (still testing which kind)'},
+   rudy:{zh:'重心這麼低，沒有人抄得到他的球。',en:'With a center of gravity that low, nobody is stealing the ball from him.'},
+   mate:{who:'idhu', zh:'終於有比我矮的了，我贊成。',en:'Finally, someone shorter than me. I vote yes.'},
+   st:{zh:'追蹤中。草比他高，每次都只拍到草在動。',en:'Tracking. The grass is taller than he is, so all we ever film is grass moving.'},
+   cap:{zh:'中午的草叢。紅圈裡是頭頂，我們有八成把握。',en:'Tall grass at noon. The red circle marks the top of a head. We are 80% sure.'}},
+  {id:'mapinguari', name:'Mapinguari', aka:{zh:'',en:''}, img:'img/scout/mapinguari.jpg', pct:10,
+   where:{zh:'巴西的亞馬遜雨林',en:'The Amazon rainforest, Brazil'},
+   fact:{zh:'巴西民間傳說裡的雨林巨怪，據說只有一隻眼睛，肚子上還有一張嘴。',en:'A giant of Brazilian folklore, said to have a single eye and a second mouth on its belly.'},
+   pos:{zh:'中鋒',en:'Center'}, snack:{zh:'沒有人敢問',en:'Nobody dares ask'},
+   rudy:{zh:'兩張嘴，可以一邊喊戰術一邊喝水。',en:'Two mouths. He can call plays and drink water at the same time.'},
+   mate:{who:'all', zh:'三個人同一天請了特休。',en:'All three took the same day off.'},
+   st:{zh:'暫緩。Teju 翻了合約，裡面沒有寫要去亞馬遜。',en:'On hold. Teju checked his contract and it does not mention the Amazon.'},
+   cap:{zh:'深夜，夜視鏡頭。上面亮的是眼睛，下面亮的我們不想知道。',en:'Late night, night vision. The glow on top is an eye. We would rather not know about the lower one.'}},
+  {id:'hibagon', name:'Hibagon', aka:{zh:'ヒバゴン',en:'ヒバゴン'}, img:'img/scout/hibagon.jpg', pct:15,
+   where:{zh:'日本廣島縣的比婆山',en:'Mount Hiba, Hiroshima Prefecture, Japan'},
+   fact:{zh:'1970 年代比婆山一帶傳出多起目擊，據說身高大約 150 公分。',en:'Reported around Mount Hiba in a run of sightings in the 1970s, and said to stand about 150 cm tall.'},
+   pos:{zh:'得分後衛',en:'Shooting guard'}, snack:{zh:'廣島燒',en:'Hiroshima-style okonomiyaki'},
+   rudy:{zh:'幾十年沒人找得到他。這麼會躲，防守的人一定也跟不到。',en:'Nobody has found him in decades. If he hides that well, no defender will keep up with him.'},
+   mate:{who:'teju', zh:'幾十年沒出現，可能就是不想被找到。',en:'If he has not shown up in decades, maybe he does not want to be found.'},
+   st:{zh:'在比婆山等了兩天，只遇到一位登山客。Rudy 堅持他只是在休賽季。',en:'Two days of waiting on Mount Hiba produced one hiker. Rudy insists he is just in his off-season.'},
+   cap:{zh:'上午的步道。這位是登山客，他說他也沒看過。',en:'A trail in the morning. This is a hiker. He says he has not seen one either.'}},
+  {id:'greyman', name:'Am Fear Liath Mòr', aka:{zh:'灰色巨人',en:'The Big Grey Man'}, img:'img/scout/greyman.jpg', pct:30,
+   where:{zh:'蘇格蘭的本麥克杜伊山（Ben Macdui）',en:'Ben Macdui, Scotland'},
+   fact:{zh:'名字是蘇格蘭蓋爾語的「灰色大個子」。傳說在山頂的霧裡只聽得到腳步聲，至今沒有人拍到過他。',en:'Scottish Gaelic for “Big Grey Man”. Walkers tell of footsteps in the summit mist, and no photograph of him has ever been taken.'},
+   pos:{zh:'第六人',en:'Sixth man'}, snack:{zh:'奶油酥餅',en:'Shortbread'},
+   rudy:{zh:'看不到的防守者，對手連要過誰都不知道。',en:'An invisible defender. Opponents will not even know who they are trying to get past.'},
+   mate:{who:'kazi', zh:'我真的有拍。照片裡只有霧。',en:'I really did take the photo. It is only fog.'},
+   st:{zh:'合約放在山頂，隔天不見了。可能是他拿走的，也可能是風。',en:'We left the contract on the summit. The next day it was gone. Maybe he took it. Maybe it was the wind.'},
+   cap:{zh:'下午的山頂。史上第一張灰色巨人的照片，他就在紅圈裡（Kazi 說的）。',en:'The summit in the afternoon. The first photo ever taken of the Big Grey Man. He is inside the red circle, according to Kazi.'}}
+];
+
+/* 球隊商店（概念店，還沒有真的在賣）。price 單位是拉度幣。
+   cat：kit 球衣球褲／collect 收藏／legend 傳說限定。
+   img 是商品照；沒有照片的用 art（index.html 裡的 ART 會畫）；frame 是圖的擺法。
+   stock：'out' 售完、'soon' 補貨中；不寫就是可以放進購物車。 */
+window.TEAM_PRODUCTS = [
+  {id:'jersey-home', cat:'kit', price:777, img:'img/shop/jersey-home.jpg', tag:'hot', player:'rudy', sizes:['S','M','L','XL','2XL'],
+   name:{zh:'主場球衣 Rudy 7 號',en:'Home Jersey, Rudy #7'}, sub:{zh:'奶油白',en:'Cream'},
+   desc:{zh:'奶油白底，胸前是彩色的 BEBENO，領口、袖口和兩側是蓮花鑲邊。隊長 Rudy 上場穿的就是這一件，雖然他還沒有真的上場過。',
+         en:'Cream body with a multicolor BEBENO across the chest and lotus trim on the collar, armholes and sides. This is what captain Rudy wears on the court, not that he has actually been on it yet.'}},
+  {id:'jersey-away', cat:'kit', price:777, img:'img/shop/jersey-away.jpg', player:'kazi', sizes:['S','M','L','XL','2XL'],
+   name:{zh:'客場球衣 Kazi 18 號',en:'Away Jersey, Kazi #18'}, sub:{zh:'孔雀藍',en:'Peacock blue'},
+   desc:{zh:'深孔雀藍配金字，布面有暗紋，兩側是紅蓮花鑲邊。出門比賽穿的球衣，目前還很新。',
+         en:'Deep peacock blue with gold lettering, a tonal pattern in the fabric and red lotus trim down the sides. The kit for road games. Still very new.'}},
+  {id:'jersey-migo', cat:'kit', price:2888, img:'img/shop/jersey-migo.jpg', tag:'new', player:'migo', sizes:['8XL'],
+   name:{zh:'客場球衣 MIGO 8 號',en:'Away Jersey, MIGO #8'}, sub:{zh:'孔雀藍・只有 8XL',en:'Peacock blue, 8XL only'},
+   desc:{zh:'全隊用布最多的一件。只出一個尺寸：8XL。一般人穿起來像洋裝，也可以四個人一起穿。照片由本人示範，拍攝時請隊友不要亂動。',
+         en:'The most fabric of any jersey on the team. One size only: 8XL. On most people it is a dress, and four people can wear it at once. Modeled by the man himself. Teammates were asked to hold still.'}},
+  {id:'shorts-home', cat:'kit', price:388, img:'img/shop/shorts-home.jpg', sizes:['S','M','L','XL','2XL'],
+   name:{zh:'主場球褲',en:'Home Shorts'}, sub:{zh:'奶油白',en:'Cream'},
+   desc:{zh:'腰帶是一整圈蓮花，褲腳有 BEBENO go 的圓頂標。',en:'A full band of lotuses at the waist and the BEBENO go dome mark at the hem.'}},
+  {id:'shorts-away', cat:'kit', price:388, img:'img/shop/shorts-away.jpg', sizes:['S','M','L','XL','2XL'],
+   name:{zh:'客場球褲',en:'Away Shorts'}, sub:{zh:'孔雀藍',en:'Peacock blue'},
+   desc:{zh:'跟客場球衣同一塊暗紋布料，金色滾邊。',en:'Cut from the same tonal fabric as the away jersey, with gold piping.'}},
+  {id:'court-poster', cat:'collect', price:320, img:'img/court.jpg', frame:'poster',
+   name:{zh:'世界地圖主場地板海報',en:'World-Map Home Court Poster'}, sub:{zh:'橫式',en:'Landscape'},
+   desc:{zh:'主場的俯視圖：一整張世界地圖木地板，三分線內是淺色人字拼，兩邊禁區一橘一紫。掛在牆上，就可以指著說下一場客場要去哪裡。',
+         en:'The home floor from above: one world map in hardwood, light herringbone inside the arc, one orange lane and one purple. Hang it up and point at where the next road game is.'}},
+  {id:'pop-cards', cat:'collect', price:260, frame:'fan', imgs:['img/pop-rudy.jpg','img/pop-teju.jpg','img/pop-idhu.jpg','img/pop-kazi.jpg'],
+   name:{zh:'創始四人普普風球員卡',en:'Founding Four Pop-Art Cards'}, sub:{zh:'一組 4 張',en:'Set of 4'},
+   desc:{zh:'Rudy 橘、Teju 紫、Idhu 綠、Kazi 藍，一人一色。MIGO 那一張還在等他願意看鏡頭。',en:'Rudy in orange, Teju in purple, Idhu in green, Kazi in blue. MIGO’s card is waiting until he agrees to look at the camera.'}},
+  {id:'logo-magnet', cat:'collect', price:180, img:'../logo.png', frame:'logo',
+   name:{zh:'立體隊徽磁鐵',en:'3D Crest Magnet'}, sub:{zh:'黏土風',en:'Clay style'},
+   desc:{zh:'BEBENO go 的圓頂隊徽，做成胖胖的立體黏土風。貼在冰箱上，開冰箱前先想想 Rudy 的理論。',en:'The BEBENO go dome crest in chunky clay style. Stick it on the fridge and think about Rudy’s theory before you open the door.'}},
+  {id:'ladu-stickers', cat:'collect', price:150, img:'img/shop/ladu-stickers.jpg', frame:'dark',
+   name:{zh:'Ladu 表情貼紙',en:'Ladu Expression Stickers'}, sub:{zh:'全息版・12 種表情',en:'Hologram edition, 12 expressions'},
+   desc:{zh:'吉祥物 Ladu 的 12 種表情，從「冷淡半睜眼」到「感動含淚」。最常用到的是「翻白眼」。',en:'Twelve expressions of Ladu the mascot, from “half-lidded and unimpressed” to “moved to tears”. The eye-roll gets the most use.'}},
+  {id:'migo-ball', cat:'legend', price:8888, img:'img/shop/migo-ball.jpg', stock:'out',
+   name:{zh:'MIGO 握過的籃球',en:'A Basketball MIGO Once Held'}, sub:{zh:'全球 1 顆',en:'1 of 1'},
+   desc:{zh:'簽約那天他單手抓起來、砸過冰壁的那一顆，現在已經不太圓了。全球只有一顆，後來被他自己撿回去，到現在都不還，所以售完。',en:'The one he picked up with one hand on signing day and threw at an ice wall. It is no longer quite round. There is only one in the world. He went and got it back himself and will not hand it over, so it is sold out.'}},
+  {id:'safe-tape', cat:'legend', price:99, art:'tape',
+   name:{zh:'隊友安全距離捲尺',en:'Teammate Safe Distance Tape'}, sub:{zh:'3 公尺',en:'3 meters'},
+   desc:{zh:'剛好 3 公尺，不多不少。長度由 Teju、Idhu、Kazi 三位在更衣室門口實地測定。',en:'Exactly 3 meters, no more and no less. The length was field-tested by Teju, Idhu and Kazi at the locker room door.'}},
+  {id:'yak-jerky', cat:'legend', price:120, art:'jerky', stock:'soon',
+   name:{zh:'談判用犛牛肉乾',en:'Negotiation Yak Jerky'}, sub:{zh:'簽下 MIGO 的那一款',en:'The one that signed MIGO'},
+   desc:{zh:'三個小時的談判，靠的就是最後這一包。目前補貨中，因為 Rudy 又把庫存全部帶上山了。',en:'Three hours of negotiation came down to the last bag of this. Restocking, because Rudy took the whole inventory up a mountain again.'}},
+  {id:'unplayed-tee', cat:'legend', price:420, art:'tee', sizes:['S','M','L','XL','2XL'],
+   name:{zh:'「一場都沒打」全勝紀念 T',en:'“Undefeated, Unplayed” Tee'}, sub:{zh:'開季 4 勝 0 敗',en:'4–0 to open the season'},
+   desc:{zh:'紀念開季四連勝。正面印著戰績，背面印著總比賽時間 0:00。',en:'Marks the 4–0 start. The record is on the front and the total playing time, 0:00, is on the back.'}}
+];

@@ -133,6 +133,17 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 實況選秀 GM、麵包預購小站還連到 claude.ai（卡片上標了「需登入 Claude 帳號」）：
   前者整個遊戲用真實球團來玩；後者要用 Claude 平台的資料庫與登入，搬不過來。
 
+## 籃球隊官網 `team/`（老闆 2026-12-23 指示改版）
+
+- **定位**：做成職業球團官網的樣子（黑底、大字、商品區），內容是虛構的好玩企劃。戰績列有「虛構球隊，純屬好玩」標示，頁尾也寫明，改版時不要拿掉。
+- **分頁**（都在 `team/index.html`，用井字號切換）：`#/` 首頁、`#/news`（`#/news/<id>` 內文）、`#/roster`（`#/player/<id>`）、`#/schedule` 賽程戰績＋數據王＋傷兵名單、`#/scout` 球探部、`#/shop`（`#/shop/<id>`）、`#/about`。舊網址 `#news`、`#roster`、`#about`、`#player-migo` 還是會通。
+- **資料都在 `team/data.js`**（中英兩份）：`TEAM_PLAYERS`、`TEAM_NEWS`（每則要有 `id`）、`TEAM_STORY`、`TEAM_GAMES`、`TEAM_LEADERS`、`TEAM_INJURY`、`TEAM_SCOUT`、`TEAM_PRODUCTS`。改完把 `index.html` 裡 `data.js?v=` 的版本號換掉。戰績不另外存，頁面從 `TEAM_GAMES` 自己算。
+- **主梗**：開季全勝，但每一場都是對手開賽前棄賽（照國際籃球規則記 20:0），所以一場都沒打、沒有球員出手過。之後加比賽就在 `TEAM_GAMES` 加一筆並寫棄賽原因；真的要讓球隊打一場，是老闆才能決定的劇情。
+- **球探部**：`TEAM_SCOUT` 是 Rudy 的「全球傳說追蹤名單」。傳說的描述只寫查得到的內容，Rudy 筆記與隊友意見是創作。追蹤照用 `python3 team/tools/sightings.py` 產生（程式畫的，故意很糊，設定是 Kazi 邊跑邊拍）。名單上的人簽下來時，照雲端「BEBENO go 籃球隊_專案資料」的「怎麼加一位新球員」做，並從 `TEAM_SCOUT` 移到 `TEAM_PLAYERS`。
+- **球隊商店是概念店**：還沒有真的在賣。標價用「拉度幣」，結帳只會跳出 Ladu 的彩蛋，不收任何資料。不要加姓名、地址、電話、付款欄位；要真的開賣得老闆決定，而且要另外做。商品圖用 `python3 team/tools/crops.py` 從定稿圖裁出來；有正式商品照時用同檔名蓋掉 `team/img/shop/` 裡的圖。
+- **字型**：數字和英文用 `team/fonts/anek-latin-var.woff2`（Anek Latin，OFL 授權，授權文字在同資料夾）；中文用 Google Fonts 的 Noto Sans TC。
+- 不用真實球隊、聯盟、運動品牌的名稱與商標；對手一律用虛構的業餘隊伍。
+
 ## 互動地圖 PIN 規則（老闆 2026-12-15）
 
 - 地圖上的漫畫圖層已改名「PIN」。PIN 的 Shorts 上架、`map/comics.json` 該筆填好 `shortYoutubeId` 之後才會顯示在地圖上；只做好漫畫、Shorts 還沒上架的，可以先加進 comics.json，但地圖不會顯示（`map/index.html` 載入時會過濾）。點地點後一樣看得到四格漫畫。
