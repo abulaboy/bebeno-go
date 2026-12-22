@@ -27,4 +27,5 @@ var box=document.getElementById('list');
 if(!P.length){box.innerHTML='<div class="empty">'+(en?'The first entry is on its way.':'第一篇還在寫，敬請期待。')+'</div>'}
 else box.innerHTML=P.map(function(p){return '<article><p class="d">'+esc(p.d.replace(/-/g,'.'))+'</p><h2>'+esc((en&&p.en)||p.zh)+'</h2>'+(p.body||[]).map(function(t){return '<p class="b">'+esc(t)+'</p>'}).join('')+'</article>'}).join('');
 })();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ddc186816940495cb1798a5f5b9c0a5a"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

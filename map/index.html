@@ -818,5 +818,6 @@ window.addEventListener('hashchange',function(){
 (function(){var b=document.getElementById('eps');if(!b)return;b.addEventListener('wheel',function(e){if(b.scrollWidth<=b.clientWidth)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){b.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 var down=false,sx=0,sl=0;b.addEventListener('mousedown',function(e){down=true;sx=e.pageX;sl=b.scrollLeft});window.addEventListener('mouseup',function(){down=false});b.addEventListener('mousemove',function(e){if(down&&Math.abs(e.pageX-sx)>4){b.scrollLeft=sl-(e.pageX-sx)}})})();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ddc186816940495cb1798a5f5b9c0a5a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

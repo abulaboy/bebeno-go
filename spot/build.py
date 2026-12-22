@@ -18,6 +18,7 @@ for c in CO: META[c['ep']]=dict(kind='PIN',id=c['id'],loc=c.get('location',''),l
 for e in EPS: META[e['ep']]=dict(kind='EP',id=e['id'],loc=e.get('drop',''),lat=e.get('lat'),lng=e.get('lng'),yt=e.get('youtubeId',''),short=False)
 EX=json.load(open(os.path.join(D,'extra.json'),encoding='utf-8'))
 CR=json.load(open(os.path.join(D,'credits.json'),encoding='utf-8'))
+BEACON='<!-- Cloudflare Web Analytics --><script defer src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "ddc186816940495cb1798a5f5b9c0a5a"}\'></script><!-- End Cloudflare Web Analytics -->'
 CSS=open(os.path.join(D,'style_css.txt'),encoding='utf-8').read()+"""
 .wide{max-width:1040px;margin:0 auto 1.4rem}.wide .ratio{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}.wide iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .comic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.comic img{width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(59,29,11,.15);background:#fff}
@@ -113,7 +114,7 @@ def build(code,path,lang='zh'):
     o.append('<!--NEXT-->')
     gm=f'https://www.google.com/maps?q={m["lat"]},{m["lng"]}'
     o.append(f'<div class="cta"><a href="{maph}">{L["onmap"]}</a><a class="alt" href="{gm}" target="_blank" rel="noopener">{L["gm"]}</a><a class="alt" href="{idx}">📍 {L["all"]}</a></div></main>')
-    o.append(f'<footer>{L["foot"]}</footer></body></html>')
+    o.append(f'<footer>{L["foot"]}</footer>{BEACON}</body></html>')
     return dict(code=code,kind=kind,no=no,t1=t1,hero=hero,intro=(d['intro'] or [''])[0],id=m['id'],lang=lang,fn=fn,pub=pub,yt=yt,lat=m.get('lat'),lng=m.get('lng'),html='\n'.join(x for x in o if x))
 items=[]
 for p in sorted(glob.glob(os.path.join(D,'src','*.md'))):
@@ -166,7 +167,7 @@ def index(lang):
     open(os.path.join(D,fn),'w',encoding='utf-8').write(f"""<!doctype html><html lang="{'en' if en else 'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
 <meta name="description" content="{desc}"><link rel="canonical" href="https://bebenogo.com/spot/{'' if not en else fn}"><link rel="icon" href="../icon-64.png"><style>{CSS}</style></head><body>
 <header class="top"><b>📍 {'Places & towns' if en else '景點與小鎮介紹'}</b><nav><a href="../map/">🗺️ {'Map' if en else '互動地圖'}</a> <a href="../">BEBENO go</a> {sw}</nav></header>
-<main><p>{lead}</p>{secs}</main><footer>BEBENO go</footer></body></html>""")
+<main><p>{lead}</p>{secs}</main><footer>BEBENO go</footer>{BEACON}</body></html>""")
 index('zh'); index('en')
 json.dump([{'kind':i['kind'],'no':i['no'],'id':i['id'],'lang':i['lang'],'pub':i['pub'],'fn':i['fn']} for i in items],open(os.path.join(D,'built.json'),'w'),ensure_ascii=False)
 from collections import Counter

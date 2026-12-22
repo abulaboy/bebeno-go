@@ -149,3 +149,10 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **做法（2026-12-21 起）**：文稿複製到 `spot/src/SPOT.xx.md`，在 `spot/extra.json` 補該集的主圖（Wikimedia Commons 檔名）與「世界上類似的地方」3～5 個（名稱、Commons 圖檔名、一句介紹、維基網址；不一定是 SPOT 有做的地方），再跑 `python3 spot/build.py` 產生 `spot/NN.html` 與索引頁 `spot/index.html`；`map/spots.json` 該筆加 `"page": "../spot/NN.html"`，地圖卡片就會出現「看景點介紹頁」按鈕。圖片一律用 Commons 自由授權圖（CC BY／CC BY-SA／公有領域），每張要在 `spot/credits.json` 補「作者、授權」，頁面會自動標示作者＋授權連結＋原檔連結（只寫「出處」不夠，CC 授權要求標作者與授權）；不用有人臉特寫、商標、看板字的圖；文稿要用自己的話寫，不整段照抄來源。老闆要求：稍微美工、至少一張圖（網路圖或我們自己做的圖都可以）、要有「世界上類似的地方」。
 - **2026-12-21 晚起（PIN、正片也做）**：員工文稿照雲端「SPOT景點頁/_網頁文稿格式.md」直接寫「主圖」「世界上類似的地方」（正片另有「這集去了哪裡」景點＋餐廳），檔名 `SPOT.xx／PIN.xx／EP.xx_地名.md`。複製到 `spot/src/` 後跑 `python3 spot/build.py`：SPOT→`spot/NN.html`、PIN→`pin/NN.html`（附四格漫畫）、正片→`ep/NN.html`，索引 `spot/index.html` 分正片／SPOT／PIN 三區；`map/spots.json`、`comics.json`、`episodes.json` 各筆加 `page`，三種地圖卡片都會出現紫色「看介紹頁」按鈕。舊稿沒有主圖段落時才用 `extra.json`＋`credits.json`。上線前用 Commons API 驗每張圖存在且為 CC BY／BY-SA／CC0／PD；餐廳沒有自由授權照就不放圖，不可用官網、Google 地圖、IG、部落格或他人影片的畫面。做好的頁面 zip 一份放雲端「SPOT景點頁/網頁成品」。
 - **上架後歸檔**：推送上線並確認正式網站（`https://bebenogo.com/`）更新後，將該份 `.md` 文稿移至 `網站待上傳\SPOT景點頁\已上傳\` 子資料夾（已移入者不再重複處理）。
+
+## 2026-12-22 更新（老闆同意）
+
+- **下一站**：`spot/build.py` 會在每一頁介紹（SPOT／PIN／正片，中英文）最後放「下一站」三張卡＋訂閱按鈕：第一張是同系列下一集（最後一集改「從頭看起」），其餘兩張照座標挑最近的已公開介紹頁。只連自家頁面，縮圖用該集 YouTube 縮圖。
+- **統計碼**：Cloudflare Web Analytics 那一行每一頁都要有。介紹頁由 `spot/build.py` 的 `BEACON` 自動帶入；新增其他獨立頁面時，把 index.html 最後那行統計碼貼到 `</body>` 前。
+- **首頁減重**：導覽列與頁尾用 `logo-120.png`、開場畫面用 `logo-320.png`（`logo.png` 是原檔，別直接放在一進站就會載入的地方）；模組 `jio-m37-lazy-script` 讓帶 `data-jio-lazy` 的圖等到真的顯示才下載；印地文字型已不載入；每日報告圖一律延後載入。
+- **首頁介紹文字**：`<meta name="description">`、`og:description` 與 `home.hero.title／desc`（中英）已改成「世界冷門景點互動地圖」的定位，不要再寫回「四位員工的作品集」。

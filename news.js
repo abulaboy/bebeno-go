@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-22', href:'#home',
+   zh:'⚡ 首頁變輕了，手機打開會快一點；搜尋與分享時顯示的介紹文字也改成「世界冷門景點互動地圖」',
+   en:'⚡ The home page is lighter and opens faster on phones; the description shown in search and link previews now says what we are: a map of little-known places'},
   {d:'2026-12-22', href:'spot/',
    zh:'🧭 每一頁介紹最後多了「下一站」：看完一個地方，直接點去下一集或離它最近的地方',
    en:'🧭 Every guide page now ends with “Next stop”: jump straight to the next episode or the closest place'},
