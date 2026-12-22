@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-22', href:'map/#spot-15',
+   zh:'🎬 SPOT.15 義大利・馬泰拉石窟城上架：整座城直接挖在峽谷岩壁裡',
+   en:'🎬 SPOT.15 is live: Sassi di Matera, Italy — a whole town carved into a canyon wall'},
   {d:'2026-12-22', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 37 集〈波蘭・蘇沃紹瓦：全村數千人全住同一條 9 公里馬路？空拍像巨型彩色葉片！〉',
    en:'New Offbeat Travel Four-Panel comic #37: Suloszowa, Poland: Thousands Living Along One 9 km Street?!'},
