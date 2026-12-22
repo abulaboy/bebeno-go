@@ -28,7 +28,24 @@ CSS=open(os.path.join(D,'style_css.txt'),encoding='utf-8').read()+"""
 .card .noimg{height:110px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(135deg,#efe4ff,#fbf1dc)}
 .sec-h{margin:2.2rem 0 1rem}
 .next .card{position:relative}.next .card img{height:170px;object-fit:cover}.next .why{position:absolute;top:.55rem;left:.55rem;font-size:.72rem;font-weight:800;border-radius:999px;padding:.12rem .6rem;color:#fff;background:rgba(59,29,11,.82)}
-.subs{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1rem 0 0;padding:.9rem 1.1rem;border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(59,29,11,.08)}.subs span{flex:1 1 220px;font-size:.92rem}.subs a{display:inline-block;font-weight:800;text-decoration:none;color:#fff;background:#d92d20;border-radius:999px;padding:.5rem 1.1rem}"""
+.subs{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1rem 0 0;padding:.9rem 1.1rem;border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(59,29,11,.08)}.subs span{flex:1 1 220px;font-size:.92rem}.subs a{display:inline-block;font-weight:800;text-decoration:none;color:#fff;background:#d92d20;border-radius:999px;padding:.5rem 1.1rem}
+header.top h1{font-size:1rem;margin:0;line-height:inherit}
+@media(max-width:820px){.hero{flex-direction:column;justify-content:flex-end;align-items:stretch}.hero .in{padding-bottom:.55rem}.credit{position:relative;right:auto;bottom:auto;padding:0 1.2rem .75rem;line-height:1.5}}"""
+# 2026-12-23：手機上主圖的「照片：作者／授權」原本是絕對定位，地點＋座標標籤換成兩行時會疊在一起；窄螢幕改成排在標籤下面。
+# 影片上架時間（給搜尋引擎的 VideoObject 用）：spot/published.json 是 {YouTube 影片 ID: ISO 時間}；沒登記的集數只是不輸出影片那一段，不會出錯。
+try: PUBD=json.load(open(os.path.join(D,'published.json'),encoding='utf-8'))
+except (OSError,ValueError): PUBD={}
+SITE='https://bebenogo.com/'
+def ld(*nodes):
+    return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':[n for n in nodes if n]},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
+def share(url,title,desc,image,lang,typ='article'):
+    en=lang=='en'
+    return ''.join([f'<meta property="og:type" content="{typ}"><meta property="og:site_name" content="BEBENO go"><meta property="og:locale" content="{"en_US" if en else "zh_TW"}">',
+      f'<meta property="og:url" content="{esc(url)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">',
+      f'<meta property="og:image" content="{esc(image)}">',
+      f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{esc(image)}">'])
+def cut(s,n):
+    s=(s or '').strip(); return s if len(s)<=n else s[:n].rstrip()+'…'
 def fp(n,w=1200): return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(n.strip().replace(' ','_'))+'?width='+str(w)
 def fpage(n): return 'https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(n.strip().replace(' ','_'))
 def esc(s): return html.escape(str(s),quote=True)
@@ -72,13 +89,21 @@ def build(code,path,lang='zh'):
     has_other=os.path.exists(os.path.join(D,'src',code+('.md' if en else '_en.md')))
     up='../'; maph=f"{up}map/#{m['id']}"; idx='../spot/'+('index_en.html' if en else '')
     loc=m['loc'] if not (en and kind=='EP') else ''
+    url=f'{SITE}{OUT[kind]}/{fn}'; desc=cut((d['intro'] or [''])[0],150 if en else 110); full=f'{code} {t1}'
+    image=fp(hero[0]) if hero else SITE+'logo.jpg'
+    # 給搜尋引擎看的結構化資料：麵包屑、這一頁、地點座標，影片有登記上架時間才加影片（訪客看不到）
+    place={'@type':'Place','@id':url+'#place','name':t1,'geo':{'@type':'GeoCoordinates','latitude':m['lat'],'longitude':m['lng']},'hasMap':f'https://www.google.com/maps?q={m["lat"]},{m["lng"]}'} if m.get('lat') is not None else None
+    video={'@type':'VideoObject','name':full,'description':desc,'thumbnailUrl':[f'https://i.ytimg.com/vi/{yt}/hqdefault.jpg'],'uploadDate':PUBD[yt],'embedUrl':f'https://www.youtube.com/embed/{yt}','contentUrl':f'https://www.youtube.com/watch?v={yt}'} if yt and PUBD.get(yt) else None
+    crumbs={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'BEBENO go','item':SITE},{'@type':'ListItem','position':2,'name':'Places & towns guide' if en else '景點與小鎮介紹','item':SITE+'spot/'+('index_en.html' if en else '')},{'@type':'ListItem','position':3,'name':full}]}
+    page={'@type':'WebPage','@id':url,'url':url,'name':full,'description':desc,'inLanguage':'en' if en else 'zh-Hant','isPartOf':{'@type':'WebSite','name':'BEBENO go','url':SITE},'primaryImageOfPage':{'@type':'ImageObject','url':image}}
+    if place: page['about']={'@id':url+'#place'}
     o=[f'<!doctype html><html lang="{"en" if en else "zh-Hant"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
       f'<title>{esc(code)} {esc(t1)}｜{L[kind]}｜BEBENO go</title>',
-      f'<meta name="description" content="{esc((d["intro"] or [""])[0][:150 if en else 110])}">',
+      f'<meta name="description" content="{esc(desc)}">',
       ('' if pub else '<meta name="robots" content="noindex">'),
-      f'<link rel="canonical" href="https://bebenogo.com/{OUT[kind]}/{fn}"><link rel="icon" href="../icon-64.png">',
-      (f'<link rel="alternate" hreflang="{"zh-Hant" if en else "en"}" href="https://bebenogo.com/{OUT[kind]}/{other}">' if has_other else ''),
-      (f'<meta property="og:image" content="{esc(fp(hero[0]))}">' if hero else ''),f'<style>{CSS}</style></head><body>',
+      f'<link rel="canonical" href="{url}"><link rel="icon" href="../icon-64.png">',
+      (f'<link rel="alternate" hreflang="{"en" if en else "zh-Hant"}" href="{url}"><link rel="alternate" hreflang="{"zh-Hant" if en else "en"}" href="{SITE}{OUT[kind]}/{other}">' if has_other else ''),
+      share(url,full+'｜BEBENO go',desc,image,lang),ld(crumbs,page,place,video),f'<style>{CSS}</style></head><body>',
       f'<header class="top"><b>📍 {L[kind]}</b><nav><a href="{maph}">{L["back"]}</a> <a href="{idx}">{L["all"]}</a>'+(f' <a href="{other}" lang="{"zh-Hant" if en else "en"}">🌐 {L["sw"]}</a>' if has_other else '')+'</nav></header>']
     bg=f"background-image:url('{esc(fp(hero[0],1600))}')" if hero else 'background:linear-gradient(135deg,#3b1d0b,#7c3aed)'
     o.append(f'<section class="hero" style="{bg}"><div class="in"><span class="ep">{esc(code)}</span><h1>{esc(t1)}</h1><div class="chips">'+(f'<span>📍 {esc(loc)}</span>' if loc else '')+f'<span>🧭 {m["lat"]}, {m["lng"]}</span></div></div>'+(f'<div class="credit">{credit(*hero,L)}</div>' if hero else '')+'</section><main>')
@@ -165,10 +190,34 @@ def index(lang):
     sw='<a href="./" lang="zh-Hant">🌐 中文</a>' if en else '<a href="index_en.html" lang="en">🌐 English</a>'
     fn='index_en.html' if en else 'index.html'
     open(os.path.join(D,fn),'w',encoding='utf-8').write(f"""<!doctype html><html lang="{'en' if en else 'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
-<meta name="description" content="{desc}"><link rel="canonical" href="https://bebenogo.com/spot/{'' if not en else fn}"><link rel="icon" href="../icon-64.png"><style>{CSS}</style></head><body>
-<header class="top"><b>📍 {'Places & towns' if en else '景點與小鎮介紹'}</b><nav><a href="../map/">🗺️ {'Map' if en else '互動地圖'}</a> <a href="../">BEBENO go</a> {sw}</nav></header>
+<meta name="description" content="{desc}"><link rel="canonical" href="https://bebenogo.com/spot/{'' if not en else fn}"><link rel="icon" href="../icon-64.png">
+<link rel="alternate" hreflang="zh-Hant" href="https://bebenogo.com/spot/"><link rel="alternate" hreflang="en" href="https://bebenogo.com/spot/index_en.html">
+{share(SITE+'spot/'+('' if not en else fn),title,desc,SITE+'logo.jpg',lang,'website')}<style>{CSS}</style></head><body>
+<header class="top"><h1>📍 {'Places & towns' if en else '景點與小鎮介紹'}</h1><nav><a href="../map/">🗺️ {'Map' if en else '互動地圖'}</a> <a href="../">BEBENO go</a> {sw}</nav></header>
 <main><p>{lead}</p>{secs}</main><footer>BEBENO go</footer>{BEACON}</body></html>""")
 index('zh'); index('en')
 json.dump([{'kind':i['kind'],'no':i['no'],'id':i['id'],'lang':i['lang'],'pub':i['pub'],'fn':i['fn']} for i in items],open(os.path.join(D,'built.json'),'w'),ensure_ascii=False)
+# ── sitemap.xml 自動對齊（2026-12-23）：已公開的介紹頁一定在清單裡、還沒公開（noindex）的不放；其他網址原樣保留 ──
+def sync_sitemap():
+    import datetime
+    p=os.path.join(R,'sitemap.xml'); s=open(p,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'
+    guide=re.compile(r'https://bebenogo\.com/(?:spot|pin|ep)/\d+(?:_en)?\.html')
+    want=[SITE+OUT[i['kind']]+'/'+i['fn'] for i in items if i['pub']]; wantset=set(want)
+    today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
+    before=set(re.findall(r'<loc>([^<]+)</loc>',s)); out=[]; have=set(); removed=[]
+    for l in s.split(nl):
+        m=re.search(r'<loc>([^<]+)</loc>',l)
+        if m and guide.fullmatch(m.group(1)):
+            if m.group(1) not in wantset: removed.append(m.group(1)); continue
+            have.add(m.group(1))
+        if l.strip()=='</urlset>':
+            for u in want:
+                if u not in have: out.append(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>'); have.add(u)
+        out.append(l)
+    new=nl.join(out)
+    if new!=s: open(p,'w',encoding='utf-8',newline='').write(new)
+    return [u for u in want if u not in before],removed
+sm_added,sm_removed=sync_sitemap()
 from collections import Counter
 print('built',len(items),Counter((i['kind'],i['lang'],i['pub']) for i in items))
+print('sitemap +',[u.replace(SITE,'') for u in sm_added],'-',[u.replace(SITE,'') for u in sm_removed])

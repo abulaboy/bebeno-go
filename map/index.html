@@ -28,6 +28,9 @@ header h1 small{display:block;font-size:.73rem;font-weight:400;opacity:.82}
 body.embed>header{display:none}
 .cl-pin{width:40px;height:40px;border-radius:50%;background:var(--brown);border:3px solid var(--gold);color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
 .cl-pin:hover{background:var(--saffron)}
+/* 世界以外（南北極外側）的底色用海的顏色，拉遠時上下不會露出一截灰色（2026-12-23） */
+#map.leaflet-container{background:#aad3df}
+#map.leaflet-container.sat{background:#0a1a2f}
 /* 手機拉遠時只顯示小色點，放大才出現集數（老闆 2026-12-22 同意） */
 #map.dots .spot-pin,#map.dots .comic-pin{display:block;font-size:0;min-width:0;width:16px;height:16px;padding:0;border-width:2px;border-radius:50%;margin:7px 0 0 calc(50% - 8px)}
 #map.dots .ep-pin{width:20px!important;height:20px!important;border-width:2px;margin-top:18px}
@@ -222,7 +225,8 @@ body.embed>header{display:none}
 (function(){
 var CHANNEL_SUB='https://www.youtube.com/@bebeno_go?sub_confirmation=1';
 var COLORS=['#1f7a7a','#e8782a','#6b2d6b','#3f8a4a','#b8402a','#2b5fa8'];
-var map=L.map('map',{worldCopyJump:true,zoomControl:true}).setView([15,100],3);
+// zoomSnap 0.25：一開始的世界視野可以用非整數縮放，把標記排滿地圖框（2026-12-23）
+var map=L.map('map',{worldCopyJump:true,zoomControl:true,zoomSnap:0.25}).setView([15,100],3);
 var baseStreet=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 // 衛星圖（老闆 12/19）：右上角切換「地圖／衛星」
 var baseSat=L.layerGroup([
@@ -233,6 +237,7 @@ var baseCtl=L.control({position:'topright'});
 baseCtl.onAdd=function(){var d=L.DomUtil.create('div','base-sw');d.innerHTML='<button type="button" data-b="street" class="on"></button><button type="button" data-b="sat"></button>';L.DomEvent.disableClickPropagation(d);
   d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var sat=b.getAttribute('data-b')==='sat';
     if(sat){map.removeLayer(baseStreet);baseSat.addTo(map)}else{map.removeLayer(baseSat);baseStreet.addTo(map)}
+    map.getContainer().classList.toggle('sat',sat);
     d.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})});
   return d};
 baseCtl.addTo(map);
@@ -542,7 +547,9 @@ function drawRoutesAndFilter(routeName){
 
 map.on('zoomend',spreadMarkers);
 // 手機（寬 640 以下）拉遠到看不清楚時，標籤改成小色點；放大到 3 級以上才出現集數（老闆 2026-12-22 同意）
-function dotMode(){var el=map.getContainer();var on=window.innerWidth<=640&&map.getZoom()<3;el.classList.toggle('dots',on);
+// 「小地圖」＝手機寬度，或地圖框本身比手機還窄（例如平板直拿時地圖只佔左半邊）
+function isSmallMap(){return window.innerWidth<=640||map.getSize().x<=480}
+function dotMode(){var el=map.getContainer();var on=isSmallMap()&&map.getZoom()<3;el.classList.toggle('dots',on);
   el.setAttribute('data-dots-hint',(typeof lang!=='undefined'&&lang==='en')?'🔍 Zoom in to see episode numbers':'🔍 放大地圖就會出現集數');}
 map.on('zoomend',dotMode);window.addEventListener('resize',dotMode);setTimeout(dotMode,0);setTimeout(dotMode,1500);
 
@@ -614,7 +621,9 @@ function overview(){
   panel.innerHTML=h;
   var wi=document.getElementById('wish-inline-btn');
   if(wi)wi.addEventListener('click',function(){setWishMode(true)});
-  if(pts.length){map.fitBounds(L.latLngBounds(pts).pad(0.45),{maxZoom:4})}
+  // 世界總覽的視野照地圖框大小排滿（2026-12-23）：原本固定留 45% 邊距又只能整數縮放，
+  // 大螢幕上世界只佔地圖框三分之一、所有標籤擠在中間。邊距改用像素：標籤要留半個標籤寬，小色點只要留一點。
+  if(pts.length){var small=isSmallMap();map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:small?[16,22]:[58,64],paddingBottomRight:small?[16,58]:[58,30],maxZoom:4})}
   if(location.hash)history.replaceState(null,'',location.pathname);
 }
 

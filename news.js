@@ -2,6 +2,12 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-23', href:'map/',
+   zh:'🗺️ 地圖一打開就把所有地點排滿整個畫面，不再全部擠在中間；手機上也更好點',
+   en:'🗺️ The map now opens with every place spread across the whole frame instead of bunched in the middle'},
+  {d:'2026-12-23', href:'map/#comic-04',
+   zh:'📌 PIN.04 美國・莫諾威上地圖了：全鎮只剩 1 人，自己當鎮長、發酒牌給自己',
+   en:'📌 PIN.04 Monowi, Nebraska is now on the map: a town of one who is her own mayor'},
   {d:'2026-12-23', href:'team/',
    zh:'🏀 籃球隊官網改版成職業球團風：開季四連勝（但一場都還沒打）、球探部「全球傳說追蹤名單」、球隊商店開幕',
    en:'🏀 The basketball team site is rebuilt as a pro-franchise site: a 4–0 start with zero games played, the scouting Legend Board, and a team store'},
