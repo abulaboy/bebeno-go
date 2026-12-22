@@ -25,7 +25,9 @@ CSS=open(os.path.join(D,'style_css.txt'),encoding='utf-8').read()+"""
 .stop img{width:100%;height:150px;object-fit:cover}.stop .noimg{height:72px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(135deg,#f3e7cf,#fbf1dc)}.stop div.t{padding:.7rem .9rem 1rem}
 .tag{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:.05rem .55rem;margin-bottom:.3rem;color:#fff;background:#2f7d4b}.tag.food{background:#e8782a}
 .card .noimg{height:110px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(135deg,#efe4ff,#fbf1dc)}
-.sec-h{margin:2.2rem 0 1rem}"""
+.sec-h{margin:2.2rem 0 1rem}
+.next .card{position:relative}.next .card img{height:170px;object-fit:cover}.next .why{position:absolute;top:.55rem;left:.55rem;font-size:.72rem;font-weight:800;border-radius:999px;padding:.12rem .6rem;color:#fff;background:rgba(59,29,11,.82)}
+.subs{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1rem 0 0;padding:.9rem 1.1rem;border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(59,29,11,.08)}.subs span{flex:1 1 220px;font-size:.92rem}.subs a{display:inline-block;font-weight:800;text-decoration:none;color:#fff;background:#d92d20;border-radius:999px;padding:.5rem 1.1rem}"""
 def fp(n,w=1200): return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(n.strip().replace(' ','_'))+'?width='+str(w)
 def fpage(n): return 'https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(n.strip().replace(' ','_'))
 def esc(s): return html.escape(str(s),quote=True)
@@ -47,8 +49,8 @@ def credit(n,a,l,L=None):
     sep='：' if L is T['zh'] else ': '; sl='／' if L is T['zh'] else ' / '
     return f'<a href="{esc(fpage(n))}" target="_blank" rel="noopener">{L["photo"]}</a>{sep}{esc(a) if a else L["authorna"]}{sl}{lic}{sl}Wikimedia Commons'
 OUT={'SPOT':'spot','PIN':'pin','EP':'ep'}
-T={'zh':dict(SPOT='SPOT 景點',PIN='PIN 小鎮',EP='正片《這是哪裡啦？！》',back='🗺️ 回互動地圖',all='全部介紹頁',shorts='▶ 本集 Shorts',soon='🎬 影片即將上架',epcap='🎬 《這是哪裡啦？！》{c} 正片',eproute='在互動地圖看四位員工各自的路線 →',comic='四格漫畫',facts='冷知識',src='出處 ↗',stops='這集去了哪裡',food='餐廳',spot='景點',stopnote='餐廳沒有自由授權照片的就不放圖；不使用店家、地圖平台或他人影片的畫面。',sim='世界上類似的地方',simnote='類似地點不一定是我們拍過的地方，點卡片看維基百科介紹。',cred='圖片來源（皆為 Wikimedia Commons 自由授權照片，依授權標示作者，未經修改）',photo='照片',authorna='作者見原檔',licna='授權見原檔',onmap='🗺️ 在互動地圖上看',gm='📷 Google 地圖看真實照片 ↗',foot='BEBENO go｜《這是哪裡啦？！》｜影片畫面為 AI 生成示意，介紹內容依公開資料整理',sw='English',page_p='第 {p} 頁'),
-'en':dict(SPOT='SPOT',PIN='PIN Towns',EP='Main episodes · Where on Earth?!',back='🗺️ Back to the map',all='All guides',shorts='▶ Watch the Short',soon='🎬 Video coming soon',epcap='🎬 Where on Earth?! {c} full episode',eproute='See each reporter\'s route on the interactive map →',comic='Comic',facts='Fun facts',src='Source ↗',stops='Where we went in this episode',food='Food',spot='Sight',stopnote='Restaurants without a freely licensed photo are shown as text only; we never use shop, map-service or other creators\' images.',sim='Similar places around the world',simnote='Similar places are not necessarily ones we have filmed. Tap a card to read more on Wikipedia.',cred='Image credits (all freely licensed photos from Wikimedia Commons, credited as their licenses require, unmodified)',photo='Photo',authorna='author on file page',licna='license on file page',onmap='🗺️ View on the map',gm='📷 Real photos on Google Maps ↗',foot='BEBENO go · Where on Earth?! · Video footage is AI-generated illustration; text is based on public sources',sw='中文',page_p='page {p}')}
+T={'zh':dict(SPOT='SPOT 景點',PIN='PIN 小鎮',EP='正片《這是哪裡啦？！》',back='🗺️ 回互動地圖',all='全部介紹頁',shorts='▶ 本集 Shorts',soon='🎬 影片即將上架',epcap='🎬 《這是哪裡啦？！》{c} 正片',eproute='在互動地圖看四位員工各自的路線 →',comic='四格漫畫',facts='冷知識',src='出處 ↗',stops='這集去了哪裡',food='餐廳',spot='景點',stopnote='餐廳沒有自由授權照片的就不放圖；不使用店家、地圖平台或他人影片的畫面。',sim='世界上類似的地方',simnote='類似地點不一定是我們拍過的地方，點卡片看維基百科介紹。',cred='圖片來源（皆為 Wikimedia Commons 自由授權照片，依授權標示作者，未經修改）',photo='照片',authorna='作者見原檔',licna='授權見原檔',onmap='🗺️ 在互動地圖上看',gm='📷 Google 地圖看真實照片 ↗',foot='BEBENO go｜《這是哪裡啦？！》｜影片畫面為 AI 生成示意，介紹內容依公開資料整理',sw='English',page_p='第 {p} 頁',next='下一站',nx_next='下一集',nx_first='從頭看起',nx_near='離這裡最近',nx_far='再走遠一點',subt='每晚 7 點固定上架新影片，帶你去這輩子很難去一次的地方。',subb='▶ 訂閱 BEBENO go'),
+'en':dict(SPOT='SPOT',PIN='PIN Towns',EP='Main episodes · Where on Earth?!',back='🗺️ Back to the map',all='All guides',shorts='▶ Watch the Short',soon='🎬 Video coming soon',epcap='🎬 Where on Earth?! {c} full episode',eproute='See each reporter\'s route on the interactive map →',comic='Comic',facts='Fun facts',src='Source ↗',stops='Where we went in this episode',food='Food',spot='Sight',stopnote='Restaurants without a freely licensed photo are shown as text only; we never use shop, map-service or other creators\' images.',sim='Similar places around the world',simnote='Similar places are not necessarily ones we have filmed. Tap a card to read more on Wikipedia.',cred='Image credits (all freely licensed photos from Wikimedia Commons, credited as their licenses require, unmodified)',photo='Photo',authorna='author on file page',licna='license on file page',onmap='🗺️ View on the map',gm='📷 Real photos on Google Maps ↗',foot='BEBENO go · Where on Earth?! · Video footage is AI-generated illustration; text is based on public sources',sw='中文',page_p='page {p}',next='Next stop',nx_next='Next episode',nx_first='Start from the first',nx_near='Closest to here',nx_far='A bit further',subt='A new video every night at 7 pm (Taipei), to places you may never get to visit.',subb='▶ Subscribe to BEBENO go')}
 LABEL=T['zh']
 def build(code,path,lang='zh'):
     d=parse(path); m=META.get(code); L=T[lang]; en=lang=='en'
@@ -108,17 +110,47 @@ def build(code,path,lang='zh'):
         o.append(f'</div><p class="note">{L["simnote"]}</p>')
     if credits:
         o.append(f'<div class="credits"><b>{L["cred"]}</b><ul>'+''.join(f'<li>{esc(n)}{"：" if not en else ": "}{credit(i,a,l,L)}</li>' for n,i,a,l in credits)+'</ul></div>')
+    o.append('<!--NEXT-->')
     gm=f'https://www.google.com/maps?q={m["lat"]},{m["lng"]}'
     o.append(f'<div class="cta"><a href="{maph}">{L["onmap"]}</a><a class="alt" href="{gm}" target="_blank" rel="noopener">{L["gm"]}</a><a class="alt" href="{idx}">📍 {L["all"]}</a></div></main>')
     o.append(f'<footer>{L["foot"]}</footer></body></html>')
-    os.makedirs(os.path.join(R,OUT[kind]),exist_ok=True)
-    open(os.path.join(R,OUT[kind],fn),'w',encoding='utf-8').write('\n'.join(x for x in o if x))
-    return dict(code=code,kind=kind,no=no,t1=t1,hero=hero,intro=(d['intro'] or [''])[0],id=m['id'],lang=lang,fn=fn,pub=pub)
+    return dict(code=code,kind=kind,no=no,t1=t1,hero=hero,intro=(d['intro'] or [''])[0],id=m['id'],lang=lang,fn=fn,pub=pub,yt=yt,lat=m.get('lat'),lng=m.get('lng'),html='\n'.join(x for x in o if x))
 items=[]
 for p in sorted(glob.glob(os.path.join(D,'src','*.md'))):
     b=os.path.basename(p)[:-3]; lang='en' if b.endswith('_en') else 'zh'
     r=build(b[:-3] if lang=='en' else b,p,lang)
     if r: items.append(r)
+# ── 「下一站」：每頁最後放最多三張自家介紹頁的卡片＋訂閱按鈕（2026-12-22）──
+import math
+def dist(a,b):
+    try: la1,lo1,la2,lo2=map(math.radians,(float(a['lat']),float(a['lng']),float(b['lat']),float(b['lng'])))
+    except (TypeError,ValueError): return None
+    h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
+    return 6371*2*math.asin(math.sqrt(h))
+def next_stops(it):
+    L=T[it['lang']]; pool=[x for x in items if x['lang']==it['lang'] and x['pub'] and x is not it]
+    picks=[]; same=sorted([x for x in pool if x['kind']==it['kind']],key=lambda x:int(x['no']))
+    if same:
+        later=[x for x in same if int(x['no'])>int(it['no'])]
+        picks.append((L['nx_next'],later[0]) if later else (L['nx_first'],same[0]))
+    near=sorted([(dist(it,x),x) for x in pool if dist(it,x) is not None and all(x is not p[1] for p in picks)],key=lambda t:t[0])
+    for i,(km,x) in enumerate(near[:3-len(picks)]): picks.append((L['nx_near'] if i==0 else L['nx_far'],x))
+    for x in pool:
+        if len(picks)>=3: break
+        if all(x is not p[1] for p in picks): picks.append((L['nx_far'],x))
+    return picks
+def next_html(it):
+    L=T[it['lang']]; picks=next_stops(it)
+    if not picks: return ''
+    cs=[]
+    for why,x in picks:
+        if x['yt']: img=f'<img src="https://i.ytimg.com/vi/{x["yt"]}/hqdefault.jpg" alt="{esc(x["code"])} {esc(x["t1"])}" loading="lazy">'
+        else: img='<div class="noimg">📍</div>'
+        cs.append(f'<a class="card" href="../{OUT[x["kind"]]}/{x["fn"]}">{img}<span class="why">{why}</span><div><b>{esc(x["code"])}　{esc(x["t1"])}</b><span>{esc(x["intro"][:48 if it["lang"]=="zh" else 100])}…</span></div></a>')
+    return f'<h2>{L["next"]}</h2><div class="sim next">'+''.join(cs)+f'</div><div class="subs"><span>{L["subt"]}</span><a href="https://www.youtube.com/@bebeno_go?sub_confirmation=1" target="_blank" rel="noopener">{L["subb"]}</a></div>'
+for it in items:
+    os.makedirs(os.path.join(R,OUT[it['kind']]),exist_ok=True)
+    open(os.path.join(R,OUT[it['kind']],it['fn']),'w',encoding='utf-8').write(it.pop('html').replace('<!--NEXT-->',next_html(it)))
 def card(it,lang):
     L=T[lang]; h=it['hero']; img=f'<img src="{esc(fp(h[0],700))}" alt="{esc(it["t1"])}" loading="lazy">' if h else '<div class="noimg">📍</div>'
     cr=f'<small class="cr">{L["photo"]}{"：" if lang=="zh" else ": "}{esc(h[1] or L["authorna"])} / {esc(norm_lic(h[2]))} / Wikimedia Commons</small>' if h else ''
