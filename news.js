@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-23', href:'team/#/nights',
+   zh:'🏟️ 籃球隊發表六套「主題之夜」：六件特別版球衣配六座主題地板，隊徽也換上更銳利的新版',
+   en:'🏟️ The basketball team unveils six Theme Nights: six special kits, six themed courts, and a sharper team crest'},
   {d:'2026-12-23', href:'baseball/',
    zh:'⚾ BEBENO 棒球隊成軍：十套球衣（主客場＋節日限定），還有一座可以走進去跑壘、打全壘打的 3D 定位針球場',
    en:'⚾ The BEBENO baseball club is here: ten uniforms (home, away and holiday specials) and a walk-in 3D Pin Park where you can run the bases and swing for the fence'},

@@ -9,7 +9,8 @@
 <meta property="og:description" content="開季四連勝，一場都還沒打。球員、賽程、球探部與球隊商店。">
 <meta property="og:image" content="https://bebenogo.com/team/img/team-migo.jpg">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="../icon-64.png">
+<link rel="icon" type="image/png" href="img/brand/mark-64.png">
+<link rel="apple-touch-icon" href="img/brand/mark-180.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/anek-latin-var.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +41,7 @@ h1,h2,h3,p,figure{margin:0}
 .light :focus-visible,.sheet :focus-visible,.dlg :focus-visible,.toast :focus-visible{outline-color:var(--ink)}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
 .skip{position:absolute;left:-999px;top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{left:12px;top:12px;z-index:300;background:#fff;color:#000;padding:.5rem .9rem;font-weight:700}
 .num{font-family:"Anek Latin",var(--f-b);font-stretch:125%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
@@ -424,14 +426,169 @@ noscript p{padding:2rem 1rem;text-align:center}
  #cartLbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .cartbtn{padding:.24rem .45rem .24rem .55rem}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 2026-12-23 下午：主題之夜、隊徽精緻版、比分條與質感 ===== */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.night,.foot,.rec,.nt-dark,.tick{background-image:var(--grain)}
+.nt-dark{background-color:var(--deep)}
+.wm{position:relative;overflow:hidden}
+.wm::after{content:"";position:absolute;right:clamp(-70px,-4vw,-30px);bottom:-70px;width:clamp(220px,30vw,380px);aspect-ratio:1;background:url(img/brand/mark-180.png) center/contain no-repeat;opacity:.055;pointer-events:none;z-index:0}
+.wm>.wrap{position:relative;z-index:1}
+/* 比分條 */
+.tick{background-color:#0a0a0a;border-bottom:1px solid var(--line-d);font-size:.8rem;line-height:1.2}
+.tick .wrap{display:flex;align-items:center;gap:.4rem .9rem;min-height:32px;white-space:nowrap}
+.tick .tk{font:800 .68rem/1 "Anek Latin",var(--f-b);font-stretch:112%;letter-spacing:.08em;color:var(--mute-d)}
+html[data-lang="zh"] .tick .tk{font:700 .72rem/1 var(--f-b);letter-spacing:.04em}
+.tick .sc{font-family:"Anek Latin",var(--f-b);font-stretch:84%;font-weight:800;font-size:.98rem;font-variant-numeric:tabular-nums;color:#fff}
+.tick .sc i{font-style:normal;color:var(--gold)}
+.tick a.tl{display:flex;align-items:center;gap:.5rem;text-decoration:none;min-width:0}
+.tick a.tl:hover .sc{text-decoration:underline;text-underline-offset:.2em}
+.tick .op{color:#cfcbc1;overflow:hidden;text-overflow:ellipsis}
+.tick .fo{border:1px solid #6d6a63;border-radius:999px;padding:.08rem .5rem;font-size:.7rem;font-weight:700;color:#cfcbc1}
+.tick .tr{margin-left:auto;display:flex;align-items:center;gap:.5rem;min-width:0}
+.tick .wa{color:#e6e2d8;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.tick button{background:var(--saffron);color:#000;border:0;border-radius:999px;font-weight:900;font-size:.72rem;padding:.2rem .7rem;line-height:1.3;flex:none}
+.tick button:hover{background:#ff8b3a}
+.tick .div{width:1px;height:14px;background:var(--line-d)}
+/* 頁首隊徽 */
+.brand img{width:44px;height:43px}
+.nav{overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+/* 區塊標題的隊色粗線 */
+.sec-h h2{position:relative;padding-left:.62em}
+.sec-h h2::before{content:"";position:absolute;left:0;top:.16em;bottom:.14em;width:.2em;background:var(--saffron)}
+.night .sec-h h2::before{background:var(--gold)}
+.light .sec-h h2::before{background:var(--saffron)}
+/* 卡片：滑過與鍵盤焦點一致 */
+.ncard:focus-visible img,.ptile:focus-visible img,.ntc:hover .c,.ntc:focus-visible .c,.nset-pix:hover .c,.nset-pix:focus-visible .c{transform:scale(1.03)}
+.ptile:focus-visible img{transform:scale(1.04)}
+.ncard:focus-visible h3,.prod:focus-visible h3,.nrow:focus-visible h2{text-decoration:underline;text-underline-offset:.2em}
+.prod .im>img{transition:transform .35s}
+.prod:hover .im:not(.fan):not(.poster):not(.logo)>img,.prod:focus-visible .im:not(.fan):not(.poster):not(.logo)>img{transform:scale(1.03)}
+.ptile:hover .nm,.ptile:focus-visible .nm{text-decoration:underline;text-underline-offset:.2em}
+/* 主題之夜：共用 */
+.eyebrow{font:800 .76rem/1.2 "Anek Latin",var(--f-b);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.45rem}
+html[data-lang="zh"] .eyebrow{font:900 .8rem/1.2 var(--f-b);letter-spacing:.1em}
+.light .eyebrow{color:#b3560f}
+.whenc{display:inline-flex;align-items:baseline;gap:.5rem;font-size:.9rem;line-height:1.4}
+.whenc b{font-size:.74rem;font-weight:900;border:1.5px solid currentColor;border-radius:999px;padding:.02rem .55rem;white-space:nowrap;color:var(--gold)}
+.light .whenc b{color:var(--ink)}
+/* 首頁橫向卡片 */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,330px);gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin-right:calc(-1*clamp(16px,4vw,40px));padding-right:clamp(16px,4vw,40px)}
+.ntc{position:relative;display:block;text-decoration:none;color:#fff;background:#000;overflow:hidden;scroll-snap-align:start;aspect-ratio:4/3}
+.ntc .c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.ntc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 34%,rgba(0,0,0,.86))}
+.ntc .k{position:absolute;right:10px;top:10px;width:31%;height:auto;border:3px solid var(--bone);box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:1}
+.ntc .tx{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.ntc .no{font-size:.9rem;color:var(--gold);display:block;line-height:1.2}
+.ntc b{display:block;font-size:1.16rem;font-weight:900;line-height:1.3}
+.ntc:hover b,.ntc:focus-visible b{text-decoration:underline;text-underline-offset:.2em}
+.ntc small{font-size:.82rem;color:#e2ded4}
+.ntc.all{display:grid;place-items:center;background:var(--deep) var(--grain);border:1.5px solid var(--line-d);text-align:center;padding:1rem}
+.ntc.all::after{display:none}
+.ntc.all b{font-size:1.3rem}
+.ntc.all img{width:86px;height:86px;margin:0 auto .7rem}
+/* 總覽 */
+.reg{display:grid;grid-template-columns:9fr 9fr 16fr;gap:clamp(10px,1.6vw,20px)}
+.reg figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--tile)}
+.reg figure:last-child img{aspect-ratio:16/9}
+.reg figcaption{font-weight:700;margin-top:.45rem}
+.nset{padding-block:clamp(22px,3.4vw,44px);border-top:1px solid var(--line-d)}
+.nset:first-of-type{border-top:0;padding-top:0}
+.nset-pix{display:grid;grid-template-columns:16fr 9fr;gap:clamp(6px,1vw,12px);text-decoration:none;background:none}
+.nset.rev .nset-pix{grid-template-columns:9fr 16fr}
+.nset.rev .nset-pix .cw{order:2}
+.nset-pix .cw{overflow:hidden;background:#000;aspect-ratio:16/9}
+.nset-pix .c{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.nset-pix .k{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;background:var(--tile)}
+.nset-b{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem clamp(14px,2.4vw,32px);align-items:start;margin-top:clamp(12px,1.6vw,20px)}
+.nset-no{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.86;color:var(--gold)}
+.nset h3{font-size:clamp(1.4rem,2.9vw,2.2rem);font-weight:900;line-height:1.2}
+html[data-lang="en"] .nset h3,html[data-lang="en"] .nd h2,html[data-lang="en"] .ntc b{font-family:var(--f-d);font-weight:800;font-stretch:106%}
+.nset h3 a{text-decoration:none}
+.nset h3 a:hover,.nset h3 a:focus-visible{text-decoration:underline;text-underline-offset:.18em}
+.nset .pair{font-weight:700;color:#d9d5cb;margin:.3rem 0 .15rem}
+.nset .story{color:#cfcbc1;max-width:46em;margin-top:.5rem;font-size:.98rem}
+.nset .btn{white-space:nowrap;align-self:center}
+/* 詳情 */
+.nd-head .no{font-size:1rem;color:var(--gold)}
+.nd-court{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
+.nd-court img{width:100%;height:auto}
+.nd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,4vw,60px);align-items:start}
+.nd h2{font-size:clamp(1.5rem,3.2vw,2.4rem);font-weight:900;line-height:1.2}
+.nd .sub{font-weight:700;color:var(--mute-d);margin-top:.2rem}
+.light .nd .sub{color:var(--mute)}
+.nd .st{font-size:1.05rem;line-height:1.95;margin-top:.9rem;max-width:40em}
+html[data-lang="en"] .nd .st{line-height:1.75}
+.dl-h{font-size:.82rem;font-weight:900;letter-spacing:.06em;color:var(--mute-d);margin-bottom:.2rem}
+.light .dl-h{color:var(--mute)}
+.dlist{list-style:none;margin:0;padding:0;counter-reset:dd;border-top:1.5px solid currentColor}
+.dlist li{counter-increment:dd;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.2rem;padding:.7rem 0;border-bottom:1px solid var(--line-d);line-height:1.6}
+.light .dlist li{border-bottom-color:var(--line-l)}
+.dlist li::before{content:"0" counter(dd);font:800 1rem/1.6 "Anek Latin",sans-serif;font-stretch:112%;color:var(--saffron)}
+.nd-kit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,60px);align-items:start}
+.nd-kit .zb{display:block;width:100%;padding:0;border:0;background:var(--tile);cursor:zoom-in}
+.nd-kit .zb img{width:100%;height:auto}
+.planned{font-size:.88rem;margin-top:.5rem}
+.planned a{color:var(--gold);font-weight:700;text-underline-offset:.25em}
+/* 合作夥伴 */
+.partners{padding-bottom:clamp(20px,3vw,34px);margin-bottom:clamp(20px,3vw,34px);border-bottom:1px solid var(--line-d)}
+.partners .pt-h{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.9rem}
+.partners .pt-h b{font-size:.8rem;font-weight:900;letter-spacing:.12em;color:var(--mute-d)}
+.partners .pt-h small{font-size:.78rem;color:#8d897f}
+.partners ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem clamp(14px,3vw,40px)}
+.partners li{margin:0;border-left:2px solid #3b3934;padding-left:.8rem}
+.partners li b{display:block;color:#d5d1c7;font-size:1.12rem;line-height:1.25;font-weight:900}
+html[data-lang="en"] .partners li b{font-family:"Anek Latin",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.05rem}
+.partners li:nth-child(1) b{font-stretch:125%;letter-spacing:.02em}
+.partners li:nth-child(2) b{font-stretch:75%;letter-spacing:.06em;font-style:italic}
+.partners li:nth-child(3) b{font-stretch:100%;letter-spacing:.14em;font-weight:700}
+.partners li:nth-child(4) b{font-stretch:112%;filter:blur(.9px)}
+.partners li span{font-size:.76rem;color:#8d897f}
+.foot .mark img{width:56px;height:55px}
+.foot .wmk{margin-top:clamp(22px,3vw,40px);padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--line-d);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.foot .wmk img{width:min(220px,56vw);height:auto}
+.foot .wmk span{font-size:.8rem;color:#8d897f}
+/* 識別系統 */
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:1rem}
+.idbox{background:#fff;height:clamp(150px,21vw,250px);display:flex;align-items:center;justify-content:center;padding:clamp(14px,2vw,26px)}
+.idbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0}
+.idbox.dk{background:var(--night)}
+.sw{list-style:none;margin:clamp(12px,1.8vw,20px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.sw i{display:block;height:clamp(44px,6vw,72px);border:1px solid var(--line-l)}
+.sw b{display:block;font-size:.9rem;margin-top:.35rem;line-height:1.3}
+.sw span{font:700 .78rem/1.3 "Anek Latin",monospace;color:var(--mute);text-transform:uppercase}
+@media (max-width:860px){
+ .nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 26px),transparent);padding-inline:6px}
+ .nd,.nd-kit{grid-template-columns:1fr}
+ .nset-b{grid-template-columns:auto minmax(0,1fr)}
+ .nset .btn{grid-column:2;justify-self:start;margin-top:.5rem}
+ .partners ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sw{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px){
+ .tick .op,.tick .fo,.tick .div{display:none}
+ .tick .wrap{gap:.4rem .55rem}
+ .reg{grid-template-columns:1fr 1fr}
+ .reg figure:last-child{grid-column:1/-1}
+ .brand img{width:36px;height:35px}
+ .idgrid{grid-template-columns:1fr 1fr}
+ .idgrid figure:last-child{grid-column:1/-1}
+ .idgrid figure:last-child .idbox{height:120px}
+}
+@media (max-width:400px){
+ .brand b{display:none}
+ .tick .tr .tk{display:none}
+ .tick{font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#app" id="skip"></a>
+<div class="tick" id="tick"></div>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="#/"><img src="../logo-120.png" alt="" width="38" height="38"><b>BEBENO go</b><span id="brandSub"></span></a>
+  <a class="brand" href="#/"><img src="img/brand/crest-dark-120.png" alt="" width="44" height="43"><b>BEBENO go</b><span id="brandSub"></span></a>
   <nav class="nav" id="nav" aria-label="球隊網站"></nav>
   <div class="tools">
    <div class="lang" role="group" aria-label="語言 Language"><button type="button" data-act="lang" data-id="zh">繁中</button><button type="button" data-act="lang" data-id="en">EN</button></div>
@@ -449,18 +606,23 @@ noscript p{padding:2rem 1rem;text-align:center}
 <div class="lb" id="lb" role="dialog" aria-modal="true" data-act="close"><img alt=""><p></p></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261223f"></script>
+<script src="data.js?v=20261223g"></script>
 <script>
 (function(){
 'use strict';
 var H=document.documentElement,W=window;
-var P=W.TEAM_PLAYERS||[],N=W.TEAM_NEWS||[],G=W.TEAM_GAMES||[],LD=W.TEAM_LEADERS||[],INJ=W.TEAM_INJURY||[],SC=W.TEAM_SCOUT||[],PR=W.TEAM_PRODUCTS||[],ST=W.TEAM_STORY||{};
+var P=W.TEAM_PLAYERS||[],N=W.TEAM_NEWS||[],G=W.TEAM_GAMES||[],LD=W.TEAM_LEADERS||[],INJ=W.TEAM_INJURY||[],SC=W.TEAM_SCOUT||[],PR=W.TEAM_PRODUCTS||[],ST=W.TEAM_STORY||{},NT=W.TEAM_NIGHTS||[];
 var YT='https://www.youtube.com/@bebeno_go';
 
 /* ---------- 介面文字 ---------- */
 var T={
 zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',navAria:'球隊網站',
- nav:{home:'首頁',news:'新聞',roster:'球員',schedule:'賽程',scout:'球探部',shop:'商店',about:'關於'},
+ nav:{home:'首頁',news:'新聞',roster:'球員',schedule:'賽程',nights:'主題之夜',scout:'球探部',shop:'商店',about:'關於'},
+ nightsT:'主題之夜',nightsLead:'每一套主題之夜，是一件特別版球衣配一座地板。六套都準備好了，就等比賽開打。',regular:'平常的樣子',sixSets:'六套主題之夜',when:'登場時機',details:'細節',
+ kitL:'特別版球衣',courtL:'主題地板',courtReg:'主場地板',seeNight:'看這一套',allNights:'六套全部看',toProduct:'到商店看這件球衣',toNight:'看這套主題之夜',backNights:'回主題之夜',wornByN:'穿的人',
+ planned:'預定場地：{c}（如果有對手的話）',tickLast:'上一場',tickNext:'下一場',tickApply:'報名',
+ partnersT:'官方合作夥伴',partnersS:'（都是我們自己）',partners:[['拉度幣','官方指定貨幣'],['談判用犛牛肉乾','官方指定零食'],['隊友安全距離捲尺','官方指定量具'],['Kazi 攝影','官方指定模糊']],
+ idT:'識別系統',idP:'隊徽跟 BEBENO go 的圓頂標誌是同一個，只是畫得比較銳利，方便繡在球衣上。小圖示用在網站角落，字標用在頁尾。',idN:['主隊徽','小圖示','字標'],idC:['奶油白','孔雀藍','橘','金','紫','青藍'],
  cart:'購物車',read:'讀這則新聞',toSched:'看賽程戰績',
  rW:'勝',rL:'敗',rPct:'勝率',rPpg:'場均得分',rOpp:'場均失分',rMin:'總比賽時間',
  recLine:'開季到現在，還沒有任何一場比賽真的開打。',recHow:'怎麼辦到的',fiction:'虛構球隊，純屬好玩',
@@ -469,7 +631,7 @@ zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',na
  shopH:'球隊商店',shopP:'主場奶油白，客場孔雀藍，還有一件 8XL。',shopGo:'逛商店',
  scoutH:'球探部',scoutQ:'「下一位，已經在路上了。」',scoutBy:'隊長 Rudy 在 MIGO 簽約那天說的。這是他的名單。',scoutGo:'看追蹤名單',
  newsT:'球隊新聞',newsP:'新聞稿、簽約消息和比賽報導。比賽報導目前都很短。',big:'頭條',
- backNews:'回新聞列表',photos:'照片',relP:'相關球員',goto:{'#/shop':'去球隊商店','#/scout':'看追蹤名單','#/schedule':'看賽程戰績'},
+ backNews:'回新聞列表',photos:'照片',relP:'相關球員',goto:{'#/shop':'去球隊商店','#/scout':'看追蹤名單','#/schedule':'看賽程戰績','#/nights':'看六套主題之夜'},
  rosterT:'球員名單',rosterLead:'四位創始球員，加上一位從喜馬拉雅山簽回來的中鋒。',newP:'新秀',kitHome:'主場球衣',kitAway:'客場球衣',
  stats:'本季數據',statsNote:'本季還沒有任何一場比賽開打，以上都是練球數據。',injSt:'傷兵名單',buy:'看他的球衣',adv:'冒險紀錄',backRoster:'回球員名單',
  schedT:'開季 {w} 勝 {l} 敗，總比賽時間 {m}',results:'比賽結果',nextG:'下一場',homeG:'主場',awayG:'客場',vs:'對',at:'作客',
@@ -482,7 +644,7 @@ zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',na
  scoutFoot:'名單上都是世界各地流傳的民間傳說。追蹤照是我們自己做的示意圖，球探筆記和隊友意見也都是創作。',
  shopT:'球隊商店',keeper:'店長 Ladu 的話',shopNote:'這是一間概念店。商品都還沒有真的開賣，標價用的是球隊自己發行的拉度幣，結帳不會收錢。',shopWish:'想要哪一件做成實體？到聯絡頁跟我們說',
  featH:'主場奶油白，客場孔雀藍',featP:'領口、袖口和球褲腰帶上的蓮花，是球隊的記號。這個網站最上面那條花邊也是。',featGo:'只看球衣球褲',
- cats:{all:'全部',kit:'球衣球褲',collect:'收藏',legend:'傳說限定'},tags:{hot:'最多人看',new:'新上架',out:'售完',soon:'補貨中'},
+ cats:{all:'全部',kit:'球衣球褲',special:'特別版',collect:'收藏',legend:'傳說限定'},tags:{hot:'最多人看',new:'新上架',out:'售完',soon:'補貨中'},
  coin:'拉度幣',size:'尺寸',pickSize:'請先選尺寸。',add:'放進購物車',added:'已放進購物車',view:'看購物車',soldOut:'售完，沒辦法放進購物車',soon:'補貨中，沒辦法放進購物車',
  backShop:'回商店',concept:'概念商品：還沒有實體，也還沒有開賣。',wornBy:'{n} 的球員頁',
  empty:'購物車是空的。Ladu 翻了一個白眼。',total:'合計',checkout:'結帳',clear:'清空購物車',remove:'移除',minus:'減少一件',plus:'增加一件',
@@ -496,7 +658,12 @@ zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',na
  footP:'BEBENO go 籃球隊是虛構的好玩企劃。球員、戰績、對手、新聞和商品都是創作內容，商店沒有真的在賣東西。',footSite:'球隊',footMore:'BEBENO go',ball:'也看看棒球隊',backMain:'回 BEBENO go 主站',yt:'YouTube 頻道',map:'《這是哪裡啦？！》互動地圖',
  close:'關閉',zoom:'放大看',wd:['日','一','二','三','四','五','六'],notFound:'找不到這一頁。'},
 en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content',navAria:'Team site',
- nav:{home:'Home',news:'News',roster:'Roster',schedule:'Schedule',scout:'Scouting',shop:'Shop',about:'About'},
+ nav:{home:'Home',news:'News',roster:'Roster',schedule:'Schedule',nights:'Theme Nights',scout:'Scouting',shop:'Shop',about:'About'},
+ nightsT:'Theme Nights',nightsLead:'Each Theme Night pairs a special-edition kit with its own court. All six are ready. All they need is a game.',regular:'The regular look',sixSets:'Six Theme Nights',when:'When',details:'Details',
+ kitL:'Special-edition kit',courtL:'Themed court',courtReg:'Home court',seeNight:'See this night',allNights:'See all six',toProduct:'See this jersey in the store',toNight:'See its Theme Night',backNights:'Back to Theme Nights',wornByN:'Worn by',
+ planned:'Planned court: the {c}, if an opponent turns up',tickLast:'Final',tickNext:'Next',tickApply:'Sign up',
+ partnersT:'Official partners',partnersS:'(all of them are us)',partners:[['Ladu Coin','Official currency'],['Negotiation Yak Jerky','Official snack'],['Safe Distance Tape','Official measuring device'],['Kazi Photo','Official blur']],
+ idT:'Identity',idP:'The crest is the same BEBENO go dome, drawn sharper so it can be stitched on a jersey. The small mark sits in the corners of this site and the wordmark closes each page.',idN:['Primary crest','Small mark','Wordmark'],idC:['Cream','Peacock blue','Orange','Gold','Purple','Teal'],
  cart:'Cart',read:'Read the story',toSched:'See the schedule',
  rW:'W',rL:'L',rPct:'Win pct',rPpg:'Points per game',rOpp:'Points allowed',rMin:'Total minutes played',
  recLine:'Not one game has actually tipped off yet this season.',recHow:'How that happened',fiction:'A fictional team, just for fun',
@@ -505,7 +672,7 @@ en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content
  shopH:'Team store',shopP:'Cream at home, peacock blue on the road, and one 8XL.',shopGo:'Visit the store',
  scoutH:'Scouting',scoutQ:'“The next one is already on the way.”',scoutBy:'Captain Rudy said it the day MIGO signed. This is his list.',scoutGo:'See the Legend Board',
  newsT:'Team news',newsP:'Press releases, signings and game reports. The game reports are short so far.',big:'Top story',
- backNews:'Back to all news',photos:'Photos',relP:'Related player',goto:{'#/shop':'Go to the team store','#/scout':'See the Legend Board','#/schedule':'See the schedule'},
+ backNews:'Back to all news',photos:'Photos',relP:'Related player',goto:{'#/shop':'Go to the team store','#/scout':'See the Legend Board','#/schedule':'See the schedule','#/nights':'See the six Theme Nights'},
  rosterT:'Roster',rosterLead:'Four founders, plus a center signed out of the Himalayas.',newP:'Rookie',kitHome:'Home kit',kitAway:'Away kit',
  stats:'Season stats',statsNote:'No game has tipped off this season. These are all practice numbers.',injSt:'Injury report',buy:'See his jersey',adv:'Expedition photos',backRoster:'Back to the roster',
  schedT:'{w}–{l} to open the season. Total playing time {m}',results:'Results',nextG:'Next game',homeG:'Home',awayG:'Away',vs:'vs',at:'at',
@@ -518,7 +685,7 @@ en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content
  scoutFoot:'Everyone on this board is a folk legend from somewhere in the world. The tracking photos are illustrations we made ourselves, and the scouting notes and teammate comments are fiction.',
  shopT:'Team store',keeper:'A word from Ladu, the shopkeeper',shopNote:'This is a concept store. Nothing is actually on sale yet, prices are in Ladu coins, the team’s own currency, and checkout takes no money.',shopWish:'Want one made for real? Tell us on the contact page',
  featH:'Cream at home, peacock blue on the road',featP:'The lotuses on the collar, the armholes and the waistband are the team’s signature. So is the band across the top of this site.',featGo:'Show kits only',
- cats:{all:'All',kit:'Kits',collect:'Collectibles',legend:'Legend Series'},tags:{hot:'Most viewed',new:'New',out:'Sold out',soon:'Restocking'},
+ cats:{all:'All',kit:'Kits',special:'Special editions',collect:'Collectibles',legend:'Legend Series'},tags:{hot:'Most viewed',new:'New',out:'Sold out',soon:'Restocking'},
  coin:'Ladu coins',size:'Size',pickSize:'Pick a size first.',add:'Add to cart',added:'Added to cart',view:'View cart',soldOut:'Sold out and cannot be added',soon:'Restocking and cannot be added',
  backShop:'Back to the store',concept:'Concept item: it does not exist yet and is not on sale.',wornBy:'{n}’s player page',
  empty:'Your cart is empty. Ladu rolled his eyes.',total:'Total',checkout:'Check out',clear:'Empty the cart',remove:'Remove',minus:'One fewer',plus:'One more',
@@ -532,7 +699,7 @@ en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content
  footP:'BEBENO go Basketball is a just-for-fun fictional project. The players, record, opponents, news and merchandise are all made up, and the store does not actually sell anything.',footSite:'Team',footMore:'BEBENO go',ball:'See the baseball club',backMain:'Back to the BEBENO go site',yt:'YouTube channel',map:'Where on Earth?! interactive map',
  close:'Close',zoom:'Enlarge',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],notFound:'Page not found.'}
 };
-var NAV=[['home','#/'],['news','#/news'],['roster','#/roster'],['schedule','#/schedule'],['scout','#/scout'],['shop','#/shop'],['about','#/about']];
+var NAV=[['home','#/'],['news','#/news'],['roster','#/roster'],['schedule','#/schedule'],['nights','#/nights'],['scout','#/scout'],['shop','#/shop'],['about','#/about']];
 
 /* ---------- 小工具 ---------- */
 function L(){return H.getAttribute('data-lang')==='en'?'en':'zh'}
@@ -568,7 +735,7 @@ var ART={
 function pim(p,lazy){var lz=lazy===false?'':' loading="lazy"';
  if(p.art)return '<div class="im">'+ART[p.art]()+'</div>';
  if(p.imgs)return '<div class="im '+(p.frame||'')+'">'+p.imgs.map(function(s){return '<img src="'+esc(s)+'" alt=""'+lz+'>'}).join('')+'</div>';
- return '<div class="im '+(p.frame||'')+'"><img src="'+esc(p.img)+'" alt=""'+lz+'></div>'}
+ return '<div class="im '+(p.frame||'')+'"><img src="'+esc(p.img)+'" alt=""'+(p.night?' width="900" height="900"':'')+lz+'></div>'}
 function tagOf(p){var k=p.stock||p.tag;return k?'<span class="tagc '+k+'">'+esc(t('tags')[k])+'</span>':''}
 function prodCard(p,big){return '<a class="prod'+(big===true?' big':'')+'" href="#/shop/'+p.id+'"><div style="position:relative">'+tagOf(p)+pim(p)+'</div><h3>'+esc(x(p.name))+'</h3><div class="sub">'+esc(x(p.sub))+'</div>'+price(p.price,true)+'</a>'}
 
@@ -589,11 +756,14 @@ V.home=function(){var ld=lead(),lx=x(ld),rest=N.filter(function(n){return n!==ld
   recStrip()+
   (nxt?'<section class="nextbar"><div class="wrap"><div class="nb"><span class="k">'+esc(t('nextG'))+'</span><div class="w"><b><span class="ha">'+esc(t(nxt.home?'homeG':'awayG'))+'</span>'+esc(t('wanted'))+'</b><span>'+esc(x(nxt.note))+'</span></div><button type="button" class="btn btn-pri" data-act="opp">'+esc(t('apply'))+'</button></div></div></section>':'')+
   '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('latest'))+'</h2><a class="more" href="#/news">'+esc(t('allNews'))+'</a></div><div class="ngrid">'+rest.map(ncard).join('')+'</div></div></section>'+
+  (NT.length?'<section class="sec night wm"><div class="wrap"><div class="sec-h"><h2>'+esc(t('nightsT'))+'</h2><p>'+esc(t('nightsLead'))+'</p><a class="more" href="#/nights">'+esc(t('allNights'))+'</a></div><div class="rail">'+NT.map(function(n,i){var o=x(n);
+   return '<a class="ntc" href="#/nights/'+n.id+'"><img class="c" src="'+esc(n.courtS)+'" alt="" loading="lazy" width="672" height="378"><img class="k" src="'+esc(n.kitS)+'" alt="" loading="lazy" width="320" height="320"><span class="tx"><span class="no num">0'+(i+1)+'</span><b>'+esc(o.name)+'</b><small>'+esc(o.when)+'</small></span></a>'}).join('')+
+   '<a class="ntc all" href="#/nights"><span><img src="img/brand/mark-180.png" alt="" loading="lazy" width="180" height="180"><b>'+esc(t('allNights'))+'</b></span></a></div></div></section>':'')+
   '<section class="sec"><div class="wrap"><div class="sec-h"><h2>'+esc(t('rosterH'))+'</h2><p>'+esc(t('rosterP'))+'</p><a class="more" href="#/roster">'+esc(t('rosterAll'))+'</a></div><div class="rgrid">'+P.map(ptile).join('')+'</div></div></section>'+
   '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('shopH'))+'</h2><p>'+esc(t('shopP'))+'</p><a class="more" href="#/shop">'+esc(t('shopGo'))+'</a></div>'+
   '<div class="feature"><a href="#/shop"><img src="../works/brand/jersey.jpg" alt="" loading="lazy" width="1600" height="900"></a><div class="b"><h2>'+esc(t('featH'))+'</h2><p>'+esc(t('featP'))+'</p><a class="btn btn-dark" href="#/shop">'+esc(t('shopGo'))+'</a></div></div>'+
   '<div class="pgrid three">'+picks.map(prodCard).join('')+'</div></div></section>'+
-  '<section class="sec night"><div class="wrap"><div class="sec-h"><h2>'+esc(t('scoutQ'))+'</h2><p>'+esc(t('scoutBy'))+'</p><a class="more" href="#/scout">'+esc(t('scoutGo'))+'</a></div>'+
+  '<section class="sec night wm"><div class="wrap"><div class="sec-h"><h2>'+esc(t('scoutQ'))+'</h2><p>'+esc(t('scoutBy'))+'</p><a class="more" href="#/scout">'+esc(t('scoutGo'))+'</a></div>'+
   '<div class="pgrid three">'+SC.slice(0,3).map(function(s){return '<a class="prod" href="#/scout"><div class="im" style="aspect-ratio:4/3"><img src="'+esc(s.img)+'" alt="" loading="lazy"></div><h3>'+esc(s.name)+'</h3><div class="sub">'+esc(x(s.where))+'</div></a>'}).join('')+'</div></div></section>'};
 
 V.news=function(){return '<div class="light"><div class="wrap ph"><h1>'+esc(t('newsT'))+'</h1><p>'+esc(t('newsP'))+'</p></div><section class="sec" style="padding-top:0"><div class="wrap"><div class="nlist">'+
@@ -628,7 +798,7 @@ V.schedule=function(){var r=record(),done=G.filter(function(g){return g.res}).re
   '<div class="res"><b class="num">'+esc(t(g.res==='W'?'win':'loss'))+' '+g.score[0]+'–'+g.score[1]+'</b>'+(g.forfeit?'<span class="chip">'+esc(t('forfeit'))+'</span>':'')+'</div></li>'}
  return '<section class="court"><img src="img/court.jpg" alt="" width="1800" height="1012"><div class="over"><div class="wrap"><span class="big num">'+r.w+'–'+r.l+'</span><h1>'+esc(t('schedT').replace('{w}',r.w).replace('{l}',r.l).replace('{m}',r.min))+'</h1></div></div></section>'+recStrip(true)+
  '<section class="sec"><div class="wrap">'+
- (nx?'<div class="sec-h"><h2>'+esc(t('nextG'))+'</h2></div><ul class="glist" style="border:0"><li class="g next" style="margin-top:0"><div class="when"><b class="num">?</b><span>'+esc(t('tbd'))+'</span></div><div><h3><span class="ha">'+esc(t(nx.home?'homeG':'awayG'))+'</span>'+esc(t('wanted'))+'</h3><p class="note" style="margin-bottom:0">'+esc(x(nx.note))+'</p></div><div class="res"><button type="button" class="btn btn-pri" data-act="opp">'+esc(t('apply'))+'</button></div></li></ul>':'')+
+ (nx?'<div class="sec-h"><h2>'+esc(t('nextG'))+'</h2></div><ul class="glist" style="border:0"><li class="g next" style="margin-top:0"><div class="when"><b class="num">?</b><span>'+esc(t('tbd'))+'</span></div><div><h3><span class="ha">'+esc(t(nx.home?'homeG':'awayG'))+'</span>'+esc(t('wanted'))+'</h3><p class="note" style="margin-bottom:0">'+esc(x(nx.note))+'</p>'+(nx.night&&by(NT,nx.night)?'<p class="planned"><a href="#/nights/'+nx.night+'">'+esc(t('planned').replace('{c}',x(by(NT,nx.night)).court.name))+'</a></p>':'')+'</div><div class="res"><button type="button" class="btn btn-pri" data-act="opp">'+esc(t('apply'))+'</button></div></li></ul>':'')+
  '<div class="sec-h" style="margin-top:clamp(28px,4vw,52px)"><h2>'+esc(t('results'))+'</h2></div><ul class="glist">'+done.map(row).join('')+'</ul><p class="small" style="margin-top:.8rem">'+esc(t('rule'))+'</p>'+
  '<div class="sec-h" style="margin-top:clamp(28px,4vw,52px)"><h2>'+esc(t('leaders'))+'</h2></div><div class="ldgrid">'+LD.map(function(a){var pl=typeof a.who==='string'&&by(P,a.who);return '<div class="ld"><span class="k">'+esc(x(a.k))+'</span><span class="v num">'+esc(a.v)+'</span><span class="w">'+esc(pl?x(pl.name):x(a.who))+'</span><span class="n">'+esc(x(a.note))+'</span></div>'}).join('')+'</div>'+
  '<div class="sec-h" style="margin-top:clamp(28px,4vw,52px)"><h2>'+esc(t('injury'))+'</h2></div><table class="inj"><thead><tr><th scope="col">'+esc(t('iP'))+'</th><th scope="col">'+esc(t('iW'))+'</th><th scope="col">'+esc(t('iS'))+'</th></tr></thead><tbody>'+
@@ -652,7 +822,7 @@ V.shop=function(){var list=PR.filter(function(p){return cat==='all'||p.cat===cat
  return '<div class="light"><div class="wrap ph"><h1>'+esc(t('shopT'))+'</h1></div><section class="sec" style="padding-top:0"><div class="wrap">'+
  '<div class="shopnote"><img src="img/ladu/cool.jpg" alt="" width="360" height="300"><div><b>'+esc(t('keeper'))+'</b>'+esc(t('shopNote'))+' <a href="../#contact">'+esc(t('shopWish'))+'</a>'+(L()==='en'?'.':'。')+'</div></div>'+
  (cat==='all'?'<div class="feature"><img src="../works/brand/jersey.jpg" alt="" loading="lazy" width="1600" height="900"><div class="b"><h2>'+esc(t('featH'))+'</h2><p>'+esc(t('featP'))+'</p><button type="button" class="btn btn-dark" data-act="cat" data-id="kit">'+esc(t('featGo'))+'</button></div></div>':'')+
- '<div class="tabs" role="group" aria-label="'+esc(t('shopT'))+'">'+['all','kit','collect','legend'].map(function(c){return '<button type="button" data-act="cat" data-id="'+c+'" aria-pressed="'+(cat===c)+'">'+esc(t('cats')[c])+'</button>'}).join('')+'</div>'+
+ '<div class="tabs" role="group" aria-label="'+esc(t('shopT'))+'">'+['all','kit','special','collect','legend'].map(function(c){return '<button type="button" data-act="cat" data-id="'+c+'" aria-pressed="'+(cat===c)+'">'+esc(t('cats')[c])+'</button>'}).join('')+'</div>'+
  '<div class="pgrid">'+list.map(function(p){return prodCard(p,p.tag==='hot'&&list.length>4)}).join('')+'</div></div></section></div>'};
 
 var pickSize={};
@@ -661,7 +831,7 @@ V.product=function(id){var p=by(PR,id);if(!p)return V.none();var pl=p.player&&by
  return '<div class="light"><section class="sec"><div class="wrap"><a class="crumb" href="#/shop">'+esc(t('backShop'))+'</a><div class="pd"><div style="position:relative">'+tagOf(p)+pim(p,false)+'</div><div>'+
  '<div class="lbl" style="color:var(--mute)">'+esc(t('cats')[p.cat])+'</div><h1>'+esc(x(p.name))+'</h1><div class="sub">'+esc(x(p.sub))+'</div>'+price(p.price,true)+
  (p.sizes?'<div class="lbl" id="szl">'+esc(t('size'))+'</div><div class="sizes" role="group" aria-labelledby="szl">'+p.sizes.map(function(s){return '<button type="button" data-act="size" data-id="'+p.id+'" data-size="'+s+'" aria-pressed="'+(pickSize[id]===s)+'">'+s+'</button>'}).join('')+'</div>':'')+
- '<div class="btns"><button type="button" class="btn btn-pri" data-act="add" data-id="'+p.id+'"'+(off?' disabled':'')+'>'+esc(off?t(p.stock==='out'?'soldOut':'soon'):t('add'))+'</button>'+(pl?'<a class="btn btn-line" href="#/player/'+pl.id+'">'+esc(t('wornBy').replace('{n}',x(pl.name)))+'</a>':'')+'</div><p class="hint" id="hint" role="alert"></p>'+
+ '<div class="btns"><button type="button" class="btn btn-pri" data-act="add" data-id="'+p.id+'"'+(off?' disabled':'')+'>'+esc(off?t(p.stock==='out'?'soldOut':'soon'):t('add'))+'</button>'+(pl?'<a class="btn btn-line" href="#/player/'+pl.id+'">'+esc(t('wornBy').replace('{n}',x(pl.name)))+'</a>':'')+(p.night&&by(NT,p.night)?'<a class="btn btn-line" href="#/nights/'+p.night+'">'+esc(t('toNight'))+'</a>':'')+'</div><p class="hint" id="hint" role="alert"></p>'+
  '<p class="desc">'+esc(x(p.desc))+'</p><p class="concept">'+esc(t('concept'))+'</p></div></div></div></section></div>'};
 
 V.about=function(){var S=ST[L()]||{};
@@ -671,7 +841,29 @@ V.about=function(){var S=ST[L()]||{};
  '<div class="two" style="margin-top:clamp(28px,4vw,52px)"><figure><h2 class="h3" style="margin-top:0">'+esc(t('kitT'))+'</h2><button type="button" data-act="zoom" data-src="../works/brand/jersey.jpg" data-cap="'+esc(t('capJersey'))+'"><img src="../works/brand/jersey.jpg" alt="" loading="lazy" width="1600" height="900"></button><figcaption>'+esc(t('capJersey'))+'</figcaption></figure>'+
  '<figure><h2 class="h3" style="margin-top:0">'+esc(t('courtT'))+'</h2><button type="button" data-act="zoom" data-src="img/court.jpg" data-cap="'+esc(t('capCourt'))+'"><img src="img/court.jpg" alt="" loading="lazy" width="1800" height="1012"></button><figcaption>'+esc(t('capCourt'))+'</figcaption></figure></div>'+
  '<figure class="wide"><h2 class="h3">'+esc(t('brandT'))+'</h2><button type="button" data-act="zoom" data-src="../works/brand/brand-system.jpg" data-cap="'+esc(t('capBrand'))+'"><img src="../works/brand/brand-system.jpg" alt="" loading="lazy" width="1600" height="900"></button><figcaption>'+esc(t('capBrand'))+'</figcaption></figure>'+
+ '<h2 class="h3">'+esc(t('idT'))+'</h2><p style="max-width:44em">'+esc(t('idP'))+'</p><div class="idgrid">'+
+ [['crest.png',640,630,''],['mark.png',512,512,''],['wordmark-dark.png',900,258,' dk']].map(function(a,i){return '<figure><div class="idbox'+a[3]+'"><img src="img/brand/'+a[0]+'" alt="'+esc(t('idN')[i])+'" loading="lazy" width="'+a[1]+'" height="'+a[2]+'"></div><figcaption>'+esc(t('idN')[i])+'</figcaption></figure>'}).join('')+'</div>'+
+ '<ul class="sw">'+['#efebe0','#1f4e69','#f07824','#f2b632','#8d52b0','#08a5b5'].map(function(c,i){return '<li><i style="background:'+c+'"></i><b>'+esc(t('idC')[i])+'</b><span>'+c+'</span></li>'}).join('')+'</ul>'+
  '</div></section></div>'};
+
+/* ---------- 主題之夜 ---------- */
+function zimg(cls,src,cap,w,h,lazy){return '<button type="button" class="'+cls+'" data-act="zoom" data-src="'+esc(src)+'" data-cap="'+esc(cap)+'" aria-label="'+esc(t('zoom')+C()+cap)+'"><img src="'+esc(src)+'" alt="'+esc(cap)+'" width="'+w+'" height="'+h+'"'+(lazy?' loading="lazy"':'')+'></button>'}
+function dlist(a){return '<div class="dl-h">'+esc(t('details'))+'</div><ol class="dlist">'+a.map(function(q){return '<li><span>'+esc(q)+'</span></li>'}).join('')+'</ol>'}
+V.nights=function(){
+ var reg=[['img/shop/jersey-home.jpg',t('kitHome'),720,720],['img/shop/jersey-away.jpg',t('kitAway'),720,720],['img/court.jpg',t('courtReg'),1800,1012]];
+ return '<div class="nt-dark wm"><div class="wrap ph"><h1>'+esc(t('nightsT'))+'</h1><p style="color:#c6d0d4">'+esc(t('nightsLead'))+'</p></div></div>'+
+ '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('regular'))+'</h2></div><div class="reg">'+reg.map(function(a){return '<figure><img src="'+a[0]+'" alt="'+esc(a[1])+'" loading="lazy" width="'+a[2]+'" height="'+a[3]+'"><figcaption>'+esc(a[1])+'</figcaption></figure>'}).join('')+'</div></div></section>'+
+ '<section class="sec"><div class="wrap"><div class="sec-h"><h2>'+esc(t('sixSets'))+'</h2></div>'+NT.map(function(n,i){var o=x(n),u='#/nights/'+n.id;
+  return '<article class="nset'+(i%2?' rev':'')+'"><a class="nset-pix" href="'+u+'" tabindex="-1" aria-hidden="true"><span class="cw"><img class="c" src="'+esc(n.court)+'" alt="" loading="lazy" width="1344" height="756"></span><img class="k" src="'+esc(n.kit)+'" alt="" loading="lazy" width="900" height="900"></a>'+
+  '<div class="nset-b"><span class="nset-no num" aria-hidden="true">0'+(i+1)+'</span><div><h3><a href="'+u+'">'+esc(o.name)+'</a></h3><p class="pair">'+esc(o.kit.name)+(L()==='en'?' + ':'＋')+esc(o.court.name)+'</p><p class="whenc"><b>'+esc(t('when'))+'</b><span>'+esc(o.when)+'</span></p><p class="story">'+esc(o.kit.story)+'</p></div>'+
+  '<a class="btn btn-line" href="'+u+'">'+esc(t('seeNight'))+'<span class="sr">'+C()+esc(o.name)+'</span></a></div></article>'}).join('')+'</div></section>'};
+V.night=function(id){var n=by(NT,id);if(!n)return V.none();var o=x(n),i=NT.indexOf(n),pv=NT[(i+NT.length-1)%NT.length],nx=NT[(i+1)%NT.length],pl=by(P,n.player),pr=by(PR,n.product);
+ return '<div class="nt-dark"><div class="wrap ph nd-head"><a class="crumb" href="#/nights">'+esc(t('backNights'))+'</a><div class="no num">0'+(i+1)+' / 0'+NT.length+'</div><h1>'+esc(o.name)+'</h1><p class="whenc" style="margin-top:.8rem"><b>'+esc(t('when'))+'</b><span>'+esc(o.when)+'</span></p></div>'+
+ '<div class="wrap">'+zimg('nd-court',n.court,o.court.name,1344,756,false)+'</div>'+
+ '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="nd"><div><span class="eyebrow">'+esc(t('courtL'))+'</span><h2>'+esc(o.court.name)+'</h2><p class="st">'+esc(o.court.story)+'</p></div><div>'+dlist(o.court.d)+'</div></div></div></section></div>'+
+ '<div class="light"><section class="sec"><div class="wrap"><div class="nd-kit"><div>'+zimg('zb',n.kit,o.kit.name,900,900,true)+'</div><div class="nd" style="display:block"><span class="eyebrow">'+esc(t('kitL'))+'</span><h2>'+esc(o.kit.name)+'</h2><div class="sub">'+esc(o.kit.sub)+(pl?B()+esc(t('wornByN'))+C()+esc(x(pl.name))+' '+pl.num:'')+'</div><p class="st">'+esc(o.kit.story)+'</p><div style="margin-top:1.4rem">'+dlist(o.kit.d)+'</div>'+
+ '<div class="btns" style="margin-top:1.4rem">'+(pr?'<a class="btn btn-pri" href="#/shop/'+pr.id+'">'+esc(t('toProduct'))+'</a>':'')+(pl?'<a class="btn btn-line" href="#/player/'+pl.id+'">'+esc(t('wornBy').replace('{n}',x(pl.name)))+'</a>':'')+'</div></div></div></div></section></div>'+
+ '<div class="wrap"><nav class="pager" style="margin-block:clamp(20px,3vw,36px);border-top:0"><a href="#/nights/'+pv.id+'">← '+esc(x(pv).name)+'</a><a href="#/nights/'+nx.id+'">'+esc(x(nx).name)+' →</a></nav></div>'};
 V.none=function(){return '<div class="wrap ph"><h1>'+esc(t('notFound'))+'</h1><p><a href="#/">'+esc(t('nav').home)+'</a></p></div>'};
 
 /* ---------- 路由 ---------- */
@@ -684,6 +876,7 @@ function route(){var h=location.hash||'',m;
  if(a==='roster')return{v:'roster',nav:'roster'};
  if(a==='player')return{v:'player',id:b,nav:'roster'};
  if(a==='schedule')return{v:'schedule',nav:'schedule'};
+ if(a==='nights')return b?{v:'night',id:b,nav:'nights'}:{v:'nights',nav:'nights'};
  if(a==='scout')return{v:'scout',nav:'scout'};
  if(a==='shop')return b?{v:'product',id:b,nav:'shop'}:{v:'shop',nav:'shop'};
  if(a==='about')return{v:'about',nav:'about'};
@@ -692,15 +885,22 @@ function titleOf(r){var s=t('site'),o,b=L()==='en'?' | ':'｜';
  if(r.v==='article'&&(o=by(N,r.id)))return x(o).t+b+s;
  if(r.v==='player'&&(o=by(P,r.id)))return x(o.name)+' '+o.num+b+s;
  if(r.v==='product'&&(o=by(PR,r.id)))return x(o.name)+b+s;
+ if(r.v==='night'&&(o=by(NT,r.id)))return x(o).name+b+s;
  return r.nav&&r.nav!=='home'?t('nav')[r.nav]+b+s:s}
 function chrome(r){
  $('skip').textContent=t('skip');$('brandSub').textContent=t('brandSub');$('nav').setAttribute('aria-label',t('navAria'));
  $('nav').innerHTML=NAV.map(function(a){return '<a href="'+a[1]+'"'+(r.nav===a[0]?' aria-current="page"':'')+'>'+esc(t('nav')[a[0]])+'</a>'}).join('');
  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-id')===L()))});
  $('cartLbl').textContent=t('cart');
- $('foot').innerHTML='<div class="lotus" aria-hidden="true" style="margin-bottom:clamp(22px,3vw,40px);margin-top:calc(-1*clamp(26px,4vw,48px))"></div><div class="wrap cols"><div><div class="mark"><img src="../logo-120.png" alt="" width="46" height="46" loading="lazy"><b>BEBENO go</b></div><p>'+esc(t('footP'))+'</p></div>'+
+ var lg=G.filter(function(g){return g.res}).pop(),ng=G.filter(function(g){return g.open})[0],ld=lg&&day(lg.d);
+ $('tick').innerHTML='<div class="wrap">'+(lg?'<a class="tl" href="#/schedule"><span class="tk">'+esc(t('tickLast'))+'</span><span class="sc">'+ld.a+' <i>'+esc(t(lg.res==='W'?'win':'loss'))+'</i> '+lg.score[0]+'–'+lg.score[1]+'</span><span class="op">'+esc(t(lg.home?'vs':'at'))+' '+esc(x(lg.opp))+'</span>'+(lg.forfeit?'<span class="fo">'+esc(t('forfeit'))+'</span>':'')+'</a>':'')+
+  (ng?'<div class="tr"><span class="div" aria-hidden="true"></span><span class="tk">'+esc(t('tickNext'))+'</span><span class="wa">'+esc(t('wanted'))+'</span><button type="button" data-act="opp">'+esc(t('tickApply'))+'</button></div>':'')+'</div>';
+ $('foot').innerHTML='<div class="lotus" aria-hidden="true" style="margin-bottom:clamp(22px,3vw,40px);margin-top:calc(-1*clamp(26px,4vw,48px))"></div>'+
+  '<div class="wrap"><div class="partners"><div class="pt-h"><b>'+esc(t('partnersT'))+'</b><small>'+esc(t('partnersS'))+'</small></div><ul>'+t('partners').map(function(a){return '<li><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></li>'}).join('')+'</ul></div></div>'+
+  '<div class="wrap cols"><div><div class="mark"><img src="img/brand/crest-dark-120.png" alt="" width="56" height="55" loading="lazy"><b>BEBENO go</b></div><p>'+esc(t('footP'))+'</p></div>'+
   '<div><h2>'+esc(t('footSite'))+'</h2><ul>'+NAV.slice(1).map(function(a){return '<li><a href="'+a[1]+'">'+esc(t('nav')[a[0]])+'</a></li>'}).join('')+'</ul></div>'+
-  '<div><h2>'+esc(t('footMore'))+'</h2><ul><li><a href="../">'+esc(t('backMain'))+'</a></li><li><a href="../baseball/">'+esc(t('ball'))+'</a></li><li><a href="../map/">'+esc(t('map'))+'</a></li><li><a href="'+YT+'" target="_blank" rel="noopener">'+esc(t('yt'))+'</a></li></ul></div></div>';
+  '<div><h2>'+esc(t('footMore'))+'</h2><ul><li><a href="../">'+esc(t('backMain'))+'</a></li><li><a href="../baseball/">'+esc(t('ball'))+'</a></li><li><a href="../map/">'+esc(t('map'))+'</a></li><li><a href="'+YT+'" target="_blank" rel="noopener">'+esc(t('yt'))+'</a></li></ul></div></div>'+
+  '<div class="wrap"><div class="wmk"><img src="img/brand/wordmark-dark-360.png" alt="BEBENO" width="360" height="103" loading="lazy"><span>'+esc(t('fiction'))+'</span></div></div>';
  cartCount()}
 var first=true;
 function render(keep){var r=route();chrome(r);

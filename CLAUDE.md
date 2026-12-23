@@ -136,14 +136,21 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 ## 籃球隊官網 `team/`（老闆 2026-12-23 指示改版）
 
 - **定位**：做成職業球團官網的樣子（黑底、大字、商品區），內容是虛構的好玩企劃。戰績列有「虛構球隊，純屬好玩」標示，頁尾也寫明，改版時不要拿掉。
-- **分頁**（都在 `team/index.html`，用井字號切換）：`#/` 首頁、`#/news`（`#/news/<id>` 內文）、`#/roster`（`#/player/<id>`）、`#/schedule` 賽程戰績＋數據王＋傷兵名單、`#/scout` 球探部、`#/shop`（`#/shop/<id>`）、`#/about`。舊網址 `#news`、`#roster`、`#about`、`#player-migo` 還是會通。
-- **資料都在 `team/data.js`**（中英兩份）：`TEAM_PLAYERS`、`TEAM_NEWS`（每則要有 `id`）、`TEAM_STORY`、`TEAM_GAMES`、`TEAM_LEADERS`、`TEAM_INJURY`、`TEAM_SCOUT`、`TEAM_PRODUCTS`。改完把 `index.html` 裡 `data.js?v=` 的版本號換掉。戰績不另外存，頁面從 `TEAM_GAMES` 自己算。
+- **分頁**（都在 `team/index.html`，用井字號切換）：`#/` 首頁、`#/news`（`#/news/<id>` 內文）、`#/roster`（`#/player/<id>`）、`#/schedule` 賽程戰績＋數據王＋傷兵名單、`#/nights`（`#/nights/<id>`）主題之夜、`#/scout` 球探部、`#/shop`（`#/shop/<id>`）、`#/about`。舊網址 `#news`、`#roster`、`#about`、`#player-migo` 還是會通。
+- **資料都在 `team/data.js`**（中英兩份）：`TEAM_PLAYERS`、`TEAM_NEWS`（每則要有 `id`）、`TEAM_STORY`、`TEAM_GAMES`、`TEAM_LEADERS`、`TEAM_INJURY`、`TEAM_SCOUT`、`TEAM_PRODUCTS`、`TEAM_NIGHTS`。改完把 `index.html` 裡 `data.js?v=` 的版本號換掉。戰績不另外存，頁面從 `TEAM_GAMES` 自己算。
 - **首頁會自動抓的欄位**：主視覺是 `TEAM_NEWS` 裡第一則有 `big:true` 的新聞，大圖用它的 `hero`（沒寫就用 `img`）、`heroAlt`（圖片說明，中英）、`heroLq`（很小的模糊預覽圖，data URI，大圖載入前先墊著）。新聞卡片標題先用 `zh`／`en` 裡的短標題 `s`，沒寫才用完整標題 `t`（完整標題太長會把卡片撐高）。「下一場」橫條抓 `TEAM_GAMES` 裡第一筆 `open:true`。首頁商店區的三件商品寫死在 `V.home` 的 `picks`（`jersey-migo`、`court-poster`、`migo-ball`），要換就改那一行。
 - **主梗**：開季全勝，但每一場都是對手開賽前棄賽（照國際籃球規則記 20:0），所以一場都沒打、沒有球員出手過。之後加比賽就在 `TEAM_GAMES` 加一筆並寫棄賽原因；真的要讓球隊打一場，是老闆才能決定的劇情。
 - **球探部**：`TEAM_SCOUT` 是 Rudy 的「全球傳說追蹤名單」。傳說的描述只寫查得到的內容，Rudy 筆記與隊友意見是創作。追蹤照用 `python3 team/tools/sightings.py` 產生（程式畫的，故意很糊，設定是 Kazi 邊跑邊拍）。名單上的人簽下來時，照雲端「BEBENO go 籃球隊_專案資料」的「怎麼加一位新球員」做，並從 `TEAM_SCOUT` 移到 `TEAM_PLAYERS`。
 - **球隊商店是概念店**：還沒有真的在賣。標價用「拉度幣」，結帳只會跳出 Ladu 的彩蛋，不收任何資料。不要加姓名、地址、電話、付款欄位；要真的開賣得老闆決定，而且要另外做。商品圖用 `python3 team/tools/crops.py` 從定稿圖裁出來；有正式商品照時用同檔名蓋掉 `team/img/shop/` 裡的圖。球隊帽、紀念 T、Ladu 玩偶三張是 2026-12-23 請 Gemini（Neon）畫的商品圖，原圖在雲端「BEBENO go 籃球隊」資料夾。
 - **字型**：數字和英文用 `team/fonts/anek-latin-var.woff2`（Anek Latin，OFL 授權，授權文字在同資料夾）；中文用 Google Fonts 的 Noto Sans TC。
 - 不用真實球隊、聯盟、運動品牌的名稱與商標；對手一律用虛構的業餘隊伍。
+- **主題之夜**（2026-12-23 下午新增）：`#/nights` 總覽、`#/nights/<id>` 單套詳情，導覽列排在「賽程」和「球探部」中間。資料是 `team/data.js` 最後面的 `TEAM_NIGHTS`（順序就是頁面順序），每筆：`id`、`player`（穿的人）、`product`（商店對應商品 id）、`kit`／`kitS`／`court`／`courtS`（圖），`zh`／`en` 各有 `name`、`when`（登場時機）、`kit:{name,sub,story,d:[三點細節]}`、`court:{name,story,d:[三點]}`。首頁「最新消息」下面的橫向卡片、賽程頁「下一場」的預定場地（該場比賽的 `night`）、商品頁「看這套主題之夜」（商品的 `night`）都從這裡抓。
+  - 圖放 `team/img/nights/`：`kit-<id>.jpg` 900×900、`court-<id>.jpg` 1344×756（JPEG 品質 82），另有首頁用的小圖 `kit-<id>-s.jpg` 320、`court-<id>-s.jpg` 672×378。
+  - 加一套：畫球衣＋地板各一張 → 照上面規格放圖 → `TEAM_NIGHTS` 加一筆 → `TEAM_PRODUCTS` 加一件 `cat:'special'`、`night:'<id>'` 的球衣 → 換 `data.js?v=`。詳情頁的「0X / 0N」和上一套／下一套會自己算。
+  - 畫新圖：請 Gemini（Neon）畫，把現有主場球衣／地板當參考圖附上（先用 Drive 連接器傳成 `REF_xxx.jpg`，再從輸入選單的「雲端硬碟」附進對話），指令裡逐字母寫出球衣上的字，並列出不要的東西（人、商標、其他文字）。花邊避開細長尖葉的扇形（夜視版第二版縮小看像大麻葉，改成刻度線才上架）。原圖與沒採用的版本在雲端「BEBENO go 籃球隊」資料夾的 zip。
+- **隊徽**（2026-12-23 下午）：`team/img/brand/`，都是去背 PNG（由 Gemini 畫的 A1／A2／A3 去白底）。`crest.png` 主隊徽（淺色底用）、`crest-dark.png`／`crest-dark-120.png` 外圈加一圈奶油白描邊（黑底用，頁首頁尾用 120 那張）、`mark.png`／`mark-180.png`／`mark-64.png` 圓形小圖示（分頁小圖示、浮水印）、`wordmark.png`／`wordmark-dark.png`／`wordmark-dark-360.png` 字標（頁尾最下面）。主站的立體黏土 logo 不動。「關於」頁最下面的「識別系統」有三個並排與六個色票。
+- **比分條**：頁首上面那條（`#tick`），由 `chrome()` 從 `TEAM_GAMES` 算：最後一場有 `res` 的比賽＋第一筆 `open:true`，不用另外維護。**官方合作夥伴**：頁尾上方四個假贊助，文字在介面文字 `T` 的 `partners`（中英），純文字排版、沒有圖，一看就是玩笑的才可以放。
+- **質感**：深色區塊的顆粒是 `--grain`（SVG 雜訊），浮水印是加 `wm` class（淡淡的小圖示），區塊標題左邊的粗線在 `.sec-h h2::before`。不要加進場動畫。
 
 ## 互動地圖 PIN 規則（老闆 2026-12-15）
 
