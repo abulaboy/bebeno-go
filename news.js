@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-23', href:'baseball/',
+   zh:'⚾ BEBENO 棒球隊成軍：十套球衣（主客場＋節日限定），還有一座可以走進去跑壘、打全壘打的 3D 定位針球場',
+   en:'⚾ The BEBENO baseball club is here: ten uniforms (home, away and holiday specials) and a walk-in 3D Pin Park where you can run the bases and swing for the fence'},
   {d:'2026-12-23', href:'spot/17.html',
    zh:'📘 景點介紹頁新增 3 集（中／英文雙語）：SPOT.17 葉門・希巴姆泥磚城、SPOT.18 加拿大・斑點湖、SPOT.19 土耳其・代林庫尤地下城，已可從互動地圖點看簡介、冷知識與世界上類似的地方',
    en:'📘 3 new bilingual spot guides: SPOT.17 Shibam (Yemen), SPOT.18 Spotted Lake (Canada), and SPOT.19 Derinkuyu Underground City (Turkey) — open them from the interactive map for fun facts and similar places'},

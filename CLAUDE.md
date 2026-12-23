@@ -184,3 +184,23 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **公司簡介最下面那行註記**：`about.note` 從「※ 以上為示範文案，可依實際公司資料替換。」改成「※ 以上為示範文案。」（後半句是留給建站的人看的；Gemini 與 Muse 複查時都以為網站沒做完）。
 - **PIN 上架後網站要補的三樣**：`map/comics.json` 的 `shortYoutubeId`、`postUrl`（YouTube 社群貼文網址），和 `spot/published.json` 的上架時間；補完跑 `python3 spot/build.py`。PIN.04 就是漏了這一步，影片 12/20 上架、地圖卻一直沒有。
 - YouTube 說明欄、播放清單說明、預設上傳範本裡的網址已全部從 `abulaboy.github.io/bebeno-go` 換成 `bebenogo.com`（2026-12-23）；新影片一律寫 `https://bebenogo.com/map/`。
+
+## 棒球隊官網 `baseball/`（老闆 2026-12-23 指示新增，模式同 team/）
+
+- 入口：「關於 BEBENO 公司」分頁列的「棒球隊」（`jio-m33-script` 的 `EXTRA`），不放首頁與主導覽列。
+- 分頁都在 `baseball/index.html`（井字號切換）：`#/`、`#/news(/id)`、`#/roster`、`#/player/id`、`#/schedule`、`#/uniforms(/id)`、`#/ballpark`、`#/shop(/id)`、`#/about`；3D 球場在 `baseball/park/`。
+- 資料都在 `baseball/data.js`（中英兩份）：`BB_PLAYERS`、`BB_NEWS`、`BB_GAMES`、`BB_LEADERS`、`BB_UNIFORMS`、`BB_PARK`、`BB_PRODUCTS`、`BB_STORY`。改完換掉 index.html 裡 `data.js?v=`（改 kit.js 就換 `kit.js?v=`）。戰績由 `BB_GAMES` 自動算；「下一場」抓第一筆 `open:true`，`uni` 是當天球衣 id。
+- 球衣、隊徽、號碼、球場平面圖、商品圖都是 `baseball/kit.js` 畫的 SVG，不是圖檔。加一套球衣＝在 `BB_UNIFORMS` 加一筆（`spec` 寫底色、滾邊、底紋 mandala/pin/grid/dots、袖口、字樣、號碼色、extra），並在 index.html 的 `STG` 補舞台底色。
+- 主場球衣是唯一真的在做的實體球衣（設計稿 `baseball/img/home-techflat.jpg`，原稿在雲端「BEBENO 棒球隊」資料夾）；打樣照回來後放 `baseball/img/` 並更新 `home` 的 `real`。
+- 主梗：五個人守九個位置、每局奶茶杯抽籤、Ladu 全息投影守三個外野；每場都真的打、還沒贏過，但每場留一個「隊史第一次」（該場的 `first`／`firstN`）。讓球隊贏第一場是老闆才能決定的劇情。
+- 球衣背後名字只用 RUDY／TEJU／IDHU／KAZI／MIGO／LADU，不放任何真人或小孩名字。
+- 商店是概念店（拉度幣、結帳只有彩蛋、不收資料），規則同籃球隊；「虛構球隊，純屬好玩」不要拿掉。不用真實球隊、聯盟、運動品牌的名稱與商標；對手一律虛構業餘隊伍。
+- 球場數字（12,345 人、99／122／99 m、30 m 定位針）寫在 `BB_PARK`，要和 3D 球場一致。
+
+### 3D 球場 `baseball/park/`
+
+- 單檔 `baseball/park/index.html`（three.js 0.149 走 jsDelivr CDN），材質全用 canvas 程式畫，不放圖檔。底部「虛構球場，純屬好玩」不要拿掉。
+- 尺寸常數在 `park-main` 開頭：`FD`（界外區寬）、`TEND`／`TU`（下層／上層看台長度）、`fenceR()`（全壘打牆 99–122–99）。走得到哪裡、多高都由 `ground(x,z)` 決定；改看台外型要同時改 `ground()` 和「看台」那段的 `ribbon()`。
+- 座椅固定 12,345 張（`want`）；改排距後用 `?shot=1&selftest=1` 看主控台的 seats 數字。
+- 文字在 `I.zh`／`I.en`；傳送點在 `WARP`；記分板在 `sbDraw()`／`sbStep()`；燈光三組在 `TOD`。紀錄存 localStorage：`bbn-park-best`、`bbn-park-hr`、`bbn-park-lang`。
+- 測試：`?shot=1&cam=home|center|stands|pin|top|air|chai|tuk|dug&tod=day|dusk|night&ui=0` 直接擺鏡頭截圖；`&act=lap|bathr|hr` 做模擬；`?q=low` 低畫質。headless 直接截 canvas 會空白，一定要帶 `shot=1`。
