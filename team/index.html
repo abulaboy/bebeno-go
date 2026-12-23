@@ -493,7 +493,7 @@ zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',na
  capCourt:'主場地板是一整張世界地圖，三分線內換成淺色人字拼木地板、跟外圈的黃色直條木紋分開，兩邊禁區一橘一紫，中圈放 BEBENO go 標誌。每場客場比賽，就是一趟《這是哪裡啦？！》的旅行。',
  capBrand:'BEBENO go 品牌標誌系統：主標、字標、字標加 go、圓頂副標、圓形徽章（WHERE ON EARTH）、B 字帽徽。球衣、帽子和臂章都從這套延伸。',
  capFront:'2026-12-16 創隊合照：Rudy 7、Teju 3、Idhu 11、Kazi 18',capBack:'背面合照：主場奶油白、客場孔雀藍',photosT:'球隊合照',
- footP:'BEBENO go 籃球隊是虛構的好玩企劃。球員、戰績、對手、新聞和商品都是創作內容，商店沒有真的在賣東西。',footSite:'球隊',footMore:'BEBENO go',backMain:'回 BEBENO go 主站',yt:'YouTube 頻道',map:'《這是哪裡啦？！》互動地圖',
+ footP:'BEBENO go 籃球隊是虛構的好玩企劃。球員、戰績、對手、新聞和商品都是創作內容，商店沒有真的在賣東西。',footSite:'球隊',footMore:'BEBENO go',ball:'也看看棒球隊',backMain:'回 BEBENO go 主站',yt:'YouTube 頻道',map:'《這是哪裡啦？！》互動地圖',
  close:'關閉',zoom:'放大看',wd:['日','一','二','三','四','五','六'],notFound:'找不到這一頁。'},
 en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content',navAria:'Team site',
  nav:{home:'Home',news:'News',roster:'Roster',schedule:'Schedule',scout:'Scouting',shop:'Shop',about:'About'},
@@ -529,7 +529,7 @@ en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content
  capCourt:'The home floor is one big world map. Inside the arc the wood switches to light herringbone, set apart from the golden straight-plank outer floor, with an orange lane on one end and a purple lane on the other, and the BEBENO go logo at center court. Every away game is a trip in Where on Earth?!',
  capBrand:'The BEBENO go brand identity system: primary logo, wordmark, wordmark with go, dome mark, the WHERE ON EARTH roundel and the B cap logo. Kits, caps and patches all grow from it.',
  capFront:'2026-12-16 founding photo: Rudy 7, Teju 3, Idhu 11, Kazi 18',capBack:'From behind: cream home kit and peacock-blue away kit',photosT:'Team photos',
- footP:'BEBENO go Basketball is a just-for-fun fictional project. The players, record, opponents, news and merchandise are all made up, and the store does not actually sell anything.',footSite:'Team',footMore:'BEBENO go',backMain:'Back to the BEBENO go site',yt:'YouTube channel',map:'Where on Earth?! interactive map',
+ footP:'BEBENO go Basketball is a just-for-fun fictional project. The players, record, opponents, news and merchandise are all made up, and the store does not actually sell anything.',footSite:'Team',footMore:'BEBENO go',ball:'See the baseball club',backMain:'Back to the BEBENO go site',yt:'YouTube channel',map:'Where on Earth?! interactive map',
  close:'Close',zoom:'Enlarge',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],notFound:'Page not found.'}
 };
 var NAV=[['home','#/'],['news','#/news'],['roster','#/roster'],['schedule','#/schedule'],['scout','#/scout'],['shop','#/shop'],['about','#/about']];
@@ -700,7 +700,7 @@ function chrome(r){
  $('cartLbl').textContent=t('cart');
  $('foot').innerHTML='<div class="lotus" aria-hidden="true" style="margin-bottom:clamp(22px,3vw,40px);margin-top:calc(-1*clamp(26px,4vw,48px))"></div><div class="wrap cols"><div><div class="mark"><img src="../logo-120.png" alt="" width="46" height="46" loading="lazy"><b>BEBENO go</b></div><p>'+esc(t('footP'))+'</p></div>'+
   '<div><h2>'+esc(t('footSite'))+'</h2><ul>'+NAV.slice(1).map(function(a){return '<li><a href="'+a[1]+'">'+esc(t('nav')[a[0]])+'</a></li>'}).join('')+'</ul></div>'+
-  '<div><h2>'+esc(t('footMore'))+'</h2><ul><li><a href="../">'+esc(t('backMain'))+'</a></li><li><a href="../map/">'+esc(t('map'))+'</a></li><li><a href="'+YT+'" target="_blank" rel="noopener">'+esc(t('yt'))+'</a></li></ul></div></div>';
+  '<div><h2>'+esc(t('footMore'))+'</h2><ul><li><a href="../">'+esc(t('backMain'))+'</a></li><li><a href="../baseball/">'+esc(t('ball'))+'</a></li><li><a href="../map/">'+esc(t('map'))+'</a></li><li><a href="'+YT+'" target="_blank" rel="noopener">'+esc(t('yt'))+'</a></li></ul></div></div>';
  cartCount()}
 var first=true;
 function render(keep){var r=route();chrome(r);

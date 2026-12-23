@@ -191,7 +191,7 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 分頁都在 `baseball/index.html`（井字號切換）：`#/`、`#/news(/id)`、`#/roster`、`#/player/id`、`#/schedule`、`#/uniforms(/id)`、`#/ballpark`、`#/shop(/id)`、`#/about`；3D 球場在 `baseball/park/`。
 - 資料都在 `baseball/data.js`（中英兩份）：`BB_PLAYERS`、`BB_NEWS`、`BB_GAMES`、`BB_LEADERS`、`BB_UNIFORMS`、`BB_PARK`、`BB_PRODUCTS`、`BB_STORY`。改完換掉 index.html 裡 `data.js?v=`（改 kit.js 就換 `kit.js?v=`）。戰績由 `BB_GAMES` 自動算；「下一場」抓第一筆 `open:true`，`uni` 是當天球衣 id。
 - 球衣、隊徽、號碼、球場平面圖、商品圖都是 `baseball/kit.js` 畫的 SVG，不是圖檔。加一套球衣＝在 `BB_UNIFORMS` 加一筆（`spec` 寫底色、滾邊、底紋 mandala/pin/grid/dots、袖口、字樣、號碼色、extra），並在 index.html 的 `STG` 補舞台底色。
-- 主場球衣是唯一真的在做的實體球衣（設計稿 `baseball/img/home-techflat.jpg`，原稿在雲端「BEBENO 棒球隊」資料夾）；打樣照回來後放 `baseball/img/` 並更新 `home` 的 `real`。
+- 主場球衣是唯一有實體設計稿的（實際打樣進度要問老闆，沒確認前網站不要寫「已打樣」；設計稿 `baseball/img/home-techflat.jpg`，原稿在雲端「BEBENO 棒球隊」資料夾）；打樣照回來後放 `baseball/img/` 並更新 `home` 的 `real`。
 - 主梗：五個人守九個位置、每局奶茶杯抽籤、Ladu 全息投影守三個外野；每場都真的打、還沒贏過，但每場留一個「隊史第一次」（該場的 `first`／`firstN`）。讓球隊贏第一場是老闆才能決定的劇情。
 - 球衣背後名字只用 RUDY／TEJU／IDHU／KAZI／MIGO／LADU，不放任何真人或小孩名字。
 - 商店是概念店（拉度幣、結帳只有彩蛋、不收資料），規則同籃球隊；「虛構球隊，純屬好玩」不要拿掉。不用真實球隊、聯盟、運動品牌的名稱與商標；對手一律虛構業餘隊伍。
