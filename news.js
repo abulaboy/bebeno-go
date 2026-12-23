@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-23', href:'https://bebenogo.com/',
+   zh:'🔧 全站 SEO 與效能整理：補齊各獨立頁社群分享預覽與標準網址、補裝流量統計碼、移出測試頁避免搜尋引擎誤收錄',
+   en:'🔧 Site-wide SEO and polish: added canonical URLs and social preview metadata across standalone pages, completed analytics coverage, and excluded the internal test page from search indexing'},
   {d:'2026-12-23', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 39 集〈美國・綠堤：全鎮禁手機 Wi-Fi，連微波爐都要關鐵籠的零訊號小鎮！〉',
    en:'New Offbeat Travel Four-Panel comic #39: Green Bank, USA: The No-Signal Town Where Even Microwaves Go in Cages!'},
