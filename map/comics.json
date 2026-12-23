@@ -711,6 +711,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-39",
+      "no": 39,
+      "ep": "PIN.39",
+      "title": "美國・綠堤：全鎮禁手機 Wi-Fi，連微波爐都要關鐵籠的零訊號小鎮！",
+      "title_en": "Green Bank, USA: The No-Signal Town Where Even Microwaves Go in Cages!",
+      "location": "Green Bank, West Virginia, USA",
+      "country_code": "us",
+      "lat": 38.4331,
+      "lng": -79.8398,
+      "summary": "美國・綠堤\n零訊號鎮・巨型望遠鏡\n免簽90天・導覽10美元",
+      "summary_en": "Green Bank, USA\nQuiet Zone · 148m Dish\n90-Day ESTA · $10 Tour",
+      "pages": 2,
+      "dir": "../works/comic/travel/39",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

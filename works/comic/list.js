@@ -46,7 +46,8 @@ window.JIO_COMICS = [
       [32, 2, '荷屬沙巴島：世界最短 400 公尺機場跑道，兩端就是懸崖和大海？！', 0, 'Saba Island: World\'s Shortest 400m Runway Perched Between Sea Cliffs?!'],
       [34, 2, '智利・奇洛埃島：16座世界遺產木教堂零鐵釘？！當地搬家竟然把整棟房子拖下海', 0, 'Chiloé Island, Chile: 16 Zero-Nail Churches & Houses Towed Across the Sea?!'],
       [36, 2, '哈薩克・凱恩迪湖：水面像枯木墓園，水底竟然藏著百年不腐的綠色森林？！', 0, 'Kaindy Lake, Kazakhstan: Bleached Trunks Above—A 100-Year-Old Green Forest Underwater?!'],
-      [37, 2, '波蘭・蘇沃紹瓦：全村數千人全住同一條 9 公里馬路？空拍像巨型彩色葉片！', 0, 'Suloszowa, Poland: Thousands Living Along One 9 km Street?!']
+      [37, 2, '波蘭・蘇沃紹瓦：全村數千人全住同一條 9 公里馬路？空拍像巨型彩色葉片！', 0, 'Suloszowa, Poland: Thousands Living Along One 9 km Street?!'],
+      [39, 2, '美國・綠堤：全鎮禁手機 Wi-Fi，連微波爐都要關鐵籠的零訊號小鎮！', 0, 'Green Bank, USA: The No-Signal Town Where Even Microwaves Go in Cages!']
     ]
   },
   {

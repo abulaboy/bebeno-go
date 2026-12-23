@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-23', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 39 集〈美國・綠堤：全鎮禁手機 Wi-Fi，連微波爐都要關鐵籠的零訊號小鎮！〉',
+   en:'New Offbeat Travel Four-Panel comic #39: Green Bank, USA: The No-Signal Town Where Even Microwaves Go in Cages!'},
   {d:'2026-12-23', href:'team/#/nights',
    zh:'🏟️ 籃球隊發表六套「主題之夜」：六件特別版球衣配六座主題地板，隊徽也換上更銳利的新版',
    en:'🏟️ The basketball team unveils six Theme Nights: six special kits, six themed courts, and a sharper team crest'},
