@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-24', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 40 集〈摩洛哥・伊夫蘭：非洲居然下大雪還曾冷到 -23.9°C？！藏在北非山區的歐式小瑞士〉',
+   en:'New Offbeat Travel Four-Panel comic #40: Ifrane, Morocco: Africa\'s Coldest Town (-23.9°C) With Snow & Alpine Roofs!'},
   {d:'2026-12-23', href:'https://bebenogo.com/',
    zh:'🔧 全站 SEO 與效能整理：補齊各獨立頁社群分享預覽與標準網址、補裝流量統計碼、移出測試頁避免搜尋引擎誤收錄',
    en:'🔧 Site-wide SEO and polish: added canonical URLs and social preview metadata across standalone pages, completed analytics coverage, and excluded the internal test page from search indexing'},

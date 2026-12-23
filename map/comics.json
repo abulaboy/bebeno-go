@@ -729,6 +729,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-40",
+      "no": 40,
+      "ep": "PIN.40",
+      "title": "摩洛哥・伊夫蘭：非洲居然下大雪還曾冷到 -23.9°C？！藏在北非山區的歐式小瑞士",
+      "title_en": "Ifrane, Morocco: Africa's Coldest Town (-23.9°C) With Snow & Alpine Roofs!",
+      "location": "Ifrane, Middle Atlas, Morocco",
+      "country_code": "ma",
+      "lat": 33.5228,
+      "lng": -5.111,
+      "summary": "摩洛哥・伊夫蘭\n非洲小瑞士・負23.9度\n非斯1hr・需簽證函",
+      "summary_en": "Ifrane, Morocco\nAfrica's -23.9°C\nBus 1hr · Visa Req",
+      "pages": 2,
+      "dir": "../works/comic/travel/40",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
