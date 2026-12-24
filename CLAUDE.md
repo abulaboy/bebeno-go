@@ -148,6 +148,7 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
   - 圖放 `team/img/nights/`：`kit-<id>.jpg` 900×900、`court-<id>.jpg` 1344×756（JPEG 品質 82），另有首頁用的小圖 `kit-<id>-s.jpg` 320、`court-<id>-s.jpg` 672×378。
   - 加一套：畫球衣＋地板各一張 → 照上面規格放圖 → `TEAM_NIGHTS` 加一筆 → `TEAM_PRODUCTS` 加一件 `cat:'special'`、`night:'<id>'` 的球衣 → 換 `data.js?v=`。詳情頁的「0X / 0N」和上一套／下一套會自己算。
   - 畫新圖：請 Gemini（Neon）畫，把現有主場球衣／地板當參考圖附上（先用 Drive 連接器傳成 `REF_xxx.jpg`，再從輸入選單的「雲端硬碟」附進對話），指令裡逐字母寫出球衣上的字，並列出不要的東西（人、商標、其他文字）。花邊避開細長尖葉的扇形（夜視版第二版縮小看像大麻葉，改成刻度線才上架）。原圖與沒採用的版本在雲端「BEBENO go 籃球隊」資料夾的 zip。
+- **2026-12-25 更新**：第六位球員 `gevaudan`（熱沃當野獸，64 號；歷史部分只寫查得到的，入隊故事是創作）；主題之夜加到十套（`office`、`post`、`aurora`、`oasis`）。`TEAM_NIGHTS` 多兩個可選欄位：`sheet`（球衣設計稿 1600×1067）、`arena`（整座球館 1600×900），詳情頁自動顯示；商品也可寫 `sheet`。新的 `court-*.jpg` 是 1600×900。加套數時要改介面文字裡的「十套／ten」。球探部的「已簽約」名單寫在 `V.scout` 開頭。六人合照還沒有圖，設定是「拍了四十一次都只有殘影」。
 - **隊徽**（2026-12-23 下午）：`team/img/brand/`，都是去背 PNG（由 Gemini 畫的 A1／A2／A3 去白底）。`crest.png` 主隊徽（淺色底用）、`crest-dark.png`／`crest-dark-120.png` 外圈加一圈奶油白描邊（黑底用，頁首頁尾用 120 那張）、`mark.png`／`mark-180.png`／`mark-64.png` 圓形小圖示（分頁小圖示、浮水印）、`wordmark.png`／`wordmark-dark.png`／`wordmark-dark-360.png` 字標（頁尾最下面）。主站的立體黏土 logo 不動。「關於」頁最下面的「識別系統」有三個並排與六個色票。
 - **比分條**：頁首上面那條（`#tick`），由 `chrome()` 從 `TEAM_GAMES` 算：最後一場有 `res` 的比賽＋第一筆 `open:true`，不用另外維護。**官方合作夥伴**：頁尾上方四個假贊助，文字在介面文字 `T` 的 `partners`（中英），純文字排版、沒有圖，一看就是玩笑的才可以放。
 - **質感**：深色區塊的顆粒是 `--grain`（SVG 雜訊），浮水印是加 `wm` class（淡淡的小圖示），區塊標題左邊的粗線在 `.sec-h h2::before`。不要加進場動畫。

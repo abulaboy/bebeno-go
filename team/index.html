@@ -79,7 +79,7 @@ h1,h2,h3,p,figure{margin:0}
 /* 首頁主視覺 */
 .hero{position:relative;background:#000}
 .hero-img{width:100%;height:min(74vh,54vw);min-height:400px;object-fit:cover;object-position:50% 16%;background:#7b7b79 50% 16%/cover no-repeat}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.6) 62%,#000 100%)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.34) 42%,rgba(0,0,0,0) 68%),linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.6) 62%,#000 100%)}
 .hero-txt{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(18px,3.4vw,44px)}
 .dateline{font-size:.86rem;font-weight:700;color:var(--gold)}
 .hero h1{font-size:clamp(1.85rem,5.4vw,4.5rem);line-height:1.1;font-weight:900;margin:.15em 0 .28em;max-width:15em;text-wrap:balance}
@@ -158,7 +158,7 @@ html[data-lang="en"] .art .body p{line-height:1.75}
 .dark-gal .gal span{color:var(--mute-d)}
 
 /* 球員 */
-.rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
 .rgrid.page{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
 .ptile{position:relative;display:block;text-decoration:none;color:inherit;background:var(--deep)}
 .ptile .pic{overflow:hidden;aspect-ratio:1/1}
@@ -530,6 +530,12 @@ html[data-lang="en"] .nd .st{line-height:1.75}
 .nd-kit .zb img{width:100%;height:auto}
 .planned{font-size:.88rem;margin-top:.5rem}
 .planned a{color:var(--gold);font-weight:700;text-underline-offset:.25em}
+.arena,.sheet-k{margin-top:clamp(24px,3.6vw,48px)}
+.arena .eyebrow,.sheet-k .eyebrow{display:block;margin-bottom:.6rem}
+.zs{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.zs img{width:100%;height:auto}
+@media (min-width:861px) and (max-width:1180px){.nav a{padding:0 .5rem;font-size:.9rem}#brandSub{display:none}}
+@media (min-width:861px) and (max-width:1000px){.brand b{display:none}.rgrid:not(.page){grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 合作夥伴 */
 .partners{padding-bottom:clamp(20px,3vw,34px);margin-bottom:clamp(20px,3vw,34px);border-bottom:1px solid var(--line-d)}
 .partners .pt-h{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.9rem}
@@ -610,7 +616,7 @@ html[data-lang="en"] .partners li b{font-family:"Anek Latin",sans-serif;font-wei
 <div class="lb" id="lb" role="dialog" aria-modal="true" data-act="close"><img alt=""><p></p></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261223g"></script>
+<script src="data.js?v=20261225a"></script>
 <script>
 (function(){
 'use strict';
@@ -622,28 +628,28 @@ var YT='https://www.youtube.com/@bebeno_go';
 var T={
 zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',navAria:'球隊網站',
  nav:{home:'首頁',news:'新聞',roster:'球員',schedule:'賽程',nights:'主題之夜',scout:'球探部',shop:'商店',about:'關於'},
- nightsT:'主題之夜',nightsLead:'每一套主題之夜，是一件特別版球衣配一座地板。六套都準備好了，就等比賽開打。',regular:'平常的樣子',sixSets:'六套主題之夜',when:'登場時機',details:'細節',
- kitL:'特別版球衣',courtL:'主題地板',courtReg:'主場地板',seeNight:'看這一套',allNights:'六套全部看',toProduct:'到商店看這件球衣',toNight:'看這套主題之夜',backNights:'回主題之夜',wornByN:'穿的人',
+ nightsT:'主題之夜',nightsLead:'每一套主題之夜，是一件特別版球衣配一座地板。十套都準備好了，就等比賽開打。',regular:'平常的樣子',sixSets:'十套主題之夜',arenaL:'整座球館的樣子',sheetL:'球衣設計稿：正面、背面和 MIGO 的 8XL',sheetP:'設計稿：正面、背面和球褲',when:'登場時機',details:'細節',
+ kitL:'特別版球衣',courtL:'主題地板',courtReg:'主場地板',seeNight:'看這一套',allNights:'十套全部看',toProduct:'到商店看這件球衣',toNight:'看這套主題之夜',backNights:'回主題之夜',wornByN:'穿的人',
  planned:'預定場地：{c}（如果有對手的話）',tickLast:'上一場',tickNext:'下一場',tickApply:'報名',
  partnersT:'官方合作夥伴',partnersS:'（都是我們自己）',partners:[['拉度幣','官方指定貨幣'],['談判用犛牛肉乾','官方指定零食'],['隊友安全距離捲尺','官方指定量具'],['Kazi 攝影','官方指定模糊']],
- idT:'識別系統',idP:'隊徽跟 BEBENO go 的圓頂標誌是同一個，只是畫得比較銳利，方便繡在球衣上。小圖示用在網站角落，字標用在頁尾。',idN:['主隊徽','小圖示','字標'],idC:['奶油白','孔雀藍','橘','金','紫','青藍'],
+ idT:'球隊隊徽',idP:'隊徽跟 BEBENO go 的圓頂標誌是同一個，只是畫得比較銳利，方便繡在球衣上。小圖示用在網站角落，字標用在頁尾。',idN:['主隊徽','小圖示','字標'],idC:['奶油白','孔雀藍','橘','金','紫','青藍'],
  cart:'購物車',read:'讀這則新聞',toSched:'看賽程戰績',
  rW:'勝',rL:'敗',rPct:'勝率',rPpg:'場均得分',rOpp:'場均失分',rMin:'總比賽時間',
  recLine:'開季到現在，還沒有任何一場比賽真的開打。',recHow:'怎麼辦到的',fiction:'虛構球隊，純屬好玩',
  latest:'最新消息',allNews:'全部消息',
- rosterH:'球員',rosterP:'五位球員。其中四位希望第五位離他們遠一點。',rosterAll:'完整名單',
+ rosterH:'球員',rosterP:'六位球員。前四位希望後兩位離他們遠一點。',rosterAll:'完整名單',
  shopH:'球隊商店',shopP:'主場奶油白，客場孔雀藍，還有一件 8XL。',shopGo:'逛商店',
  scoutH:'球探部',scoutQ:'「下一位，已經在路上了。」',scoutBy:'隊長 Rudy 在 MIGO 簽約那天說的。這是他的名單。',scoutGo:'看追蹤名單',
  newsT:'球隊新聞',newsP:'新聞稿、簽約消息和比賽報導。比賽報導目前都很短。',big:'頭條',
- backNews:'回新聞列表',photos:'照片',relP:'相關球員',goto:{'#/shop':'去球隊商店','#/scout':'看追蹤名單','#/schedule':'看賽程戰績','#/nights':'看六套主題之夜'},
- rosterT:'球員名單',rosterLead:'四位創始球員，加上一位從喜馬拉雅山簽回來的中鋒。',newP:'新秀',kitHome:'主場球衣',kitAway:'客場球衣',
- stats:'本季數據',statsNote:'本季還沒有任何一場比賽開打，以上都是練球數據。',injSt:'傷兵名單',buy:'看他的球衣',adv:'冒險紀錄',backRoster:'回球員名單',
+ backNews:'回新聞列表',photos:'照片',relP:'相關球員',goto:{'#/shop':'去球隊商店','#/scout':'看追蹤名單','#/schedule':'看賽程戰績','#/nights':'看十套主題之夜'},
+ rosterT:'球員名單',rosterLead:'四位創始球員、一位從喜馬拉雅山簽回來的中鋒，還有一位到現在沒有人拍清楚的後衛。',newP:'新秀',kitHome:'主場球衣',kitAway:'客場球衣',
+ stats:'本季數據',statsNote:'本季還沒有任何一場比賽開打，以上都是練球數據。',injSt:'傷兵名單',buy:'看這位的球衣',adv:'冒險紀錄',backRoster:'回球員名單',
  schedT:'開季 {w} 勝 {l} 敗，總比賽時間 {m}',results:'比賽結果',nextG:'下一場',homeG:'主場',awayG:'客場',vs:'對',at:'作客',
  forfeit:'對手棄賽',win:'勝',loss:'敗',tbd:'時間待定',wanted:'對手徵求中',apply:'我敢，報名當對手',
  rule:'國際籃球規則：棄賽的比賽記為 20 比 0。所以這些分數都是紀錄台記的。',
  leaders:'數據王',injury:'傷兵名單',iP:'球員',iW:'傷勢',iS:'狀態',
  scoutT:'全球傳說追蹤名單',scoutIntro:'這份名單，是四個人跑遍世界拍《這是哪裡啦？！》的時候，Rudy 一路聽當地人說、一路記下來的。照片都是 Kazi 拍的。他習慣邊跑邊拍，所以每一張都很糊。',
- signed:'已簽約',signedP:'名單上第一位，也是目前唯一簽下來的一位。2026-12-17 在喜馬拉雅山區簽約，簽約金是一包犛牛肉乾。',seePlayer:'看球員頁',
+ signed:'已簽約',signedP:'名單上第一位簽下來的。2026-12-17 在喜馬拉雅山區簽約，簽約金是一包犛牛肉乾。',signedG:'第二位簽下來的。2026-12-25 在法國洛澤爾的山路上簽約，第一份合約被牠吃掉了，這是第二份。',seePlayer:'看球員頁',
  rudyNote:'Rudy 的球探筆記',mateNote:'隊友意見',allMates:'其他三位',posP:'預定位置',snack:'談判零食',progress:'簽約進度',
  scoutFoot:'名單上都是世界各地流傳的民間傳說。追蹤照是我們自己做的示意圖，球探筆記和隊友意見也都是創作。',
  shopT:'球隊商店',keeper:'店長 Ladu 的話',shopNote:'這是一間概念店。商品都還沒有真的開賣，標價用的是球隊自己發行的拉度幣，結帳不會收錢。',shopWish:'想要哪一件做成實體？到聯絡頁跟我們說',
@@ -654,7 +660,7 @@ zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',na
  empty:'購物車是空的。Ladu 翻了一個白眼。',total:'合計',checkout:'結帳',clear:'清空購物車',remove:'移除',minus:'減少一件',plus:'增加一件',
  eggT:'這是假的，但謝謝你！',eggB:'你的支持已經打包寄往世界各地。這間店還沒有真的開賣，所以沒有收你任何錢，拉度幣也原封不動還給你。',eggGo:'去看《這是哪裡啦？！》',eggStay:'繼續逛',
  oppT:'收到，你很勇敢。',oppB:'不過要先說：這是一支虛構的球隊，所以沒有地方可以報到。你的勇氣，Ladu 已經記下來了。',ok:'好',
- aboutT:'關於球隊',kitT:'球衣',courtT:'主場',brandT:'標誌',
+ aboutT:'關於球隊',kitT:'球衣',courtT:'主場',brandT:'BEBENO go 品牌標誌',
  capJersey:'主場球衣是奶油白底配彩色 BEBENO，客場是深孔雀藍配金字；領口、袖口和球褲都有印度花紋鑲邊。',
  capCourt:'主場地板是一整張世界地圖，三分線內換成淺色人字拼木地板、跟外圈的黃色直條木紋分開，兩邊禁區一橘一紫，中圈放 BEBENO go 標誌。每場客場比賽，就是一趟《這是哪裡啦？！》的旅行。',
  capBrand:'BEBENO go 品牌標誌系統：主標、字標、字標加 go、圓頂副標、圓形徽章（WHERE ON EARTH）、B 字帽徽。球衣、帽子和臂章都從這套延伸。',
@@ -663,28 +669,28 @@ zh:{site:'BEBENO go 籃球隊',brandSub:'籃球隊',skip:'跳到主要內容',na
  close:'關閉',zoom:'放大看',wd:['日','一','二','三','四','五','六'],notFound:'找不到這一頁。'},
 en:{site:'BEBENO go Basketball',brandSub:'Basketball',skip:'Skip to main content',navAria:'Team site',
  nav:{home:'Home',news:'News',roster:'Roster',schedule:'Schedule',nights:'Theme Nights',scout:'Scouting',shop:'Shop',about:'About'},
- nightsT:'Theme Nights',nightsLead:'Each Theme Night pairs a special-edition kit with its own court. All six are ready. All they need is a game.',regular:'The regular look',sixSets:'Six Theme Nights',when:'When',details:'Details',
- kitL:'Special-edition kit',courtL:'Themed court',courtReg:'Home court',seeNight:'See this night',allNights:'See all six',toProduct:'See this jersey in the store',toNight:'See its Theme Night',backNights:'Back to Theme Nights',wornByN:'Worn by',
+ nightsT:'Theme Nights',nightsLead:'Each Theme Night pairs a special-edition kit with its own court. All ten are ready. All they need is a game.',regular:'The regular look',sixSets:'Ten Theme Nights',arenaL:'The whole arena',sheetL:'Kit design sheet: front, back and MIGO’s 8XL',sheetP:'Design sheet: front, back and shorts',when:'When',details:'Details',
+ kitL:'Special-edition kit',courtL:'Themed court',courtReg:'Home court',seeNight:'See this night',allNights:'See all ten',toProduct:'See this jersey in the store',toNight:'See its Theme Night',backNights:'Back to Theme Nights',wornByN:'Worn by',
  planned:'Planned court: the {c}, if an opponent turns up',tickLast:'Final',tickNext:'Next',tickApply:'Sign up',
  partnersT:'Official partners',partnersS:'(all of them are us)',partners:[['Ladu Coin','Official currency'],['Negotiation Yak Jerky','Official snack'],['Safe Distance Tape','Official measuring device'],['Kazi Photo','Official blur']],
- idT:'Identity',idP:'The crest is the same BEBENO go dome, drawn sharper so it can be stitched on a jersey. The small mark sits in the corners of this site and the wordmark closes each page.',idN:['Primary crest','Small mark','Wordmark'],idC:['Cream','Peacock blue','Orange','Gold','Purple','Teal'],
+ idT:'Team crest',idP:'The crest is the same BEBENO go dome, drawn sharper so it can be stitched on a jersey. The small mark sits in the corners of this site and the wordmark closes each page.',idN:['Primary crest','Small mark','Wordmark'],idC:['Cream','Peacock blue','Orange','Gold','Purple','Teal'],
  cart:'Cart',read:'Read the story',toSched:'See the schedule',
  rW:'W',rL:'L',rPct:'Win pct',rPpg:'Points per game',rOpp:'Points allowed',rMin:'Total minutes played',
  recLine:'Not one game has actually tipped off yet this season.',recHow:'How that happened',fiction:'A fictional team, just for fun',
  latest:'Latest news',allNews:'All news',
- rosterH:'Roster',rosterP:'Five players. Four of them would like the fifth to stand a little farther away.',rosterAll:'Full roster',
+ rosterH:'Roster',rosterP:'Six players. The first four would like the last two to stand a little farther away.',rosterAll:'Full roster',
  shopH:'Team store',shopP:'Cream at home, peacock blue on the road, and one 8XL.',shopGo:'Visit the store',
  scoutH:'Scouting',scoutQ:'“The next one is already on the way.”',scoutBy:'Captain Rudy said it the day MIGO signed. This is his list.',scoutGo:'See the Legend Board',
  newsT:'Team news',newsP:'Press releases, signings and game reports. The game reports are short so far.',big:'Top story',
- backNews:'Back to all news',photos:'Photos',relP:'Related player',goto:{'#/shop':'Go to the team store','#/scout':'See the Legend Board','#/schedule':'See the schedule','#/nights':'See the six Theme Nights'},
- rosterT:'Roster',rosterLead:'Four founders, plus a center signed out of the Himalayas.',newP:'Rookie',kitHome:'Home kit',kitAway:'Away kit',
+ backNews:'Back to all news',photos:'Photos',relP:'Related player',goto:{'#/shop':'Go to the team store','#/scout':'See the Legend Board','#/schedule':'See the schedule','#/nights':'See the ten Theme Nights'},
+ rosterT:'Roster',rosterLead:'Four founders, a center signed out of the Himalayas and a guard nobody has managed to photograph clearly.',newP:'Rookie',kitHome:'Home kit',kitAway:'Away kit',
  stats:'Season stats',statsNote:'No game has tipped off this season. These are all practice numbers.',injSt:'Injury report',buy:'See his jersey',adv:'Expedition photos',backRoster:'Back to the roster',
  schedT:'{w}–{l} to open the season. Total playing time {m}',results:'Results',nextG:'Next game',homeG:'Home',awayG:'Away',vs:'vs',at:'at',
  forfeit:'Opponent forfeited',win:'W',loss:'L',tbd:'Date to be set',wanted:'Opponent wanted',apply:'I dare. Sign me up as the opponent',
  rule:'International rules: a forfeited game is scored 20–0. So every one of these points was entered by the scorer’s table.',
  leaders:'Stat leaders',injury:'Injury report',iP:'Player',iW:'Injury',iS:'Status',
  scoutT:'The Legend Board',scoutIntro:'Rudy built this list while the four of them traveled the world for Where on Earth?!, writing down every legend the locals told him. Kazi took the photos. He takes photos while running, so all of them are blurry.',
- signed:'Signed',signedP:'First on the board and the only one signed so far. He signed in the Himalayas on 2026-12-17 for one bag of yak jerky.',seePlayer:'See his player page',
+ signed:'Signed',signedP:'The first one signed. He signed in the Himalayas on 2026-12-17 for one bag of yak jerky.',signedG:'The second one signed, on a mountain road in Lozère, France, on 2026-12-25. It ate the first contract. This is the second.',seePlayer:'See his player page',
  rudyNote:'Rudy’s scouting note',mateNote:'Teammate comment',allMates:'The other three',posP:'Projected position',snack:'Negotiation snack',progress:'Signing progress',
  scoutFoot:'Everyone on this board is a folk legend from somewhere in the world. The tracking photos are illustrations we made ourselves, and the scouting notes and teammate comments are fiction.',
  shopT:'Team store',keeper:'A word from Ladu, the shopkeeper',shopNote:'This is a concept store. Nothing is actually on sale yet, prices are in Ladu coins, the team’s own currency, and checkout takes no money.',shopWish:'Want one made for real? Tell us on the contact page',
@@ -743,6 +749,7 @@ function pim(p,lazy){var lz=lazy===false?'':' loading="lazy"';
 function tagOf(p){var k=p.stock||p.tag;return k?'<span class="tagc '+k+'">'+esc(t('tags')[k])+'</span>':''}
 function prodCard(p,big){return '<a class="prod'+(big===true?' big':'')+'" href="#/shop/'+p.id+'"><div style="position:relative">'+tagOf(p)+pim(p)+'</div><h3>'+esc(x(p.name))+'</h3><div class="sub">'+esc(x(p.sub))+'</div>'+price(p.price,true)+'</a>'}
 
+function pad(n){return(n<10?'0':'')+n}
 /* ---------- 各頁 ---------- */
 function ptile(p){return '<a class="ptile" href="#/player/'+p.id+'" style="--c:'+p.color+'"><div class="pic"><img src="'+esc(p.img)+'" alt="" loading="lazy" width="600" height="600"></div><span class="no num">'+p.num+'</span>'+(p.isNew?'<span class="newp">'+esc(t('newP'))+'</span>':'')+'<div class="meta"><div class="nm">'+esc(x(p.name))+'</div><div class="ps">'+esc(x(p.pos))+'</div></div></a>'}
 function ncard(n){return '<a class="ncard" href="#/news/'+n.id+'"><figure><img src="'+esc(n.img)+'" alt="" loading="lazy"></figure><div><time datetime="'+n.d+'">'+n.d+'</time><h3>'+esc(x(n).s||x(n).t)+'</h3><p>'+esc(x(n).b)+'</p></div></a>'}
@@ -753,15 +760,15 @@ function recStrip(slim){var r=record();
 
 var V={};
 V.home=function(){var ld=lead(),lx=x(ld),rest=N.filter(function(n){return n!==ld}).slice(0,3),nxt=G.filter(function(g){return g.open})[0];
- var picks=['jersey-migo','court-poster','migo-ball'].map(function(i){return by(PR,i)}).filter(Boolean);
+ var picks=['gevaudan-home','jersey-migo','migo-ball'].map(function(i){return by(PR,i)}).filter(Boolean);
  return '<section class="hero"><img class="hero-img" src="'+esc(ld.hero||ld.img)+'" alt="'+esc(x(ld.heroAlt))+'" width="1600" height="900" fetchpriority="high"'+(ld.heroLq?' style="background-image:url('+ld.heroLq+')"':'')+'><div class="shade"></div>'+
   '<div class="hero-txt"><div class="wrap"><div class="dateline"><time datetime="'+ld.d+'">'+ld.d+'</time></div><h1>'+esc(lx.t)+'</h1><p>'+esc(lx.b)+'</p>'+
   '<div class="btns"><a class="btn btn-pri" href="#/news/'+ld.id+'">'+esc(t('read'))+'</a><a class="btn btn-line" href="#/schedule">'+esc(t('toSched'))+'</a></div></div></div></section>'+
   recStrip()+
   (nxt?'<section class="nextbar"><div class="wrap"><div class="nb"><span class="k">'+esc(t('nextG'))+'</span><div class="w"><b><span class="ha">'+esc(t(nxt.home?'homeG':'awayG'))+'</span>'+esc(t('wanted'))+'</b><span>'+esc(x(nxt.note))+'</span></div><button type="button" class="btn btn-pri" data-act="opp">'+esc(t('apply'))+'</button></div></div></section>':'')+
   '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('latest'))+'</h2><a class="more" href="#/news">'+esc(t('allNews'))+'</a></div><div class="ngrid">'+rest.map(ncard).join('')+'</div></div></section>'+
-  (NT.length?'<section class="sec night wm"><div class="wrap"><div class="sec-h"><h2>'+esc(t('nightsT'))+'</h2><p>'+esc(t('nightsLead'))+'</p><a class="more" href="#/nights">'+esc(t('allNights'))+'</a></div><div class="rail">'+NT.map(function(n,i){var o=x(n);
-   return '<a class="ntc" href="#/nights/'+n.id+'"><img class="c" src="'+esc(n.courtS)+'" alt="" loading="lazy" width="672" height="378"><img class="k" src="'+esc(n.kitS)+'" alt="" loading="lazy" width="320" height="320"><span class="tx"><span class="no num">0'+(i+1)+'</span><b>'+esc(o.name)+'</b><small>'+esc(o.when)+'</small></span></a>'}).join('')+
+  (NT.length?'<section class="sec night wm"><div class="wrap"><div class="sec-h"><h2>'+esc(t('nightsT'))+'</h2><p>'+esc(t('nightsLead'))+'</p><a class="more" href="#/nights">'+esc(t('allNights'))+'</a></div><div class="rail">'+NT.slice(-4).concat(NT.slice(0,-4)).map(function(n){var o=x(n),i=NT.indexOf(n);
+   return '<a class="ntc" href="#/nights/'+n.id+'"><img class="c" src="'+esc(n.courtS)+'" alt="" loading="lazy" width="672" height="378"><img class="k" src="'+esc(n.kitS)+'" alt="" loading="lazy" width="320" height="320"><span class="tx"><span class="no num">'+pad(i+1)+'</span><b>'+esc(o.name)+'</b><small>'+esc(o.when)+'</small></span></a>'}).join('')+
    '<a class="ntc all" href="#/nights"><span><img src="img/brand/mark-180.png" alt="" loading="lazy" width="180" height="180"><b>'+esc(t('allNights'))+'</b></span></a></div></div></section>':'')+
   '<section class="sec"><div class="wrap"><div class="sec-h"><h2>'+esc(t('rosterH'))+'</h2><p>'+esc(t('rosterP'))+'</p><a class="more" href="#/roster">'+esc(t('rosterAll'))+'</a></div><div class="rgrid">'+P.map(ptile).join('')+'</div></div></section>'+
   '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('shopH'))+'</h2><p>'+esc(t('shopP'))+'</p><a class="more" href="#/shop">'+esc(t('shopGo'))+'</a></div>'+
@@ -809,9 +816,9 @@ V.schedule=function(){var r=record(),done=G.filter(function(g){return g.res}).re
  INJ.map(function(a){var pl=by(P,a.p);return pl?'<tr><td><a class="pl" href="#/player/'+pl.id+'"><img src="'+esc(pl.img)+'" alt="" loading="lazy"><span>'+esc(x(pl.name))+' <span class="num" style="color:var(--mute-d);font-size:.9em">'+pl.num+'</span></span></a></td><td>'+esc(x(a.what))+'</td><td><span class="lv l'+a.lv+'"></span>'+esc(x(a.st))+'</td></tr>':''}).join('')+'</tbody></table>'+
  '</div></section>'};
 
-V.scout=function(){var m=by(P,'migo');
+V.scout=function(){
  return '<div class="night"><div class="wrap ph"><h1>'+esc(t('scoutT'))+'</h1><p style="color:#c6d0d4">'+esc(t('scoutIntro'))+'</p></div><section class="sec" style="padding-top:clamp(10px,2vw,20px)"><div class="wrap">'+
- (m?'<div class="signed"><img src="img/news/migo-cave.jpg" alt="" loading="lazy" width="1600" height="900"><div class="b"><span class="stamp">'+esc(t('signed'))+'</span><h2>MIGO</h2><p>'+esc(t('signedP'))+'</p><div class="btns" style="margin-top:1rem"><a class="btn btn-pri" href="#/player/migo">'+esc(t('seePlayer'))+'</a></div></div></div>':'')+
+ [['gevaudan','img/news/gevaudan-hero.jpg','signedG'],['migo','img/news/migo-cave.jpg','signedP']].map(function(a){var m=by(P,a[0]);return m?'<div class="signed"><img src="'+a[1]+'" alt="" loading="lazy" width="1600" height="900"><div class="b"><span class="stamp">'+esc(t('signed'))+'</span><h2>'+esc(x(m.name))+'</h2><p>'+esc(t(a[2]))+'</p><div class="btns" style="margin-top:1rem"><a class="btn btn-pri" href="#/player/'+m.id+'">'+esc(t('seePlayer'))+'</a></div></div></div>':''}).join('')+
  '<div class="sgrid">'+SC.map(function(s){var mp=s.mate.who==='all'?null:by(P,s.mate.who);
   return '<article class="sc" id="sc-'+s.id+'"><figure><button type="button" data-act="zoom" data-src="'+esc(s.img)+'" data-cap="'+esc(x(s.cap))+'" aria-label="'+esc(t('zoom')+C()+s.name)+'"><img src="'+esc(s.img)+'" alt="" loading="lazy" width="800" height="600"></button><figcaption>'+esc(x(s.cap))+'</figcaption></figure><div class="b">'+
   '<h2>'+esc(s.name)+'</h2>'+(x(s.aka)?'<div class="aka">'+esc(x(s.aka))+'</div>':'')+'<div class="where">'+esc(x(s.where))+'</div><p class="fact">'+esc(x(s.fact))+'</p>'+
@@ -836,7 +843,7 @@ V.product=function(id){var p=by(PR,id);if(!p)return V.none();var pl=p.player&&by
  '<div class="lbl" style="color:var(--mute)">'+esc(t('cats')[p.cat])+'</div><h1>'+esc(x(p.name))+'</h1><div class="sub">'+esc(x(p.sub))+'</div>'+price(p.price,true)+
  (p.sizes?'<div class="lbl" id="szl">'+esc(t('size'))+'</div><div class="sizes" role="group" aria-labelledby="szl">'+p.sizes.map(function(s){return '<button type="button" data-act="size" data-id="'+p.id+'" data-size="'+s+'" aria-pressed="'+(pickSize[id]===s)+'">'+s+'</button>'}).join('')+'</div>':'')+
  '<div class="btns"><button type="button" class="btn btn-pri" data-act="add" data-id="'+p.id+'"'+(off?' disabled':'')+'>'+esc(off?t(p.stock==='out'?'soldOut':'soon'):t('add'))+'</button>'+(pl?'<a class="btn btn-line" href="#/player/'+pl.id+'">'+esc(t('wornBy').replace('{n}',x(pl.name)))+'</a>':'')+(p.night&&by(NT,p.night)?'<a class="btn btn-line" href="#/nights/'+p.night+'">'+esc(t('toNight'))+'</a>':'')+'</div><p class="hint" id="hint" role="alert"></p>'+
- '<p class="desc">'+esc(x(p.desc))+'</p><p class="concept">'+esc(t('concept'))+'</p></div></div></div></section></div>'};
+ '<p class="desc">'+esc(x(p.desc))+'</p><p class="concept">'+esc(t('concept'))+'</p></div></div>'+(p.sheet?'<div class="sheet-k"><span class="eyebrow">'+esc(t(p.night?'sheetL':'sheetP'))+'</span>'+zimg('zs',p.sheet,x(p.name)+B()+t(p.night?'sheetL':'sheetP'),1600,1067,true)+'</div>':'')+'</div></section></div>'};
 
 V.about=function(){var S=ST[L()]||{};
  return '<div class="light"><div class="wrap ph"><h1>'+esc(t('aboutT'))+'</h1></div><section class="sec" style="padding-top:0"><div class="wrap">'+
@@ -859,14 +866,14 @@ V.nights=function(){
  '<section class="sec light"><div class="wrap"><div class="sec-h"><h2>'+esc(t('regular'))+'</h2></div><div class="reg">'+reg.map(function(a){return '<figure><img src="'+a[0]+'" alt="'+esc(a[1])+'" loading="lazy" width="'+a[2]+'" height="'+a[3]+'"><figcaption>'+esc(a[1])+'</figcaption></figure>'}).join('')+'</div></div></section>'+
  '<section class="sec"><div class="wrap"><div class="sec-h"><h2>'+esc(t('sixSets'))+'</h2></div>'+NT.map(function(n,i){var o=x(n),u='#/nights/'+n.id;
   return '<article class="nset'+(i%2?' rev':'')+'"><a class="nset-pix" href="'+u+'" tabindex="-1" aria-hidden="true"><span class="cw"><img class="c" src="'+esc(n.court)+'" alt="" loading="lazy" width="1344" height="756"></span><img class="k" src="'+esc(n.kit)+'" alt="" loading="lazy" width="900" height="900"></a>'+
-  '<div class="nset-b"><span class="nset-no num" aria-hidden="true">0'+(i+1)+'</span><div><h3><a href="'+u+'">'+esc(o.name)+'</a></h3><p class="pair">'+esc(o.kit.name)+(L()==='en'?' + ':'＋')+esc(o.court.name)+'</p><p class="whenc"><b>'+esc(t('when'))+'</b><span>'+esc(o.when)+'</span></p><p class="story">'+esc(o.kit.story)+'</p></div>'+
+  '<div class="nset-b"><span class="nset-no num" aria-hidden="true">'+pad(i+1)+'</span><div><h3><a href="'+u+'">'+esc(o.name)+'</a></h3><p class="pair">'+esc(o.kit.name)+(L()==='en'?' + ':'＋')+esc(o.court.name)+'</p><p class="whenc"><b>'+esc(t('when'))+'</b><span>'+esc(o.when)+'</span></p><p class="story">'+esc(o.kit.story)+'</p></div>'+
   '<a class="btn btn-line" href="'+u+'">'+esc(t('seeNight'))+'<span class="sr">'+C()+esc(o.name)+'</span></a></div></article>'}).join('')+'</div></section>'};
 V.night=function(id){var n=by(NT,id);if(!n)return V.none();var o=x(n),i=NT.indexOf(n),pv=NT[(i+NT.length-1)%NT.length],nx=NT[(i+1)%NT.length],pl=by(P,n.player),pr=by(PR,n.product);
- return '<div class="nt-dark"><div class="wrap ph nd-head"><a class="crumb" href="#/nights">'+esc(t('backNights'))+'</a><div class="no num">0'+(i+1)+' / 0'+NT.length+'</div><h1>'+esc(o.name)+'</h1><p class="whenc" style="margin-top:.8rem"><b>'+esc(t('when'))+'</b><span>'+esc(o.when)+'</span></p></div>'+
+ return '<div class="nt-dark"><div class="wrap ph nd-head"><a class="crumb" href="#/nights">'+esc(t('backNights'))+'</a><div class="no num">'+pad(i+1)+' / '+pad(NT.length)+'</div><h1>'+esc(o.name)+'</h1><p class="whenc" style="margin-top:.8rem"><b>'+esc(t('when'))+'</b><span>'+esc(o.when)+'</span></p></div>'+
  '<div class="wrap">'+zimg('nd-court',n.court,o.court.name,1344,756,false)+'</div>'+
- '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="nd"><div><span class="eyebrow">'+esc(t('courtL'))+'</span><h2>'+esc(o.court.name)+'</h2><p class="st">'+esc(o.court.story)+'</p></div><div>'+dlist(o.court.d)+'</div></div></div></section></div>'+
+ '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="nd"><div><span class="eyebrow">'+esc(t('courtL'))+'</span><h2>'+esc(o.court.name)+'</h2><p class="st">'+esc(o.court.story)+'</p></div><div>'+dlist(o.court.d)+'</div></div>'+(n.arena?'<div class="arena"><span class="eyebrow">'+esc(t('arenaL'))+'</span>'+zimg('nd-court',n.arena,o.court.name+B()+t('arenaL'),1600,900,true)+'</div>':'')+'</div></section></div>'+
  '<div class="light"><section class="sec"><div class="wrap"><div class="nd-kit"><div>'+zimg('zb',n.kit,o.kit.name,900,900,true)+'</div><div class="nd" style="display:block"><span class="eyebrow">'+esc(t('kitL'))+'</span><h2>'+esc(o.kit.name)+'</h2><div class="sub">'+esc(o.kit.sub)+(pl?B()+esc(t('wornByN'))+C()+esc(x(pl.name))+' '+pl.num:'')+'</div><p class="st">'+esc(o.kit.story)+'</p><div style="margin-top:1.4rem">'+dlist(o.kit.d)+'</div>'+
- '<div class="btns" style="margin-top:1.4rem">'+(pr?'<a class="btn btn-pri" href="#/shop/'+pr.id+'">'+esc(t('toProduct'))+'</a>':'')+(pl?'<a class="btn btn-line" href="#/player/'+pl.id+'">'+esc(t('wornBy').replace('{n}',x(pl.name)))+'</a>':'')+'</div></div></div></div></section></div>'+
+ '<div class="btns" style="margin-top:1.4rem">'+(pr?'<a class="btn btn-pri" href="#/shop/'+pr.id+'">'+esc(t('toProduct'))+'</a>':'')+(pl?'<a class="btn btn-line" href="#/player/'+pl.id+'">'+esc(t('wornBy').replace('{n}',x(pl.name)))+'</a>':'')+'</div></div></div>'+(n.sheet?'<div class="sheet-k"><span class="eyebrow">'+esc(t('sheetL'))+'</span>'+zimg('zs',n.sheet,o.kit.name+B()+t('sheetL'),1600,1067,true)+'</div>':'')+'</div></section></div>'+
  '<div class="wrap"><nav class="pager" style="margin-block:clamp(20px,3vw,36px);border-top:0"><a href="#/nights/'+pv.id+'">← '+esc(x(pv).name)+'</a><a href="#/nights/'+nx.id+'">'+esc(x(nx).name)+' →</a></nav></div>'};
 V.none=function(){return '<div class="wrap ph"><h1>'+esc(t('notFound'))+'</h1><p><a href="#/">'+esc(t('nav').home)+'</a></p></div>'};
 
