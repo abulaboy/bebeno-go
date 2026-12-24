@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-24', href:'spot/',
+   zh:'📘 景點介紹頁一次新增 26 集（中／英文雙語）：SPOT.22～25、SPOT.27～48（懷托摩螢火蟲洞、拉利貝拉、張掖丹霞、佩特拉、巨人堤道、十六湖等），可從互動地圖與景點索引頁觀看簡介、冷知識與世界類似地點',
+   en:'📘 26 new bilingual spot guides added: SPOT.22–25 & SPOT.27–48 (Waitomo, Lalibela, Zhangye Danxia, Petra, Giant\'s Causeway, Plitvice Lakes and more) — browse them from the interactive map or guide index'},
   {d:'2026-12-24', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 40 集〈摩洛哥・伊夫蘭：非洲居然下大雪還曾冷到 -23.9°C？！藏在北非山區的歐式小瑞士〉',
    en:'New Offbeat Travel Four-Panel comic #40: Ifrane, Morocco: Africa\'s Coldest Town (-23.9°C) With Snow & Alpine Roofs!'},
