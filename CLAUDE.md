@@ -198,7 +198,12 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 入口：「關於 BEBENO 公司」分頁列的「棒球隊」（`jio-m33-script` 的 `EXTRA`），不放首頁與主導覽列。
 - 分頁都在 `baseball/index.html`（井字號切換）：`#/`、`#/news(/id)`、`#/roster`、`#/player/id`、`#/schedule`、`#/uniforms(/id)`、`#/ballpark`、`#/shop(/id)`、`#/about`；3D 球場在 `baseball/park/`。
 - 資料都在 `baseball/data.js`（中英兩份）：`BB_PLAYERS`、`BB_NEWS`、`BB_GAMES`、`BB_LEADERS`、`BB_UNIFORMS`、`BB_PARK`、`BB_PRODUCTS`、`BB_STORY`。改完換掉 index.html 裡 `data.js?v=`（改 kit.js 就換 `kit.js?v=`）。戰績由 `BB_GAMES` 自動算；「下一場」抓第一筆 `open:true`，`uni` 是當天球衣 id。
-- 球衣、隊徽、號碼、球場平面圖、商品圖都是 `baseball/kit.js` 畫的 SVG，不是圖檔。加一套球衣＝在 `BB_UNIFORMS` 加一筆（`spec` 寫底色、滾邊、底紋 mandala/pin/grid/dots、袖口、字樣、號碼色、extra），並在 index.html 的 `STG` 補舞台底色。
+- **球衣圖**（2026-12-25 起）：頁面上的球衣是 `baseball/img/kit/` 的 webp（布料模擬圖），由 `baseball/tools/` 產生，不要手改圖。檔名：`<id>-front`（1000 寬）、`<id>-front-s`（440）、`<id>-back-<球員id>`、`<id>-back-s`、`<id>-a｜b｜c`（細節特寫，說明在 `BB_DETAILS`）。頁面用 `jer(id,'front'|'back',{name:球員id},大圖?)` 取圖。
+  - 重出圖：在任一工作資料夾裝 `npm i @resvg/resvg-js`、`pip install opencv-python numpy`，複製 `tools/*` 過去後設 `BB=<repo>/baseball`，依序跑 `node flat.js layers [id…]`（把 `BB_UNIFORMS[].spec` 畫成分層設計圖）→ `python3 cloth.py layers out id…`（算皺褶、光影、布紋、車縫；`QUICK=1` 只出 RUDY）→ `python3 details.py`（切特寫），再把 `out/*.webp`、`det/*.webp` 複製到 `img/kit/`。
+  - 加一套球衣：`BB_UNIFORMS` 加一筆（`spec`：底色、滾邊、底紋 mandala/pin/grid/dots、袖口、字樣、號碼色、extra）→ `details.py` 的 `STG`、`C` 補一筆 → 出圖 → index.html 的 `STG` 與 `BB_DETAILS` 補上。加球員要重出每一套的背面。
+  - 是電腦模擬圖，不是實體照片，頁面上的說明（`simN`）要留著。
+- 隊徽、字標、球場平面圖、其他商品圖還是 `baseball/kit.js` 畫的 SVG；分享預覽圖是 `baseball/img/og.jpg`。
+- **奶茶杯抽籤小遊戲**：首頁與關於頁的 `lotBox()`，只有 Rudy、Teju、Idhu、Kazi 抽，外野沒人歸 Ladu、內野沒人空著；評語在 `T` 的 `lotS`。**對手球探報告**：賽程頁，資料在 `BB_OPP`。
 - 主場球衣是唯一有實體設計稿的（實際打樣進度要問老闆，沒確認前網站不要寫「已打樣」；設計稿 `baseball/img/home-techflat.jpg`，原稿在雲端「BEBENO 棒球隊」資料夾）；打樣照回來後放 `baseball/img/` 並更新 `home` 的 `real`。
 - 主梗：五個人守九個位置、每局奶茶杯抽籤、Ladu 全息投影守三個外野；每場都真的打、還沒贏過，但每場留一個「隊史第一次」（該場的 `first`／`firstN`）。讓球隊贏第一場是老闆才能決定的劇情。
 - 球衣背後名字只用 RUDY／TEJU／IDHU／KAZI／MIGO／LADU，不放任何真人或小孩名字。

@@ -9,7 +9,7 @@
 <meta property="og:title" content="BEBENO 棒球隊">
 <meta property="og:description" content="五個人、九個位置、一顆全息吉祥物。球衣系列、定位針球場、賽程與球隊商店。虛構球隊，純屬好玩。">
 <meta property="og:url" content="https://bebenogo.com/baseball/">
-<meta property="og:image" content="https://bebenogo.com/baseball/img/home-techflat.jpg">
+<meta property="og:image" content="https://bebenogo.com/baseball/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e0a1c">
 <link rel="icon" href="../icon-64.png">
@@ -127,7 +127,7 @@ ul,ol{list-style:none}
 .stage.lt::before{filter:invert(1);opacity:.8}
 .stage.or{background:radial-gradient(ellipse at 50% 38%,#ffb260 0%,#e06f12 70%,#a94e06 100%)}
 .stage.tl{background:radial-gradient(ellipse at 50% 38%,#2cc0b4 0%,#0d6f69 70%,#084844 100%)}
-.stage svg{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.stage svg,.stage .jer{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
 .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(10px,2.4vw,26px) clamp(4px,1.6vw,18px)}
 .duo svg:first-child{transform:translateX(7%) rotate(-3deg)}
 .duo svg:last-child{transform:translateX(-7%) translateY(4%) rotate(4deg)}
@@ -153,7 +153,7 @@ ul,ol{list-style:none}
 .next h3{font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:900;line-height:1.3}
 .next p{font-size:.88rem;font-weight:700;opacity:.85}
 .next .uni{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:900;font-size:.85rem;background:rgba(0,0,0,.14);border-radius:14px;padding:.3rem .9rem .3rem .3rem}
-.next .uni svg{width:62px}
+.next .uni svg,.next .uni .jer{width:62px}
 @media(max-width:700px){.next .wrap{grid-template-columns:auto 1fr}.next .uni{grid-column:1/-1;justify-self:start}}
 
 /* 卡片格 */
@@ -168,7 +168,7 @@ ul,ol{list-style:none}
 .ncard figure{aspect-ratio:16/10;overflow:hidden;background:#2c1f55;display:grid;place-items:center}
 .ncard figure img{width:100%;height:100%;object-fit:cover}
 .ncard figure .stage{width:100%;height:100%;border-radius:0;display:grid;place-items:center}
-.ncard figure .stage svg{height:100%;width:auto;max-height:100%}
+.ncard figure .stage svg,.ncard figure .stage .jer{height:100%;width:auto;max-height:100%}
 .ncard figure .duo{padding:4% 14%}
 .ncard figure .solo{padding:3%}
 .ncard .tx{padding:.9rem 1rem 1.1rem}
@@ -248,7 +248,7 @@ ul,ol{list-style:none}
 .game h3 em{font-style:normal;font-weight:700;font-size:.8rem;color:var(--mute-l);margin-right:.3rem}
 .game p{font-size:.86rem;color:#4b4263;line-height:1.55}
 .game .ujer{display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:.68rem;font-weight:900;width:66px;text-align:center;line-height:1.25}
-.game .ujer svg{width:56px}
+.game .ujer svg,.game .ujer .jer{width:56px}
 .game .sc{font-size:1.5rem;line-height:1;text-align:right;white-space:nowrap}
 .game .sc small{display:block;font-family:var(--f-b);font-stretch:100%;font-size:.7rem;font-weight:900;letter-spacing:.06em}
 .game .ex{grid-column:1/-1}
@@ -301,8 +301,8 @@ ul,ol{list-style:none}
 .cats button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .prod{display:block;text-decoration:none;position:relative}
 .prod .im{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff;display:grid;place-items:center;border:1px solid var(--line-l)}
-.prod .im svg{width:86%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
-.prod .im.holo svg{opacity:.55;filter:hue-rotate(150deg) saturate(1.6) drop-shadow(0 0 14px #39b8e0)}
+.prod .im svg,.prod .im .jer{width:86%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.prod .im.holo svg,.prod .im.holo .jer{opacity:.55;filter:hue-rotate(150deg) saturate(1.6) drop-shadow(0 0 14px #39b8e0)}
 .prod .chip{position:absolute;left:10px;top:10px;z-index:2}
 .prod h3{font-size:.98rem;font-weight:900;margin-top:.5rem;line-height:1.35}
 .prod p{font-size:.8rem;color:var(--mute-l);line-height:1.4}
@@ -312,8 +312,8 @@ ul,ol{list-style:none}
 .pd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,48px);align-items:start}
 @media(max-width:760px){.pd{grid-template-columns:1fr}}
 .pd .im{aspect-ratio:1;border-radius:18px;background:#fff;display:grid;place-items:center;border:1px solid var(--line-l)}
-.pd .im svg{width:84%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.2))}
-.pd .im.holo svg{opacity:.55;filter:hue-rotate(150deg) saturate(1.6) drop-shadow(0 0 14px #39b8e0)}
+.pd .im svg,.pd .im .jer{width:84%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.2))}
+.pd .im.holo svg,.pd .im.holo .jer{opacity:.55;filter:hue-rotate(150deg) saturate(1.6) drop-shadow(0 0 14px #39b8e0)}
 .pd h1{font-family:var(--f-d);font-weight:900;font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.2}
 .sizes{display:flex;gap:.4rem;flex-wrap:wrap;margin:.9rem 0}
 .sizes button{min-width:2.8rem;background:#fff;border:1.5px solid var(--line-l);border-radius:10px;padding:.35rem .6rem;font-weight:700}
@@ -363,7 +363,7 @@ ul,ol{list-style:none}
 .sheet .list{flex:1;overflow:auto;padding:.4rem 1.1rem}
 .sheet .it{display:grid;grid-template-columns:64px 1fr auto;gap:.2rem .7rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line-l)}
 .sheet .it .im{width:64px;height:64px;background:#fff;border-radius:10px;display:grid;place-items:center;grid-row:span 2}
-.sheet .it .im svg{width:86%}
+.sheet .it .im svg,.sheet .it .im .jer{width:86%}
 .sheet .it b{font-size:.92rem;line-height:1.3}
 .sheet .it small{color:var(--mute-l);font-size:.78rem}
 .qty{display:flex;align-items:center;gap:.4rem;grid-row:span 2}
@@ -383,6 +383,14 @@ ul,ol{list-style:none}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .toast button{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:.3rem .8rem;font-weight:700;font-size:.82rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.jer{display:block;max-width:100%;height:auto}
+.dets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.dets img{display:block;width:100%;height:auto;border-radius:14px}.dets figcaption{font-size:.9rem;line-height:1.6;color:#d9d1ec;padding:.55rem .1rem 0}
+@media(max-width:700px){.dets{grid-template-columns:1fr;gap:20px}}
+.simn{font-size:.8rem;color:var(--mute);margin-top:.9rem}
+.lot{background:linear-gradient(#2c1f55,#1c1433)}.lot .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}.lot svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}.lot h2{margin:.2rem 0 .5rem;font-size:clamp(1.4rem,3.6vw,2.1rem)}.lot p{color:#e3dcf3}.lot .btn{margin-top:1rem}.lot .say{min-height:3.4em;margin-top:.9rem;font-weight:700;color:var(--yellow)}.lot .say small{color:var(--mute);font-weight:400}
+@media(max-width:760px){.lot .wrap{grid-template-columns:1fr}}
+.opp{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--line-l)}.opp h3{font-size:1.1rem}.opp>p{font-size:.9rem;color:var(--mute-l);margin:.15rem 0 .6rem}.opp dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;font-size:.9rem;margin:0}.opp dt{font-weight:800;color:#a3480a;white-space:nowrap}.opp dd{margin:0}
+.ncard figure .stage.duo{display:flex;align-items:center;justify-content:center;padding:4%}.ncard figure .stage.duo .jer{width:50%;height:auto;max-height:none}
 </style>
 <link rel="canonical" href="https://bebenogo.com/baseball/">
 </head>
@@ -409,15 +417,18 @@ ul,ol{list-style:none}
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="kit.js?v=20261223b"></script>
-<script src="data.js?v=20261223b"></script>
+<script src="kit.js?v=20261225a"></script>
+<script src="data.js?v=20261225a"></script>
 <script>
 (function(){
 'use strict';
 var H=document.documentElement,W=window,K=W.BBKit;
 var P=W.BB_PLAYERS||[],N=W.BB_NEWS||[],G=W.BB_GAMES||[],LD=W.BB_LEADERS||{bat:[],pit:[]},U=W.BB_UNIFORMS||[],PK=W.BB_PARK||{},PR=W.BB_PRODUCTS||[],ST=W.BB_STORY||{};
 var T={
-zh:{site:'BEBENO 棒球隊',sub:'棒球隊',skip:'跳到主要內容',uHome:'← BEBENO go 首頁',uTeam:'也看看籃球隊',
+zh:{detT:'細節特寫',simN:'圖片是照設計圖算出來的布料模擬圖，不是實體照片。',oppT:'對手球探報告',oppL:'Idhu 整理、Rudy 補上作戰計畫。全部是虛構的業餘隊伍。',oP:'強項',oM:'弱點',oB:'作戰計畫',
+ lotK:'奶茶杯抽籤輪替制',lotT:'這一局誰守哪裡？你來抽',lotP:'四個人抽九支籤。外野沒人就交給 Ladu，內野沒人就空著。MIGO 不抽，沒有他戴得下的手套。',lotB:'抽籤',lotR:'下一局，再抽一次',lotE:'空著',lotC:'第 {n} 局',lot0:'杯子裡有九支籤，還沒有人抽。',
+ lotS:{noP:'沒有人抽到投手。裁判等了三分鐘，Rudy 宣布重抽。',idhuRF:'Idhu 又抽到右外野。他打開了試算表。',tejuC:'Teju 抽到捕手，是全場唯一開心的人。',rudyP:'Rudy 抽到投手。他說是巧合。',noC:'沒有捕手。投手投完要自己走過去撿球。',of3:'三個人都在外野，內野只剩一個人。Ladu 難得休息。',of0:'四個人都在內野，外野全部交給 Ladu。球會穿過去。',any:'內野空了 {n} 個位置，請對手往有人的地方打。'},
+ site:'BEBENO 棒球隊',sub:'棒球隊',skip:'跳到主要內容',uHome:'← BEBENO go 首頁',uTeam:'也看看籃球隊',
  nav:{home:'首頁',news:'新聞',roster:'球員',schedule:'賽程戰績',uniforms:'球衣',ballpark:'球場',shop:'商店',about:'關於'},
  cart:'購物車',fic:'虛構球隊，純屬好玩',record:'戰績',last:'上一場',nextG:'下一場',w:'勝',l:'敗',vs:'對',at:'客場・',homeG:'主場',warm:'熱身賽',reg:'例行賽',
  wd:['日','一','二','三','四','五','六'],
@@ -428,7 +439,7 @@ zh:{site:'BEBENO 棒球隊',sub:'棒球隊',skip:'跳到主要內容',uHome:'←
  rosterLead:'五位球員加一顆吉祥物。守備位置每局抽籤，所以名單上不寫固定位置。',guest:'借將',mascot:'吉祥物',jerseyOf:' 的主場球衣',prev:'上一位',next:'下一位',backRoster:'全部球員',
  schedT:'賽程與戰績',schedLead:'球隊目前還沒有贏過。每一場比賽的目標是完成一件隊史第一次。',overall:'目前戰績',runs:'得分／失分',firsts:'隊史第一次',upcoming:'接下來的比賽',results:'比賽結果',firstTag:'第一次',
  lsTeam:'BEBENO',batT:'打擊數據王',pitT:'投球數據王',recap:'看戰報',
- uniLead:'主場、客場、橘色週五，加上七套節日與活動球衣。主場球衣的實體版的設計稿也準備好了，其他都是設計圖。',core:'主要球衣',event:'節日與活動球衣',front:'正面',back:'背面',whenT:'哪一天穿',backName:'換背號看看',realT:'實體球衣設計稿（給工廠用）',realP:'這是送到工廠的主場球衣設計平面圖。上面的球衣圖是照這份設計稿用程式重畫的。',buyThis:'在商店看這件',allUni:'全部球衣',
+ uniLead:'主場、客場、橘色週五，加上七套節日與活動球衣。主場球衣有給工廠用的實體設計稿。點進去看正背面和細節特寫，還可以換背後的名字。',core:'主要球衣',event:'節日與活動球衣',front:'正面',back:'背面',whenT:'哪一天穿',backName:'換背號看看',realT:'實體球衣設計稿（給工廠用）',realP:'這是送到工廠的主場球衣設計平面圖。上面的球衣圖是照這份設計稿用程式重畫的。',buyThis:'在商店看這件',allUni:'全部球衣',
  parkLead0:'球場介紹',cap:'座位數',lf:'左外野',cf:'中外野',rf:'右外野',pinLab:'定位針 30 m',chai:'茶水間',tuk:'嘟嘟車',board:'記分板',featT:'球場特色',seatT:'座位區',parkAlt:'BEBENO 定位針球場平面圖',
  shopLead:'球隊商店',shopNote:'這是一間概念店：商品都還沒有真的開賣，標價用球隊自己發行的「拉度幣」，結帳不會收任何錢，也不會收任何資料。',all:'全部',catJ:'球衣',catG:'球帽',catC:'紀念品',coin:'拉度幣',size:'尺寸',add:'加入購物車',added:'已加入購物車',view:'查看',free:'免費',
  tags:{real:'實體設計稿',new:'本週主打',holo:'全息版',lost:'尚未尋獲'},
@@ -437,7 +448,10 @@ zh:{site:'BEBENO 棒球隊',sub:'棒球隊',skip:'跳到主要內容',uHome:'←
  aboutT:'關於球隊',crest:'隊徽',crestP:'左紫右橘的圓角方牌，中間是一根定位針，裡面一顆棒球；虛線是球飛出去的路線，小飛機是 BEBENO go 一直在做的事：到處跑。',
  fAbout:'BEBENO 棒球隊是 BEBENO go 的虛構球隊企劃。球隊、對手、戰績、球場與商店都是創作，沒有真的比賽，也沒有真的在賣東西。唯一真的東西是那件主場球衣。',fTeam:'球隊',fMore:'BEBENO go',fSite:'BEBENO go 首頁',fYT:'YouTube《這是哪裡啦？！》',fMap:'互動地圖',f3d:'3D 球場',
  legal:'© 2026 BEBENO go。本頁所有隊伍皆為虛構，與任何真實球隊、聯盟或品牌無關。',notFound:'找不到這一頁'},
-en:{site:'BEBENO Baseball',sub:'BASEBALL',skip:'Skip to main content',uHome:'← BEBENO go home',uTeam:'See the basketball team',
+en:{detT:'Up close',simN:'These pictures are fabric simulations made from the design drawings, not photographs.',oppT:'Scouting reports',oppL:'Compiled by Idhu, with game plans by Rudy. Every team here is a made-up amateur side.',oP:'Strength',oM:'Weakness',oB:'Game plan',
+ lotK:'The chai-cup lottery',lotT:'Who plays where this inning? You draw',lotP:'Four people draw from nine sticks. Any open outfield spot goes to Ladu and any open infield spot stays empty. MIGO does not draw, because no glove fits him.',lotB:'Draw',lotR:'Next inning, draw again',lotE:'empty',lotC:'Inning {n}',lot0:'Nine sticks in the cup. Nobody has drawn yet.',
+ lotS:{noP:'Nobody drew pitcher. The umpire waited three minutes and Rudy called for a redraw.',idhuRF:'Idhu drew right field again. He has opened the spreadsheet.',tejuC:'Teju drew catcher and is the only happy person on the field.',rudyP:'Rudy drew pitcher. He says it is a coincidence.',noC:'No catcher. The pitcher has to walk over and pick up the ball.',of3:'Three in the outfield and one left in the infield. A rare rest for Ladu.',of0:'All four are in the infield, so the outfield is all Ladu. The ball goes through.',any:'{n} infield spots are empty. Opponents are asked to hit it at somebody.'},
+ site:'BEBENO Baseball',sub:'BASEBALL',skip:'Skip to main content',uHome:'← BEBENO go home',uTeam:'See the basketball team',
  nav:{home:'Home',news:'News',roster:'Roster',schedule:'Schedule',uniforms:'Uniforms',ballpark:'Ballpark',shop:'Shop',about:'About'},
  cart:'Cart',fic:'A fictional team, just for fun',record:'Record',last:'Last game',nextG:'Next game',w:'W',l:'L',vs:'vs',at:'at ',homeG:'Home',warm:'Warm-up',reg:'Regular season',
  mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
@@ -448,7 +462,7 @@ en:{site:'BEBENO Baseball',sub:'BASEBALL',skip:'Skip to main content',uHome:'←
  rosterLead:'Five players and one mascot. Positions are drawn every inning, so the roster lists no fixed positions.',guest:'On loan',mascot:'Mascot',jerseyOf:'’s home jersey',prev:'Previous',next:'Next',backRoster:'All players',
  schedT:'Schedule and results',schedLead:'The team has not won yet. The goal in every game is one club first.',overall:'Record',runs:'Runs for / against',firsts:'Club firsts',upcoming:'Coming up',results:'Results',firstTag:'First',
  lsTeam:'BEBENO',batT:'Batting leaders',pitT:'Pitching leaders',recap:'Read the recap',
- uniLead:'Home, road and Saffron Friday, plus seven holiday and event jerseys. The home jersey has a factory-ready design. The rest are design drawings.',core:'Core uniforms',event:'Holiday and event uniforms',front:'Front',back:'Back',whenT:'When it is worn',backName:'Try another name',realT:'The real jersey design sheet (factory sample in progress)',realP:'This is the flat drawing of the home jersey that went to the factory. The jersey above was redrawn in code from this sheet.',buyThis:'See it in the store',allUni:'All uniforms',
+ uniLead:'Home, road and Saffron Friday, plus seven holiday and event jerseys. The home jersey has a factory-ready design. Open one to see the front, back and close-ups, and to change the name on the back.',core:'Core uniforms',event:'Holiday and event uniforms',front:'Front',back:'Back',whenT:'When it is worn',backName:'Try another name',realT:'The real jersey design sheet (factory sample in progress)',realP:'This is the flat drawing of the home jersey that went to the factory. The jersey above was redrawn in code from this sheet.',buyThis:'See it in the store',allUni:'All uniforms',
  parkLead0:'The ballpark',cap:'Capacity',lf:'Left field',cf:'Center field',rf:'Right field',pinLab:'The Pin, 30 m',chai:'Tea Room',tuk:'Tuk-tuk',board:'Scoreboard',featT:'Ballpark features',seatT:'Seating',parkAlt:'Plan of BEBENO Pin Park',
  shopLead:'Team store',shopNote:'This is a concept store. Nothing is actually on sale yet, prices are in Ladu coins, the team’s own currency, and checkout takes no money and collects no information.',all:'All',catJ:'Jerseys',catG:'Caps',catC:'Collectibles',coin:'Ladu coins',size:'Size',add:'Add to cart',added:'Added to cart',view:'View',free:'Free',
  tags:{real:'Real design',new:'This week',holo:'Hologram',lost:'Not yet found'},
@@ -476,11 +490,14 @@ function nextGame(){return G.filter(function(g){return g.open})[0]||G.filter(fun
 function price(n){return n?'<span class="price"><i></i><span>'+fmt(n)+'</span><small>'+esc(t('coin'))+'</small></span>':'<span class="price"><i></i><span>0</span><small>'+esc(t('coin'))+'</small></span>'}
 var STG={home:'',away:'lt',alt:'',xmas:'lt',cny:'lt',holi:'',kids:'',map:'lt',diwali:'or',retro:'tl'};
 var CH={core:'',event:'t'};
-function jer(id,view,o){var u=by(U,id)||U[0];return K.jersey(u.spec,view||'front',o)}
+/* 球衣圖：img/kit/ 裡用 tools/ 產生的布料模擬圖。big＝大圖，其他用 440 寬小圖 */
+function jer(id,view,o,big){var u=by(U,id)||U[0];o=o||{};var bk=view==='back',w=String(o.name||'rudy').toLowerCase(),sm=!big&&(!bk||w==='rudy');
+ if(bk&&!by(P,w))w='rudy';
+ return '<img class="jer" src="img/kit/'+u.id+(bk?(sm?'-back-s':'-back-'+w):(sm?'-front-s':'-front'))+'.webp" width="1000" height="1090" alt="'+esc(o.alt||'')+'"'+(big==='now'?'':' loading="lazy"')+' decoding="async">'}
 function stage(id,inner,cls){return '<div class="stage '+(STG[id]||'')+' '+(cls||'solo')+'">'+inner+'</div>'}
 function art(a,alt){var p=String(a||'').split(':'),k=p[0],v=p.slice(1).join(':');
  if(k==='jersey')return stage(v,jer(v,'front'));
- if(k==='duo')return stage(v,jer(v,'front')+jer(v,'back'),'duo');
+ if(k==='duo')return stage(v,jer(v,'front',null,1)+jer(v,'back',null,1),'duo');
  if(k==='park')return '<div class="parkfig">'+K.park({lf:PK.lf+' m',cf:PK.cf+' m',rf:PK.rf+' m',alt:t('parkAlt')})+'</div>';
  if(k==='img'||k==='photo')return '<img src="'+esc(v)+'" alt="'+esc(alt||'')+'" loading="lazy">';
  return K.logo()}
@@ -503,11 +520,22 @@ function recStrip(){var r=record(),done=G.filter(function(g){return g.res}),la=d
  if(nx){var d=day(nx.d);s+='<a class="c" href="#/schedule"><small>'+esc(t('nextG'))+'・'+esc(d.a)+'（'+esc(d.b)+'）'+(nx.time?' '+nx.time:'')+'</small><b>'+esc(oppLine(nx))+'</b></a>'}
  s+='<span class="c fic">'+esc(t('fic'))+'</span></div>';return s}
 
+/* 奶茶杯抽籤：四個人抽九個位置，外野沒人守就 Ladu，內野沒人守就空著 */
+var POS={P:[200,196],C:[200,292],'1B':[276,186],'2B':[238,140],SS:[162,140],'3B':[124,186],LF:[88,84],CF:[200,50],RF:[312,84]},DRAW=['rudy','teju','idhu','kazi'],lot=null,lotN=0;
+function drawLot(){var k=Object.keys(POS),i,j,m;for(i=k.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));m=k[i];k[i]=k[j];k[j]=m}lot={};DRAW.forEach(function(w,n){lot[k[n]]=w});lotN++}
+function lotSay(){if(!lot)return t('lot0');var of=['LF','CF','RF'].filter(function(k){return lot[k]}).length,q=t('lotS');
+ if(!lot.P)return q.noP;if(lot.RF==='idhu')return q.idhuRF;if(lot.C==='teju')return q.tejuC;if(lot.P==='rudy')return q.rudyP;if(!lot.C)return q.noC;if(of===3)return q.of3;if(!of)return q.of0;return q.any.replace('{n}',2+of)}
+function lotIn(){var s='<svg viewBox="0 0 400 330" role="img" aria-label="'+esc(t('lotT'))+'"><path d="M200,306 L22,128 Q200,-62 378,128Z" fill="#3f8f45"/><path d="M200,306 L22,128 Q200,-62 378,128Z" fill="none" stroke="#f6c343" stroke-width="5"/><path d="M200,306 L98,204 Q200,62 302,204Z" fill="#c07a3e"/><path d="M200,272 L132,204 L200,136 L268,204Z" fill="#4a9d50"/><path d="M200,298 L30,128M200,298 L370,128" stroke="#fff" stroke-width="2.5"/><circle cx="200" cy="204" r="13" fill="#c07a3e"/><g fill="#fff"><path d="M194,286h12v7l-6,6-6-6z"/><path d="M200,128l7,7-7,7-7-7zM266,197l7,7-7,7-7-7zM134,197l7,7-7,7-7-7z"/></g>';
+ Object.keys(POS).forEach(function(k){var c=POS[k],w=lot&&lot[k],of=/F$/.test(k),p=w?by(P,w):(lot&&of?by(P,'ladu'):null);
+  s+='<g transform="translate('+c[0]+','+c[1]+')"><circle r="19" fill="'+(p?p.color:'#1c1433')+'" fill-opacity="'+(p?(w?1:.75):.55)+'" stroke="#fff" stroke-width="2.4"'+(p&&w?'':' stroke-dasharray="4 4"')+'/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">'+k+'</text>'+(lot?'<text y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="#1c1433" stroke-width="3.6" paint-order="stroke">'+esc(p?x(p).name:t('lotE'))+'</text>':'')+'</g>'});
+ return '<div class="fld">'+s+'</svg></div><div><span class="kick">'+esc(t('lotK'))+'</span><h2>'+esc(t('lotT'))+'</h2><p>'+esc(t('lotP'))+'</p><button type="button" class="btn btn-pri btn-big" data-lot="1">'+esc(lot?t('lotR'):t('lotB'))+'</button><p class="say" aria-live="polite">'+esc(lotSay())+(lotN>1?' <small>'+esc(t('lotC').replace('{n}',lotN))+'</small>':'')+'</p></div>'}
+function lotBox(){return '<section class="sec lot"><div class="wrap" id="lot">'+lotIn()+'</div></section>'}
 var V={};
 V.home=function(){var ld=lead(),lx=x(ld),rest=N.filter(function(n){return n!==ld}).slice(0,3),nx=nextGame(),px=x(PK),s='';
  s+='<section class="hero"><div class="wrap"><div>'+K.wordSVG('BEBENO',{cls:'wm',arch:8,tilt:4})+'<span class="kick">'+esc(dfull(ld.d))+'</span><h1>'+esc(lx.t)+'</h1><p>'+esc(lx.b)+'</p><div class="btns"><a class="btn btn-pri" href="#/news/'+ld.id+'">'+esc(t('read'))+'</a><a class="btn btn-line" href="#/uniforms">'+esc(t('seeUni'))+'</a></div></div>'+
-  '<div class="stage duo">'+jer('home','front')+jer('home','back')+'</div></div></section>';
+  '<div class="stage duo">'+jer('home','front',{alt:x(by(U,'home')).name},'now')+jer('home','back',null,'now')+'</div></div></section>';
  if(nx){var d=day(nx.d),u=by(U,nx.uni);s+='<section class="next"><div class="wrap"><div class="d num"><small>'+esc(t('nextG'))+'</small>'+esc(d.a)+'</div><div><h3>'+esc(oppLine(nx))+'</h3><p>'+esc(d.b)+(nx.time?' '+nx.time:'')+'・'+esc(nx.home?px.name:x(nx.at))+'</p></div>'+(u?'<a class="uni" href="#/uniforms/'+u.id+'">'+jer(u.id,'front')+'<span>'+esc(t('wear'))+'<br>'+esc(x(u).name)+'</span></a>':'')+'</div></section>'}
+ s+=lotBox();
  s+='<section class="sec light"><div class="wrap"><div class="sh"><h2>'+esc(t('latest'))+'</h2><a class="more" href="#/news">'+esc(t('allNews'))+' →</a></div><div class="grid g3 one">'+rest.map(ncard).join('')+'</div></div></section>';
  s+='<section class="sec"><div class="wrap"><div class="sh"><h2>'+esc(t('uniT'))+'</h2><a class="more" href="#/uniforms">'+esc(t('uniAll'))+' →</a></div><div class="rail">'+U.map(ucard).join('')+'</div></div></section>';
  s+='<section class="sec" style="background:var(--panel)"><div class="wrap pk"><div class="fig">'+art('park')+'</div><div><span class="kick">'+esc(t('parkT'))+'</span><div class="sh" style="margin:.2rem 0 .6rem"><h2>'+esc(px.name)+'</h2></div><p style="color:#e3dcf3">'+esc(px.lead)+'</p>'+cta3d()+'<p style="margin-top:.8rem"><a class="more" href="#/ballpark">'+esc(t('parkMore'))+' →</a></p></div></div></section>';
@@ -523,7 +551,7 @@ V.article=function(id){var n=by(N,id);if(!n)return V.none();var nx=x(n),i=N.inde
 V.roster=function(){return '<div class="wrap ph"><h1>'+esc(t('rosterT'))+'</h1><p>'+esc(t('rosterLead'))+'</p></div><section class="sec" style="padding-top:18px"><div class="wrap"><div class="grid g3">'+P.map(ptile).join('')+'</div></div></section>'};
 V.player=function(id){var p=by(P,id);if(!p)return V.none();var px=x(p),i=P.indexOf(p),pv=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
  return '<section class="sec"><div class="wrap"><a class="more" href="#/roster">← '+esc(t('backRoster'))+'</a><div class="pdet" style="--c:'+p.color+';margin-top:1rem"><div><div class="pic"><img src="'+esc(p.img)+'" alt="'+esc(px.name)+'"></div></div><div><span class="kick">'+esc(px.tag)+'</span><h1><span class="num">'+p.num+'</span>'+esc(px.name)+'</h1><p style="font-weight:700;margin-top:.4rem">'+esc(px.pos)+'・'+esc(px.bats)+'</p><div class="body">'+px.bio.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+'</div><dl class="facts">'+px.facts.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'</dl>'+
-  '<a class="ucard pj" href="#/uniforms/home">'+stage('home',jer('home','back',{name:px.name,num:p.num}))+'<p style="margin-top:.4rem">'+esc(px.name+t('jerseyOf'))+'</p></a></div></div>'+
+  '<a class="ucard pj" href="#/uniforms/home">'+stage('home',jer('home','back',{name:p.id},1))+'<p style="margin-top:.4rem">'+esc(px.name+t('jerseyOf'))+'</p></a></div></div>'+
   '<div class="pn"><a href="#/player/'+pv.id+'"><small>← '+esc(t('prev'))+'</small>'+esc(x(pv).name)+'</a><a href="#/player/'+nx.id+'" style="text-align:right"><small>'+esc(t('next'))+' →</small>'+esc(x(nx).name)+'</a></div></div></section>'};
 function ujer(g){var u=by(U,g.uni);return u?'<a class="ujer" href="#/uniforms/'+u.id+'">'+jer(u.id,'front')+esc(x(u).tag)+'</a>':'<span></span>'}
 function gameRow(g,nxt){var d=day(g.d),px=x(PK),s='<div class="game'+(nxt?' nx':'')+'"><div class="dt num"><small>'+esc(d.y)+'</small>'+esc(d.a)+'<small>'+esc(d.b)+(g.time?' '+g.time:'')+'</small></div><div><h3><em>'+esc(t(g.type==='warm'?'warm':'reg'))+'</em>'+esc(oppLine(g))+'</h3><p>'+esc(g.home?px.name:x(g.at))+'</p></div>';
@@ -538,16 +566,17 @@ function gameRow(g,nxt){var d=day(g.d),px=x(PK),s='<div class="game'+(nxt?' nx':
 function leadCard(l){var p=by(P,l.who);return '<div class="lead"><img src="'+esc(p.img)+'" alt="" loading="lazy"><small>'+esc(x(l.k))+'</small><span class="v num">'+esc(l.v)+'</span><b><a href="#/player/'+p.id+'" style="text-decoration:none">'+esc(x(p).name)+'</a></b><p>'+esc(x(l.n))+'</p></div>'}
 V.schedule=function(){var r=record(),done=G.filter(function(g){return g.res}).reverse(),nx=nextGame(),up=G.filter(function(g){return !g.res&&g!==nx}),fc=done.reduce(function(n,g){return n+(g.firstN||0)},0);
  return '<div class="wrap ph"><h1>'+esc(t('schedT'))+'</h1><p>'+esc(t('schedLead'))+'</p><div class="recbig"><div><small>'+esc(t('overall'))+'</small><span class="x num">'+r.w+'–'+r.l+'</span></div><div><small>'+esc(t('runs'))+'</small><span class="x num" style="font-size:clamp(1.6rem,5vw,2.6rem)">'+r.rf+' / '+r.ra+'</span></div><div><small>'+esc(t('firsts'))+'</small><span class="x num" style="font-size:clamp(1.6rem,5vw,2.6rem);color:var(--yellow)">'+fc+'</span></div></div><p style="color:var(--yellow);font-weight:700;font-size:.84rem;margin-top:.8rem">'+esc(t('fic'))+'</p></div>'+
- '<section class="sec light" style="margin-top:22px"><div class="wrap"><div class="sh"><h2>'+esc(t('upcoming'))+'</h2></div>'+(nx?gameRow(nx,true):'')+up.map(function(g){return gameRow(g)}).join('')+'<div class="sh" style="margin-top:clamp(26px,5vw,48px)"><h2>'+esc(t('results'))+'</h2></div>'+done.map(function(g){return gameRow(g)}).join('')+'</div></section>'+
+ '<section class="sec light" style="margin-top:22px"><div class="wrap"><div class="sh"><h2>'+esc(t('upcoming'))+'</h2></div>'+(nx?gameRow(nx,true):'')+up.map(function(g){return gameRow(g)}).join('')+'<div class="sh" style="margin-top:clamp(26px,5vw,48px)"><h2>'+esc(t('results'))+'</h2></div>'+done.map(function(g){return gameRow(g)}).join('')+'<div class="sh" style="margin-top:clamp(26px,5vw,48px)"><h2>'+esc(t('oppT'))+'</h2></div><p style="margin:-.4rem 0 1rem">'+esc(t('oppL'))+'</p><div class="grid g3 one">'+(W.BB_OPP||[]).map(function(o){var q=x(o);return '<div class="opp"><h3>'+esc(q.name)+'</h3><p>'+esc(q.who)+'</p><dl><dt>'+esc(t('oP'))+'</dt><dd>'+esc(q.plus)+'</dd><dt>'+esc(t('oM'))+'</dt><dd>'+esc(q.minus)+'</dd><dt>'+esc(t('oB'))+'</dt><dd>'+esc(q.plan)+'</dd></dl></div>'}).join('')+'</div></div></section>'+
  '<section class="sec"><div class="wrap"><div class="sh"><h2>'+esc(t('batT'))+'</h2></div><div class="grid g4 one">'+LD.bat.map(leadCard).join('')+'</div><div class="sh" style="margin-top:clamp(26px,5vw,48px)"><h2>'+esc(t('pitT'))+'</h2></div><div class="grid g4 one">'+LD.pit.map(leadCard).join('')+'</div></div></section>'};
 V.uniforms=function(){function grp(k){return U.filter(function(u){return u.group===k})}
  return '<div class="wrap ph"><h1>'+esc(t('uniT'))+'</h1><p>'+esc(t('uniLead'))+'</p></div><section class="sec" style="padding-top:18px"><div class="wrap"><div class="sh"><h2>'+esc(t('core'))+'</h2></div><div class="grid g3">'+grp('core').map(ucard).join('')+'</div><div class="sh" style="margin-top:clamp(28px,5vw,56px)"><h2>'+esc(t('event'))+'</h2></div><div class="grid g4">'+grp('event').map(ucard).join('')+'</div></div></section>'};
 var who='rudy';
-function backOf(u){var p=by(P,who)||P[0];return jer(u.id,'back',{name:x(p).name,num:p.num})}
+function backOf(u){var p=by(P,who)||P[0];return jer(u.id,'back',{name:p.id,alt:x(u).name+' '+t('back')+' '+x(p).name+' '+p.num},1)}
 V.uniform=function(id){var u=by(U,id);if(!u)return V.none();var ux=x(u),i=U.indexOf(u),pv=U[(i+U.length-1)%U.length],nx=U[(i+1)%U.length],pr=PR.filter(function(p){return p.uni===id&&!p.back})[0];
- return '<section class="sec"><div class="wrap"><a class="more" href="#/uniforms">← '+esc(t('allUni'))+'</a><div class="udet" style="margin-top:1rem"><div><div class="stage '+(STG[id]||'')+'"><div class="views"><figure><div class="solo">'+jer(id,'front',{alt:ux.name+' '+t('front')})+'</div><figcaption>'+esc(t('front'))+'</figcaption></figure><figure><div class="solo" id="uBack">'+backOf(u)+'</div><figcaption>'+esc(t('back'))+'</figcaption></figure></div></div>'+
+ return '<section class="sec"><div class="wrap"><a class="more" href="#/uniforms">← '+esc(t('allUni'))+'</a><div class="udet" style="margin-top:1rem"><div><div class="stage '+(STG[id]||'')+'"><div class="views"><figure><div class="solo">'+jer(id,'front',{alt:ux.name+' '+t('front')},1)+'</div><figcaption>'+esc(t('front'))+'</figcaption></figure><figure><div class="solo" id="uBack">'+backOf(u)+'</div><figcaption>'+esc(t('back'))+'</figcaption></figure></div></div>'+
   '<div class="who"><span>'+esc(t('backName'))+'</span>'+P.map(function(p){return '<button type="button" data-who="'+p.id+'" aria-pressed="'+(p.id===who)+'">'+esc(x(p).name)+' '+p.num+'</button>'}).join('')+'</div></div>'+
   '<div>'+chipU(u)+'<h1>'+esc(ux.name)+'</h1><div class="when"><b>'+esc(t('whenT'))+'</b>'+esc(ux.when)+'</div><div class="body">'+ux.story.map(function(q){return '<p>'+esc(q)+'</p>'}).join('')+'</div><ul class="pts">'+ux.pts.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>'+(pr?'<a class="btn btn-pri" href="#/shop/'+pr.id+'">'+esc(t('buyThis'))+'</a>':'')+'</div></div>'+
+  '<div class="sh" style="margin-top:clamp(26px,5vw,52px)"><h2>'+esc(t('detT'))+'</h2></div><div class="dets">'+(x((W.BB_DETAILS||{})[id])||[]).map(function(q,k){return '<figure><img src="img/kit/'+id+'-'+'abc'[k]+'.webp" width="720" height="540" alt="" loading="lazy" decoding="async"><figcaption>'+esc(q)+'</figcaption></figure>'}).join('')+'</div><p class="simn">'+esc(t('simN'))+'</p>'+
   (u.real?'<figure class="real"><div class="cap"><b>'+esc(t('realT'))+'</b><span>'+esc(t('realP'))+'</span></div><img src="'+esc(u.real)+'" alt="'+esc(t('realT'))+'" loading="lazy" width="1400" height="788"></figure>':'')+
   '<div class="pn"><a href="#/uniforms/'+pv.id+'"><small>← '+esc(x(pv).tag)+'</small>'+esc(x(pv).name)+'</a><a href="#/uniforms/'+nx.id+'" style="text-align:right"><small>'+esc(x(nx).tag)+' →</small>'+esc(x(nx).name)+'</a></div></div></section>'};
 V.ballpark=function(){var px=x(PK);
@@ -564,7 +593,7 @@ V.product=function(id){var p=by(PR,id);if(!p)return V.none();var sz=p.sizes||[];
   '<div class="btns"><button type="button" class="btn btn-pri btn-big" data-add="'+p.id+'">'+esc(t('add'))+'</button>'+(p.uni?'<a class="btn btn-line" href="#/uniforms/'+p.uni+'">'+esc(t('seeUni'))+'</a>':'')+'</div><p class="note" style="margin-top:1.2rem">'+esc(t('shopNote'))+'</p></div></div></div></section></div>'};
 V.about=function(){var S=ST[L()]||{};
  return '<div class="wrap ph"><h1>'+esc(t('aboutT'))+'</h1></div><section class="sec" style="padding-top:18px"><div class="wrap"><p class="motto">'+esc(S.motto)+'</p><div class="art" style="margin:1.4rem 0 0;max-width:46em">'+'<div class="body">'+S.p.map(function(q){return '<p style="color:#e3dcf3">'+esc(q)+'</p>'}).join('')+'</div></div>'+
-  '<div class="sh" style="margin-top:clamp(22px,4vw,44px)"><h2>'+esc(S.rulesT)+'</h2></div><div class="grid g4 one">'+S.rules.map(function(r,i){return '<div class="rule"><span class="n num">'+(i+1)+'</span><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></div>'}).join('')+'</div></div></section>'+
+  '<div class="sh" style="margin-top:clamp(22px,4vw,44px)"><h2>'+esc(S.rulesT)+'</h2></div><div class="grid g4 one">'+S.rules.map(function(r,i){return '<div class="rule"><span class="n num">'+(i+1)+'</span><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></div>'}).join('')+'</div></div></section>'+lotBox()+
   '<section class="sec light"><div class="wrap pk"><div style="max-width:420px;margin:0 auto;width:100%">'+K.logo()+'</div><div><div class="sh" style="margin-bottom:.6rem"><h2>'+esc(t('crest'))+'</h2></div><p>'+esc(t('crestP'))+'</p><p class="note" style="margin-top:1rem">'+esc(t('fAbout'))+'</p></div></div></section>'+
   '<section class="sec"><div class="wrap">'+cross()+'</div></section>'};
 V.none=function(){return '<div class="wrap ph" style="padding-bottom:80px"><h1>'+esc(t('notFound'))+'</h1><p><a href="#/">'+esc(t('nav').home)+'</a></p></div>'};
@@ -611,7 +640,8 @@ var lastF=null;
 function openCart(){lastF=document.activeElement;$('cart').innerHTML=cartHTML();$('cart').classList.add('on');$('veil').classList.add('on')}
 function closeAll(){['cart','dlg','veil'].forEach(function(i){$(i).classList.remove('on')});if(lastF&&lastF.focus)try{lastF.focus()}catch(e){}lastF=null}
 var tt;function toast(m){$('toast').innerHTML=esc(m)+'<button type="button" data-act="cart">'+esc(t('view'))+'</button>';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},3200)}
-document.addEventListener('click',function(e){var el=e.target.closest('[data-act],[data-add],[data-size],[data-cat],[data-who],[data-q],[data-lang-set]');if(!el)return;var a=el.getAttribute('data-act'),r=route();
+document.addEventListener('click',function(e){var el=e.target.closest('[data-lot],[data-act],[data-add],[data-size],[data-cat],[data-who],[data-q],[data-lang-set]');if(!el)return;var a=el.getAttribute('data-act'),r=route();
+ if(el.hasAttribute('data-lot')){drawLot();$('lot').innerHTML=lotIn();$('lot').querySelector('button').focus({preventScroll:true});return}
  if(el.hasAttribute('data-lang-set')){setLang(el.getAttribute('data-lang-set'));return}
  if(el.hasAttribute('data-cat')){cat=el.getAttribute('data-cat');render(true);return}
  if(el.hasAttribute('data-who')){who=el.getAttribute('data-who');var u=by(U,r.id);if(u&&$('uBack'))$('uBack').innerHTML=backOf(u);[].forEach.call(document.querySelectorAll('[data-who]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-who')===who))});return}

@@ -71,8 +71,8 @@ function word(str, o) {
 }
 function num(n, o) {
  o = o || {}; var s = String(n), sw = o.sw || 22, x = 0, a = '', i, d;
- for (i = 0; i < s.length; i++) { d = DIG[s[i]] || DIG[0]; a += '<path transform="translate(' + x + ',0)" d="' + d[1] + '"/>'; x += d[0] + sw + 14; }
- var tw = x - sw - 14;
+ for (i = 0; i < s.length; i++) { d = DIG[s[i]] || DIG[0]; a += '<path transform="translate(' + x + ',0)" d="' + d[1] + '"/>'; x += d[0] + sw + 21; }
+ var tw = x - sw - 21;
  return { w: tw, sw: sw, svg: '<g fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"><g stroke="' + (o.outline || PURPLE) + '" stroke-width="' + (sw + 14) + '">' + a + '</g><g stroke="' + (o.inline || '#fff') + '" stroke-width="' + (sw + 4.5) + '">' + a + '</g><g stroke="' + (o.fill || ORANGE) + '" stroke-width="' + sw + '">' + a + '</g></g>' };
 }
 /* 把字樣或號碼放進指定的框（中心點、最大寬高） */

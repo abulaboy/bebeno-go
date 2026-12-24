@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-25', href:'baseball/#/uniforms',
+   zh:'⚾ 棒球隊十套球衣重新出圖：布紋、車縫線、刺繡臂章都看得到，每套附三張細節特寫；另外多了「奶茶杯抽籤」小遊戲和對手球探報告',
+   en:'⚾ All ten baseball uniforms redrawn with visible mesh, stitching and embroidered patches, plus three close-ups each, a chai-cup position lottery to play with, and scouting reports on the opponents'},
   {d:'2026-12-25', href:'team/',
    zh:'🐺 籃球隊第六位球員入隊：法國傳說「熱沃當野獸」，背號 64；主題之夜也加到十套（會議室、水下郵局、天文館、蓮花池）',
    en:'🐺 A sixth player joins the basketball team: the Beast of Gévaudan, No. 64. Four new Theme Nights too, making ten'},
