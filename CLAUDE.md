@@ -211,3 +211,11 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 座椅固定 12,345 張（`want`）；改排距後用 `?shot=1&selftest=1` 看主控台的 seats 數字。
 - 文字在 `I.zh`／`I.en`；傳送點在 `WARP`；記分板在 `sbDraw()`／`sbStep()`；燈光三組在 `TOD`。紀錄存 localStorage：`bbn-park-best`、`bbn-park-hr`、`bbn-park-lang`。
 - 測試：`?shot=1&cam=home|center|stands|pin|top|air|chai|tuk|dug&tod=day|dusk|night&ui=0` 直接擺鏡頭截圖；`&act=lap|bathr|hr` 做模擬；`?q=low` 低畫質。headless 直接截 canvas 會空白，一定要帶 `shot=1`。
+
+## 運動設計實驗室 `sports-lab/`（老闆 2026-12-24 指示新增）
+
+- **定位**：深炭灰底色的「美式運動球衣博物館」內層獨立子頁（`sports-lab/index.html`、`sports-lab/data.js`、`sports-lab/assets/<sport>/<id>/`），支援手機 RWD、中英雙語與高畫質放大燈箱。
+- **入口限制（嚴格遵守）**：**絕對不要放到最外層首頁主導覽列**；低調入口只放在「作品集 → 品牌設計 → 球衣與球場」區塊底部（模組 `jio-m39-sportslab-*`）與 `/team/` 籃球隊頁尾最下方（按鈕文案：`進入運動設計實驗室 →`）。
+- **展櫃功能**：上方分類篩選（全部／籃球／棒球／美式足球／冰球／其他），點選單一球隊可切換檢視「主隊徽（支援 `.svg` 下載）→ 帽徽 → 主客場球衣 → 主題球衣 → 專屬場地／變化款地板」。
+- **每日自動同步**：由反重力排程執行 `h:\我的雲端硬碟\anti\scripts\sync_sports.py`，掃描雲端 `H:\我的雲端硬碟\BEBENO_運動設計專區\` 底下五個分類資料夾（`basketball`、`baseball`、`football`、`hockey`、`others`）內的 `<隊伍編號>_<英文短碼>/meta.json`；僅當 `status === "ready"` 且 `id` 尚未出現在 `sports-lab/data.js` 時，自動將 `.png` 壓縮轉為 `.webp`（保留 `.svg` 原檔）、本機無頭瀏覽器驗收無破圖與無 JS 錯誤後推送上線。
+

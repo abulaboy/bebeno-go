@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>運動設計實驗室｜BEBENO go</title>
+<meta name="description" content="BEBENO 運動設計實驗室：收藏原創虛構球隊之主隊徽、帽徽、主客場球衣、主題球衣與專屬場地設計的美式運動球衣博物館。">
+<link rel="canonical" href="https://bebenogo.com/sports-lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="運動設計實驗室｜BEBENO go">
+<meta property="og:description" content="美式運動球衣博物館風格展櫃：主隊徽、帽徽、主客場球衣、主題球衣與專屬場地設計檔案館。">
+<meta property="og:url" content="https://bebenogo.com/sports-lab/">
+<meta property="og:image" content="https://bebenogo.com/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121417">
+<link rel="icon" type="image/png" href="/icon-64.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../team/fonts/anek-latin-var.woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Anek Latin";src:url(../team/fonts/anek-latin-var.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+:root{
+ --bg:#121417;
+ --bg-deep:#0b0d10;
+ --panel:#181b20;
+ --panel-2:#20242b;
+ --panel-hover:#262b34;
+ --ivory:#f2eee5;
+ --muted:#9da3ae;
+ --dim:#69707d;
+ --brass:#d9a441;
+ --brass-soft:rgba(217,164,65,.16);
+ --saffron:#f07824;
+ --line:rgba(242,238,229,.11);
+ --line-strong:rgba(217,164,65,.38);
+ --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+ --f-disp:"Anek Latin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+ margin:0;
+ min-height:100vh;
+ background-color:var(--bg);
+ background-image:
+  radial-gradient(circle at 50% 0%,rgba(217,164,65,.09),transparent 52%),
+  radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:100% 100%,18px 18px;
+ color:var(--ivory);
+ font-family:var(--f-body);
+ line-height:1.68;
+ overflow-x:hidden;
+}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4,p,figure{margin:0}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1260px;width:100%;margin:0 auto;padding-inline:clamp(14px,3.6vw,40px)}
+.num{font-family:var(--f-disp);font-stretch:118%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+
+/* Top Museum Bar */
+.topbar{
+ position:sticky;top:0;z-index:50;
+ background:rgba(14,16,19,.92);
+ backdrop-filter:blur(10px);
+ border-bottom:1px solid var(--line);
+}
+.topbar-in{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:62px;padding-block:8px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand-mark{
+ width:38px;height:38px;border-radius:10px;
+ background:var(--panel-2);border:1px solid var(--line-strong);
+ display:grid;place-items:center;flex-shrink:0;padding:4px;
+}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-kicker{font-family:var(--f-disp);font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--brass);text-transform:uppercase;line-height:1.1}
+.brand-title{font-weight:900;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.top-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.back-link{
+ font-size:.82rem;font-weight:700;color:var(--muted);text-decoration:none;
+ padding:.36rem .78rem;border-radius:999px;border:1px solid var(--line);
+ transition:border-color .18s,color .18s,background .18s;
+ white-space:nowrap;
+}
+.back-link:hover{color:var(--ivory);border-color:var(--line-strong);background:rgba(255,255,255,.04)}
+.lang-sw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg-deep)}
+.lang-sw button{
+ background:none;border:0;padding:.32rem .72rem;font-size:.78rem;font-weight:700;color:var(--muted);min-height:32px;
+}
+.lang-sw button[aria-pressed="true"]{background:var(--brass);color:#111315}
+
+/* Hero Plaque */
+.hero{
+ padding:clamp(28px,4.5vw,52px) 0 clamp(20px,3vw,32px);
+ border-bottom:1px solid var(--line);
+ position:relative;
+}
+.hero-grid{
+ display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;
+}
+.hero-grid>div{min-width:0;max-width:100%}
+.hero-eyebrow{
+ display:inline-flex;align-items:center;gap:8px;
+ font-family:var(--f-disp);font-size:.76rem;font-weight:800;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--brass);
+ padding:.26rem .72rem;border:1px dashed var(--line-strong);border-radius:6px;
+ background:rgba(217,164,65,.07);margin-bottom:12px;
+}
+.hero h1{
+ font-size:clamp(1.75rem,4vw,2.85rem);line-height:1.15;font-weight:900;letter-spacing:-.01em;
+}
+.hero-sub{
+ margin-top:10px;max-width:46em;color:var(--muted);font-size:clamp(.92rem,1.15vw,1.02rem);
+}
+.hero-stats{
+ display:flex;gap:14px;flex-wrap:wrap;
+}
+.stat-plaque{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-top:2px solid var(--brass);
+ border-radius:10px;
+ padding:10px 16px;
+ min-width:118px;
+}
+.stat-plaque b{display:block;font-size:1.5rem;line-height:1.1;color:var(--ivory)}
+.stat-plaque span{font-size:.76rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+
+/* Sport Filter Bar */
+.filter-bar{
+ position:sticky;top:63px;z-index:40;
+ background:rgba(18,20,23,.94);
+ backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);
+ padding:12px 0;
+ max-width:100%;overflow:hidden;
+}
+.filter-list{
+ display:flex;align-items:center;gap:8px;
+ overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+ padding-bottom:2px;
+}
+.filter-list::-webkit-scrollbar{display:none}
+.f-btn{
+ display:inline-flex;align-items:center;gap:7px;
+ background:var(--panel);border:1px solid var(--line);
+ color:var(--muted);border-radius:999px;
+ padding:.48rem 1rem;min-height:42px;
+ font-size:.9rem;font-weight:700;white-space:nowrap;
+ transition:all .18s ease;
+}
+.f-btn:hover{color:var(--ivory);border-color:rgba(242,238,229,.28);background:var(--panel-2)}
+.f-btn[aria-pressed="true"]{
+ background:linear-gradient(135deg,var(--brass),#c48c28);
+ color:#121417;border-color:var(--brass);
+ box-shadow:0 4px 16px rgba(217,164,65,.24);
+}
+.f-count{
+ font-family:var(--f-disp);font-size:.76rem;font-weight:800;
+ padding:1px 7px;border-radius:999px;
+ background:rgba(255,255,255,.08);color:inherit;
+}
+.f-btn[aria-pressed="true"] .f-count{background:rgba(18,20,23,.18);color:#121417}
+
+/* Showcase Stage (Active Team Museum Display) */
+.showcase-sec{padding:clamp(22px,3.2vw,36px) 0 12px}
+.showcase{
+ max-width:100%;min-width:0;
+ background:linear-gradient(180deg,var(--panel) 0%,#14171c 100%);
+ border:1px solid var(--line);
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.sc-head{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+ padding:18px clamp(16px,2.6vw,28px);
+ background:rgba(0,0,0,.28);
+ border-bottom:1px solid var(--line);
+}
+.sc-title-wrap{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+.sc-badge{
+ font-family:var(--f-disp);font-weight:800;font-size:.82rem;letter-spacing:.1em;
+ padding:.28rem .65rem;border-radius:6px;
+ background:var(--brass-soft);color:var(--brass);border:1px solid var(--line-strong);
+ white-space:nowrap;
+}
+.sc-team-titles{min-width:0}
+.sc-team-titles h2{font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:900;line-height:1.2}
+.sc-team-meta{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:3px}
+.sc-swatches{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sw-dot{
+ width:20px;height:20px;border-radius:50%;
+ border:1.5px solid rgba(255,255,255,.35);
+ box-shadow:inset 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* 5-Stage Sequential Exhibit Tabs */
+.stage-tabs-wrap{
+ background:var(--bg-deep);
+ border-bottom:1px solid var(--line);
+ padding:10px clamp(12px,2.4vw,24px);
+ max-width:100%;min-width:0;overflow:hidden;
+}
+.stage-tabs{
+ display:flex;align-items:center;gap:6px;
+ overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.stage-tabs::-webkit-scrollbar{display:none}
+.st-tab{
+ display:inline-flex;align-items:center;gap:7px;
+ background:var(--panel);border:1px solid var(--line);
+ color:var(--muted);border-radius:10px;
+ padding:.52rem .92rem;min-height:42px;
+ font-size:.86rem;font-weight:700;white-space:nowrap;
+ transition:all .16s ease;
+}
+.st-tab:hover:not([disabled]){color:var(--ivory);background:var(--panel-2);border-color:rgba(242,238,229,.25)}
+.st-tab[aria-selected="true"]{
+ background:var(--panel-2);color:var(--ivory);
+ border-color:var(--brass);
+ box-shadow:inset 0 -2px 0 var(--brass);
+}
+.st-tab[disabled]{opacity:.38;cursor:not-allowed}
+.st-step{font-family:var(--f-disp);font-size:.75rem;font-weight:800;color:var(--brass)}
+.st-arrow{color:var(--dim);font-size:.8rem;user-select:none;flex-shrink:0}
+
+/* Stage Body */
+.sc-body{
+ display:grid;
+ grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);
+ gap:0;
+}
+.sc-body>*{min-width:0;max-width:100%}
+@media(max-width:920px){
+ .sc-body{grid-template-columns:1fr}
+}
+.sc-viewport{
+ position:relative;
+ background:
+  radial-gradient(circle at 50% 42%,rgba(255,255,255,.07),rgba(10,12,15,.95) 72%);
+ min-height:clamp(300px,46vw,500px);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:clamp(18px,3vw,34px);
+ border-right:1px solid var(--line);
+}
+@media(max-width:920px){
+ .sc-viewport{border-right:0;border-bottom:1px solid var(--line)}
+}
+.court-subbar{
+ display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;width:100%;
+}
+.sub-pill{
+ background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);
+ border-radius:999px;padding:.34rem .88rem;font-size:.82rem;font-weight:700;min-height:36px;
+}
+.sub-pill[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:#111315}
+
+.art-frame{
+ position:relative;
+ width:100%;max-width:720px;
+ display:flex;align-items:center;justify-content:center;
+ cursor:zoom-in;
+ border-radius:12px;
+ padding:12px;
+}
+.art-frame img{
+ max-height:410px;width:auto;max-width:100%;
+ object-fit:contain;
+ border-radius:8px;
+ filter:drop-shadow(0 16px 32px rgba(0,0,0,.62));
+ transition:transform .22s ease;
+}
+.art-frame:hover img{transform:scale(1.018)}
+.art-frame.is-logo img{max-height:290px;min-width:min(220px,65vw)}
+
+.viewport-toolbar{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+ margin-top:16px;width:100%;
+}
+.vp-btn{
+ display:inline-flex;align-items:center;gap:6px;
+ padding:.48rem .98rem;min-height:40px;border-radius:999px;
+ font-size:.84rem;font-weight:700;text-decoration:none;
+ background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ivory);
+ transition:all .16s ease;
+}
+.vp-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(242,238,229,.35)}
+.vp-btn.svg-dl{
+ background:var(--brass);border-color:var(--brass);color:#121417;font-weight:800;
+}
+.vp-btn.svg-dl:hover{background:#e7b34f}
+
+/* Dual Court Thumbnail Strip */
+.court-thumbs{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+ width:100%;max-width:520px;margin-top:14px;
+}
+.ct-card{
+ background:var(--panel);border:1px solid var(--line);border-radius:10px;
+ padding:6px;text-align:left;display:flex;flex-direction:column;gap:5px;
+}
+.ct-card[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.ct-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.ct-card span{font-size:.76rem;font-weight:700;color:var(--muted);padding-inline:4px}
+
+/* Museum Jock-Tag Spec Panel */
+.sc-info{
+ padding:clamp(18px,2.6vw,28px);
+ display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+ background:rgba(12,14,17,.42);
+}
+.jock-tag{
+ border:1px dashed var(--line-strong);
+ border-radius:12px;
+ padding:16px;
+ background:rgba(217,164,65,.04);
+}
+.jt-kicker{
+ font-family:var(--f-disp);font-size:.72rem;font-weight:800;letter-spacing:.15em;
+ color:var(--brass);text-transform:uppercase;margin-bottom:6px;
+}
+.jt-stage-name{font-size:1.2rem;font-weight:900;margin-bottom:8px}
+.jt-tagline{font-size:.94rem;font-weight:700;color:#e4dfd4;margin-bottom:10px}
+.jt-desc{font-size:.88rem;color:var(--muted);line-height:1.72}
+.spec-dl{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+ margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+}
+.spec-dl div dt{font-size:.73rem;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.spec-dl div dd{margin:2px 0 0;font-size:.88rem;font-weight:700;color:var(--ivory)}
+.palette-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pal-chip{
+ display:inline-flex;align-items:center;gap:6px;
+ padding:3px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);
+ font-family:var(--f-disp);font-size:.75rem;color:var(--muted);
+}
+.pal-chip i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+
+.stage-nav{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.sn-btn{
+ flex:1;min-height:42px;border-radius:10px;
+ background:var(--panel-2);border:1px solid var(--line);
+ font-size:.85rem;font-weight:700;color:var(--ivory);
+ padding:.45rem .8rem;transition:all .16s;
+}
+.sn-btn:hover{border-color:var(--brass);background:var(--panel-hover)}
+
+/* Collection Roster Grid */
+.roster-sec{padding:clamp(20px,3vw,34px) 0 clamp(44px,6vw,72px)}
+.sec-bar{
+ display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+ margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.sec-bar h2{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:900;display:flex;align-items:center;gap:10px}
+.sec-bar h2::before{content:"";width:5px;height:1.1em;background:var(--brass);border-radius:3px;display:inline-block}
+.sec-bar span{font-size:.84rem;color:var(--muted)}
+
+.team-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(275px,1fr));
+ gap:18px;
+}
+.t-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:14px;
+ overflow:hidden;
+ text-align:left;
+ padding:0;
+ display:flex;flex-direction:column;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.t-card:hover{
+ transform:translateY(-3px);
+ border-color:rgba(217,164,65,.55);
+ box-shadow:0 12px 28px rgba(0,0,0,.4);
+}
+.t-card.is-active{
+ border-color:var(--brass);
+ box-shadow:0 0 0 1px var(--brass),0 14px 32px rgba(0,0,0,.45);
+}
+.tc-mat{
+ position:relative;
+ height:196px;
+ background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.08),#0d0f13 78%);
+ display:flex;align-items:center;justify-content:center;
+ padding:22px;
+ border-bottom:1px solid var(--line);
+}
+.tc-mat img{max-height:142px;max-width:82%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.tc-sport{
+ position:absolute;top:11px;left:11px;
+ font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:999px;
+ background:rgba(11,13,16,.82);border:1px solid var(--line);color:var(--muted);
+}
+.tc-svg-tag{
+ position:absolute;top:11px;right:11px;
+ font-family:var(--f-disp);font-size:.7rem;font-weight:800;letter-spacing:.08em;
+ padding:3px 8px;border-radius:5px;
+ background:var(--brass-soft);border:1px solid var(--line-strong);color:var(--brass);
+}
+.tc-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tc-code{font-family:var(--f-disp);font-size:.76rem;font-weight:800;letter-spacing:.1em;color:var(--brass)}
+.tc-name{font-size:1.08rem;font-weight:900;line-height:1.3;color:var(--ivory)}
+.tc-city{font-size:.83rem;color:var(--muted)}
+.tc-foot{
+ margin-top:auto;padding-top:11px;border-top:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.tc-dots{display:flex;gap:4px}
+.tc-dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-block}
+.tc-count{font-size:.77rem;font-weight:700;color:var(--muted)}
+
+/* Empty Wing Plaque */
+.empty-wing{
+ background:var(--panel);
+ border:1px dashed var(--line-strong);
+ border-radius:16px;
+ padding:clamp(36px,6vw,64px) 24px;
+ text-align:center;
+ color:var(--muted);
+}
+.empty-wing .ew-icon{font-size:2.2rem;margin-bottom:10px;opacity:.85}
+.empty-wing h3{font-size:1.15rem;color:var(--ivory);margin-bottom:6px}
+.empty-wing p{font-size:.9rem;max-width:34em;margin:0 auto}
+
+/* Footer */
+.foot{
+ border-top:1px solid var(--line);
+ background:var(--bg-deep);
+ padding:28px 0 36px;
+ color:var(--muted);
+ font-size:.84rem;
+}
+.foot-in{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px}
+.foot-links a{color:var(--muted);text-decoration:none;font-weight:700}
+.foot-links a:hover{color:var(--brass);text-decoration:underline}
+
+/* Zoom Lightbox */
+.lightbox{
+ position:fixed;inset:0;z-index:200;
+ background:rgba(7,9,11,.94);
+ backdrop-filter:blur(8px);
+ display:none;flex-direction:column;
+}
+.lightbox.on{display:flex}
+.lb-top{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px clamp(14px,3vw,28px);
+ border-bottom:1px solid var(--line);
+ background:rgba(14,16,20,.88);
+}
+.lb-caption{min-width:0}
+.lb-caption b{display:block;font-size:.96rem;color:var(--ivory);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-caption span{font-size:.8rem;color:var(--muted)}
+.lb-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lb-btn{
+ background:var(--panel-2);border:1px solid var(--line);color:var(--ivory);
+ border-radius:999px;padding:.4rem .88rem;min-height:38px;font-size:.82rem;font-weight:700;
+ text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+}
+.lb-btn:hover{border-color:var(--brass)}
+.lb-btn.svg-dl{background:var(--brass);border-color:var(--brass);color:#121417;font-weight:800}
+.lb-close{
+ width:40px;height:40px;border-radius:50%;
+ background:var(--panel-2);border:1px solid var(--line);
+ font-size:1.3rem;line-height:1;display:grid;place-items:center;
+}
+.lb-stage{
+ flex:1;overflow:auto;
+ display:flex;align-items:center;justify-content:center;
+ padding:24px;
+ cursor:zoom-in;
+}
+.lb-stage.zoomed{cursor:zoom-out;align-items:flex-start;justify-content:flex-start}
+.lb-stage img{
+ max-width:min(92vw,1400px);max-height:80vh;
+ width:auto;height:auto;object-fit:contain;
+ border-radius:8px;
+ box-shadow:0 20px 60px rgba(0,0,0,.75);
+ transition:transform .18s ease;
+ margin:auto;
+}
+.lb-stage.zoomed img{
+ max-width:none;max-height:none;
+ width:min(1800px,185vw);
+}
+
+@media(max-width:640px){
+ .back-link.hide-sm{display:none}
+ .brand-kicker{display:none}
+ .brand-mark{width:32px;height:32px}
+ .brand-title{font-size:.9rem}
+ .top-actions{gap:6px}
+ .back-link{padding:.28rem .58rem;font-size:.76rem}
+ .lang-sw button{padding:.26rem .52rem;font-size:.74rem;min-height:28px}
+ .hero-eyebrow{font-size:.66rem;letter-spacing:.09em;white-space:normal}
+ .hero-stats{width:100%}
+ .stat-plaque{flex:1;min-width:0;padding:9px 12px}
+ .sc-head{padding:14px}
+ .art-frame img{max-height:260px}
+ .art-frame.is-logo img{min-width:0;max-height:210px}
+ .team-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap topbar-in">
+  <a class="brand" href="#top" id="brandHome">
+   <span class="brand-mark"><img src="/logo-120.png" alt="BEBENO go" width="32" height="32"></span>
+   <span class="brand-txt">
+    <span class="brand-kicker">BEBENO SPORTS DESIGN LAB</span>
+    <span class="brand-title" id="uiSiteTitle">運動設計實驗室</span>
+   </span>
+  </a>
+  <div class="top-actions">
+   <a class="back-link hide-sm" href="../team/" id="uiBackTeam">← 籃球隊</a>
+   <a class="back-link" href="../#works" id="uiBackWorks">← 作品集</a>
+   <div class="lang-sw" role="group" aria-label="Language">
+    <button type="button" data-lang-btn="zh" aria-pressed="true">繁中</button>
+    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="hero-eyebrow" id="uiEyebrow">AMERICAN SPORTS UNIFORM &amp; VENUE ARCHIVE</div>
+   <h1 id="uiHeroTitle">美式運動球衣與場地設計博物館</h1>
+   <p class="hero-sub" id="uiHeroSub">深炭灰展櫃典藏原創虛構球團識別系統：從主隊徽（支援 .svg 向量下載）、帽徽、主客場與主題球衣，到專屬主場與變化款地板。點選任一展品均可開啟高畫質放大燈箱。</p>
+  </div>
+  <div class="hero-stats">
+   <div class="stat-plaque">
+    <b class="num" id="statTeams">0</b>
+    <span id="uiStatTeams">典藏球隊</span>
+   </div>
+   <div class="stat-plaque">
+    <b class="num" id="statPlates">0</b>
+    <span id="uiStatPlates">展櫃圖版</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<nav class="filter-bar" aria-label="Sports filter">
+ <div class="wrap">
+  <div class="filter-list" id="filterBar" role="group"></div>
+ </div>
+</nav>
+
+<main class="wrap" id="mainApp">
+ <section class="showcase-sec" id="showcaseSec" hidden></section>
+ <section class="roster-sec">
+  <div class="sec-bar">
+   <h2 id="uiRosterHeading">館藏球隊名錄</h2>
+   <span id="uiUpdated"></span>
+  </div>
+  <div id="rosterContainer"></div>
+ </section>
+</main>
+
+<footer class="foot">
+ <div class="wrap foot-in">
+  <p id="uiDisclaimer">BEBENO 運動設計實驗室收錄原創虛構球隊視覺設計，純屬創作展示，不涉及真實職業球團或商業販售。</p>
+  <nav class="foot-links" aria-label="Related links">
+   <a href="../#works" id="ftWorks">品牌設計與作品集</a>
+   <a href="../team/" id="ftTeam">BEBENO go 籃球隊</a>
+   <a href="../baseball/" id="ftBaseball">BEBENO 棒球隊</a>
+   <a href="../map/" id="ftMap">互動地圖</a>
+  </nav>
+ </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+ <div class="lb-top">
+  <div class="lb-caption">
+   <b id="lbTitle"></b>
+   <span id="lbSub"></span>
+  </div>
+  <div class="lb-controls">
+   <a class="lb-btn svg-dl" id="lbSvgBtn" href="#" download hidden>⬇ .SVG</a>
+   <button type="button" class="lb-btn" id="lbZoomBtn">2× 放大</button>
+   <button type="button" class="lb-close" id="lbCloseBtn" aria-label="Close">×</button>
+  </div>
+ </div>
+ <div class="lb-stage" id="lbStage">
+  <img id="lbImg" src="" alt="">
+ </div>
+</div>
+
+<script src="data.js?v=202612241516"></script>
+<script>
+(function(){
+'use strict';
+var H = document.documentElement;
+var jsErrors = 0;
+window.addEventListener('error', function(){ jsErrors++; H.setAttribute('data-js-errors', String(jsErrors)); });
+H.setAttribute('data-js-errors', '0');
+
+var DATA = window.SPORTS_LAB_DATA || { updatedAt: '', teams: [] };
+var TEAMS = Array.isArray(DATA.teams) ? DATA.teams : [];
+
+var SPORTS = [
+ { id: 'all', zh: '全部', en: 'All' },
+ { id: 'basketball', zh: '籃球', en: 'Basketball' },
+ { id: 'baseball', zh: '棒球', en: 'Baseball' },
+ { id: 'football', zh: '美式足球', en: 'Football' },
+ { id: 'hockey', zh: '冰球', en: 'Hockey' },
+ { id: 'others', zh: '其他', en: 'Others' }
+];
+
+var STAGES = [
+ { key: 'logo_primary', step: '01', zh: '主隊徽', en: 'Primary Crest', isLogo: true },
+ { key: 'logo_cap', step: '02', zh: '帽徽', en: 'Cap Mark', isLogo: true },
+ { key: 'jersey_home_road', step: '03', zh: '主客場球衣', en: 'Home & Road Uniforms', isLogo: false },
+ { key: 'jersey_theme_01', step: '04', zh: '主題球衣', en: 'Theme Uniform', isLogo: false },
+ { key: 'court', step: '05', zh: '專屬場地／變化款地板', en: 'Venue & Alternate Floor', isLogo: false }
+];
+
+var I18N = {
+ zh: {
+  siteTitle: '運動設計實驗室',
+  backTeam: '← 籃球隊',
+  backWorks: '← 作品集',
+  eyebrow: 'AMERICAN SPORTS UNIFORM & VENUE ARCHIVE',
+  heroTitle: '美式運動球衣與場地設計博物館',
+  heroSub: '深炭灰展櫃典藏原創虛構球團識別系統：從主隊徽（支援 .svg 向量下載）、帽徽、主客場與主題球衣，到專屬主場與變化款地板。點選任一展品均可開啟高畫質放大燈箱。',
+  statTeams: '典藏球隊',
+  statPlates: '展櫃圖版',
+  rosterHeading: '館藏球隊名錄',
+  updated: '最後同步：',
+  disclaimer: 'BEBENO 運動設計實驗室收錄原創虛構球隊視覺設計，純屬創作展示，不涉及真實職業球團或商業販售。',
+  ftWorks: '品牌設計與作品集',
+  ftTeam: 'BEBENO go 籃球隊',
+  ftBaseball: 'BEBENO 棒球隊',
+  ftMap: '互動地圖',
+  zoomBtn: '🔍 放大燈箱檢視',
+  dlSvg: '⬇ 下載向量檔 (.svg)',
+  courtMain: '專屬主場場地',
+  courtTheme: '變化款主題地板',
+  missingTag: '未收錄',
+  specSport: '運動項目',
+  specCode: '隊伍編號／短碼',
+  specCity: '所屬城市',
+  specVenue: '主場場館',
+  prevStage: '← 上一展項',
+  nextStage: '下一展項 →',
+  platesUnit: '件展品',
+  svgBadge: 'SVG 向量',
+  emptyTitle: '此展區尚無已公開館藏',
+  emptyDesc: '當雲端設計庫新增 status 為 ready 的球隊資料夾後，每日排程將自動壓縮轉檔並入館陳列。',
+  lbZoomIn: '2× 放大細節',
+  lbZoomOut: '1× 適應螢幕',
+  close: '關閉'
+ },
+ en: {
+  siteTitle: 'Sports Design Lab',
+  backTeam: '← Basketball',
+  backWorks: '← Works',
+  eyebrow: 'AMERICAN SPORTS UNIFORM & VENUE ARCHIVE',
+  heroTitle: 'Sports Uniform & Court Design Museum',
+  heroSub: 'A dark-charcoal archive of original fictional sports identities: switch seamlessly from primary crests (.svg download) and cap marks to home/road kits, theme uniforms, and custom venues.',
+  statTeams: 'Teams Archived',
+  statPlates: 'Exhibit Plates',
+  rosterHeading: 'Archived Franchises',
+  updated: 'Last synced: ',
+  disclaimer: 'BEBENO Sports Design Lab showcases original fictional sports design concepts for creative display only.',
+  ftWorks: 'Brand Design & Works',
+  ftTeam: 'BEBENO go Basketball',
+  ftBaseball: 'BEBENO Baseball',
+  ftMap: 'Interactive Map',
+  zoomBtn: '🔍 Inspect in Lightbox',
+  dlSvg: '⬇ Download Vector (.svg)',
+  courtMain: 'Primary Venue Surface',
+  courtTheme: 'Alternate Theme Floor',
+  missingTag: 'N/A',
+  specSport: 'Category',
+  specCode: 'No. / Code',
+  specCity: 'Location',
+  specVenue: 'Home Venue',
+  prevStage: '← Previous Plate',
+  nextStage: 'Next Plate →',
+  platesUnit: 'plates',
+  svgBadge: 'SVG',
+  emptyTitle: 'No Exhibits in This Wing Yet',
+  emptyDesc: 'New franchises marked ready in the BEBENO cloud vault are automatically converted and inducted daily.',
+  lbZoomIn: '2× Zoom In',
+  lbZoomOut: '1× Fit Screen',
+  close: 'Close'
+ }
+};
+
+var state = {
+ lang: 'zh',
+ sport: 'all',
+ activeTeamId: TEAMS.length ? TEAMS[0].id : null,
+ activeStage: 'logo_primary',
+ courtSub: 'court_main',
+ zoomed: false
+};
+
+function L(){ return state.lang === 'en' ? 'en' : 'zh'; }
+function t(k){ return I18N[L()][k] || k; }
+function loc(val){
+ if (!val) return '';
+ if (typeof val === 'string') return val;
+ return val[L()] || val.zh || val.en || '';
+}
+function esc(s){
+ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+function sportLabel(id){
+ for (var i = 0; i < SPORTS.length; i++){
+  if (SPORTS[i].id === id) return SPORTS[i][L()];
+ }
+ return id;
+}
+function getTeam(id){
+ for (var i = 0; i < TEAMS.length; i++){
+  if (TEAMS[i].id === id) return TEAMS[i];
+ }
+ return null;
+}
+function hasStage(team, key){
+ if (!team || !team.assets) return false;
+ var a = team.assets;
+ if (key === 'court') return Boolean(a.court_main || a.court_theme_01);
+ return Boolean(a[key] || a[key + '_svg']);
+}
+function availableStages(team){
+ return STAGES.filter(function(s){ return hasStage(team, s.key); });
+}
+function countTeamPlates(team){
+ if (!team || !team.assets) return 0;
+ var keys = ['logo_primary','logo_cap','jersey_home_road','jersey_theme_01','court_main','court_theme_01'];
+ var c = 0;
+ keys.forEach(function(k){ if (team.assets[k] || team.assets[k + '_svg']) c++; });
+ return c;
+}
+function cardPreviewSrc(team){
+ if (!team || !team.assets) return '/logo-320.png';
+ var a = team.assets;
+ return a.logo_primary || a.logo_primary_svg || a.logo_cap || a.jersey_home_road || a.jersey_theme_01 || a.court_main || a.court_theme_01 || '/logo-320.png';
+}
+function stageAsset(team, stageKey){
+ var a = (team && team.assets) || {};
+ if (stageKey === 'court'){
+  var pick = (state.courtSub === 'court_theme_01' && a.court_theme_01) ? 'court_theme_01' : (a.court_main ? 'court_main' : 'court_theme_01');
+  return { src: a[pick] || '', svg: a[pick + '_svg'] || '', subKey: pick };
+ }
+ var src = a[stageKey] || a[stageKey + '_svg'] || '';
+ var svg = a[stageKey + '_svg'] || (/\.svg(\?|$)/i.test(src) ? src : '');
+ return { src: src, svg: svg, subKey: stageKey };
+}
+
+function ensureValidStage(team){
+ if (!team) return;
+ if (!hasStage(team, state.activeStage)){
+  var avail = availableStages(team);
+  state.activeStage = avail.length ? avail[0].key : 'logo_primary';
+ }
+ if (state.activeStage === 'court'){
+  var a = team.assets || {};
+  if (state.courtSub === 'court_main' && !a.court_main && a.court_theme_01) state.courtSub = 'court_theme_01';
+  if (state.courtSub === 'court_theme_01' && !a.court_theme_01 && a.court_main) state.courtSub = 'court_main';
+ }
+}
+
+function renderChrome(){
+ document.title = t('siteTitle') + '｜BEBENO go';
+ document.getElementById('uiSiteTitle').textContent = t('siteTitle');
+ document.getElementById('uiBackTeam').textContent = t('backTeam');
+ document.getElementById('uiBackWorks').textContent = t('backWorks');
+ document.getElementById('uiEyebrow').textContent = t('eyebrow');
+ document.getElementById('uiHeroTitle').textContent = t('heroTitle');
+ document.getElementById('uiHeroSub').textContent = t('heroSub');
+ document.getElementById('uiStatTeams').textContent = t('statTeams');
+ document.getElementById('uiStatPlates').textContent = t('statPlates');
+ document.getElementById('uiRosterHeading').textContent = t('rosterHeading');
+ document.getElementById('uiDisclaimer').textContent = t('disclaimer');
+ document.getElementById('ftWorks').textContent = t('ftWorks');
+ document.getElementById('ftTeam').textContent = t('ftTeam');
+ document.getElementById('ftBaseball').textContent = t('ftBaseball');
+ document.getElementById('ftMap').textContent = t('ftMap');
+ document.getElementById('uiUpdated').textContent = DATA.updatedAt ? (t('updated') + DATA.updatedAt) : '';
+
+ var totalPlates = 0;
+ TEAMS.forEach(function(tm){ totalPlates += countTeamPlates(tm); });
+ document.getElementById('statTeams').textContent = String(TEAMS.length);
+ document.getElementById('statPlates').textContent = String(totalPlates);
+
+ [].forEach.call(document.querySelectorAll('[data-lang-btn]'), function(b){
+  b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === L()));
+ });
+}
+
+function renderFilters(){
+ var counts = { all: TEAMS.length };
+ SPORTS.forEach(function(s){ if (s.id !== 'all') counts[s.id] = 0; });
+ TEAMS.forEach(function(tm){
+  var sp = tm.sport || 'others';
+  counts[sp] = (counts[sp] || 0) + 1;
+ });
+ var html = SPORTS.map(function(s){
+  var active = state.sport === s.id;
+  return '<button type="button" class="f-btn" data-filter="' + esc(s.id) + '" aria-pressed="' + active + '">' +
+   '<span>' + esc(s[L()]) + '</span>' +
+   '<span class="f-count">' + (counts[s.id] || 0) + '</span>' +
+   '</button>';
+ }).join('');
+ document.getElementById('filterBar').innerHTML = html;
+}
+
+function renderShowcase(){
+ var sec = document.getElementById('showcaseSec');
+ var filtered = TEAMS.filter(function(tm){ return state.sport === 'all' || tm.sport === state.sport; });
+ if (!filtered.length){
+  sec.hidden = true;
+  sec.innerHTML = '';
+  return;
+ }
+ var team = getTeam(state.activeTeamId);
+ if (!team || (state.sport !== 'all' && team.sport !== state.sport)){
+  team = filtered[0];
+  state.activeTeamId = team.id;
+ }
+ ensureValidStage(team);
+
+ var avail = availableStages(team);
+ var stObj = STAGES[0];
+ for (var i = 0; i < STAGES.length; i++){
+  if (STAGES[i].key === state.activeStage) { stObj = STAGES[i]; break; }
+ }
+ var asset = stageAsset(team, stObj.key);
+ var teamName = loc(team.name) || team.id;
+ var stageTitle = stObj[L()];
+ if (stObj.key === 'court'){
+  stageTitle = asset.subKey === 'court_theme_01' ? t('courtTheme') : t('courtMain');
+ }
+
+ var tabsHtml = STAGES.map(function(s, idx){
+  var ok = hasStage(team, s.key);
+  var sel = s.key === stObj.key;
+  var arrow = idx < STAGES.length - 1 ? '<span class="st-arrow" aria-hidden="true">→</span>' : '';
+  return '<button type="button" class="st-tab" role="tab" data-stage="' + s.key + '" aria-selected="' + sel + '"' + (ok ? '' : ' disabled title="' + esc(t('missingTag')) + '"') + '>' +
+   '<span class="st-step">' + s.step + '</span>' +
+   '<span>' + esc(s[L()]) + (ok ? '' : ' (' + esc(t('missingTag')) + ')') + '</span>' +
+   '</button>' + arrow;
+ }).join('');
+
+ var bothCourts = stObj.key === 'court' && team.assets && team.assets.court_main && team.assets.court_theme_01;
+ var courtSubHtml = bothCourts ? (
+  '<div class="court-subbar" role="group">' +
+   '<button type="button" class="sub-pill" data-court-sub="court_main" aria-pressed="' + (asset.subKey === 'court_main') + '">' + esc(t('courtMain')) + '</button>' +
+   '<button type="button" class="sub-pill" data-court-sub="court_theme_01" aria-pressed="' + (asset.subKey === 'court_theme_01') + '">' + esc(t('courtTheme')) + '</button>' +
+  '</div>'
+ ) : '';
+
+ var courtThumbsHtml = bothCourts ? (
+  '<div class="court-thumbs">' +
+   '<button type="button" class="ct-card" data-court-sub="court_main" aria-pressed="' + (asset.subKey === 'court_main') + '">' +
+    '<img src="' + esc(team.assets.court_main) + '" alt="' + esc(t('courtMain')) + '" loading="lazy">' +
+    '<span>' + esc(t('courtMain')) + '</span>' +
+   '</button>' +
+   '<button type="button" class="ct-card" data-court-sub="court_theme_01" aria-pressed="' + (asset.subKey === 'court_theme_01') + '">' +
+    '<img src="' + esc(team.assets.court_theme_01) + '" alt="' + esc(t('courtTheme')) + '" loading="lazy">' +
+    '<span>' + esc(t('courtTheme')) + '</span>' +
+   '</button>' +
+  '</div>'
+ ) : '';
+
+ var svgDlName = team.id + '_' + asset.subKey + '.svg';
+ var svgBtnHtml = asset.svg ? (
+  '<a class="vp-btn svg-dl" href="' + esc(asset.svg) + '" download="' + esc(svgDlName) + '">' + esc(t('dlSvg')) + '</a>'
+ ) : '';
+
+ var colors = Array.isArray(team.colors) ? team.colors : [];
+ var swatchesTop = colors.map(function(c){
+  var hex = typeof c === 'string' ? c : (c.hex || '#888');
+  return '<span class="sw-dot" style="background:' + esc(hex) + '" title="' + esc(hex) + '"></span>';
+ }).join('');
+ var paletteChips = colors.map(function(c){
+  var hex = typeof c === 'string' ? c : (c.hex || '#888');
+  return '<span class="pal-chip"><i style="background:' + esc(hex) + '"></i>' + esc(hex.toUpperCase()) + '</span>';
+ }).join('');
+
+ var codeLabel = [team.number ? '#' + team.number : '', team.code || team.id].filter(Boolean).join(' · ');
+
+ sec.hidden = false;
+ sec.innerHTML =
+  '<article class="showcase">' +
+   '<header class="sc-head">' +
+    '<div class="sc-title-wrap">' +
+     '<span class="sc-badge">' + esc(codeLabel) + '</span>' +
+     '<div class="sc-team-titles">' +
+      '<h2>' + esc(teamName) + '</h2>' +
+      '<div class="sc-team-meta">' +
+       '<span>' + esc(sportLabel(team.sport)) + '</span>' +
+       (loc(team.city) ? '<span>· ' + esc(loc(team.city)) + '</span>' : '') +
+       (team.year ? '<span>· EST. ' + esc(team.year) + '</span>' : '') +
+      '</div>' +
+     '</div>' +
+    '</div>' +
+    '<div class="sc-swatches" aria-label="Team colors">' + swatchesTop + '</div>' +
+   '</header>' +
+   '<div class="stage-tabs-wrap"><div class="stage-tabs" role="tablist">' + tabsHtml + '</div></div>' +
+   '<div class="sc-body">' +
+    '<div class="sc-viewport">' +
+     courtSubHtml +
+     (asset.src ? (
+      '<div class="art-frame' + (stObj.isLogo ? ' is-logo' : '') + '" data-open-lb="1" role="button" tabindex="0" aria-label="' + esc(t('zoomBtn')) + '">' +
+       '<img src="' + esc(asset.src) + '" alt="' + esc(teamName + ' — ' + stageTitle) + '">' +
+      '</div>' +
+      '<div class="viewport-toolbar">' +
+       '<button type="button" class="vp-btn" data-open-lb="1">' + esc(t('zoomBtn')) + '</button>' +
+       svgBtnHtml +
+      '</div>'
+     ) : '') +
+     courtThumbsHtml +
+    '</div>' +
+    '<aside class="sc-info">' +
+     '<div class="jock-tag">' +
+      '<div class="jt-kicker">EXHIBIT ' + esc(stObj.step) + ' / 05</div>' +
+      '<h3 class="jt-stage-name">' + esc(stageTitle) + '</h3>' +
+      (loc(team.tagline) ? '<p class="jt-tagline">' + esc(loc(team.tagline)) + '</p>' : '') +
+      (loc(team.description) ? '<p class="jt-desc">' + esc(loc(team.description)) + '</p>' : '') +
+      '<dl class="spec-dl">' +
+       '<div><dt>' + esc(t('specSport')) + '</dt><dd>' + esc(sportLabel(team.sport)) + '</dd></div>' +
+       '<div><dt>' + esc(t('specCode')) + '</dt><dd class="num">' + esc(codeLabel) + '</dd></div>' +
+       (loc(team.city) ? '<div><dt>' + esc(t('specCity')) + '</dt><dd>' + esc(loc(team.city)) + '</dd></div>' : '') +
+       (loc(team.venue) ? '<div><dt>' + esc(t('specVenue')) + '</dt><dd>' + esc(loc(team.venue)) + '</dd></div>' : '') +
+      '</dl>' +
+      (paletteChips ? '<div class="palette-row">' + paletteChips + '</div>' : '') +
+     '</div>' +
+     (avail.length > 1 ? (
+      '<div class="stage-nav">' +
+       '<button type="button" class="sn-btn" data-step-dir="-1">' + esc(t('prevStage')) + '</button>' +
+       '<button type="button" class="sn-btn" data-step-dir="1">' + esc(t('nextStage')) + '</button>' +
+      '</div>'
+     ) : '') +
+    '</aside>' +
+   '</div>' +
+  '</article>';
+}
+
+function renderRoster(){
+ var box = document.getElementById('rosterContainer');
+ var list = TEAMS.filter(function(tm){ return state.sport === 'all' || tm.sport === state.sport; });
+ if (!list.length){
+  box.innerHTML =
+   '<div class="empty-wing">' +
+    '<div class="ew-icon" aria-hidden="true">🏛️</div>' +
+    '<h3>' + esc(t('emptyTitle')) + '</h3>' +
+    '<p>' + esc(t('emptyDesc')) + '</p>' +
+   '</div>';
+  return;
+ }
+ box.innerHTML = '<div class="team-grid">' + list.map(function(tm){
+  var active = tm.id === state.activeTeamId;
+  var hasSvg = Boolean(tm.assets && (tm.assets.logo_primary_svg || /\.svg$/i.test(tm.assets.logo_primary || '')));
+  var colors = (Array.isArray(tm.colors) ? tm.colors : []).slice(0, 5);
+  var dots = colors.map(function(c){
+   var hex = typeof c === 'string' ? c : (c.hex || '#888');
+   return '<i style="background:' + esc(hex) + '"></i>';
+  }).join('');
+  var codeLabel = [tm.number ? '#' + tm.number : '', tm.code || tm.id].filter(Boolean).join(' · ');
+  return '<button type="button" class="t-card' + (active ? ' is-active' : '') + '" data-select-team="' + esc(tm.id) + '">' +
+   '<div class="tc-mat">' +
+    '<span class="tc-sport">' + esc(sportLabel(tm.sport)) + '</span>' +
+    (hasSvg ? '<span class="tc-svg-tag">' + esc(t('svgBadge')) + '</span>' : '') +
+    '<img src="' + esc(cardPreviewSrc(tm)) + '" alt="' + esc(loc(tm.name) || tm.id) + '" loading="lazy">' +
+   '</div>' +
+   '<div class="tc-body">' +
+    '<span class="tc-code">' + esc(codeLabel) + '</span>' +
+    '<h3 class="tc-name">' + esc(loc(tm.name) || tm.id) + '</h3>' +
+    (loc(tm.city) ? '<div class="tc-city">' + esc(loc(tm.city)) + '</div>' : '') +
+    '<div class="tc-foot">' +
+     '<span class="tc-dots">' + dots + '</span>' +
+     '<span class="tc-count">' + countTeamPlates(tm) + ' ' + esc(t('platesUnit')) + '</span>' +
+    '</div>' +
+   '</div>' +
+  '</button>';
+ }).join('') + '</div>';
+}
+
+function openLightbox(){
+ var team = getTeam(state.activeTeamId);
+ if (!team) return;
+ var stObj = STAGES[0];
+ for (var i = 0; i < STAGES.length; i++){
+  if (STAGES[i].key === state.activeStage) { stObj = STAGES[i]; break; }
+ }
+ var asset = stageAsset(team, stObj.key);
+ if (!asset.src) return;
+ var lb = document.getElementById('lightbox');
+ var img = document.getElementById('lbImg');
+ var stageTitle = stObj.key === 'court' ? (asset.subKey === 'court_theme_01' ? t('courtTheme') : t('courtMain')) : stObj[L()];
+ document.getElementById('lbTitle').textContent = (loc(team.name) || team.id) + ' — ' + stageTitle;
+ document.getElementById('lbSub').textContent = [sportLabel(team.sport), loc(team.city)].filter(Boolean).join(' · ');
+ img.src = asset.src;
+ img.alt = (loc(team.name) || team.id) + ' — ' + stageTitle;
+
+ var svgBtn = document.getElementById('lbSvgBtn');
+ if (asset.svg){
+  svgBtn.href = asset.svg;
+  svgBtn.setAttribute('download', team.id + '_' + asset.subKey + '.svg');
+  svgBtn.hidden = false;
+ } else {
+  svgBtn.hidden = true;
+ }
+ state.zoomed = false;
+ updateZoomUI();
+ lb.classList.add('on');
+ document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+ var lb = document.getElementById('lightbox');
+ if (!lb.classList.contains('on')) return;
+ lb.classList.remove('on');
+ document.body.style.overflow = '';
+}
+
+function updateZoomUI(){
+ var st = document.getElementById('lbStage');
+ var btn = document.getElementById('lbZoomBtn');
+ st.classList.toggle('zoomed', state.zoomed);
+ btn.textContent = state.zoomed ? t('lbZoomOut') : t('lbZoomIn');
+}
+
+function stepStage(dir){
+ var team = getTeam(state.activeTeamId);
+ if (!team) return;
+ var avail = availableStages(team);
+ if (avail.length < 2) return;
+ var idx = 0;
+ for (var i = 0; i < avail.length; i++){
+  if (avail[i].key === state.activeStage) { idx = i; break; }
+ }
+ var next = avail[(idx + dir + avail.length) % avail.length];
+ state.activeStage = next.key;
+ renderShowcase();
+}
+
+function applyHash(){
+ var h = (location.hash || '').replace(/^#\/?/, '');
+ if (h.indexOf('team/') === 0){
+  var id = decodeURIComponent(h.slice(5));
+  var tm = getTeam(id);
+  if (tm){
+   state.activeTeamId = tm.id;
+   if (state.sport !== 'all' && state.sport !== tm.sport) state.sport = 'all';
+  }
+ }
+}
+
+function renderAll(){
+ renderChrome();
+ renderFilters();
+ renderShowcase();
+ renderRoster();
+ H.setAttribute('data-lab-ready', '1');
+}
+
+document.addEventListener('click', function(e){
+ var lbBtn = e.target.closest('[data-lang-btn]');
+ if (lbBtn){
+  var nl = lbBtn.getAttribute('data-lang-btn') === 'en' ? 'en' : 'zh';
+  state.lang = nl;
+  H.setAttribute('data-lang', nl);
+  H.setAttribute('lang', nl === 'en' ? 'en' : 'zh-Hant');
+  try { localStorage.setItem('jio_lang', nl); } catch (_){}
+  renderAll();
+  updateZoomUI();
+  return;
+ }
+ var fBtn = e.target.closest('[data-filter]');
+ if (fBtn){
+  state.sport = fBtn.getAttribute('data-filter');
+  renderAll();
+  return;
+ }
+ var stBtn = e.target.closest('[data-stage]');
+ if (stBtn && !stBtn.disabled){
+  state.activeStage = stBtn.getAttribute('data-stage');
+  renderShowcase();
+  return;
+ }
+ var subBtn = e.target.closest('[data-court-sub]');
+ if (subBtn){
+  state.courtSub = subBtn.getAttribute('data-court-sub');
+  renderShowcase();
+  return;
+ }
+ var stepBtn = e.target.closest('[data-step-dir]');
+ if (stepBtn){
+  stepStage(parseInt(stepBtn.getAttribute('data-step-dir'), 10) || 1);
+  return;
+ }
+ var tCard = e.target.closest('[data-select-team]');
+ if (tCard){
+  var tid = tCard.getAttribute('data-select-team');
+  state.activeTeamId = tid;
+  state.activeStage = 'logo_primary';
+  state.courtSub = 'court_main';
+  try { history.replaceState(null, '', '#team/' + encodeURIComponent(tid)); } catch (_){}
+  renderShowcase();
+  renderRoster();
+  var sc = document.getElementById('showcaseSec');
+  if (sc && !sc.hidden) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return;
+ }
+ if (e.target.closest('[data-open-lb]')){
+  openLightbox();
+  return;
+ }
+ if (e.target.id === 'lbCloseBtn'){
+  closeLightbox();
+  return;
+ }
+ if (e.target.id === 'lbZoomBtn' || e.target.id === 'lbImg'){
+  state.zoomed = !state.zoomed;
+  updateZoomUI();
+  return;
+ }
+ if (e.target.id === 'lbStage'){
+  closeLightbox();
+ }
+});
+
+document.addEventListener('keydown', function(e){
+ var lbOpen = document.getElementById('lightbox').classList.contains('on');
+ if (e.key === 'Escape' && lbOpen){ closeLightbox(); return; }
+ if (!lbOpen && e.target && e.target.hasAttribute && e.target.hasAttribute('data-open-lb') && (e.key === 'Enter' || e.key === ' ')){
+  e.preventDefault();
+  openLightbox();
+ }
+});
+
+window.addEventListener('hashchange', function(){ applyHash(); renderAll(); });
+
+try {
+ if (localStorage.getItem('jio_lang') === 'en') state.lang = 'en';
+} catch (_){}
+H.setAttribute('data-lang', state.lang);
+H.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-Hant');
+applyHash();
+renderAll();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ddc186816940495cb1798a5f5b9c0a5a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

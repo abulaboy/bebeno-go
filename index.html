@@ -11925,5 +11925,33 @@ if(!('IntersectionObserver' in window)){imgs.forEach(load);return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'300px'});
 function start(){setTimeout(function(){imgs.forEach(function(i){io.observe(i);});},1500);}
 if(document.readyState==='complete')start();else window.addEventListener('load',start);})();</script>
+<!-- ===== 運動設計實驗室低調入口（2026-12-24 老闆）：只放在「作品集 → 品牌設計 → 球衣與球場」區塊底部，絕不放首頁主導覽列 ===== -->
+<style id="jio-m39-sportslab-style">
+.jio-m39-slab-wrap{margin:.85rem 0 .2rem;display:flex;justify-content:flex-end}
+.jio-m39-slab-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.44rem 1rem;min-height:38px;border-radius:999px;background:#1a1d22;border:1px solid rgba(217,164,65,.45);color:#f2eee5;font-size:.86rem;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:background .18s,border-color .18s}
+.jio-m39-slab-btn:hover{background:#252a32;border-color:#d9a441;color:#ffd97d}
+</style>
+<script id="jio-m39-sportslab-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var TXT={zh:'進入運動設計實驗室 →',en:'Enter Sports Design Lab →'};
+function mount(){
+ var gearH=document.querySelector('#works [data-pane="brand"] .b-g[data-g="gear"]');
+ var sec=gearH&&gearH.closest('.brand-sec');
+ if(!sec)return;
+ var a=sec.querySelector('.jio-m39-slab-btn');
+ if(!a){
+  var w=document.createElement('div');w.className='jio-m39-slab-wrap';
+  a=document.createElement('a');a.className='jio-m39-slab-btn';a.href='sports-lab/';
+  w.appendChild(a);sec.appendChild(w);
+ }
+ a.textContent=TXT[L()];
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+window.addEventListener('load',mount);
+try{new MutationObserver(mount).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+}catch(e){try{console.warn('m39',e)}catch(_){}}})();
+</script>
 </body>
 </html>

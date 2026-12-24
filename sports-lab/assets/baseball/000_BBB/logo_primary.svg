@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="BEBENO Baseball Crest">
+  <rect x="3" y="3" width="114" height="74" rx="13" fill="#f5ecd6" stroke="#f08020" stroke-width="3"/>
+  <path d="M60,9 H22 A11,11 0 0 0 11,20 V60 A11,11 0 0 0 22,71 H60 Z" fill="#3d2b6b"/>
+  <path d="M60,9 H98 A11,11 0 0 1 109,20 V60 A11,11 0 0 1 98,71 H60 Z" fill="#f08020"/>
+  <path d="M22,54 C10,47 30,40 46,50 M76,42 C84,38 90,34 95,30" fill="none" stroke="#f5ecd6" stroke-width="1.6" stroke-dasharray="3 2.6" stroke-linecap="round"/>
+  <path d="M60,66 C49,51 43,43 43,33 a17,17 0 1 1 34,0 C77,43 71,51 60,66 Z" fill="#f5ecd6"/>
+  <circle cx="60" cy="33" r="11" fill="#fff" stroke="#3d2b6b" stroke-width="1.4"/>
+  <path d="M53,25 Q58,33 53,41 M67,25 Q62,33 67,41" fill="none" stroke="#ef6a5b" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M92,31 l9,-7 3,1 -6,8 1,6 -2,1 -3,-5 -5,-3 1,-2 z" fill="#f5ecd6"/>
+</svg>
