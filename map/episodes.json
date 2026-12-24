@@ -1,7 +1,77 @@
 {
-  "_說明": "《這是哪裡啦？！》互動地圖資料。每集加一筆到 episodes 最前面即可，網頁不用改。座標用十進位度數（緯度, 經度）。coordStatus: confirmed＝已核對；tentative＝暫定（版型用，待「這是哪裡啦_互動地圖資料」試算表確認後更新）。 Google 地圖連結一律用「名稱搜尋」格式：https://www.google.com/maps/search/?api=1&query=<地點英文名, 城市, 國家>（網址編碼）；不要用 place_id 或 cid（2026-12-01 發現那些代碼會跳到錯誤地點）。",
-  "updated": "2026-12-06",
+  "_說明": "《這是哪裡啦？！》互動地圖資料。每集加一筆到 episodes 最前面即可，網頁不用改。座標用十進位度數（緯度, 經度）。coordStatus: confirmed＝已核對；tentative＝暫定（版型用，待「這是哪裡啦_互動地圖資料」試算表確認後更新）。 Google 地圖連結一律用「名稱搜尋」格式：https://www.google.com/maps/search/?api=1&query=<地點英文名, 城市, 國家>（網址編碼）；不要用 place_id 或 cid（2026-12-01 發現那些代碼會跳到錯誤地點）。 extras（可省略）＝這一集的番外影片（MV、相關 Shorts）：{id 影片 ID, zh, en, short 是否直式}，會列在正片下面。",
+  "updated": "2026-12-25",
   "episodes": [
+    {
+      "id": "ep03",
+      "ep": "EP.03",
+      "title": "萬那杜 Vanuatu",
+      "lat": -17.7333,
+      "lng": 168.3167,
+      "drop": "Ladu 報的座標：南緯 17 度、東經 168 度，維拉港 Port Vila",
+      "summary": "Teju 腰痛請假，三位特派記者掉進南太平洋的萬那杜：Kazi 潛到海底郵局寄明信片、試吃用石頭燜熟的國菜 laplap，Rudy 站上活火山的火山口投郵筒，Idhu 跳進聖埃斯皮里圖島的藍洞。",
+      "youtubeId": "fav4Rf5vJJY",
+      "thumb": "",
+      "coordStatus": "tentative",
+      "points": [
+        {
+          "route": "落點",
+          "name": "維拉港 Port Vila（上岸遇見當地父子）",
+          "lat": -17.7333,
+          "lng": 168.3167,
+          "t": 166,
+          "map": "https://www.google.com/maps/search/?api=1&query=Port%20Vila%2C%20Vanuatu"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "海德威島水下郵局 Hideaway Island Underwater Post Office",
+          "lat": -17.697,
+          "lng": 168.2632,
+          "t": 226,
+          "map": "https://www.google.com/maps/search/?api=1&query=Underwater%20Post%20Office%2C%20Hideaway%20Island%2C%20Vanuatu"
+        },
+        {
+          "route": "Kazi 路線",
+          "name": "市場的國菜 laplap（以維拉港市場標示）",
+          "lat": -17.7402,
+          "lng": 168.3143,
+          "t": 251,
+          "map": "https://www.google.com/maps/search/?api=1&query=Port%20Vila%20Market%2C%20Port%20Vila%2C%20Vanuatu"
+        },
+        {
+          "route": "Rudy 路線",
+          "name": "亞蘇爾火山 Mount Yasur（坦納島）",
+          "lat": -19.5283,
+          "lng": 169.4483,
+          "t": 294,
+          "map": "https://www.google.com/maps/search/?api=1&query=Mount%20Yasur%2C%20Tanna%2C%20Vanuatu"
+        },
+        {
+          "route": "Idhu 路線",
+          "name": "聖埃斯皮里圖島藍洞 Espiritu Santo Blue Hole（以 Nanda 藍洞標示）",
+          "lat": -15.3135,
+          "lng": 167.1699,
+          "t": 333,
+          "map": "https://www.google.com/maps/search/?api=1&query=Nanda%20Blue%20Hole%2C%20Espiritu%20Santo%2C%20Vanuatu"
+        },
+        {
+          "route": "回家路線",
+          "name": "維拉港國際機場 Port Vila International Airport（飛布里斯本轉機）",
+          "lat": -17.6992,
+          "lng": 168.3197,
+          "t": 389,
+          "map": "https://www.google.com/maps/search/?api=1&query=Port%20Vila%20International%20Airport%2C%20Vanuatu"
+        }
+      ],
+      "extras": [
+        {
+          "id": "swjxG3PQBjQ",
+          "zh": "MV《你到底在說啥》：Kazi 在萬那杜海邊越聽越糊塗？！",
+          "en": "Music video: Kazi gets more and more lost on a Vanuatu beach"
+        }
+      ],
+      "page": "../ep/03.html"
+    },
     {
       "id": "ep02",
       "ep": "EP.02",
@@ -103,7 +173,26 @@
           "map": "https://www.google.com/maps/search/?api=1&query=Svalbard%20Airport%2C%20Longyearbyen%2C%20Norway"
         }
       ],
-      "page": "../ep/02.html"
+      "page": "../ep/02.html",
+      "extras": [
+        {
+          "id": "xUu7LnwRpgs",
+          "short": true,
+          "zh": "金字塔鎮：闖進停在 1998 年的蘇聯北極鬼城",
+          "en": "Pyramiden: inside a Soviet Arctic ghost town frozen in 1998"
+        },
+        {
+          "id": "ts6Vffsk-RE",
+          "short": true,
+          "zh": "朗伊爾城：自拍直接撞到北極熊本尊",
+          "en": "Longyearbyen: a selfie with a real polar bear"
+        },
+        {
+          "id": "XKSNV32nPNY",
+          "zh": "EP.02 前導 MV：漂移覺醒・萬向軸雪橇",
+          "en": "EP.02 teaser music video"
+        }
+      ]
     },
     {
       "id": "ep01",

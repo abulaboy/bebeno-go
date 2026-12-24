@@ -225,3 +225,8 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **展櫃功能**：上方分類篩選（全部／籃球／棒球／美式足球／冰球／其他），點選單一球隊可切換檢視「主隊徽（支援 `.svg` 下載）→ 帽徽 → 主客場球衣 → 主題球衣 → 專屬場地／變化款地板」。
 - **每日自動同步**：由反重力排程執行 `h:\我的雲端硬碟\anti\scripts\sync_sports.py`，掃描雲端 `H:\我的雲端硬碟\BEBENO_運動設計專區\` 底下五個分類資料夾（`basketball`、`baseball`、`football`、`hockey`、`others`）內的 `<隊伍編號>_<英文短碼>/meta.json`；僅當 `status === "ready"` 且 `id` 尚未出現在 `sports-lab/data.js` 時，自動將 `.png` 壓縮轉為 `.webp`（保留 `.svg` 原檔）、本機無頭瀏覽器驗收無破圖與無 JS 錯誤後推送上線。
 
+## 2026-12-25 更新（互動地圖）
+
+- **SPOT 沒上架不顯示**（老闆指示，取代原本的「製作中」標記）：`map/index.html` 載入 `spots.json` 時，`status` 是 `making` 或 `shortYoutubeId` 沒填的都濾掉，地圖標記、清單、數量都不會出現。影片公開後把該筆改成 `status:"live"` 並填 `shortYoutubeId`，就會自動出現；排程中還沒公開的影片不要先填。介紹頁本身照舊，仍可從 `spot/` 索引頁看。
+- **正片的番外影片**：`map/episodes.json` 每集可加 `extras`（`id`、`zh`、`en`、直式 Shorts 加 `short:true`），會列在正片播放器下面。EP.03 放 MV，EP.02 放前導 MV、金字塔鎮與朗伊爾城兩支 Shorts。沒有自己地點的影片（MV、番外）放這裡，不要另開標記。
+- **修掉兩個舊錯誤**：`show()` 少宣告 `en`，點正片會丟錯誤、面板打不開；啟動時 `updateLangUI()` 先叫 `overview()` 把網址的 `#` 清掉，`map/#ep03`、`map/#spot-14` 這類連結一律變回總覽。改完地圖要測「點一集正片」和「用 # 直接開」。

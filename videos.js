@@ -10,6 +10,8 @@ window.JIO_HOME_VIDEOS = {
     ] },
   ch2: { url: 'https://www.youtube.com/@bebeno_go', name: 'BEBENO go・這是哪裡啦？！', nameEn: 'BEBENO go · Where on Earth?!',
     items: [
+      {id:'swjxG3PQBjQ', zh:'《你到底在說啥》MV｜Kazi 在萬那杜海邊越聽越糊塗？！（EP.03 番外）', en:'Music Video: Kazi in Vanuatu (EP.03 extra)'},
+      {id:'fav4Rf5vJJY', zh:'從海底和活火山口寄明信片？！萬那杜 Vanuatu（EP.03）', en:'Where on Earth?! EP.03 Vanuatu'},
       {id:'CqvzYrWWTrw', zh:'世界最北小鎮不能出生也不能死？！挪威朗伊爾城 Longyearbyen（EP.02）', en:'Where on Earth?! EP.02 Longyearbyen, Svalbard, Norway'},
       {id:'WaDQ5LGsaHA', zh:'這是哪裡啦？！EP.01 瓦爾帕萊索 Valparaíso', en:'Where on Earth?! EP.01 Valparaíso, Chile'},
       {id:'4ypTM1-pU10', zh:'這是哪裡啦？！EP.00 烏布 Ubud', en:'Where on Earth?! EP.00 Ubud, Bali'}
