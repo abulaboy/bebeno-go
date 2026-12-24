@@ -88,6 +88,89 @@ window.SPORTS_LAB_DATA = {
         "logo_cap_svg": "assets/baseball/000_BBB/logo_cap.svg",
         "jersey_home_road": "assets/baseball/000_BBB/jersey_home_road.webp"
       }
+    },
+    {
+      "id": "001_KHH",
+      "sport": "basketball",
+      "number": "001",
+      "code": "KHH",
+      "year": "2026",
+      "name": {
+        "zh": "高雄港都巨臂",
+        "en": "Kaohsiung Cranes"
+      },
+      "city": {
+        "zh": "高雄",
+        "en": "Kaohsiung"
+      },
+      "tagline": {
+        "zh": "以貨櫃橋式起重機勾住禁區，港灣藍橘撞出夜港氣勢",
+        "en": "Harbor gantry power meets midnight port-city flair"
+      },
+      "description": {
+        "zh": "靈感來自高雄港貨櫃碼頭起重機與鋼構美學，主客場採用奶油白與鋼海軍藍無袖球衣，側邊融入起重機幾何桁架紋樣；地板同步提供經典淺楓木主場版與 NBA Cup / City Edition 全彩繪港灣之夜版。",
+        "en": "Inspired by Kaohsiung Port gantry cranes, featuring cream and steel-navy sleeveless jerseys with crane-truss side striping, paired with both a classic maple home court and a full-painted Harbor Night City Edition floor."
+      },
+      "venue": {
+        "zh": "港都巨臂體育館",
+        "en": "Harbor Crane Arena"
+      },
+      "colors": [
+        "#0D1B2A",
+        "#FF5A1F",
+        "#00B4D8",
+        "#F4F1EA"
+      ],
+      "syncedAt": "2026-12-24",
+      "assets": {
+        "logo_primary": "assets/basketball/001_KHH/logo_primary.webp",
+        "logo_primary_svg": "assets/basketball/001_KHH/logo_primary.svg",
+        "logo_cap": "assets/basketball/001_KHH/logo_cap.webp",
+        "jersey_home_road": "assets/basketball/001_KHH/jersey_home_road.webp",
+        "court_main": "assets/basketball/001_KHH/court_main.webp",
+        "court_theme_01": "assets/basketball/001_KHH/court_theme_01.webp"
+      }
+    },
+    {
+      "id": "001_TXG",
+      "sport": "baseball",
+      "number": "001",
+      "code": "TXG",
+      "year": "2026",
+      "name": {
+        "zh": "台中珍奶重砲手",
+        "en": "Taichung Boba Blasters"
+      },
+      "city": {
+        "zh": "台中",
+        "en": "Taichung"
+      },
+      "tagline": {
+        "zh": "手搖飲發源地化身 MiLB 復古趣味棒球隊，吸管變球棒轟出珍珠全壘打",
+        "en": "Bubble tea birthplace meets fierce Minor League Baseball fun"
+      },
+      "description": {
+        "zh": "致敬美國職棒小聯盟（MiLB）最愛玩的在地美食吉祥物傳統，以反戴球帽的珍珠奶茶杯揮舞粗吸管木棒、擊出黑糖珍珠棒球為主視覺；搭配奶油白直條紋主場與深海軍藍客場電繡球衣，以及外野巨型珍奶裝置藝術球場。",
+        "en": "Inspired by classic Minor League Baseball food-themed identities, featuring a backwards-cap boba cup mascot blasting tapioca-pearl baseballs with a straw bat, paired with cream pinstriped home and navy road jerseys plus a custom evening ballpark."
+      },
+      "venue": {
+        "zh": "珍珠巨砲棒球場",
+        "en": "Boba Blasters Ballpark"
+      },
+      "colors": [
+        "#0F233A",
+        "#F4EFE2",
+        "#C9822B",
+        "#009E91"
+      ],
+      "syncedAt": "2026-12-24",
+      "assets": {
+        "logo_primary": "assets/baseball/001_TXG/logo_primary.webp",
+        "logo_primary_svg": "assets/baseball/001_TXG/logo_primary.svg",
+        "logo_cap": "assets/baseball/001_TXG/logo_cap.webp",
+        "jersey_home_road": "assets/baseball/001_TXG/jersey_home_road.webp",
+        "court_main": "assets/baseball/001_TXG/court_main.webp"
+      }
     }
   ]
 };
