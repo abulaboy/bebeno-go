@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-24', href:'map/#spot-14',
+   zh:'🎬 SPOT.14 委內瑞拉・卡塔通博閃電上架：一年有 160 個晚上都在打閃電？！（前一天 SPOT.13 摩洛哥・非斯皮革染坊也已公開）',
+   en:'🎬 SPOT.14 Catatumbo Lightning, Venezuela is live — lightning 160 nights a year?! (SPOT.13 Fez Tanneries, Morocco also went live yesterday)'},
   {d:'2026-12-24', href:'spot/',
    zh:'📘 景點介紹頁一次新增 26 集（中／英文雙語）：SPOT.22～25、SPOT.27～48（懷托摩螢火蟲洞、拉利貝拉、張掖丹霞、佩特拉、巨人堤道、十六湖等），可從互動地圖與景點索引頁觀看簡介、冷知識與世界類似地點',
    en:'📘 26 new bilingual spot guides added: SPOT.22–25 & SPOT.27–48 (Waitomo, Lalibela, Zhangye Danxia, Petra, Giant\'s Causeway, Plitvice Lakes and more) — browse them from the interactive map or guide index'},
