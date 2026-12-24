@@ -133,6 +133,11 @@ for i in IDS:
         # 袖籠接縫：一條暗溝加亮邊
         applique(cv,rd(f'{i}.{v}.pipe'),h,band=7,rise=4.5,tex=np.ones_like(TW),sh=.3,stitch=.10)
         if v=='front':
+            for w in WHO[1:]:
+                if os.environ.get('QUICK'):break
+                c2=cv.copy()
+                for t in('t0','t1','t2'):applique(c2,rd(f'{i}.front-{w}.{t}'),h,band=6 if t!='t1' else 4,rise=3 if t!='t1' else 1.4)
+                b=rd(f'{i}.btn');over(c2,b[...,:3],b[...,3]);finish(c2,i)(800,f'{i}-front-{w}',78)
             for t in('t0','t1','t2'):applique(cv,rd(f'{i}.front.{t}'),h,band=6 if t!='t1' else 4,rise=3 if t!='t1' else 1.4)
             b=rd(f'{i}.btn');over(cv,b[...,:3],b[...,3]);o=finish(cv,i);o(1000,f'{i}-front',84);o(440,f'{i}-front-s',80)
             cv2.imwrite(f'{OUT}/_{i}-front.png',(np.clip(cv,0,1)*255).astype(np.uint8))

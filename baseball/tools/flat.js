@@ -97,6 +97,7 @@ for(const U of w.BB_UNIFORMS){if(only.length&&!only.includes(U.id))continue;
  const wd=u.word||'BEBENO',long=wd.length>7;
  const a=W(wd,{colors:wc,arch:long?13:18,tilt:long?6:7,sw:19,ow:7},600,430,long?560:548,170),b=N(89,772,634,200,124);
  save(`${id}.front.t0`,a[0]+b[0]);save(`${id}.front.t1`,b[1]);save(`${id}.front.t2`,a[1]+b[2]);
+ for(const P of w.BB_PLAYERS){if(P.num===89)continue;const n=N(P.num,772,634,200,124);save(`${id}.front-${P.id}.t0`,a[0]+n[0]);save(`${id}.front-${P.id}.t1`,n[1]);save(`${id}.front-${P.id}.t2`,a[1]+n[2])}
  for(const P of w.BB_PLAYERS){const n=P.en.name.toUpperCase(),x=W(n,{colors:u.nc||wc,arch:12,tilt:7,sw:19,ow:7},600,318,430,118),y=N(P.num,600,582,470,330);
   save(`${id}.back-${P.id}.t0`,x[0]+y[0]);save(`${id}.back-${P.id}.t1`,y[1]);save(`${id}.back-${P.id}.t2`,x[1]+y[2])}
  save(`${id}.crest`,`<g transform="translate(564,196) scale(.6)">${logoInner()}</g>`);

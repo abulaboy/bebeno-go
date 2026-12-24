@@ -198,6 +198,8 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 入口：「關於 BEBENO 公司」分頁列的「棒球隊」（`jio-m33-script` 的 `EXTRA`），不放首頁與主導覽列。
 - 分頁都在 `baseball/index.html`（井字號切換）：`#/`、`#/news(/id)`、`#/roster`、`#/player/id`、`#/schedule`、`#/uniforms(/id)`、`#/ballpark`、`#/shop(/id)`、`#/about`；3D 球場在 `baseball/park/`。
 - 資料都在 `baseball/data.js`（中英兩份）：`BB_PLAYERS`、`BB_NEWS`、`BB_GAMES`、`BB_LEADERS`、`BB_UNIFORMS`、`BB_PARK`、`BB_PRODUCTS`、`BB_STORY`。改完換掉 index.html 裡 `data.js?v=`（改 kit.js 就換 `kit.js?v=`）。戰績由 `BB_GAMES` 自動算；「下一場」抓第一筆 `open:true`，`uni` 是當天球衣 id。
+- **定時公開戰報**：`data.js` 最後的 `BB_LATER`，每筆 `from`（台灣時間）、`d`（對應哪一場）、`game`（比分等欄位）、`news`（整篇新聞）。時間到之前網站照「下一場」顯示，時間到自動變成戰報；原始碼看得到，不要放真的不能先曝光的東西。
+- 正面球衣每位球員各一張 `<id>-front-<球員id>.webp`（RUDY 用 `<id>-front`）；`flat.js` 一次全部出圖會吃光記憶體，一套一套跑。
 - **球衣圖**（2026-12-25 起）：頁面上的球衣是 `baseball/img/kit/` 的 webp（布料模擬圖），由 `baseball/tools/` 產生，不要手改圖。檔名：`<id>-front`（1000 寬）、`<id>-front-s`（440）、`<id>-back-<球員id>`、`<id>-back-s`、`<id>-a｜b｜c`（細節特寫，說明在 `BB_DETAILS`）。頁面用 `jer(id,'front'|'back',{name:球員id},大圖?)` 取圖。
   - 重出圖：在任一工作資料夾裝 `npm i @resvg/resvg-js`、`pip install opencv-python numpy`，複製 `tools/*` 過去後設 `BB=<repo>/baseball`，依序跑 `node flat.js layers [id…]`（把 `BB_UNIFORMS[].spec` 畫成分層設計圖）→ `python3 cloth.py layers out id…`（算皺褶、光影、布紋、車縫；`QUICK=1` 只出 RUDY）→ `python3 details.py`（切特寫），再把 `out/*.webp`、`det/*.webp` 複製到 `img/kit/`。
   - 加一套球衣：`BB_UNIFORMS` 加一筆（`spec`：底色、滾邊、底紋 mandala/pin/grid/dots、袖口、字樣、號碼色、extra）→ `details.py` 的 `STG`、`C` 補一筆 → 出圖 → index.html 的 `STG` 與 `BB_DETAILS` 補上。加球員要重出每一套的背面。
@@ -216,6 +218,7 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 尺寸常數在 `park-main` 開頭：`FD`（界外區寬）、`TEND`／`TU`（下層／上層看台長度）、`fenceR()`（全壘打牆 99–122–99）。走得到哪裡、多高都由 `ground(x,z)` 決定；改看台外型要同時改 `ground()` 和「看台」那段的 `ribbon()`。
 - 座椅固定 12,345 張（`want`）；改排距後用 `?shot=1&selftest=1` 看主控台的 seats 數字。
 - 文字在 `I.zh`／`I.en`；傳送點在 `WARP`；記分板在 `sbDraw()`／`sbStep()`；燈光三組在 `TOD`。紀錄存 localStorage：`bbn-park-best`、`bbn-park-hr`、`bbn-park-lang`。
+- **2026-12-25 改版**：預設黃昏。陰影每個時段只算一次（`shadowMap.autoUpdate=false`，改場景要手動 `needsUpdate`）；觀眾 `crowd()` 電腦 5600／手機 3000／低畫質 1500 人；跑不順會自動降解析度再減觀眾；音效預設關（右上「音效」）。隊友 TEJU／IDHU／KAZI 在場上、三位 Ladu 投影守外野。球隊還沒贏過，`sbStep()` 不讓 BEBENO 領先，劇情改了再拿掉這條限制。傳送點要放在走道或空地，放進座位區鏡頭會被椅背擋住。新鏡頭：`cam=guy|mate|crowd|holo`，`&warp=0~4` 看傳送點。球場頁的六張照片在 `img/park/`，用上面的鏡頭截 1600×900 再縮。
 - 測試：`?shot=1&cam=home|center|stands|pin|top|air|chai|tuk|dug&tod=day|dusk|night&ui=0` 直接擺鏡頭截圖；`&act=lap|bathr|hr` 做模擬；`?q=low` 低畫質。headless 直接截 canvas 會空白，一定要帶 `shot=1`。
 
 ## 運動設計實驗室 `sports-lab/`（老闆 2026-12-24 指示新增）

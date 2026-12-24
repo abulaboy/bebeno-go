@@ -102,13 +102,13 @@ window.BB_NEWS = [
  {id:'park', d:'2026-12-22', art:'park',
   zh:{t:'BEBENO 定位針球場啟用，可以直接走進 3D 球場', s:'定位針球場啟用',
    b:'中外野後方立著一根 30 公尺高的橘色定位針，外野草皮剪成世界地圖。網站上可以直接走進 3D 球場逛一圈。',
-   p:['BEBENO 定位針球場正式啟用，可容納 12,345 人。左外野 99 公尺、中外野 122 公尺、右外野 99 公尺。',
+   p:['BEBENO 定位針球場今天正式啟用，可容納 12,345 人。之前兩場熱身賽是在試營運期間打的，當時記分板還沒插電。左外野 99 公尺、中外野 122 公尺、右外野 99 公尺。',
     '中外野後方有一根 30 公尺高的巨型橘色定位針，BEBENO 打出全壘打時會亮起來。到目前為止它亮過一次。',
     '全壘打牆是印度風的花邊圖樣，跟主場球衣的袖口同一款；外野草皮剪出世界地圖的紋路，呼應《這是哪裡啦？！》。右外野有「茶水間」奶茶攤，左外野的牛棚車是一台嘟嘟車。因為球隊沒有牛棚投手，嘟嘟車目前只負責載奶茶。',
     '球場介紹頁有平面圖，也可以按「走進 3D 球場」直接進去跑一圈。']},
   en:{t:'BEBENO Pin Park opens, and you can walk into it in 3D', s:'BEBENO Pin Park opens',
    b:'A 30-meter orange map pin stands behind center field and the outfield grass is mown into a world map. You can walk around the park in 3D right on this site.',
-   p:['BEBENO Pin Park is officially open, with room for 12,345. It is 99 meters to left, 122 to center and 99 to right.',
+   p:['BEBENO Pin Park officially opens today, with room for 12,345. The two warm-up games were played during a trial run, before the scoreboard was plugged in. It is 99 meters to left, 122 to center and 99 to right.',
     'Behind center field stands a 30-meter orange map pin that lights up when BEBENO hits a home run. So far it has lit up once.',
     'The outfield wall carries the same Indian-style floral border as the home jersey cuffs, and the outfield grass is mown into a world map, a nod to Where on Earth?!. The Tea Room chai stand is in right field and the bullpen cart in left is a tuk-tuk. The team has no relief pitchers, so for now the tuk-tuk only delivers chai.',
     'The ballpark page has a plan of the field, and the “Walk into the 3D ballpark” button lets you run a lap yourself.']}},
@@ -161,7 +161,7 @@ window.BB_GAMES = [
   firstN:2, first:{zh:'隊史第一支安打（Kazi）、第一支全壘打（MIGO，球還沒找到）',en:'First hit in club history (Kazi), first home run (MIGO, ball not yet found)'}, news:'first-hit'},
  {d:'2026-12-26', time:'14:05', home:true, type:'reg', open:true, uni:'xmas',
   opp:{zh:'夜班保全慢壘隊',en:'Night Shift Security'},
-  note:{zh:'主場開幕戰・聖誕週。這場想完成的第一次：一局之內拿到三個出局數。',en:'Home opener, Christmas Week. The first we are after: three outs in one inning.'}},
+  note:{zh:'例行賽主場開幕戰・聖誕週。這場想完成的第一次：一局之內拿到三個出局數。',en:'Regular-season home opener, Christmas Week. The first we are after: three outs in one inning.'}},
  {d:'2027-01-01', time:'18:35', home:true, type:'reg', uni:'alt',
   opp:{zh:'河堤晨跑團棒球組',en:'Riverbank Joggers Baseball Section'},
   note:{zh:'橘色週五・元旦。對方說跑完步再過來。',en:'Saffron Friday, New Year’s Day. They say they will come after their run.'}},
@@ -190,7 +190,7 @@ window.BB_LEADERS = {
   {k:{zh:'防禦率',en:'ERA'}, who:'teju', v:'13.50', n:{zh:'全隊最低，他只投過兩局',en:'Lowest on the team. He has pitched two innings'}},
   {k:{zh:'三振',en:'Strikeouts'}, who:'rudy', v:'2', n:{zh:'兩位打者事後都說是看錯暗號',en:'Both batters say they misread a sign'}},
   {k:{zh:'投球局數',en:'Innings pitched'}, who:'idhu', v:'6.0', n:{zh:'抽籤運最差的人',en:'Worst luck in the draw'}},
-  {k:{zh:'守過的位置',en:'Positions played'}, who:'rudy', v:'9', n:{zh:'其實每個人都是 9',en:'Everybody has 9, actually'}}
+  {k:{zh:'守過的位置',en:'Positions played'}, who:'rudy', v:'9', n:{zh:'四個人都是 9，並列第一',en:'All four fielders have 9, so it is a four-way tie'}}
  ]
 };
 
@@ -392,4 +392,9 @@ window.BB_OPP = [
  {"zh": {"name": "家長會爸爸隊", "who": "裝備全部是新買的", "plus": "場邊有小朋友加油，不敢輸", "minus": "上次運動是去年的校慶", "plan": "跟小朋友們一起幫對方加油"}, "en": {"name": "PTA Dads", "who": "All of their equipment is brand new", "plus": "Their kids are watching, so losing is not an option", "minus": "Last exercised at last year’s school sports day", "plan": "Cheer for them along with the kids"}},
  {"zh": {"name": "巷口早餐店聯隊", "who": "九位早餐店老闆，手速很快", "plus": "熱身賽 19:2 贏過我們", "minus": "中午以後會開始想備料", "plan": "排在晚上打，他們隔天四點要開店"}, "en": {"name": "Corner Breakfast Shop Nine", "who": "Nine breakfast shop owners with very quick hands", "plus": "Beat us 19–2 in the warm-up", "minus": "After noon they start thinking about prep", "plan": "Play them at night. They open at 4 am"}},
  {"zh": {"name": "退休教師晨打俱樂部", "who": "平均 67 歲，每天早上五點練球", "plus": "熱身賽 17:5 贏過我們，還幫我們檢討", "minus": "看到有人姿勢不對會停下來教", "plan": "故意做錯，拖時間"}, "en": {"name": "Retired Teachers Sunrise Club", "who": "Average age 67, practice at five every morning", "plus": "Beat us 17–5 in the warm-up, then graded our work", "minus": "If your form is wrong they stop the game to teach you", "plan": "Get it wrong on purpose and run down the clock"}}
+];
+
+/* 定時公開：到了 from 的時間，頁面才會把比分、戰報放上去（index.html 開頭會套用） */
+window.BB_LATER = [
+ {"from": "2026-12-26T17:30:00+08:00", "d": "2026-12-26", "game": {"res": "L", "score": [3, 11], "line": [[3, 2, 0, 1, 0, 2, 3, 0, 0], [0, 1, 0, 0, 0, 1, 0, 1, 0]], "rhe": [[11, 13, 2], [3, 4, 5]], "firstN": 1, "news": "three-outs", "first": {"zh": "隊史第一次在同一局拿到三個出局數（五局上）", "en": "First time recording three outs in one inning (top of the fifth)"}, "note": {"zh": "例行賽主場開幕戰・聖誕週。對手有兩位在休息區睡著。", "en": "Regular-season home opener, Christmas Week. Two of the opponents fell asleep in the dugout."}}, "news": {"id": "three-outs", "d": "2026-12-26", "big": true, "art": "duo:xmas", "zh": {"t": "一局三個出局數達成！開幕戰 3:11 落敗，全隊慶祝到第六局", "s": "一局三個出局數，達成", "b": "BEBENO 棒球隊在例行賽主場開幕戰以 3:11 輸給夜班保全慢壘隊，但五局上半第一次靠自己結束一個半局。", "p": ["五局上半，抽到投手的是 Idhu。他照例推了一下眼鏡，對手照例起跑，結果打者把球直直打進他的手套。Idhu 自己也嚇了一跳。這是第一個出局數。", "第二個出局數來自二壘。對方跑者剛下夜班，站在壘包上睡著了，抽到二壘手的 Teju 走過去輕輕碰了他一下。裁判先確認他有在呼吸，再判出局。", "第三個是三振。打者打了一個很長的呵欠，球就在這段時間通過了好球帶。Kazi 有拍下來，這次畫面很穩，因為他抽到捕手，沒有在跑。", "三個空格全部打勾之後，Rudy 帶全隊繞場一圈，直到裁判提醒比賽還有四局。六局上半對方又得了兩分，但沒有人在意。", "終場 3:11，球隊目前 0 勝 3 敗。Rudy 已經在白板上寫下下一個目標，暫時用布蓋著。"]}, "en": {"t": "Three outs in one inning! BEBENO loses the opener 3–11 and celebrates into the sixth", "s": "Three outs in one inning, done", "b": "BEBENO Baseball lost its regular-season home opener 3–11 to Night Shift Security, but in the top of the fifth it ended a half inning on its own for the first time.", "p": ["Idhu had drawn pitcher for the top of the fifth. He pushed up his glasses as usual, the opponents set off running as usual, and the batter hit the ball straight into his glove. Idhu was as surprised as anyone. One out.", "The second came at second base. The runner had just finished a night shift and was asleep on the bag. Teju, who had drawn second, walked over and touched him gently. The umpire checked that he was breathing and then called him out.", "The third was a strikeout. The batter gave a very long yawn and the pitch crossed the plate during it. Kazi has it on video, and for once the picture is steady, because he had drawn catcher and was not running.", "With all three boxes ticked, Rudy led the team on a lap of the field until the umpire mentioned there were four innings left. The opponents scored two more in the sixth and nobody minded.", "The final was 3–11 and the team is now 0 and 3. Rudy has already written the next goal on the whiteboard. For now it is under a cloth."]}}}
 ];
