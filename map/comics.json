@@ -747,6 +747,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-42",
+      "no": 42,
+      "ep": "PIN.42",
+      "title": "澳洲・豪勳爵島：全島同時只准400名遊客？！零手機訊號、還能徒手餵大魚",
+      "title_en": "Lord Howe Island, Australia: Capped at 400 Tourists & Zero Cell Signal!",
+      "location": "Lord Howe Island, New South Wales, Australia",
+      "country_code": "au",
+      "lat": -31.5542,
+      "lng": 159.085,
+      "summary": "澳洲・豪勳爵島\n限400遊客・零訊號\n限重行李・先辦ETA",
+      "summary_en": "Lord Howe Island\n400 Cap · No Signal\nLight Bags · ETA App",
+      "pages": 2,
+      "dir": "../works/comic/travel/42",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
