@@ -236,3 +236,9 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - **SPOT 沒上架不顯示**（老闆指示，取代原本的「製作中」標記）：`map/index.html` 載入 `spots.json` 時，`status` 是 `making` 或 `shortYoutubeId` 沒填的都濾掉，地圖標記、清單、數量都不會出現。影片公開後把該筆改成 `status:"live"` 並填 `shortYoutubeId`，就會自動出現；排程中還沒公開的影片不要先填。介紹頁本身照舊，仍可從 `spot/` 索引頁看。
 - **正片的番外影片**：`map/episodes.json` 每集可加 `extras`（`id`、`zh`、`en`、直式 Shorts 加 `short:true`），會列在正片播放器下面。EP.03 放 MV，EP.02 放前導 MV、金字塔鎮與朗伊爾城兩支 Shorts。沒有自己地點的影片（MV、番外）放這裡，不要另開標記。
 - **修掉兩個舊錯誤**：`show()` 少宣告 `en`，點正片會丟錯誤、面板打不開；啟動時 `updateLangUI()` 先叫 `overview()` 把網址的 `#` 清掉，`map/#ep03`、`map/#spot-14` 這類連結一律變回總覽。改完地圖要測「點一集正片」和「用 # 直接開」。
+
+## BEBENO 走走 `play/`（老闆 2026-12-25 指示新增）
+
+- https://bebenogo.com/play/ ：3D 遊戲「家裡走走」的公開版，家裡進不去、起點在 BEBENO 公司。`ljgo/` 是完整版的短網址（會進到老闆家，**不要放到網站上的任何連結**）。
+- `play/index.html` 由 LJ_go 的 `tools/make_public.js` 產生，**不要在這裡手改**；LJ_go 更新時用它的 `tools/release.sh` 一起更新。
+- 目前頁面設 `noindex`，首頁、作品集、sitemap 都沒有入口，等老闆看過再決定要不要放。
