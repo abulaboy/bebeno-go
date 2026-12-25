@@ -37,6 +37,7 @@
 | `jio-mod18-*` | 作品集：YouTube、連載漫畫書架與閱讀器、接力作品、網頁作品（遊戲、3D、小工具）、員工海報 |
 | `jio-m19-voice-*` | 成員介紹頁的打招呼語音：音檔放 `works/voice/<成員>_<語言>.mp3`，有檔案才出現按鈕；台詞在模組的 `LINES`，檔名與規格見 `works/voice/README.md` |
 | `jio-m20-news-*` | 首頁「最新動態」公布欄（統計數字下方），資料在 `news.js` |
+| `jio-m-social-*` | 頁尾四個社群小圖示（YouTube、IG、TikTok、FB），網址在模組的 `S` |
 | `jio-slim-*` | 手機瘦身：導覽列單排、浮動鈕合成一顆、首頁「讓 Rudy 帶你逛」按鈕 |
 
 其他檔案：

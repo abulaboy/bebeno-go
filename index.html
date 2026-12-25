@@ -11953,5 +11953,32 @@ window.addEventListener('load',mount);
 try{new MutationObserver(mount).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
 }catch(e){try{console.warn('m39',e)}catch(_){}}})();
 </script>
+<!-- ===== 頁尾社群小圖示（2026-12-25 老闆）：YouTube、IG、TikTok、FB 四個圓形圖示，放在頁尾連結列下面 ===== -->
+<style id="jio-m-social-style">
+.jio-social{display:flex;justify-content:center;gap:.7rem;margin:.7rem auto .5rem}
+.jio-social a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold,#d9a02b);color:var(--cream,#fbf1dc);text-decoration:none}
+.jio-social a:hover,.jio-social a:focus-visible{background:rgba(217,160,43,.3)}
+.jio-social svg{width:22px;height:22px;display:block}
+</style>
+<script id="jio-m-social-script">
+(function(){try{
+var S=[
+ ['YouTube','https://www.youtube.com/@bebeno_go?sub_confirmation=1','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>'],
+ ['Instagram','https://www.instagram.com/bebenogo/','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="currentColor"/>'],
+ ['TikTok','https://www.tiktok.com/@bebenogo','<circle cx="9" cy="17" r="3.5"/><path d="M12.5 17V3.5c.6 2.8 2.6 4.6 5.5 4.8"/>'],
+ ['Facebook','https://www.facebook.com/bebenogo.tw','<path d="M16.5 4H15a3.5 3.5 0 0 0-3.5 3.5V21M8 12h7.5"/>']
+];
+function add(){
+ var f=document.querySelector('body>footer');if(!f||f.querySelector('.jio-social'))return;
+ var n=document.createElement('nav');n.className='jio-social';n.setAttribute('aria-label','social links');
+ n.innerHTML=S.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener" title="'+s[0]+'" aria-label="'+s[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s[2]+'</svg></a>'}).join('');
+ var r=f.querySelector('.jio-m32-foot');
+ if(r)r.insertAdjacentElement('afterend',n);else f.insertBefore(n,f.firstChild);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+window.addEventListener('load',add);setTimeout(add,1500);
+}catch(e){try{console.warn('social',e)}catch(_){}}
+})();
+</script>
 </body>
 </html>
