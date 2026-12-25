@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-25', href:'baseball/#/roster',
+   zh:'📸 棒球隊媒體日定裝照公開：六位球員換上主場球衣，MIGO 自備一棵樹，Ladu 自備投影機',
+   en:'📸 Baseball media day portraits are up: all six in the home jersey. MIGO brought his own tree and Ladu his own projector'},
   {d:'2026-12-25', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 42 集〈澳洲・豪勳爵島：全島同時只准400名遊客？！零手機訊號、還能徒手餵大魚〉',
    en:'New Offbeat Travel Four-Panel comic #42: Lord Howe Island, Australia: Capped at 400 Tourists & Zero Cell Signal!'},

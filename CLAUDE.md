@@ -199,6 +199,7 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 - 分頁都在 `baseball/index.html`（井字號切換）：`#/`、`#/news(/id)`、`#/roster`、`#/player/id`、`#/schedule`、`#/uniforms(/id)`、`#/ballpark`、`#/shop(/id)`、`#/about`；3D 球場在 `baseball/park/`。
 - 資料都在 `baseball/data.js`（中英兩份）：`BB_PLAYERS`、`BB_NEWS`、`BB_GAMES`、`BB_LEADERS`、`BB_UNIFORMS`、`BB_PARK`、`BB_PRODUCTS`、`BB_STORY`。改完換掉 index.html 裡 `data.js?v=`（改 kit.js 就換 `kit.js?v=`）。戰績由 `BB_GAMES` 自動算；「下一場」抓第一筆 `open:true`，`uni` 是當天球衣 id。
 - 胸前字沿門襟切成左右兩片（`flat.js` 的 `cut`），不要改回整條橫跨。重出圖後把 index.html 裡 `.webp?v=` 加一。熱身賽設定：每局最多九人上場，對方得分少的局是對方自己喊停，寫比分時要算得通。用字：全像（不用全息）、荷麗節。
+- **球員定裝照**（2026-12-25）：`baseball/img/players/<id>.webp`（800 方形）與 `<id>-f.webp`（144 大頭，數據王用），六張同一個深紫棚、穿主場球衣，由 Gemini 畫，原圖在雲端「BEBENO 棒球隊」資料夾。加球員：用「長相＋該背號球衣」的參考圖，在 Gemini 選「建立圖像」工具（用一般對話會很慢或被拒），一次只畫一兩張。籃球隊仍用自己的照片，不要共用。
 - **定時公開戰報**：`data.js` 最後的 `BB_LATER`，每筆 `from`（台灣時間）、`d`（對應哪一場）、`game`（比分等欄位）、`news`（整篇新聞）。時間到之前網站照「下一場」顯示，時間到自動變成戰報；原始碼看得到，不要放真的不能先曝光的東西。
 - 正面球衣每位球員各一張 `<id>-front-<球員id>.webp`（RUDY 用 `<id>-front`）；`flat.js` 一次全部出圖會吃光記憶體，一套一套跑。
 - **球衣圖**（2026-12-25 起）：頁面上的球衣是 `baseball/img/kit/` 的 webp（布料模擬圖），由 `baseball/tools/` 產生，不要手改圖。檔名：`<id>-front`（1000 寬）、`<id>-front-s`（440）、`<id>-back-<球員id>`、`<id>-back-s`、`<id>-a｜b｜c`（細節特寫，說明在 `BB_DETAILS`）。頁面用 `jer(id,'front'|'back',{name:球員id},大圖?)` 取圖。

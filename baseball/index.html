@@ -264,7 +264,7 @@ ul,ol{list-style:none}
 .first{display:flex;gap:.5rem;align-items:flex-start;margin-top:.5rem;font-size:.88rem;font-weight:700;background:#fff3cf;border-radius:10px;padding:.45rem .7rem;color:#3a2a00}
 .first .chip{flex:none;margin-top:.15rem}
 .lead{background:var(--panel);border-radius:16px;padding:1rem;display:grid;grid-template-columns:56px 1fr auto;gap:.2rem .8rem;align-items:center}
-.lead img{width:56px;height:56px;border-radius:50%;object-fit:cover;grid-row:span 2}
+.lead img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 0;grid-row:span 2}
 .lead small{font-size:.74rem;font-weight:700;color:var(--mute);letter-spacing:.04em}
 .lead b{font-size:1.02rem}
 .lead .v{grid-row:span 2;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--yellow);line-height:1}
@@ -418,8 +418,8 @@ ul,ol{list-style:none}
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="kit.js?v=20261225c"></script>
-<script src="data.js?v=20261225c"></script>
+<script src="kit.js?v=20261225d"></script>
+<script src="data.js?v=20261225d"></script>
 <script>
 (function(){
 'use strict';
@@ -565,7 +565,7 @@ function gameRow(g,nxt){var d=day(g.d),px=x(PK),s='<div class="game'+(nxt?' nx':
   s+='<div class="ex lsw"><table class="ls">'+hd+'</tr>'+r1+'</tr>'+r2+'</tr></table></div>'}
  if(g.first)s+='<div class="ex first"><span class="chip">'+esc(t('firstTag'))+'</span><span>'+esc(x(g.first))+(g.news?'　<a class="more" style="color:#a3480a" href="#/news/'+g.news+'">'+esc(t('recap'))+' →</a>':'')+'</span></div>';
  return s+'</div>'}
-function leadCard(l){var p=by(P,l.who);return '<div class="lead"><img src="'+esc(p.img)+'" alt="" loading="lazy"><small>'+esc(x(l.k))+'</small><span class="v num">'+esc(l.v)+'</span><b><a href="#/player/'+p.id+'" style="text-decoration:none">'+esc(x(p).name)+'</a></b><p>'+esc(x(l.n))+'</p></div>'}
+function leadCard(l){var p=by(P,l.who);return '<div class="lead"><img src="'+esc(p.img.replace('.webp','-f.webp'))+'" alt="" loading="lazy"><small>'+esc(x(l.k))+'</small><span class="v num">'+esc(l.v)+'</span><b><a href="#/player/'+p.id+'" style="text-decoration:none">'+esc(x(p).name)+'</a></b><p>'+esc(x(l.n))+'</p></div>'}
 V.schedule=function(){var r=record(),done=G.filter(function(g){return g.res}).reverse(),nx=nextGame(),up=G.filter(function(g){return !g.res&&g!==nx}),fc=done.reduce(function(n,g){return n+(g.firstN||0)},0);
  return '<div class="wrap ph"><h1>'+esc(t('schedT'))+'</h1><p>'+esc(t('schedLead'))+'</p><div class="recbig"><div><small>'+esc(t('overall'))+'</small><span class="x num">'+r.w+'–'+r.l+'</span></div><div><small>'+esc(t('runs'))+'</small><span class="x num" style="font-size:clamp(1.6rem,5vw,2.6rem)">'+r.rf+' / '+r.ra+'</span></div><div><small>'+esc(t('firsts'))+'</small><span class="x num" style="font-size:clamp(1.6rem,5vw,2.6rem);color:var(--yellow)">'+fc+'</span></div></div><p style="color:var(--yellow);font-weight:700;font-size:.84rem;margin-top:.8rem">'+esc(t('fic'))+'</p></div>'+
  '<section class="sec light" style="margin-top:22px"><div class="wrap"><div class="sh"><h2>'+esc(t('upcoming'))+'</h2></div>'+(nx?gameRow(nx,true):'')+up.map(function(g){return gameRow(g)}).join('')+'<div class="sh" style="margin-top:clamp(26px,5vw,48px)"><h2>'+esc(t('results'))+'</h2></div>'+done.map(function(g){return gameRow(g)}).join('')+'<div class="sh" style="margin-top:clamp(26px,5vw,48px)"><h2>'+esc(t('oppT'))+'</h2></div><p style="margin:-.4rem 0 1rem">'+esc(t('oppL'))+'</p><div class="grid g3 one">'+(W.BB_OPP||[]).map(function(o){var q=x(o);return '<div class="opp"><h3>'+esc(q.name)+'</h3><p>'+esc(q.who)+'</p><dl><dt>'+esc(t('oP'))+'</dt><dd>'+esc(q.plus)+'</dd><dt>'+esc(t('oM'))+'</dt><dd>'+esc(q.minus)+'</dd><dt>'+esc(t('oB'))+'</dt><dd>'+esc(q.plan)+'</dd></dl></div>'}).join('')+'</div></div></section>'+
