@@ -241,4 +241,4 @@ claude.ai 的 artifact 網址要登入才能開，能放 GitHub Pages 就放 Git
 
 - https://bebenogo.com/play/ ：3D 遊戲「家裡走走」的公開版，家裡進不去、起點在 BEBENO 公司。`ljgo/` 是完整版的短網址（會進到老闆家，**不要放到網站上的任何連結**）。
 - `play/index.html` 由 LJ_go 的 `tools/make_public.js` 產生，**不要在這裡手改**；LJ_go 更新時用它的 `tools/release.sh` 一起更新。
-- 目前頁面設 `noindex`，首頁、作品集、sitemap 都沒有入口，等老闆看過再決定要不要放。
+- 入口（老闆 2026-12-25 指定）：「關於 BEBENO 公司」分頁列的「BEBENO 走走」（`jio-m33-script` 的 `EXTRA`），不放首頁導覽列。已開放搜尋、加進 sitemap。

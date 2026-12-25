@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-25', href:'play/',
+   zh:'🎮 新的 3D 小世界「BEBENO 走走」開放了：逛棒球場、遊樂園、怪獸樂園，十二月還會下雪，可以丟雪球、溜冰',
+   en:'🎮 Our new 3D world is open: wander a ballpark, a theme park and Monster Park. It snows all December, so throw snowballs and go skating'},
   {d:'2026-12-25', href:'https://www.instagram.com/bebenogo/',
    zh:'📱 BEBENO go 也在 IG、TikTok、FB 上架短片了，四個平台的小圖示放在頁面最下面',
    en:'📱 BEBENO go Shorts are now on Instagram, TikTok and Facebook too. Find all four icons at the bottom of the page'},
