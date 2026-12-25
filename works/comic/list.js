@@ -49,7 +49,8 @@ window.JIO_COMICS = [
       [37, 2, '波蘭・蘇沃紹瓦：全村數千人全住同一條 9 公里馬路？空拍像巨型彩色葉片！', 0, 'Suloszowa, Poland: Thousands Living Along One 9 km Street?!'],
       [39, 2, '美國・綠堤：全鎮禁手機 Wi-Fi，連微波爐都要關鐵籠的零訊號小鎮！', 0, 'Green Bank, USA: The No-Signal Town Where Even Microwaves Go in Cages!'],
       [40, 2, '摩洛哥・伊夫蘭：非洲居然下大雪還曾冷到 -23.9°C？！藏在北非山區的歐式小瑞士', 0, 'Ifrane, Morocco: Africa\'s Coldest Town (-23.9°C) With Snow & Alpine Roofs!'],
-      [42, 2, '澳洲・豪勳爵島：全島同時只准400名遊客？！零手機訊號、還能徒手餵大魚', 0, 'Lord Howe Island, Australia: Capped at 400 Tourists & Zero Cell Signal!']
+      [42, 2, '澳洲・豪勳爵島：全島同時只准400名遊客？！零手機訊號、還能徒手餵大魚', 0, 'Lord Howe Island, Australia: Capped at 400 Tourists & Zero Cell Signal!'],
+      [44, 2, '墨西哥・皇家十四：進城唯一馬路是 2.3 公里單線黑隧道？！出洞秒穿沙漠銀礦鬼鎮', 0, 'Real de Catorce, Mexico: A 2.3 km One-Lane Tunnel Into a Desert Silver Ghost Town!']
     ]
   },
   {

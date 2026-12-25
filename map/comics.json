@@ -765,6 +765,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-44",
+      "no": 44,
+      "ep": "PIN.44",
+      "title": "墨西哥・皇家十四：進城唯一馬路是 2.3 公里單線黑隧道？！出洞秒穿沙漠銀礦鬼鎮",
+      "title_en": "Real de Catorce, Mexico: A 2.3 km One-Lane Tunnel Into a Desert Silver Ghost Town!",
+      "location": "Real de Catorce, San Luis Potosí, Mexico",
+      "country_code": "mx",
+      "lat": 23.6899,
+      "lng": -100.8868,
+      "summary": "墨西哥・皇家十四\n2.3km單線礦坑隧道\n帶現金・保暖・辦簽證",
+      "summary_en": "Real de Catorce, Mexico\n2.3km One-Lane Tunnel\nCash · Warm Coat · Visa",
+      "pages": 2,
+      "dir": "../works/comic/travel/44",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
