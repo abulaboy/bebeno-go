@@ -801,6 +801,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-46",
+      "no": 46,
+      "ep": "PIN.46",
+      "title": "維德角・火山口村：整座村蓋在活火山口裡？！熔岩淹村後又搬回去種葡萄釀酒",
+      "title_en": "Chã das Caldeiras, Cabo Verde: A Village Inside an Active Volcano Crater! Rebuilt on Lava to Grow Wine",
+      "location": "Chã das Caldeiras, Fogo, Cabo Verde",
+      "country_code": "cv",
+      "lat": 14.9711,
+      "lng": -24.3669,
+      "summary": "維德角・火山口村\n活火山口種葡萄釀酒\n先辦簽證＋行前登錄",
+      "summary_en": "Chã das Caldeiras\nVolcano Crater & Wine\nPre-Visa & Online Reg",
+      "pages": 2,
+      "dir": "../works/comic/travel/46",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

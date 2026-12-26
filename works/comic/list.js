@@ -51,7 +51,8 @@ window.JIO_COMICS = [
       [40, 2, '摩洛哥・伊夫蘭：非洲居然下大雪還曾冷到 -23.9°C？！藏在北非山區的歐式小瑞士', 0, 'Ifrane, Morocco: Africa\'s Coldest Town (-23.9°C) With Snow & Alpine Roofs!'],
       [42, 2, '澳洲・豪勳爵島：全島同時只准400名遊客？！零手機訊號、還能徒手餵大魚', 0, 'Lord Howe Island, Australia: Capped at 400 Tourists & Zero Cell Signal!'],
       [44, 2, '墨西哥・皇家十四：進城唯一馬路是 2.3 公里單線黑隧道？！出洞秒穿沙漠銀礦鬼鎮', 0, 'Real de Catorce, Mexico: A 2.3 km One-Lane Tunnel Into a Desert Silver Ghost Town!'],
-      [45, 2, '伊朗・馬蘇雷：踩在別人家屋頂上逛街？！全村禁車的千年階梯山城', 0, 'Masuleh, Iran: Your Neighbor\'s Roof Is Literally Your Street! A 1,000-Year Car-Free Cliff Village']
+      [45, 2, '伊朗・馬蘇雷：踩在別人家屋頂上逛街？！全村禁車的千年階梯山城', 0, 'Masuleh, Iran: Your Neighbor\'s Roof Is Literally Your Street! A 1,000-Year Car-Free Cliff Village'],
+      [46, 2, '維德角・火山口村：整座村蓋在活火山口裡？！熔岩淹村後又搬回去種葡萄釀酒', 0, 'Chã das Caldeiras, Cabo Verde: A Village Inside an Active Volcano Crater! Rebuilt on Lava to Grow Wine']
     ]
   },
   {
