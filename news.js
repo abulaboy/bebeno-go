@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-26', href:'spot/16.html',
+   zh:'📘 SPOT.16 韓松洞介紹頁校正：石筍高度更新為約 80 公尺、發現者譯名統一為胡卿',
+   en:'📘 SPOT.16 page corrected: stalagmites now listed at about 80 meters'},
   {d:'2026-12-26', href:'map/#spot-16',
    zh:'🎬 SPOT.16 越南・韓松洞上架：世界最大的洞穴，裡面藏著一片叢林和一條河',
    en:'🎬 SPOT.16 is live: Hang Sơn Đoòng, Vietnam, the world\'s largest cave, with a jungle and a river inside'},
