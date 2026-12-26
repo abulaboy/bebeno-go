@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-26', href:'map/#spot-16',
+   zh:'🎬 SPOT.16 越南・韓松洞上架：世界最大的洞穴，裡面藏著一片叢林和一條河',
+   en:'🎬 SPOT.16 is live: Hang Sơn Đoòng, Vietnam, the world\'s largest cave, with a jungle and a river inside'},
   {d:'2026-12-26', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 44 集〈墨西哥・皇家十四：進城唯一馬路是 2.3 公里單線黑隧道？！出洞秒穿沙漠銀礦鬼鎮〉',
    en:'New Offbeat Travel Four-Panel comic #44: Real de Catorce, Mexico: A 2.3 km One-Lane Tunnel Into a Desert Silver Ghost Town!'},
