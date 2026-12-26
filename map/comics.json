@@ -783,6 +783,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-45",
+      "no": 45,
+      "ep": "PIN.45",
+      "title": "伊朗・馬蘇雷：踩在別人家屋頂上逛街？！全村禁車的千年階梯山城",
+      "title_en": "Masuleh, Iran: Your Neighbor's Roof Is Literally Your Street! A 1,000-Year Car-Free Cliff Village",
+      "location": "Masuleh, Gilan, Iran",
+      "country_code": "ir",
+      "lat": 37.155,
+      "lng": 48.9894,
+      "summary": "伊朗・馬蘇雷\n屋頂當馬路・全村禁車\n帶足現金・先辦簽證",
+      "summary_en": "Masuleh, Iran\nRooftop Streets · Car-Free\nCash Only · Agency Visa",
+      "pages": 2,
+      "dir": "../works/comic/travel/45",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
