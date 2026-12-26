@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-26', href:'map/#spot-17',
+   zh:'🎬 SPOT.17 葉門・希巴姆上架：沙漠裡的摩天大樓，竟然全是泥巴蓋的？！',
+   en:'🎬 SPOT.17 is live: Shibam, Yemen, mud-brick skyscrapers in the desert'},
   {d:'2026-12-26', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 45 集〈伊朗・馬蘇雷：踩在別人家屋頂上逛街？！全村禁車的千年階梯山城〉',
    en:'New Offbeat Travel Four-Panel comic #45: Masuleh, Iran: Your Neighbor\'s Roof Is Literally Your Street! A 1,000-Year Car-Free Cliff Village'},
