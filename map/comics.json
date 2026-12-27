@@ -837,6 +837,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-48",
+      "no": 48,
+      "ep": "PIN.48",
+      "title": "印尼・瓦雷博：爬山3小時才到！雲端只有7棟五層樓高的圓錐茅屋",
+      "title_en": "Wae Rebo, Indonesia: A 3-Hour Jungle Climb to 7 Five-Story Cone Huts",
+      "location": "Wae Rebo, Flores, Indonesia",
+      "country_code": "id",
+      "lat": -8.77,
+      "lng": 120.2842,
+      "summary": "印尼・瓦雷博雲端村\n爬山3小時・純現金\n台灣須落地簽＋入境卡",
+      "summary_en": "Wae Rebo, Indonesia\n3-Hr Hike • Cash Only\nVOA + Arrival QR",
+      "pages": 2,
+      "dir": "../works/comic/travel/48",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

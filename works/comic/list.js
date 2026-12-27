@@ -53,7 +53,8 @@ window.JIO_COMICS = [
       [44, 2, '墨西哥・皇家十四：進城唯一馬路是 2.3 公里單線黑隧道？！出洞秒穿沙漠銀礦鬼鎮', 0, 'Real de Catorce, Mexico: A 2.3 km One-Lane Tunnel Into a Desert Silver Ghost Town!'],
       [45, 2, '伊朗・馬蘇雷：踩在別人家屋頂上逛街？！全村禁車的千年階梯山城', 0, 'Masuleh, Iran: Your Neighbor\'s Roof Is Literally Your Street! A 1,000-Year Car-Free Cliff Village'],
       [46, 2, '維德角・火山口村：整座村蓋在活火山口裡？！熔岩淹村後又搬回去種葡萄釀酒', 0, 'Chã das Caldeiras, Cabo Verde: A Village Inside an Active Volcano Crater! Rebuilt on Lava to Grow Wine'],
-      [47, 2, '法羅群島・加薩達魯爾：16人懸崖村2004年才有路！瀑布還會被風吹上天', 0, 'Gásadalur, Faroe Islands: A 16-Person Cliff Village With No Road Until 2004']
+      [47, 2, '法羅群島・加薩達魯爾：16人懸崖村2004年才有路！瀑布還會被風吹上天', 0, 'Gásadalur, Faroe Islands: A 16-Person Cliff Village With No Road Until 2004'],
+      [48, 2, '印尼・瓦雷博：爬山3小時才到！雲端只有7棟五層樓高的圓錐茅屋', 0, 'Wae Rebo, Indonesia: A 3-Hour Jungle Climb to 7 Five-Story Cone Huts']
     ]
   },
   {
