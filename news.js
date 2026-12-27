@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-27', href:'map/#spot-18',
+   zh:'🎬 SPOT.18 加拿大・斑點湖上架：一到夏天，整座湖長滿彩色圓點？！',
+   en:'🎬 SPOT.18 is live: Spotted Lake, Canada, a lake covered in coloured spots every summer'},
   {d:'2026-12-27', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 47 集〈法羅群島・加薩達魯爾：16人懸崖村2004年才有路！瀑布還會被風吹上天〉',
    en:'New Offbeat Travel Four-Panel comic #47: Gásadalur, Faroe Islands: A 16-Person Cliff Village With No Road Until 2004'},
