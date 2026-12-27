@@ -3,6 +3,9 @@
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
   {d:'2026-12-27', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 47 集〈法羅群島・加薩達魯爾：16人懸崖村2004年才有路！瀑布還會被風吹上天〉',
+   en:'New Offbeat Travel Four-Panel comic #47: Gásadalur, Faroe Islands: A 16-Person Cliff Village With No Road Until 2004'},
+  {d:'2026-12-27', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 46 集〈維德角・火山口村：整座村蓋在活火山口裡？！熔岩淹村後又搬回去種葡萄釀酒〉',
    en:'New Offbeat Travel Four-Panel comic #46: Chã das Caldeiras, Cabo Verde: A Village Inside an Active Volcano Crater! Rebuilt on Lava to Grow Wine'},
   {d:'2026-12-26', href:'map/#spot-17',

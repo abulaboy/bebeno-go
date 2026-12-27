@@ -819,6 +819,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-47",
+      "no": 47,
+      "ep": "PIN.47",
+      "title": "法羅群島・加薩達魯爾：16人懸崖村2004年才有路！瀑布還會被風吹上天",
+      "title_en": "Gásadalur, Faroe Islands: A 16-Person Cliff Village With No Road Until 2004",
+      "location": "Gásadalur, Vágar, Faroe Islands",
+      "country_code": "fo",
+      "lat": 62.1122,
+      "lng": -7.4347,
+      "summary": "法羅群島・加薩達魯爾\n瀑布免費看・隧道免過路費\n台灣免簽・仍須過邊境海關",
+      "summary_en": "Gásadalur, Faroe Islands\nFree Waterfall & Tunnel\nVisa-Free + Border Check",
+      "pages": 2,
+      "dir": "../works/comic/travel/47",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
