@@ -2,17 +2,17 @@
 <html lang="zh-Hant" data-lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>運動設計實驗室｜BEBENO go</title>
-<meta name="description" content="BEBENO 運動設計實驗室：電玩選隊介面風格的原創虛構球隊展示館，互動切換主場／客場／主題球衣、主隊徽、次隊徽與主場球場背景。">
+<meta name="description" content="BEBENO 運動設計實驗室：NBA 2K 電玩選隊體驗，全螢幕球場背景，先選球隊 Logo、再選主客場與主題球衣。">
 <link rel="canonical" href="https://bebenogo.com/sports-lab/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="運動設計實驗室｜BEBENO go">
-<meta property="og:description" content="電玩選隊互動介面：即時切換原創球隊主客場球衣、主次 Logo 與主場球場背景。">
+<meta property="og:description" content="全螢幕電玩選隊程式體驗：背景即時呈現主場球場，先選球隊 Logo、再切換主客場與主題球衣。">
 <meta property="og:url" content="https://bebenogo.com/sports-lab/">
 <meta property="og:image" content="https://bebenogo.com/logo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#07090f">
 <link rel="icon" type="image/png" href="/icon-64.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="../team/fonts/anek-latin-var.woff2" crossorigin>
@@ -22,979 +22,819 @@
 <style>
 @font-face{font-family:"Anek Latin";src:url(../team/fonts/anek-latin-var.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 :root{
- --bg:#0a0c11;
- --bg-deep:#06080c;
- --panel:rgba(16,20,28,.82);
- --panel-solid:#121620;
- --panel-2:#1a202d;
- --ivory:#f4f1ea;
- --muted:#9ea6b5;
- --dim:#687182;
- --brass:#d9a441;
- --line:rgba(255,255,255,.11);
- --line-hi:rgba(255,255,255,.22);
- --t-accent:#f07824;
- --t-accent2:#2ca6c4;
- --t-accent-rgb:240,120,36;
- --t-accent2-rgb:44,166,196;
+ --bg:#06080d;
+ --glass:rgba(9,12,20,.74);
+ --glass-hi:rgba(15,20,32,.88);
+ --ivory:#f5f2eb;
+ --muted:#a6b0c2;
+ --dim:#6a7488;
+ --line:rgba(255,255,255,.14);
+ --line-hi:rgba(255,255,255,.28);
+ --t-accent:#ff5a1f;
+ --t-accent2:#00b4d8;
+ --t-accent-rgb:255,90,31;
+ --t-accent2-rgb:0,180,216;
  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
  --f-disp:"Anek Latin","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
-body{
- margin:0;
- min-height:100vh;
+[hidden]{display:none !important}
+html,body{
+ margin:0;padding:0;
+ width:100%;height:100%;
+ overflow:hidden;
  background:var(--bg);
  color:var(--ivory);
  font-family:var(--f-body);
- line-height:1.58;
- overflow-x:clip;
+ -webkit-font-smoothing:antialiased;
+ user-select:none;
 }
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-button{font:inherit;color:inherit;cursor:pointer}
-h1,h2,h3,h4,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
 :focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
-.wrap{max-width:1360px;width:100%;margin:0 auto;padding-inline:clamp(12px,2.8vw,32px)}
-.num{font-family:var(--f-disp);font-stretch:115%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em}
-
-/* Top Broadcast Bar */
-.topbar{
- position:sticky;top:0;z-index:60;
- background:rgba(8,10,15,.88);
- backdrop-filter:blur(14px);
- border-bottom:1px solid var(--line);
-}
-.topbar-in{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- min-height:56px;padding-block:6px;
-}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.brand-mark{
- width:34px;height:34px;border-radius:9px;
- background:var(--panel-2);border:1px solid rgba(var(--t-accent-rgb),.55);
- display:grid;place-items:center;flex-shrink:0;padding:4px;
- box-shadow:0 0 14px rgba(var(--t-accent-rgb),.22);
- transition:border-color .35s,box-shadow .35s;
-}
-.brand-mark img{width:100%;height:100%;object-fit:contain}
-.brand-txt{display:flex;flex-direction:column;min-width:0}
-.brand-kicker{
- font-family:var(--f-disp);font-size:.66rem;font-weight:800;letter-spacing:.16em;
- color:var(--t-accent);text-transform:uppercase;line-height:1.1;
- transition:color .35s;
-}
-.brand-title{font-weight:900;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.top-mid{
- display:flex;align-items:center;gap:8px;
- font-size:.78rem;color:var(--muted);
- background:rgba(255,255,255,.04);border:1px solid var(--line);
- border-radius:999px;padding:4px 12px;
-}
-.top-mid b{color:var(--ivory)}
-.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.top-pill{
- font-size:.78rem;font-weight:700;color:var(--muted);text-decoration:none;
- padding:.32rem .72rem;border-radius:999px;border:1px solid var(--line);
- background:rgba(255,255,255,.03);
- transition:all .18s;white-space:nowrap;min-height:32px;
- display:inline-flex;align-items:center;gap:5px;
-}
-.top-pill:hover{color:var(--ivory);border-color:var(--line-hi);background:rgba(255,255,255,.08)}
-.top-pill[aria-pressed="true"]{
- color:#0b0d12;background:var(--t-accent);border-color:var(--t-accent);font-weight:800;
-}
-.lang-sw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg-deep)}
-.lang-sw button{
- background:none;border:0;padding:.28rem .64rem;font-size:.75rem;font-weight:800;color:var(--muted);min-height:30px;
-}
-.lang-sw button[aria-pressed="true"]{background:var(--t-accent);color:#0b0d12}
+.num{font-family:var(--f-disp);font-stretch:115%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 
 /* =========================================================
-   PRO VIDEO-GAME TEAM SELECT ARENA
+   FULLSCREEN GAME VIEWPORT (100vw x 100vh)
    ========================================================= */
-.arena{
+.game-app{
  position:relative;
- min-height:min(760px,calc(100vh - 56px));
- display:flex;flex-direction:column;justify-content:space-between;
+ width:100vw;height:100vh;height:100dvh;
+ display:flex;flex-direction:column;
  overflow:hidden;
- border-bottom:1px solid var(--line);
- background:#07090e;
+ background:#05070c;
 }
 
-/* Dynamic Court / Venue Full-Bleed Background */
-.arena-bg{
+/* LIVE FULL-BLEED COURT / STADIUM BACKDROP */
+.court-bg-wrap{
  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ perspective:1200px;
 }
-.arena-court-layer{
+.court-bg-img{
  position:absolute;inset:-4%;
  background-position:center center;
  background-size:cover;
  background-repeat:no-repeat;
- opacity:.58;
- filter:saturate(1.16) contrast(1.06);
- transform:scale(1.04);
- transition:opacity .55s ease,filter .55s ease,transform .8s cubic-bezier(.22,1,.36,1);
- animation:arenaDrift 26s ease-in-out infinite alternate;
+ opacity:.72;
+ filter:saturate(1.18) contrast(1.06);
+ transform:scale(1.05);
+ transition:opacity .5s ease,transform .75s cubic-bezier(.22,1,.36,1),filter .5s ease;
+ animation:courtFloat 24s ease-in-out infinite alternate;
 }
-.arena-court-layer.is-empty{
- opacity:.20;
- background-size:min(460px,55vw);
- filter:blur(1px) saturate(1.2);
+.court-bg-img.is-fallback{
+ opacity:.22;
+ background-size:min(520px,62vw);
+ filter:blur(2px) saturate(1.2);
 }
-@keyframes arenaDrift{
- 0%{transform:scale(1.03) translate3d(-0.8%,-0.5%,0)}
- 100%{transform:scale(1.09) translate3d(0.8%,0.5%,0)}
+@keyframes courtFloat{
+ 0%{transform:scale(1.04) translate3d(-1%,-0.6%,0)}
+ 100%{transform:scale(1.11) translate3d(1%,0.6%,0)}
 }
-.arena-vignette{
+.court-lights{
  position:absolute;inset:0;
  background:
-  radial-gradient(ellipse 68% 60% at 64% 46%,rgba(var(--t-accent-rgb),.24),transparent 62%),
-  radial-gradient(ellipse 56% 58% at 18% 22%,rgba(var(--t-accent2-rgb),.20),transparent 60%),
-  linear-gradient(90deg,rgba(7,9,14,.84) 0%,rgba(7,9,14,.46) 46%,rgba(7,9,14,.32) 74%,rgba(7,9,14,.68) 100%),
-  linear-gradient(180deg,rgba(7,9,14,.70) 0%,rgba(7,9,14,.12) 26%,rgba(7,9,14,.22) 74%,rgba(7,9,14,.94) 100%);
- transition:opacity .45s ease;
+  radial-gradient(ellipse 64% 55% at 50% 10%,rgba(var(--t-accent-rgb),.34),transparent 65%),
+  radial-gradient(ellipse 52% 50% at 15% 85%,rgba(var(--t-accent2-rgb),.26),transparent 62%),
+  radial-gradient(ellipse 52% 50% at 85% 85%,rgba(var(--t-accent-rgb),.22),transparent 62%),
+  radial-gradient(circle at 50% 48%,rgba(5,7,12,.14) 0%,rgba(5,7,12,.68) 72%,rgba(5,7,12,.92) 100%);
+ transition:opacity .4s ease;
 }
-.arena-scanlines{
- position:absolute;inset:0;
- background-image:
-  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
-  linear-gradient(120deg,transparent 0%,rgba(var(--t-accent-rgb),.07) 48%,transparent 52%);
- mix-blend-mode:screen;
- opacity:.7;
- transition:opacity .45s ease;
+.court-watermark{
+ position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-10deg);
+ font-family:var(--f-disp);font-weight:900;font-style:italic;
+ font-size:clamp(8rem,26vw,22rem);line-height:.85;letter-spacing:.04em;
+ color:rgba(255,255,255,.045);
+ white-space:nowrap;pointer-events:none;
+ transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1);
 }
-.arena-sweep{
+.arena-flash{
  position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(108deg,transparent 30%,rgba(var(--t-accent-rgb),.28) 50%,transparent 70%);
- transform:translateX(-110%);
- opacity:0;
+ background:linear-gradient(108deg,transparent 28%,rgba(var(--t-accent-rgb),.34) 50%,transparent 72%);
+ transform:translateX(-120%);opacity:0;
 }
-.arena-sweep.go{animation:broadcastSweep .58s cubic-bezier(.22,1,.36,1)}
-@keyframes broadcastSweep{
- 0%{transform:translateX(-110%);opacity:.9}
- 100%{transform:translateX(110%);opacity:0}
+.arena-flash.go{animation:flashWipe .52s cubic-bezier(.22,1,.36,1)}
+@keyframes flashWipe{
+ 0%{transform:translateX(-120%);opacity:.95}
+ 100%{transform:translateX(120%);opacity:0}
 }
 
-/* Pure Court Cam Mode (hide HUD to admire full court backdrop) */
-.arena.court-cam .arena-court-layer{
- opacity:1;
- filter:saturate(1.08) contrast(1.04);
- background-size:contain;
- background-color:#07090e;
- inset:0;
- animation:none;
- transform:none;
+/* PURE ARENA CAM MODE (inspect unobstructed court) */
+.game-app.arena-cam .court-bg-img{
+ inset:0;opacity:1;background-size:contain;background-color:#05070c;
+ animation:none;transform:none;filter:saturate(1.06) contrast(1.03);
 }
-.arena.court-cam .arena-vignette,
-.arena.court-cam .arena-scanlines{opacity:0}
-.arena.court-cam .arena-hud,
-.arena.court-cam .arena-stage,
-.arena.court-cam .arena-dock{
- opacity:0;pointer-events:none;transform:scale(.98);
+.game-app.arena-cam .court-lights,
+.game-app.arena-cam .court-watermark{opacity:0}
+.game-app.arena-cam .hud-top,
+.game-app.arena-cam .stage-main,
+.game-app.arena-cam .hud-bottom{
+ opacity:0;pointer-events:none;transform:scale(.97);
 }
-.court-cam-bar{
- position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;
+.cam-overlay-bar{
+ position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;
  display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
- padding:8px 14px;border-radius:999px;
- background:rgba(8,10,15,.88);backdrop-filter:blur(12px);
- border:1px solid rgba(var(--t-accent-rgb),.6);
- box-shadow:0 12px 36px rgba(0,0,0,.65);
+ padding:9px 16px;border-radius:999px;
+ background:rgba(7,10,16,.88);backdrop-filter:blur(14px);
+ border:1px solid rgba(var(--t-accent-rgb),.65);
+ box-shadow:0 16px 40px rgba(0,0,0,.7);
 }
-.arena.court-cam .court-cam-bar{display:flex}
-
-/* Arena Top HUD: League Tabs & Stepper */
-.arena-hud{
- position:relative;z-index:10;
- padding:14px 0 6px;
- transition:opacity .3s,transform .3s;
- max-width:100%;overflow:hidden;
-}
-.hud-row{
- display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
- min-width:0;max-width:100%;
-}
-.league-tabs{
- display:flex;align-items:center;gap:6px;
- overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
- max-width:100%;padding:2px 0;
-}
-.league-tabs::-webkit-scrollbar{display:none}
-.lg-btn{
- display:inline-flex;align-items:center;gap:6px;
- background:rgba(12,15,22,.72);
- backdrop-filter:blur(8px);
- border:1px solid var(--line);
- color:var(--muted);
- border-radius:8px;
- padding:.42rem .84rem;min-height:38px;
- font-size:.84rem;font-weight:800;white-space:nowrap;
- transform:skewX(-8deg);
- transition:all .18s ease;
-}
-.lg-btn>*{transform:skewX(8deg)}
-.lg-btn:hover{color:var(--ivory);border-color:var(--line-hi);background:rgba(24,30,42,.86)}
-.lg-btn[aria-pressed="true"]{
- background:var(--t-accent);
- border-color:var(--t-accent);
- color:#0b0d12;
- box-shadow:0 0 22px rgba(var(--t-accent-rgb),.42);
-}
-.lg-cnt{
- font-family:var(--f-disp);font-size:.74rem;font-weight:800;
- padding:1px 6px;border-radius:999px;
- background:rgba(255,255,255,.1);
-}
-.lg-btn[aria-pressed="true"] .lg-cnt{background:rgba(11,13,18,.22);color:#0b0d12}
-
-.hud-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.hud-btn{
- display:inline-flex;align-items:center;gap:6px;
- background:rgba(12,15,22,.76);backdrop-filter:blur(8px);
- border:1px solid var(--line);color:var(--ivory);
- border-radius:8px;padding:.4rem .8rem;min-height:38px;
- font-size:.82rem;font-weight:800;white-space:nowrap;
- transition:all .16s ease;
-}
-.hud-btn:hover{
- border-color:var(--t-accent);
- background:rgba(var(--t-accent-rgb),.18);
- box-shadow:0 0 16px rgba(var(--t-accent-rgb),.24);
-}
-.hud-btn.accent{
- background:rgba(var(--t-accent-rgb),.18);
- border-color:rgba(var(--t-accent-rgb),.55);
- color:var(--ivory);
-}
-.kbd-hint{
- font-size:.73rem;color:var(--muted);
- display:inline-flex;align-items:center;gap:5px;
- padding:4px 10px;border-radius:999px;
- background:rgba(0,0,0,.42);border:1px solid var(--line);
-}
-.kbd-hint kbd{
- font-family:var(--f-disp);font-size:.72rem;font-weight:800;
- padding:1px 5px;border-radius:4px;
- background:rgba(255,255,255,.1);color:var(--ivory);
-}
-
-/* Arena Main Stage (Left Identity + Right Uniform Spotlight) */
-.arena-stage{
- position:relative;z-index:10;
- flex:1;display:flex;align-items:center;
- padding:clamp(10px,2vw,22px) 0 clamp(12px,2.2vw,22px);
- transition:opacity .3s,transform .3s;
- max-width:100%;min-width:0;
-}
-.arena-stage>.wrap{min-width:0;max-width:100%}
-.stage-grid{
- display:grid;
- grid-template-columns:minmax(0,1.02fr) minmax(0,1.15fr);
- gap:clamp(16px,2.6vw,34px);
- align-items:center;
- min-width:0;max-width:100%;
-}
-.stage-grid>*{min-width:0;max-width:100%}
-@media(max-width:960px){
- .stage-grid{grid-template-columns:1fr;gap:18px}
-}
-
-/* Left Column: Franchise Identity + Dual Logos + Venue Switcher */
-.id-col{
- display:flex;flex-direction:column;gap:14px;min-width:0;
-}
-.id-col.anim-in{animation:slideInLeft .38s cubic-bezier(.22,1,.36,1)}
-@keyframes slideInLeft{
- 0%{opacity:.25;transform:translateX(-18px)}
- 100%{opacity:1;transform:translateX(0)}
-}
-.team-meta-row{
- display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-}
-.sport-pill{
- font-family:var(--f-disp);font-size:.74rem;font-weight:800;letter-spacing:.14em;
- text-transform:uppercase;
- padding:3px 10px;border-radius:4px;
- background:var(--t-accent);color:#0b0d12;
- transform:skewX(-10deg);display:inline-block;
-}
-.sport-pill span{display:inline-block;transform:skewX(10deg)}
-.code-pill{
- font-family:var(--f-disp);font-size:.8rem;font-weight:800;letter-spacing:.1em;
- color:var(--ivory);padding:3px 9px;border-radius:5px;
- background:rgba(255,255,255,.08);border:1px solid var(--line);
-}
-.city-txt{font-size:.86rem;color:var(--muted);font-weight:700}
-
-.team-headline{
- position:relative;padding-left:14px;
-}
-.team-headline::before{
- content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;
- background:linear-gradient(180deg,var(--t-accent),var(--t-accent2));
- box-shadow:0 0 14px rgba(var(--t-accent-rgb),.65);
-}
-.team-headline h1{
- font-size:clamp(1.75rem,3.4vw,2.85rem);
- font-weight:900;line-height:1.12;letter-spacing:-.01em;
- text-shadow:0 6px 28px rgba(0,0,0,.75);
-}
-.team-tagline{
- margin-top:6px;font-size:clamp(.88rem,1.1vw,.98rem);
- color:#e4e0d6;font-weight:700;
- text-shadow:0 2px 12px rgba(0,0,0,.7);
-}
-
-/* Dual Logos Showcase (Primary + Secondary/Cap) */
-.logos-row{
- display:grid;
- grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);
- gap:12px;
- min-width:0;max-width:100%;
-}
-.logo-pod{
- position:relative;min-width:0;max-width:100%;
- background:linear-gradient(160deg,rgba(22,27,38,.86),rgba(10,13,20,.92));
- backdrop-filter:blur(10px);
- border:1px solid var(--line);
- border-radius:16px;
- padding:12px 14px 14px;
- display:flex;flex-direction:column;gap:8px;
- transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
- overflow:hidden;
-}
-.logo-pod::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(circle at 50% 0%,rgba(var(--t-accent-rgb),.18),transparent 65%);
- opacity:.85;
-}
-.logo-pod:hover{
- transform:translateY(-3px);
- border-color:rgba(var(--t-accent-rgb),.7);
- box-shadow:0 14px 32px rgba(0,0,0,.55),0 0 24px rgba(var(--t-accent-rgb),.18);
-}
-.pod-head{
- position:relative;z-index:2;
- display:flex;align-items:center;justify-content:space-between;gap:6px;
-}
-.pod-label{
- font-family:var(--f-disp);font-size:.7rem;font-weight:800;letter-spacing:.12em;
- text-transform:uppercase;color:var(--t-accent);
-}
-.pod-svg-dl{
- font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.06em;
- padding:2px 8px;border-radius:999px;text-decoration:none;
- background:var(--t-accent);color:#0b0d12;
- transition:filter .16s;
-}
-.pod-svg-dl:hover{filter:brightness(1.12)}
-.pod-stage{
- position:relative;z-index:2;
- height:128px;min-width:0;max-width:100%;overflow:hidden;
- display:flex;align-items:center;justify-content:center;
- cursor:zoom-in;border:0;background:transparent;padding:4px;width:100%;
-}
-.pod-stage img{
- max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;
- border-radius:12px;
- filter:drop-shadow(0 10px 20px rgba(0,0,0,.62));
- transition:transform .24s cubic-bezier(.22,1,.36,1);
-}
-.logo-pod:hover .pod-stage img{transform:scale(1.06)}
-
-/* Venue & Court Backdrop Selector Panel */
-.venue-panel{
- background:rgba(12,15,22,.82);
- backdrop-filter:blur(10px);
- border:1px solid var(--line);
- border-radius:14px;
- padding:12px 14px;
- display:flex;flex-direction:column;gap:10px;
-}
-.venue-top{
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-}
-.venue-info{display:flex;flex-direction:column;min-width:0}
-.venue-kicker{
- font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.13em;
- text-transform:uppercase;color:var(--t-accent);
-}
-.venue-name{font-size:.94rem;font-weight:900;color:var(--ivory)}
-.venue-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mini-btn{
- font-size:.76rem;font-weight:800;
- padding:.32rem .68rem;border-radius:8px;min-height:32px;
- background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ivory);
- display:inline-flex;align-items:center;gap:4px;transition:all .16s;
-}
-.mini-btn:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.2)}
-.court-strip{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
-}
-.court-strip.single{grid-template-columns:1fr}
-.ct-chip{
- display:flex;align-items:center;gap:9px;
- padding:5px 8px 5px 5px;border-radius:10px;text-align:left;
- background:rgba(255,255,255,.04);border:1px solid var(--line);
- transition:all .18s;
-}
-.ct-chip:hover{border-color:var(--line-hi);background:rgba(255,255,255,.08)}
-.ct-chip[aria-pressed="true"]{
- border-color:var(--t-accent);
- background:rgba(var(--t-accent-rgb),.16);
- box-shadow:0 0 0 1px rgba(var(--t-accent-rgb),.45);
-}
-.ct-chip img{
- width:68px;height:38px;object-fit:cover;border-radius:6px;flex-shrink:0;
- border:1px solid rgba(255,255,255,.15);
-}
-.ct-chip span{font-size:.78rem;font-weight:800;color:var(--ivory);line-height:1.25}
-.ct-chip small{display:block;font-size:.68rem;color:var(--muted);font-weight:600}
-
-/* Team Colors + Story Accordion/Box */
-.story-box{
- background:rgba(12,15,22,.72);
- backdrop-filter:blur(8px);
- border:1px solid var(--line);
- border-radius:12px;
- padding:10px 14px;
-}
-.palette-strip{
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
- margin-bottom:6px;
-}
-.sw-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sw-chip{
- display:inline-flex;align-items:center;gap:5px;
- padding:2px 7px;border-radius:999px;
- background:rgba(255,255,255,.06);border:1px solid var(--line);
- font-family:var(--f-disp);font-size:.7rem;font-weight:700;color:var(--muted);
-}
-.sw-chip i{
- width:10px;height:10px;border-radius:50%;display:inline-block;
- border:1px solid rgba(255,255,255,.38);
-}
-.story-text{font-size:.84rem;color:#c7cdd8;line-height:1.65}
+.game-app.arena-cam .cam-overlay-bar{display:flex}
 
 /* =========================================================
-   Right Column: INTERACTIVE UNIFORM SPOTLIGHT (HOME / ROAD / DUAL / THEME)
+   TOP CONSOLE HUD BAR (L1 / R1 LEAGUE TABS)
    ========================================================= */
-.kit-col{
- display:flex;flex-direction:column;gap:12px;min-width:0;
-}
-.kit-col.anim-in{animation:slideInRight .4s cubic-bezier(.22,1,.36,1)}
-@keyframes slideInRight{
- 0%{opacity:.25;transform:translateX(20px) scale(.985)}
- 100%{opacity:1;transform:translateX(0) scale(1)}
-}
-.kit-header{
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-}
-.kit-kicker{
- display:flex;align-items:center;gap:8px;
- font-family:var(--f-disp);font-size:.76rem;font-weight:800;letter-spacing:.15em;
- text-transform:uppercase;color:var(--t-accent);
-}
-.kit-kicker::before{
- content:"";width:8px;height:8px;border-radius:50%;
- background:var(--t-accent);box-shadow:0 0 10px var(--t-accent);
-}
-.kit-mode-tabs{
- display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-}
-.km-btn{
- display:inline-flex;align-items:center;gap:5px;
- padding:.42rem .88rem;min-height:38px;border-radius:9px;
- background:rgba(12,15,22,.84);backdrop-filter:blur(8px);
- border:1px solid var(--line);color:var(--muted);
- font-size:.82rem;font-weight:800;white-space:nowrap;
- transition:all .18s ease;
-}
-.km-btn:hover:not([disabled]){color:var(--ivory);border-color:var(--line-hi);background:rgba(28,34,48,.92)}
-.km-btn[aria-pressed="true"]{
- background:var(--t-accent);border-color:var(--t-accent);color:#0b0d12;
- box-shadow:0 0 22px rgba(var(--t-accent-rgb),.45);
-}
-.km-btn[disabled]{opacity:.36;cursor:not-allowed}
-.km-key{
- font-family:var(--f-disp);font-size:.68rem;font-weight:800;
- padding:1px 5px;border-radius:4px;
- background:rgba(255,255,255,.12);
-}
-.km-btn[aria-pressed="true"] .km-key{background:rgba(11,13,18,.22);color:#0b0d12}
-
-/* Spotlight Uniform Frame */
-.uniform-stage{
- position:relative;
- border-radius:20px;
- border:1px solid rgba(var(--t-accent-rgb),.42);
- background:
-  radial-gradient(ellipse 72% 48% at 50% 6%,rgba(var(--t-accent-rgb),.26),transparent 65%),
-  radial-gradient(ellipse 68% 36% at 50% 96%,rgba(var(--t-accent2-rgb),.20),transparent 70%),
-  linear-gradient(180deg,rgba(18,22,31,.82) 0%,rgba(10,12,18,.92) 100%);
- backdrop-filter:blur(10px);
- box-shadow:
-  0 24px 64px rgba(0,0,0,.62),
-  inset 0 1px 0 rgba(255,255,255,.14);
- overflow:hidden;
- padding:clamp(14px,2vw,22px);
-}
-.uniform-stage::before{
- content:"";position:absolute;top:0;left:12%;right:12%;height:2px;
- background:linear-gradient(90deg,transparent,var(--t-accent),transparent);
- box-shadow:0 0 16px var(--t-accent);
-}
-.uniform-viewport{
- position:relative;
- width:100%;
- aspect-ratio:4/3;
- max-height:470px;
- margin:0 auto;
- border-radius:14px;
- overflow:hidden;
- cursor:zoom-in;
- background:rgba(0,0,0,.22);
- display:flex;align-items:center;justify-content:center;
-}
-/* Home / Road Split Sliding Track */
-.uniform-crop{
- width:100%;height:100%;
- overflow:hidden;
- display:flex;align-items:center;justify-content:center;
- position:relative;
-}
-.uniform-crop img{
- transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .28s ease;
- user-select:none;-webkit-user-drag:none;
-}
-/* Mode: DUAL or THEME (full fit) */
-.uniform-crop.mode-dual img,
-.uniform-crop.mode-theme img{
- width:100%;height:100%;
- object-fit:contain;
- filter:drop-shadow(0 16px 32px rgba(0,0,0,.55));
-}
-/* Mode: HOME (left half) / ROAD (right half) smooth rack slide — zero top/bottom clipping! */
-.uniform-crop.mode-home,
-.uniform-crop.mode-road{
- height:100%;
- width:auto;
- max-width:100%;
- aspect-ratio:2/3;
- margin:0 auto;
- justify-content:flex-start;
- border-radius:12px;
- box-shadow:0 18px 42px rgba(0,0,0,.55);
-}
-.uniform-crop.mode-home img,
-.uniform-crop.mode-road img{
- width:200%;max-width:none;height:100%;
- object-fit:cover;
- object-position:center center;
+.hud-top{
+ position:relative;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px clamp(14px,2.4vw,28px) 8px;
+ background:linear-gradient(180deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,0) 100%);
+ transition:opacity .3s,transform .3s;
  flex-shrink:0;
 }
-.uniform-crop.mode-home img{transform:translateX(0%)}
-.uniform-crop.mode-road img{transform:translateX(-50%)}
+.hud-brand{display:flex;align-items:center;gap:9px;min-width:0;flex-shrink:0}
+.hud-brand-icon{
+ width:32px;height:32px;border-radius:8px;padding:3px;
+ background:rgba(15,20,30,.85);border:1px solid rgba(var(--t-accent-rgb),.65);
+ box-shadow:0 0 14px rgba(var(--t-accent-rgb),.3);
+}
+.hud-brand-icon img{width:100%;height:100%;object-fit:contain}
+.hud-brand-txt{display:flex;flex-direction:column;line-height:1.1}
+.hud-brand-kicker{
+ font-family:var(--f-disp);font-size:.64rem;font-weight:800;letter-spacing:.18em;
+ color:var(--t-accent);text-transform:uppercase;
+}
+.hud-brand-title{font-size:.9rem;font-weight:900;white-space:nowrap}
 
-.uniform-stage:hover .uniform-crop.mode-dual img,
-.uniform-stage:hover .uniform-crop.mode-theme img{transform:scale(1.022)}
+/* Step Indicator + League Shoulder Tabs */
+.hud-center{
+ display:flex;align-items:center;gap:8px;
+ overflow-x:auto;scrollbar-width:none;min-width:0;
+}
+.hud-center::-webkit-scrollbar{display:none}
+.shoulder-key{
+ font-family:var(--f-disp);font-size:.7rem;font-weight:900;
+ padding:3px 7px;border-radius:5px;
+ background:rgba(255,255,255,.12);color:var(--ivory);
+ border:1px solid var(--line);flex-shrink:0;
+}
+.league-tab{
+ padding:6px 13px;border-radius:6px;
+ font-size:.8rem;font-weight:800;white-space:nowrap;
+ color:var(--muted);background:rgba(10,14,22,.68);
+ border:1px solid var(--line);
+ transform:skewX(-10deg);
+ transition:all .16s ease;
+}
+.league-tab span{display:inline-flex;align-items:center;gap:5px;transform:skewX(10deg)}
+.league-tab:hover{color:var(--ivory);border-color:var(--line-hi);background:rgba(22,28,42,.85)}
+.league-tab[aria-pressed="true"]{
+ background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
+ box-shadow:0 0 20px rgba(var(--t-accent-rgb),.5);
+}
+.league-tab .cnt{
+ font-family:var(--f-disp);font-size:.7rem;font-weight:800;
+ opacity:.8;
+}
 
-/* Floating Kit Arrows & Badge */
-.kit-arrow{
- position:absolute;top:50%;transform:translateY(-50%);z-index:8;
- width:40px;height:40px;border-radius:50%;
- background:rgba(8,10,15,.76);backdrop-filter:blur(8px);
- border:1px solid var(--line-hi);color:var(--ivory);
- display:grid;place-items:center;font-size:1.1rem;font-weight:900;
+.hud-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.icon-pill{
+ height:34px;padding:0 11px;border-radius:999px;
+ background:rgba(10,14,22,.72);backdrop-filter:blur(10px);
+ border:1px solid var(--line);color:var(--ivory);
+ font-size:.76rem;font-weight:800;white-space:nowrap;
+ display:inline-flex;align-items:center;gap:5px;
  transition:all .16s;
 }
-.kit-arrow:hover{
- background:var(--t-accent);border-color:var(--t-accent);color:#0b0d12;
- box-shadow:0 0 18px rgba(var(--t-accent-rgb),.55);
-}
-.kit-arrow.prev{left:10px}
-.kit-arrow.next{right:10px}
-
-.uniform-hud-bar{
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
- margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
-}
-.kit-status-badge{
- display:inline-flex;align-items:center;gap:8px;
- font-size:.84rem;font-weight:800;color:var(--ivory);
-}
-.kit-dot{
- width:9px;height:9px;border-radius:50%;background:var(--t-accent);
- box-shadow:0 0 10px var(--t-accent);
-}
-.kit-zoom-btn{
- display:inline-flex;align-items:center;gap:6px;
- padding:.36rem .82rem;min-height:34px;border-radius:999px;
- background:rgba(255,255,255,.08);border:1px solid var(--line);
- font-size:.78rem;font-weight:800;color:var(--ivory);
- transition:all .16s;
-}
-.kit-zoom-btn:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.22)}
+.icon-pill:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.22)}
+.icon-pill[aria-pressed="true"]{background:var(--t-accent);border-color:var(--t-accent);color:#06080d}
 
 /* =========================================================
-   Arena Bottom Dock: Arcade Team Select Carousel
+   MAIN CENTER STAGE (SWITCHES BETWEEN STEP 1 & STEP 2)
    ========================================================= */
-.arena-dock{
- position:relative;z-index:12;
- background:linear-gradient(180deg,rgba(8,10,15,.62) 0%,rgba(6,8,12,.96) 35%);
- backdrop-filter:blur(12px);
- border-top:1px solid var(--line);
- padding:12px 0 14px;
+.stage-main{
+ position:relative;z-index:10;
+ flex:1;min-height:0;
+ display:flex;flex-direction:column;
+ padding:0 clamp(14px,3vw,36px);
  transition:opacity .3s,transform .3s;
- max-width:100%;overflow:hidden;
 }
-.dock-head{
- display:flex;align-items:center;justify-content:space-between;gap:10px;
- margin-bottom:8px;
-}
-.dock-label{
- font-family:var(--f-disp);font-size:.72rem;font-weight:800;letter-spacing:.16em;
- text-transform:uppercase;color:var(--muted);
- display:flex;align-items:center;gap:8px;
-}
-.dock-label b{color:var(--t-accent)}
-.dock-arrows{display:flex;gap:6px}
-.dock-arr{
- width:30px;height:30px;border-radius:7px;
- background:rgba(255,255,255,.06);border:1px solid var(--line);
- display:grid;place-items:center;font-size:.86rem;font-weight:800;color:var(--ivory);
-}
-.dock-arr:hover{border-color:var(--t-accent);color:var(--t-accent)}
 
-.team-strip{
- display:flex;gap:10px;
- overflow-x:auto;scroll-behavior:smooth;
- scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;
- padding:4px 2px 6px;
+/* STEP BREADCRUMB PILLS */
+.step-bar{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ padding:4px 0 8px;flex-shrink:0;
 }
-.team-strip::-webkit-scrollbar{height:5px}
-.team-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
-.ts-tile{
+.step-pill{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:5px 14px;border-radius:999px;
+ font-size:.78rem;font-weight:800;letter-spacing:.04em;
+ background:rgba(8,11,18,.68);border:1px solid var(--line);color:var(--muted);
+ transition:all .2s;
+}
+.step-pill.active{
+ background:rgba(var(--t-accent-rgb),.22);
+ border-color:var(--t-accent);color:var(--ivory);
+ box-shadow:0 0 18px rgba(var(--t-accent-rgb),.32);
+}
+.step-num{
+ font-family:var(--f-disp);font-size:.72rem;font-weight:900;
+ width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(255,255,255,.12);color:var(--ivory);
+}
+.step-pill.active .step-num{background:var(--t-accent);color:#06080d}
+.step-sep{color:var(--dim);font-weight:900;font-size:.82rem}
+
+/* =========================================================
+   STEP 1: TEAM SELECT (SELECT LOGO OVER LIVE COURT)
+   ========================================================= */
+.view-team{
+ flex:1;min-height:0;
+ display:flex;flex-direction:column;justify-content:space-between;
+ align-items:center;
+}
+.team-hero-center{
+ flex:1;min-height:0;width:100%;max-width:1180px;
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.big-nav-arrow{
+ width:56px;height:56px;border-radius:50%;flex-shrink:0;
+ background:rgba(8,11,18,.72);backdrop-filter:blur(10px);
+ border:1.5px solid var(--line-hi);color:var(--ivory);
+ font-size:1.5rem;font-weight:900;display:grid;place-items:center;
+ transition:all .18s ease;
+ box-shadow:0 10px 28px rgba(0,0,0,.5);
+}
+.big-nav-arrow:hover{
+ background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
+ transform:scale(1.08);
+ box-shadow:0 0 28px rgba(var(--t-accent-rgb),.65);
+}
+
+.team-showcase-core{
+ flex:1;min-width:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;gap:clamp(10px,1.8vh,18px);
+ animation:popStage .38s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popStage{
+ 0%{opacity:.2;transform:scale(.94) translateY(10px)}
+ 100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
+/* Dual Emblem Medallions (Primary + Secondary/Cap) */
+.emblem-cluster{
+ display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,28px);
+ flex-wrap:wrap;
+}
+.medallion{
  position:relative;
- flex:0 0 112px;
- background:rgba(18,22,31,.82);
- border:1.5px solid var(--line);
- border-radius:12px;
- padding:8px 7px 10px;
+ display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.medallion-ring{
+ position:relative;
+ width:clamp(150px,22vh,228px);
+ height:clamp(150px,22vh,228px);
+ border-radius:28px;
+ padding:12px;
+ background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.16),rgba(10,14,22,.82) 72%);
+ border:2.5px solid rgba(var(--t-accent-rgb),.85);
+ box-shadow:
+  0 20px 55px rgba(0,0,0,.72),
+  0 0 42px rgba(var(--t-accent-rgb),.38),
+  inset 0 1px 0 rgba(255,255,255,.3);
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;
+ transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
+}
+.medallion-ring:hover{
+ transform:translateY(-6px) scale(1.04);
+ box-shadow:
+  0 28px 65px rgba(0,0,0,.8),
+  0 0 56px rgba(var(--t-accent-rgb),.58);
+}
+.medallion-ring img{
+ width:100%;height:100%;object-fit:contain;border-radius:18px;
+ filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));
+}
+.medallion.secondary .medallion-ring{
+ width:clamp(104px,15vh,152px);
+ height:clamp(104px,15vh,152px);
+ border-radius:50%;
+ padding:10px;
+ border-color:rgba(var(--t-accent2-rgb),.75);
+ box-shadow:
+  0 16px 40px rgba(0,0,0,.65),
+  0 0 28px rgba(var(--t-accent2-rgb),.3);
+}
+.medallion.secondary .medallion-ring img{border-radius:50%}
+.medallion-tag{
+ font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--ivory);
+ padding:3px 10px;border-radius:999px;
+ background:rgba(8,11,18,.82);border:1px solid var(--line);
+ display:inline-flex;align-items:center;gap:6px;
+}
+.medallion-tag a{
+ color:var(--t-accent);font-weight:900;text-decoration:underline;
+}
+
+/* Broadcast Team Nameplate */
+.team-nameplate{
  display:flex;flex-direction:column;align-items:center;gap:5px;
- text-align:center;
- transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+ max-width:740px;
+}
+.np-meta{
+ display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+ font-size:.8rem;font-weight:800;color:var(--ivory);
+}
+.np-sport{
+ background:var(--t-accent);color:#06080d;
+ padding:2px 10px;border-radius:4px;transform:skewX(-10deg);
+ font-family:var(--f-disp);font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+}
+.np-sport span{display:inline-block;transform:skewX(10deg)}
+.np-chip{
+ padding:2px 9px;border-radius:4px;
+ background:rgba(8,11,18,.78);border:1px solid var(--line);
+}
+.team-nameplate h1{
+ font-size:clamp(1.8rem,4.4vw,3.4rem);
+ font-weight:900;line-height:1.08;letter-spacing:-.01em;
+ text-shadow:0 8px 32px rgba(0,0,0,.85),0 0 24px rgba(var(--t-accent-rgb),.35);
+}
+.np-tagline{
+ font-size:clamp(.86rem,1.2vw,1.02rem);color:#e6e2d8;font-weight:700;
+ text-shadow:0 2px 14px rgba(0,0,0,.9);
+}
+
+/* Primary Console CTA */
+.cta-row{
+ display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.btn-confirm{
+ display:inline-flex;align-items:center;gap:10px;
+ padding:13px 30px;border-radius:10px;
+ background:linear-gradient(135deg,var(--t-accent),rgba(var(--t-accent-rgb),.82));
+ color:#06080d;font-size:1rem;font-weight:900;letter-spacing:.04em;
+ transform:skewX(-8deg);
+ box-shadow:0 12px 34px rgba(var(--t-accent-rgb),.48),0 0 0 2px rgba(255,255,255,.22) inset;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn-confirm>*{transform:skewX(8deg)}
+.btn-confirm:hover{
+ transform:skewX(-8deg) translateY(-2px) scale(1.03);
+ filter:brightness(1.08);
+ box-shadow:0 16px 42px rgba(var(--t-accent-rgb),.68);
+}
+.btn-confirm .key-badge{
+ font-family:var(--f-disp);font-size:.72rem;font-weight:900;
+ padding:2px 7px;border-radius:4px;
+ background:rgba(6,8,13,.24);color:#06080d;
+}
+.btn-ghost{
+ display:inline-flex;align-items:center;gap:6px;
+ padding:11px 16px;border-radius:10px;
+ background:rgba(8,11,18,.78);backdrop-filter:blur(10px);
+ border:1px solid var(--line-hi);color:var(--ivory);
+ font-size:.84rem;font-weight:800;
+ transition:all .16s;
+}
+.btn-ghost:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.22)}
+
+/* Bottom Logo Carousel Wheel (Step 1) */
+.logo-wheel-wrap{
+ width:100%;max-width:1280px;
+ padding:6px 0 8px;flex-shrink:0;
+}
+.logo-wheel{
+ display:flex;align-items:center;gap:12px;
+ overflow-x:auto;scroll-behavior:smooth;
+ scrollbar-width:none;padding:12px 14px 8px;
+}
+.logo-wheel::-webkit-scrollbar{display:none}
+.wheel-item{
+ position:relative;flex:0 0 auto;
+ width:78px;
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ opacity:.62;transform:scale(.88);
+ transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.wheel-item:hover{opacity:.92;transform:scale(.98)}
+.wheel-item.active{opacity:1;transform:scale(1.16);z-index:4}
+.wheel-orb{
+ width:66px;height:66px;border-radius:16px;padding:5px;
+ background:rgba(12,16,26,.88);
+ border:2px solid var(--line);
+ display:flex;align-items:center;justify-content:center;
+ transition:border-color .2s,box-shadow .2s;
+}
+.wheel-item.active .wheel-orb{
+ border-color:var(--item-accent,var(--t-accent));
+ box-shadow:0 0 24px rgba(var(--t-accent-rgb),.6),0 10px 22px rgba(0,0,0,.65);
+}
+.wheel-orb img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.wheel-code{
+ font-family:var(--f-disp);font-size:.72rem;font-weight:900;letter-spacing:.08em;
+ color:var(--ivory);text-shadow:0 2px 8px rgba(0,0,0,.9);
+}
+
+/* =========================================================
+   STEP 2: UNIFORM SELECT (LOCKER ROOM OVER LIVE COURT)
+   ========================================================= */
+.view-uniform{
+ flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto;
+ display:flex;flex-direction:column;justify-content:space-between;
+ gap:10px;
+ animation:slideUpIn .36s cubic-bezier(.22,1,.36,1);
+}
+@keyframes slideUpIn{
+ 0%{opacity:.2;transform:translateY(16px)}
+ 100%{opacity:1;transform:translateY(0)}
+}
+
+/* Top Broadcast Locked-Team Strip (Step 2) */
+.uni-top-strip{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ flex-shrink:0;
+}
+.locked-team-badge{
+ display:flex;align-items:center;gap:12px;
+ padding:8px 14px 8px 10px;border-radius:14px;
+ background:rgba(8,11,18,.82);backdrop-filter:blur(12px);
+ border:1px solid rgba(var(--t-accent-rgb),.55);
+ box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.lt-logos{display:flex;align-items:center;gap:6px}
+.lt-logos button{
+ width:46px;height:46px;border-radius:10px;padding:3px;
+ background:rgba(255,255,255,.08);border:1px solid var(--line);
+ display:grid;place-items:center;transition:transform .16s,border-color .16s;
+}
+.lt-logos button:hover{transform:scale(1.08);border-color:var(--t-accent)}
+.lt-logos button img{width:100%;height:100%;object-fit:contain;border-radius:7px}
+.lt-info{display:flex;flex-direction:column;line-height:1.2}
+.lt-code{font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--t-accent)}
+.lt-name{font-size:1.05rem;font-weight:900}
+.lt-venue{font-size:.74rem;color:var(--muted)}
+
+.uni-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Center Huge Uniform Spotlight Stage */
+.uni-center-stage{
+ flex:1;min-height:0;
+ display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,28px);
+ position:relative;
+}
+.uni-frame-shell{
+ position:relative;
+ height:100%;max-height:540px;
+ width:min(760px,100%);
+ display:flex;align-items:center;justify-content:center;
+ border-radius:22px;
+ padding:clamp(10px,1.6vh,18px);
+ background:
+  radial-gradient(ellipse 70% 44% at 50% 4%,rgba(var(--t-accent-rgb),.28),transparent 65%),
+  linear-gradient(180deg,rgba(12,16,26,.68),rgba(6,8,14,.78));
+ backdrop-filter:blur(8px);
+ border:1.5px solid rgba(var(--t-accent-rgb),.48);
+ box-shadow:0 24px 70px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.16);
+ cursor:zoom-in;
  overflow:hidden;
 }
-.ts-tile::after{
- content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
- background:var(--tile-accent,var(--brass));
- opacity:.55;transition:opacity .18s,height .18s;
+.uni-frame-shell::before{
+ content:"";position:absolute;top:0;left:16%;right:16%;height:2px;
+ background:linear-gradient(90deg,transparent,var(--t-accent),transparent);
+ box-shadow:0 0 18px var(--t-accent);
 }
-.ts-tile:hover{
- transform:translateY(-4px);
- border-color:rgba(255,255,255,.38);
- background:rgba(28,34,48,.94);
-}
-.ts-tile:hover::after{opacity:1}
-.ts-tile.is-active{
- transform:translateY(-5px);
- border-color:var(--tile-accent,var(--t-accent));
- background:linear-gradient(180deg,rgba(30,36,50,.96),rgba(14,18,26,.98));
- box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 20px rgba(var(--t-accent-rgb),.36);
-}
-.ts-tile.is-active::after{opacity:1;height:4px}
-.ts-logo{
- width:62px;height:62px;
+.uni-crop{
+ height:100%;width:100%;
  display:flex;align-items:center;justify-content:center;
- border-radius:10px;overflow:hidden;
+ overflow:hidden;position:relative;
 }
-.ts-logo img{
- max-width:100%;max-height:100%;object-fit:contain;
- border-radius:8px;
- filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));
+.uni-crop img{
+ transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+ user-select:none;-webkit-user-drag:none;
 }
-.ts-code{
- font-family:var(--f-disp);font-size:.76rem;font-weight:800;letter-spacing:.08em;
- color:var(--ivory);line-height:1.1;
+.uni-crop.mode-home,
+.uni-crop.mode-road{
+ height:100%;width:auto;max-width:100%;
+ aspect-ratio:2/3;
+ justify-content:flex-start;
+ border-radius:14px;
+ box-shadow:0 20px 50px rgba(0,0,0,.62);
 }
-.ts-name{
- font-size:.69rem;color:var(--muted);font-weight:700;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+.uni-crop.mode-home img,
+.uni-crop.mode-road img{
+ width:200%;max-width:none;height:100%;
+ object-fit:cover;object-position:center center;flex-shrink:0;
 }
+.uni-crop.mode-home img{transform:translateX(0%)}
+.uni-crop.mode-road img{transform:translateX(-50%)}
+
+.uni-crop.mode-dual img,
+.uni-crop.mode-theme img{
+ width:100%;height:100%;object-fit:contain;border-radius:12px;
+ filter:drop-shadow(0 18px 38px rgba(0,0,0,.65));
+}
+
+.uni-floating-badge{
+ position:absolute;left:16px;bottom:14px;z-index:5;
+ padding:5px 12px;border-radius:999px;
+ background:rgba(6,8,14,.84);backdrop-filter:blur(8px);
+ border:1px solid rgba(var(--t-accent-rgb),.55);
+ font-size:.78rem;font-weight:800;color:var(--ivory);
+ display:inline-flex;align-items:center;gap:7px;
+ pointer-events:none;
+}
+.uni-floating-badge i{
+ width:8px;height:8px;border-radius:50%;background:var(--t-accent);
+ box-shadow:0 0 10px var(--t-accent);display:inline-block;
+}
+.uni-zoom-tag{
+ position:absolute;right:14px;bottom:14px;z-index:5;
+ padding:5px 11px;border-radius:999px;
+ background:rgba(6,8,14,.82);border:1px solid var(--line);
+ font-size:.74rem;font-weight:800;color:var(--muted);
+}
+
+/* Bottom Uniform Selection Cards (Association / Icon / Dual / City) */
+.uni-selector-dock{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ flex-wrap:wrap;padding:2px 0 6px;flex-shrink:0;
+}
+.kit-card-btn{
+ display:flex;align-items:center;gap:9px;
+ padding:9px 16px;border-radius:11px;
+ background:rgba(10,14,22,.82);backdrop-filter:blur(10px);
+ border:1.5px solid var(--line);color:var(--muted);
+ font-size:.84rem;font-weight:800;
+ transform:skewX(-7deg);
+ transition:all .18s ease;
+}
+.kit-card-btn>*{transform:skewX(7deg)}
+.kit-card-btn:hover:not([disabled]){
+ color:var(--ivory);border-color:var(--line-hi);background:rgba(24,30,46,.92);
+}
+.kit-card-btn[aria-pressed="true"]{
+ background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
+ box-shadow:0 0 26px rgba(var(--t-accent-rgb),.55);
+}
+.kit-card-btn[disabled]{opacity:.34;cursor:not-allowed}
+.kit-knum{
+ font-family:var(--f-disp);font-size:.72rem;font-weight:900;
+ padding:2px 6px;border-radius:4px;
+ background:rgba(255,255,255,.12);
+}
+.kit-card-btn[aria-pressed="true"] .kit-knum{background:rgba(6,8,13,.22);color:#06080d}
 
 /* =========================================================
-   Full Roster Wall Below Arena
+   BOTTOM CONSOLE CONTROLLER PROMPT BAR
    ========================================================= */
-.roster-sec{padding:clamp(26px,3.6vw,44px) 0 clamp(44px,6vw,72px)}
-.sec-bar{
- display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
- margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line);
-}
-.sec-bar h2{font-size:clamp(1.1rem,2vw,1.38rem);font-weight:900;display:flex;align-items:center;gap:10px}
-.sec-bar h2::before{
- content:"";width:5px;height:1.1em;border-radius:3px;display:inline-block;
- background:var(--t-accent);box-shadow:0 0 10px rgba(var(--t-accent-rgb),.55);
-}
-.sec-bar span{font-size:.82rem;color:var(--muted)}
-
-.team-grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
- gap:16px;
-}
-.t-card{
- position:relative;
- background:var(--panel-solid);
- border:1px solid var(--line);
- border-radius:14px;
- overflow:hidden;text-align:left;padding:0;
- display:flex;flex-direction:column;
- transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
-}
-.t-card:hover{
- transform:translateY(-4px);
- border-color:var(--card-accent,var(--t-accent));
- box-shadow:0 14px 30px rgba(0,0,0,.46);
-}
-.t-card.is-active{
- border-color:var(--card-accent,var(--t-accent));
- box-shadow:0 0 0 1px var(--card-accent,var(--t-accent)),0 14px 32px rgba(0,0,0,.5);
-}
-.tc-mat{
- position:relative;height:170px;overflow:hidden;
- background:#0b0e15;
- display:flex;align-items:center;justify-content:center;
- padding:20px;border-bottom:1px solid var(--line);
-}
-.tc-mat-bg{
- position:absolute;inset:0;
- background-size:cover;background-position:center;
- opacity:.24;filter:blur(1px);
- transition:transform .35s ease,opacity .35s ease;
-}
-.t-card:hover .tc-mat-bg{transform:scale(1.08);opacity:.38}
-.tc-mat img{
- position:relative;z-index:2;
- max-height:126px;max-width:78%;object-fit:contain;
- filter:drop-shadow(0 8px 18px rgba(0,0,0,.65));
- transition:transform .24s ease;
-}
-.t-card:hover .tc-mat img{transform:scale(1.06)}
-.tc-sport{
- position:absolute;top:10px;left:10px;z-index:3;
- font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;
- background:rgba(8,10,15,.84);border:1px solid var(--line);color:var(--ivory);
-}
-.tc-svg-tag{
- position:absolute;top:10px;right:10px;z-index:3;
- font-family:var(--f-disp);font-size:.66rem;font-weight:800;letter-spacing:.08em;
- padding:3px 7px;border-radius:5px;
- background:rgba(8,10,15,.84);border:1px solid var(--card-accent,var(--brass));
- color:var(--card-accent,var(--brass));
-}
-.tc-body{padding:13px 15px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.tc-code{font-family:var(--f-disp);font-size:.74rem;font-weight:800;letter-spacing:.1em;color:var(--card-accent,var(--brass))}
-.tc-name{font-size:1.02rem;font-weight:900;line-height:1.28;color:var(--ivory)}
-.tc-city{font-size:.8rem;color:var(--muted)}
-.tc-foot{
- margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.tc-dots{display:flex;gap:4px}
-.tc-dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.32);display:inline-block}
-.tc-count{font-size:.74rem;font-weight:700;color:var(--muted)}
-
-.empty-wing{
- background:var(--panel-solid);
- border:1px dashed var(--line-hi);
- border-radius:16px;padding:44px 24px;text-align:center;color:var(--muted);
-}
-.empty-wing h3{font-size:1.12rem;color:var(--ivory);margin:8px 0 6px}
-
-/* Footer */
-.foot{
+.hud-bottom{
+ position:relative;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:7px clamp(14px,2.4vw,28px);
+ background:rgba(5,7,12,.88);backdrop-filter:blur(12px);
  border-top:1px solid var(--line);
- background:var(--bg-deep);
- padding:24px 0 34px;color:var(--muted);font-size:.82rem;
+ font-size:.74rem;color:var(--muted);
+ flex-shrink:0;transition:opacity .3s,transform .3s;
 }
-.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.foot-links{display:flex;flex-wrap:wrap;gap:14px}
-.foot-links a{color:var(--muted);text-decoration:none;font-weight:700}
-.foot-links a:hover{color:var(--t-accent);text-decoration:underline}
+.prompt-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prompt-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.prompt-item kbd{
+ font-family:var(--f-disp);font-size:.7rem;font-weight:900;
+ padding:2px 6px;border-radius:4px;
+ background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--ivory);
+}
+.hud-bottom-right{
+ display:flex;align-items:center;gap:12px;white-space:nowrap;
+}
+.hud-bottom-right a{color:var(--muted);font-weight:700}
+.hud-bottom-right a:hover{color:var(--t-accent)}
+
+/* =========================================================
+   OVERLAYS: TEAM INFO DRAWER, FULL ROSTER MODAL, LIGHTBOX
+   ========================================================= */
+.drawer-backdrop{
+ position:fixed;inset:0;z-index:120;
+ background:rgba(4,6,10,.68);backdrop-filter:blur(6px);
+ display:none;justify-content:flex-end;
+}
+.drawer-backdrop.on{display:flex}
+.drawer-panel{
+ width:min(420px,92vw);height:100%;
+ background:#0c101a;border-left:1px solid var(--line-hi);
+ padding:22px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:16px;
+ box-shadow:-20px 0 60px rgba(0,0,0,.75);
+}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.drawer-head h2{font-size:1.15rem;font-weight:900}
+.close-x{
+ width:34px;height:34px;border-radius:50%;
+ background:rgba(255,255,255,.08);border:1px solid var(--line);
+ font-size:1.2rem;display:grid;place-items:center;
+}
+.close-x:hover{border-color:var(--t-accent);color:var(--t-accent)}
+.sw-list{display:flex;flex-wrap:wrap;gap:7px}
+.sw-pill{
+ display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;
+ background:rgba(255,255,255,.06);border:1px solid var(--line);
+ font-family:var(--f-disp);font-size:.74rem;color:var(--ivory);
+}
+.sw-pill i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-block}
+.drawer-desc{font-size:.9rem;color:#ced5e2;line-height:1.72}
+.drawer-dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.drawer-dl dt{font-size:.7rem;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.drawer-dl dd{margin:2px 0 0;font-size:.88rem;font-weight:800}
+
+/* Full Roster Grid Modal */
+.roster-modal{
+ position:fixed;inset:0;z-index:130;
+ background:rgba(5,7,12,.92);backdrop-filter:blur(12px);
+ display:none;flex-direction:column;
+}
+.roster-modal.on{display:flex}
+.rm-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);
+}
+.rm-body{flex:1;overflow-y:auto;padding:20px clamp(16px,3vw,32px)}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rm-card{
+ position:relative;background:#101522;border:1.5px solid var(--line);border-radius:14px;
+ overflow:hidden;text-align:left;display:flex;flex-direction:column;
+ transition:transform .16s,border-color .16s;
+}
+.rm-card:hover{transform:translateY(-3px);border-color:var(--card-accent,var(--t-accent))}
+.rm-card.active{border-color:var(--card-accent,var(--t-accent));box-shadow:0 0 20px rgba(var(--t-accent-rgb),.3)}
+.rm-mat{
+ position:relative;height:130px;display:flex;align-items:center;justify-content:center;padding:14px;
+ background:#090c14;overflow:hidden;
+}
+.rm-mat-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.rm-mat img{position:relative;z-index:2;max-height:96px;max-width:78%;object-fit:contain;border-radius:10px}
+.rm-info{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.rm-code{font-family:var(--f-disp);font-size:.7rem;font-weight:800;color:var(--card-accent,var(--t-accent))}
+.rm-name{font-size:.94rem;font-weight:900}
+.rm-city{font-size:.76rem;color:var(--muted)}
 
 /* Zoom Lightbox */
 .lightbox{
  position:fixed;inset:0;z-index:200;
- background:rgba(5,7,11,.95);backdrop-filter:blur(10px);
+ background:rgba(4,6,10,.96);backdrop-filter:blur(10px);
  display:none;flex-direction:column;
 }
 .lightbox.on{display:flex}
 .lb-top{
  display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:12px clamp(14px,3vw,28px);
- border-bottom:1px solid var(--line);
- background:rgba(12,15,22,.92);
+ padding:12px clamp(14px,3vw,28px);border-bottom:1px solid var(--line);
 }
-.lb-caption{min-width:0}
-.lb-caption b{display:block;font-size:.96rem;color:var(--ivory);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-caption span{font-size:.8rem;color:var(--muted)}
-.lb-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.lb-btn{
- background:var(--panel-2);border:1px solid var(--line);color:var(--ivory);
- border-radius:999px;padding:.38rem .86rem;min-height:36px;font-size:.8rem;font-weight:800;
- text-decoration:none;display:inline-flex;align-items:center;gap:5px;
-}
-.lb-btn:hover{border-color:var(--t-accent)}
-.lb-btn.svg-dl{background:var(--t-accent);border-color:var(--t-accent);color:#0b0d12}
-.lb-close{
- width:38px;height:38px;border-radius:50%;
- background:var(--panel-2);border:1px solid var(--line);
- font-size:1.3rem;line-height:1;display:grid;place-items:center;
-}
+.lb-cap b{display:block;font-size:.96rem}
+.lb-cap span{font-size:.78rem;color:var(--muted)}
+.lb-ctrls{display:flex;align-items:center;gap:8px}
 .lb-stage{
  flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;
  padding:24px;cursor:zoom-in;
 }
 .lb-stage.zoomed{cursor:zoom-out;align-items:flex-start;justify-content:flex-start}
 .lb-stage img{
- max-width:min(92vw,1440px);max-height:82vh;
- width:auto;height:auto;object-fit:contain;border-radius:10px;
- box-shadow:0 20px 60px rgba(0,0,0,.78);margin:auto;
+ max-width:min(92vw,1440px);max-height:82vh;width:auto;height:auto;
+ object-fit:contain;border-radius:10px;margin:auto;
 }
 .lb-stage.zoomed img{max-width:none;max-height:none;width:min(1850px,185vw)}
 
-@media(max-width:960px){
- .top-mid,.kbd-hint{display:none}
- .uniform-viewport{aspect-ratio:4/3;max-height:380px}
- .pod-stage{height:106px}
+/* Mobile Adjustments */
+@media(max-width:860px){
+ .shoulder-key,.hud-bottom-right,.hide-md{display:none}
+ .big-nav-arrow{width:42px;height:42px;font-size:1.15rem}
+ .medallion-ring{width:clamp(124px,32vw,170px);height:clamp(124px,32vw,170px)}
+ .medallion.secondary .medallion-ring{width:clamp(88px,22vw,120px);height:clamp(88px,22vw,120px)}
+ .uni-frame-shell{max-height:none}
 }
-@media(max-width:640px){
- .hide-sm{display:none}
- .brand-kicker{display:none}
- .brand-mark{width:28px;height:28px}
- .brand-title{font-size:.82rem}
- .topbar-in{gap:6px}
- .top-actions{gap:4px}
- .top-pill{padding:.22rem .46rem;font-size:.7rem;min-height:28px}
- #uiSfxLabel{display:none}
- .lang-sw button{padding:.2rem .44rem;font-size:.68rem;min-height:26px}
- .logos-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
- .logo-pod{padding:10px}
- .pod-stage{height:84px}
- .pod-label{font-size:.62rem;letter-spacing:.06em}
- .court-strip{grid-template-columns:1fr}
- .ts-tile{flex:0 0 92px;padding:7px 5px 9px}
- .ts-logo{width:48px;height:48px}
- .team-grid{grid-template-columns:1fr}
- .uniform-stage{padding:10px}
+@media(max-width:580px){
+ .hud-top{padding:8px 10px 4px;gap:6px}
+ .hud-brand-kicker,.hide-sm{display:none}
+ .hud-brand-title{font-size:.82rem}
+ .icon-pill{padding:0 8px;height:30px;font-size:.72rem}
+ .btn-confirm{padding:10px 20px;font-size:.9rem}
+ .wheel-item{width:64px}
+ .wheel-orb{width:54px;height:54px}
+ .kit-card-btn{padding:7px 11px;font-size:.76rem}
+ .hud-bottom{padding:6px 10px;font-size:.68rem}
+ .prompt-group{gap:8px}
 }
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="wrap topbar-in">
-  <a class="brand" href="#top" id="brandHome">
-   <span class="brand-mark"><img src="/logo-120.png" alt="BEBENO go" width="32" height="32"></span>
-   <span class="brand-txt">
-    <span class="brand-kicker">BEBENO SPORTS DESIGN LAB</span>
-    <span class="brand-title" id="uiSiteTitle">運動設計實驗室</span>
+<div class="game-app" id="gameApp">
+ <!-- Full-Bleed Live Court Background -->
+ <div class="court-bg-wrap">
+  <div class="court-bg-img" id="courtBgImg"></div>
+  <div class="court-lights"></div>
+  <div class="court-watermark" id="courtWatermark">KHH</div>
+  <div class="arena-flash" id="arenaFlash"></div>
+ </div>
+
+ <!-- Pure Arena Cam Floating Controls -->
+ <div class="cam-overlay-bar">
+  <button type="button" class="icon-pill" aria-pressed="true" id="exitCamBtn">✕ <span id="uiExitCam">返回遊戲畫面</span></button>
+  <button type="button" class="icon-pill" id="camSwapCourtBtn" hidden>🏟️ <span id="uiCamSwap">切換主場／主題地板</span></button>
+  <button type="button" class="icon-pill" id="camZoomCourtBtn">🔍 <span id="uiCamZoom">放大檢視球場</span></button>
+ </div>
+
+ <!-- Top Console HUD -->
+ <header class="hud-top">
+  <a class="hud-brand" href="../#works">
+   <span class="hud-brand-icon"><img src="/logo-120.png" alt="BEBENO go"></span>
+   <span class="hud-brand-txt">
+    <span class="hud-brand-kicker">BEBENO SPORTS 2K</span>
+    <span class="hud-brand-title" id="uiSiteTitle">運動設計實驗室</span>
    </span>
   </a>
-  <div class="top-mid" aria-live="polite">
-   <span><b class="num" id="statTeams">0</b> <span id="uiStatTeams">典藏球隊</span></span>
-   <span>·</span>
-   <span><b class="num" id="statPlates">0</b> <span id="uiStatPlates">展櫃圖版</span></span>
+
+  <div class="hud-center" role="group" aria-label="League filter">
+   <span class="shoulder-key">L1</span>
+   <div id="leagueTabs" style="display:flex;gap:6px"></div>
+   <span class="shoulder-key">R1</span>
   </div>
-  <div class="top-actions">
-   <button type="button" class="top-pill" id="sfxToggleBtn" aria-pressed="false" title="Toggle UI SFX">🔇 <span id="uiSfxLabel">音效</span></button>
-   <a class="top-pill hide-sm" href="../team/" id="uiBackTeam">← 籃球隊</a>
-   <a class="top-pill" href="../#works" id="uiBackWorks">← 作品集</a>
-   <div class="lang-sw" role="group" aria-label="Language">
-    <button type="button" data-lang-btn="zh" aria-pressed="true">繁中</button>
-    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-   </div>
+
+  <div class="hud-right">
+   <button type="button" class="icon-pill" id="courtCamBtn" title="Arena Cam (C)">🏟️ <span class="hide-sm" id="uiArenaCam">看球場</span></button>
+   <button type="button" class="icon-pill" id="openRosterBtn" title="All Teams (G)">📋 <span class="hide-sm" id="uiAllTeams">總覽</span></button>
+   <button type="button" class="icon-pill" id="sfxBtn" aria-pressed="false" title="SFX">🔇</button>
+   <button type="button" class="icon-pill" id="langBtn">EN</button>
   </div>
- </div>
-</header>
+ </header>
 
-<section class="arena" id="arenaSection">
- <div class="arena-bg">
-  <div class="arena-court-layer" id="arenaCourtBg"></div>
-  <div class="arena-vignette"></div>
-  <div class="arena-scanlines"></div>
-  <div class="arena-sweep" id="arenaSweep"></div>
- </div>
-
- <div class="court-cam-bar" id="courtCamBar">
-  <button type="button" class="hud-btn accent" id="exitCourtCamBtn">✕ <span id="uiExitCourtCam">返回選隊畫面</span></button>
-  <button type="button" class="hud-btn" id="camToggleCourtBtn" hidden>🏟️ <span id="uiCamSwapCourt">切換主題地板</span></button>
-  <button type="button" class="hud-btn" id="camZoomCourtBtn">🔍 <span id="uiCamZoomCourt">放大檢視球場</span></button>
- </div>
-
- <div class="arena-hud">
-  <div class="wrap hud-row">
-   <div class="league-tabs" id="filterBar" role="group" aria-label="Sports league filter"></div>
-   <div class="hud-controls">
-    <span class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> <span id="uiKbdTeam">換隊</span> · <kbd>1</kbd>–<kbd>4</kbd> <span id="uiKbdKit">球衣</span></span>
-    <button type="button" class="hud-btn" id="prevTeamBtn">◀ <span id="uiPrevTeam">上一隊</span></button>
-    <button type="button" class="hud-btn accent" id="randomTeamBtn">🎲 <span id="uiRandomTeam">隨機</span></button>
-    <button type="button" class="hud-btn" id="nextTeamBtn"><span id="uiNextTeam">下一隊</span> ▶</button>
-   </div>
+ <!-- Main Interactive Game Stage -->
+ <main class="stage-main">
+  <div class="step-bar">
+   <button type="button" class="step-pill active" id="stepPill1" data-goto-step="1">
+    <span class="step-num">1</span>
+    <span id="uiStep1">選擇球隊 LOGO</span>
+   </button>
+   <span class="step-sep">▸</span>
+   <button type="button" class="step-pill" id="stepPill2" data-goto-step="2">
+    <span class="step-num">2</span>
+    <span id="uiStep2">選擇主客場球衣</span>
+   </button>
   </div>
- </div>
 
- <div class="arena-stage">
-  <div class="wrap" id="arenaStageMount"></div>
- </div>
+  <!-- STEP 1: TEAM SELECT -->
+  <section class="view-team" id="viewTeam"></section>
 
- <div class="arena-dock">
-  <div class="wrap">
-   <div class="dock-head">
-    <div class="dock-label" id="dockLabel">TEAM SELECT · <b id="dockCounter">01 / 22</b></div>
-    <div class="dock-arrows">
-     <button type="button" class="dock-arr" id="dockLeftBtn" aria-label="Scroll left">◀</button>
-     <button type="button" class="dock-arr" id="dockRightBtn" aria-label="Scroll right">▶</button>
-    </div>
-   </div>
-   <div class="team-strip" id="teamStrip" role="listbox" aria-label="Team selector"></div>
+  <!-- STEP 2: UNIFORM SELECT -->
+  <section class="view-uniform" id="viewUniform" hidden></section>
+ </main>
+
+ <!-- Bottom Console Controller Prompt Bar -->
+ <footer class="hud-bottom">
+  <div class="prompt-group" id="promptBar"></div>
+  <div class="hud-bottom-right">
+   <span class="num" id="teamCounter">01 / 22</span>
+   <a href="../team/" id="ftTeam">籃球隊</a>
+   <a href="../baseball/" id="ftBaseball">棒球隊</a>
+   <a href="../#works" id="ftWorks">回官網</a>
   </div>
- </div>
-</section>
+ </footer>
+</div>
 
-<main class="wrap">
- <section class="roster-sec">
-  <div class="sec-bar">
-   <h2 id="uiRosterHeading">全聯盟球隊總覽</h2>
-   <span id="uiUpdated"></span>
+<!-- Team Info Slide Drawer -->
+<div class="drawer-backdrop" id="infoDrawer" role="dialog" aria-modal="true">
+ <div class="drawer-panel">
+  <div class="drawer-head">
+   <h2 id="drawerTitle">球隊檔案</h2>
+   <button type="button" class="close-x" id="closeDrawerBtn" aria-label="Close">×</button>
   </div>
-  <div id="rosterContainer"></div>
- </section>
-</main>
-
-<footer class="foot">
- <div class="wrap foot-in">
-  <p id="uiDisclaimer">BEBENO 運動設計實驗室收錄原創虛構球隊視覺設計，純屬創作展示，不涉及真實職業球團或商業販售。</p>
-  <nav class="foot-links" aria-label="Related links">
-   <a href="../#works" id="ftWorks">品牌設計與作品集</a>
-   <a href="../team/" id="ftTeam">BEBENO go 籃球隊</a>
-   <a href="../baseball/" id="ftBaseball">BEBENO 棒球隊</a>
-   <a href="../map/" id="ftMap">互動地圖</a>
-  </nav>
+  <div id="drawerBody"></div>
  </div>
-</footer>
+</div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+<!-- Full League Roster Overlay -->
+<div class="roster-modal" id="rosterModal" role="dialog" aria-modal="true">
+ <div class="rm-head">
+  <h2 id="rmHeading" style="font-size:1.1rem;font-weight:900">全聯盟球隊總覽</h2>
+  <button type="button" class="close-x" id="closeRosterBtn" aria-label="Close">×</button>
+ </div>
+ <div class="rm-body">
+  <div class="rm-grid" id="rmGrid"></div>
+ </div>
+</div>
+
+<!-- High-Res 2x Zoom Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
  <div class="lb-top">
-  <div class="lb-caption">
+  <div class="lb-cap">
    <b id="lbTitle"></b>
    <span id="lbSub"></span>
   </div>
-  <div class="lb-controls">
-   <a class="lb-btn svg-dl" id="lbSvgBtn" href="#" download hidden>⬇ .SVG</a>
-   <button type="button" class="lb-btn" id="lbZoomBtn">2× 放大細節</button>
-   <button type="button" class="lb-close" id="lbCloseBtn" aria-label="Close">×</button>
+  <div class="lb-ctrls">
+   <a class="icon-pill" aria-pressed="true" id="lbSvgBtn" href="#" download hidden>⬇ .SVG</a>
+   <button type="button" class="icon-pill" id="lbZoomBtn">2× 放大</button>
+   <button type="button" class="close-x" id="lbCloseBtn" aria-label="Close">×</button>
   </div>
  </div>
  <div class="lb-stage" id="lbStage">
@@ -1002,7 +842,7 @@ h1,h2,h3,h4,p,figure{margin:0}
  </div>
 </div>
 
-<script src="data.js?v=202612282055"></script>
+<script src="data.js?v=202612290705"></script>
 <script>
 (function(){
 'use strict';
@@ -1015,125 +855,120 @@ var DATA = window.SPORTS_LAB_DATA || { updatedAt: '', teams: [] };
 var TEAMS = Array.isArray(DATA.teams) ? DATA.teams : [];
 
 var SPORTS = [
- { id: 'all', zh: '全部聯盟', en: 'All Leagues' },
- { id: 'basketball', zh: '籃球', en: 'Basketball' },
- { id: 'baseball', zh: '棒球', en: 'Baseball' },
- { id: 'football', zh: '美式足球', en: 'Football' },
- { id: 'hockey', zh: '冰球', en: 'Hockey' },
- { id: 'others', zh: '其他', en: 'Others' }
+ { id: 'all', zh: '全部', en: 'ALL' },
+ { id: 'basketball', zh: '籃球', en: 'BASKETBALL' },
+ { id: 'baseball', zh: '棒球', en: 'BASEBALL' },
+ { id: 'football', zh: '美式足球', en: 'FOOTBALL' },
+ { id: 'hockey', zh: '冰球', en: 'HOCKEY' },
+ { id: 'others', zh: '其他', en: 'OTHERS' }
 ];
 
 var I18N = {
  zh: {
   siteTitle: '運動設計實驗室',
-  backTeam: '← 籃球隊',
-  backWorks: '← 作品集',
-  statTeams: '典藏球隊',
-  statPlates: '件展品',
-  sfx: '音效',
-  kbdTeam: '換隊',
-  kbdKit: '球衣',
-  prevTeam: '上一隊',
-  nextTeam: '下一隊',
-  randomTeam: '隨機',
-  exitCourtCam: '返回選隊畫面',
-  camSwapCourt: '切換主場／主題地板',
-  camZoomCourt: '放大檢視球場',
-  primaryLogo: '主 LOGO · PRIMARY',
-  capLogo: '次 LOGO · 帽徽',
-  uniformSelect: 'UNIFORM SELECT · 球衣選擇',
+  arenaCam: '看球場',
+  allTeams: '總覽',
+  exitCam: '返回遊戲畫面',
+  camSwap: '切換主場／主題地板',
+  camZoom: '放大檢視球場',
+  step1: '選擇球隊 LOGO',
+  step2: '選擇主客場球衣',
+  primaryLogo: '主 LOGO',
+  capLogo: '次 LOGO',
+  confirmBtn: '確認球隊 · 選擇球衣',
+  randomBtn: '隨機抽隊',
+  swapCourt: '切換主題地板',
+  courtMain: '主場地板',
+  courtTheme: '主題地板',
+  infoBtn: '球隊檔案',
+  backTeam: '更換球隊',
   kitHome: '主場球衣',
   kitRoad: '客場球衣',
-  kitFront: '正面設計',
-  kitBack: '背面設計',
+  kitFront: '正面球衣',
+  kitBack: '背面球衣',
   kitDual: '主客對照',
   kitTheme: '主題球衣',
   kitThemeNA: '無主題版',
-  zoomDetail: '放大檢視',
-  venueKicker: 'HOME ARENA · 背景球場',
-  courtMain: '主場地板／球場',
-  courtTheme: '主題變化款',
-  courtActive: '背景顯示中',
-  courtClick: '點擊切換背景',
-  pureCourt: '純看球場',
-  zoomCourt: '放大球場',
-  noCourt: '此球隊尚無專屬球場圖，背景以隊徽光影呈現',
-  rosterHeading: '全聯盟球隊總覽',
-  updated: '最後同步：',
-  disclaimer: 'BEBENO 運動設計實驗室收錄原創虛構球隊視覺設計，純屬創作展示，不涉及真實職業球團或商業販售。',
-  ftWorks: '品牌設計與作品集',
-  ftTeam: 'BEBENO go 籃球隊',
-  ftBaseball: 'BEBENO 棒球隊',
-  ftMap: '互動地圖',
-  platesUnit: '件展品',
-  svgBadge: 'SVG 向量',
-  emptyTitle: '此聯盟尚無已公開球隊',
-  emptyDesc: '當雲端設計庫新增 status 為 ready 的球隊資料夾後，每日排程將自動上架。',
+  zoomHint: '點擊放大細節',
+  rosterTitle: '全聯盟球隊總覽',
+  specSport: '運動項目',
+  specCode: '隊伍編號',
+  specCity: '所屬城市',
+  specVenue: '主場館',
   lbZoomIn: '2× 放大細節',
-  lbZoomOut: '1× 適應螢幕'
+  lbZoomOut: '1× 適應螢幕',
+  p1Team: '切換球隊',
+  p1Confirm: '確認選隊 → 選球衣',
+  p1Court: '純看球場',
+  p1Rand: '隨機',
+  p2Kit: '切換主客場球衣',
+  p2Direct: '直選球衣',
+  p2Zoom: '放大檢視',
+  p2Back: '返回選隊',
+  ftTeam: '籃球隊',
+  ftBaseball: '棒球隊',
+  ftWorks: '回官網'
  },
  en: {
   siteTitle: 'Sports Design Lab',
-  backTeam: '← Basketball',
-  backWorks: '← Works',
-  statTeams: 'Franchises',
-  statPlates: 'Plates',
-  sfx: 'SFX',
-  kbdTeam: 'Team',
-  kbdKit: 'Uniform',
-  prevTeam: 'Prev',
-  nextTeam: 'Next',
-  randomTeam: 'Random',
-  exitCourtCam: 'Back to Team Select',
-  camSwapCourt: 'Swap Court Surface',
-  camZoomCourt: 'Inspect Full Court',
+  arenaCam: 'Arena',
+  allTeams: 'Roster',
+  exitCam: 'Back to Game',
+  camSwap: 'Swap Floor',
+  camZoom: 'Zoom Court',
+  step1: 'SELECT TEAM LOGO',
+  step2: 'SELECT UNIFORM',
   primaryLogo: 'PRIMARY LOGO',
-  capLogo: 'SECONDARY / CAP',
-  uniformSelect: 'UNIFORM SELECT',
-  kitHome: 'Home',
-  kitRoad: 'Road',
-  kitFront: 'Front',
-  kitBack: 'Back',
-  kitDual: 'Home & Road',
-  kitTheme: 'Theme',
-  kitThemeNA: 'No Theme',
-  zoomDetail: 'Inspect',
-  venueKicker: 'HOME ARENA · BACKDROP',
-  courtMain: 'Primary Court',
+  capLogo: 'CAP / ALT LOGO',
+  confirmBtn: 'SELECT UNIFORMS',
+  randomBtn: 'Random',
+  swapCourt: 'Swap Floor',
+  courtMain: 'Main Court',
   courtTheme: 'Theme Floor',
-  courtActive: 'Live Backdrop',
-  courtClick: 'Set Backdrop',
-  pureCourt: 'Arena Cam',
-  zoomCourt: 'Zoom Court',
-  noCourt: 'No venue plate yet — displaying crest lighting backdrop',
-  rosterHeading: 'Full League Roster',
-  updated: 'Last synced: ',
-  disclaimer: 'BEBENO Sports Design Lab showcases original fictional sports design concepts for creative display only.',
-  ftWorks: 'Brand Design & Works',
-  ftTeam: 'BEBENO go Basketball',
-  ftBaseball: 'BEBENO Baseball',
-  ftMap: 'Interactive Map',
-  platesUnit: 'plates',
-  svgBadge: 'SVG',
-  emptyTitle: 'No Franchises in This League Yet',
-  emptyDesc: 'New ready teams in the BEBENO cloud vault are automatically inducted daily.',
-  lbZoomIn: '2× Zoom In',
-  lbZoomOut: '1× Fit Screen'
+  infoBtn: 'Team Info',
+  backTeam: 'Change Team',
+  kitHome: 'HOME',
+  kitRoad: 'ROAD',
+  kitFront: 'FRONT',
+  kitBack: 'BACK',
+  kitDual: 'HOME & ROAD',
+  kitTheme: 'THEME',
+  kitThemeNA: 'NO THEME',
+  zoomHint: 'Click to Inspect',
+  rosterTitle: 'Full League Roster',
+  specSport: 'League',
+  specCode: 'Franchise ID',
+  specCity: 'City',
+  specVenue: 'Home Arena',
+  lbZoomIn: '2× Zoom',
+  lbZoomOut: '1× Fit',
+  p1Team: 'Cycle Team',
+  p1Confirm: 'Confirm → Uniforms',
+  p1Court: 'Arena Cam',
+  p1Rand: 'Random',
+  p2Kit: 'Cycle Uniform',
+  p2Direct: 'Quick Kit',
+  p2Zoom: 'Inspect',
+  p2Back: 'Back to Teams',
+  ftTeam: 'Basketball',
+  ftBaseball: 'Baseball',
+  ftWorks: 'Home'
  }
 };
 
 var state = {
  lang: 'zh',
  sport: 'all',
+ step: 1, // 1 = Team Select (Logos over Court), 2 = Uniform Select (Jerseys over Court)
  activeTeamId: TEAMS.length ? TEAMS[0].id : null,
  kitMode: 'home', // 'home' | 'road' | 'dual' | 'theme'
- courtMode: 'court_main', // 'court_main' | 'court_theme_01'
- courtCam: false,
+ courtMode: 'court_main',
+ arenaCam: false,
  zoomed: false,
  sfx: false
 };
 
-/* Subtle Web Audio Arcade Menu SFX (opt-in) */
+/* Web Audio Synth SFX */
 var audioCtx = null;
 function playSfx(kind){
  if (!state.sfx) return;
@@ -1145,536 +980,496 @@ function playSfx(kind){
   var now = audioCtx.currentTime;
   var osc = audioCtx.createOscillator();
   var gain = audioCtx.createGain();
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  if (kind === 'team'){
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  if (kind === 'confirm'){
    osc.type = 'triangle';
-   osc.frequency.setValueAtTime(280, now);
-   osc.frequency.exponentialRampToValueAtTime(560, now + 0.08);
-   gain.gain.setValueAtTime(0.08, now);
+   osc.frequency.setValueAtTime(360, now);
+   osc.frequency.exponentialRampToValueAtTime(720, now + 0.11);
+   gain.gain.setValueAtTime(0.09, now);
+   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+   osc.start(now); osc.stop(now + 0.17);
+  } else if (kind === 'back'){
+   osc.type = 'sine';
+   osc.frequency.setValueAtTime(480, now);
+   osc.frequency.exponentialRampToValueAtTime(240, now + 0.09);
+   gain.gain.setValueAtTime(0.07, now);
    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
    osc.start(now); osc.stop(now + 0.13);
   } else {
    osc.type = 'sine';
    osc.frequency.setValueAtTime(520, now);
-   osc.frequency.exponentialRampToValueAtTime(780, now + 0.05);
+   osc.frequency.exponentialRampToValueAtTime(680, now + 0.045);
    gain.gain.setValueAtTime(0.055, now);
-   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-   osc.start(now); osc.stop(now + 0.08);
+   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+   osc.start(now); osc.stop(now + 0.07);
   }
  } catch (_){}
 }
 
 function L(){ return state.lang === 'en' ? 'en' : 'zh'; }
 function t(k){ return I18N[L()][k] || k; }
-function loc(val){
- if (!val) return '';
- if (typeof val === 'string') return val;
- return val[L()] || val.zh || val.en || '';
-}
+function loc(v){ return !v ? '' : (typeof v === 'string' ? v : (v[L()] || v.zh || v.en || '')); }
 function esc(s){
  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
  });
 }
 function sportLabel(id){
- for (var i = 0; i < SPORTS.length; i++){
-  if (SPORTS[i].id === id) return SPORTS[i][L()];
- }
+ for (var i = 0; i < SPORTS.length; i++){ if (SPORTS[i].id === id) return SPORTS[i][L()]; }
  return id;
 }
-function getFilteredTeams(){
+function getFiltered(){
  return TEAMS.filter(function(tm){ return state.sport === 'all' || tm.sport === state.sport; });
 }
 function getTeam(id){
- for (var i = 0; i < TEAMS.length; i++){
-  if (TEAMS[i].id === id) return TEAMS[i];
- }
+ for (var i = 0; i < TEAMS.length; i++){ if (TEAMS[i].id === id) return TEAMS[i]; }
  return null;
 }
-function countTeamPlates(team){
- if (!team || !team.assets) return 0;
- var keys = ['logo_primary','logo_cap','jersey_home_road','jersey_theme_01','court_main','court_theme_01'];
- var c = 0;
- keys.forEach(function(k){ if (team.assets[k] || team.assets[k + '_svg']) c++; });
- return c;
+function getActiveTeam(){
+ var list = getFiltered();
+ if (!list.length) return null;
+ var tm = getTeam(state.activeTeamId);
+ if (!tm || (state.sport !== 'all' && tm.sport !== state.sport)){
+  tm = list[0]; state.activeTeamId = tm.id;
+ }
+ return tm;
 }
-function cardPreviewSrc(team){
- if (!team || !team.assets) return '/logo-320.png';
- var a = team.assets;
- return a.logo_primary || a.logo_primary_svg || a.logo_cap || a.jersey_home_road || '/logo-320.png';
+function cardLogo(tm){
+ var a = (tm && tm.assets) || {};
+ return a.logo_primary || a.logo_primary_svg || a.logo_cap || '/logo-320.png';
 }
 
-/* Color Helpers: pick vibrant neon-readable accents from team.colors */
+/* Smart Team Accent Extraction */
 function parseHex(hex){
  if (typeof hex !== 'string') return null;
  var m = hex.trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
  if (!m) return null;
  var s = m[1];
  if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
- return {
-  hex: '#' + s.toUpperCase(),
-  r: parseInt(s.slice(0,2), 16),
-  g: parseInt(s.slice(2,4), 16),
-  b: parseInt(s.slice(4,6), 16)
- };
+ return { hex:'#'+s.toUpperCase(), r:parseInt(s.slice(0,2),16), g:parseInt(s.slice(2,4),16), b:parseInt(s.slice(4,6),16) };
 }
-function colorScore(rgb){
- var r = rgb.r/255, g = rgb.g/255, b = rgb.b/255;
- var max = Math.max(r,g,b), min = Math.min(r,g,b);
- var lum = (max + min) / 2;
- var sat = max === min ? 0 : (max - min) / (1 - Math.abs(2*lum - 1));
- // Prefer vivid, medium-bright colors that pop on dark background
- var lumPenalty = (lum < 0.24 || lum > 0.88) ? 0.25 : 1.0;
- return (sat * 0.75 + lum * 0.25) * lumPenalty;
+function scoreRgb(c){
+ var r=c.r/255, g=c.g/255, b=c.b/255;
+ var mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2;
+ var s = mx===mn ? 0 : (mx-mn)/(1-Math.abs(2*l-1));
+ var pen = (l < 0.24 || l > 0.88) ? 0.25 : 1.0;
+ return (s*0.75 + l*0.25) * pen;
 }
-function pickTeamAccents(team){
- var raw = (team && Array.isArray(team.colors)) ? team.colors : [];
- var parsed = raw.map(function(c){ return parseHex(typeof c === 'string' ? c : (c && c.hex)); }).filter(Boolean);
- parsed.sort(function(a,b){ return colorScore(b) - colorScore(a); });
- var c1 = parsed[0] || { hex:'#F07824', r:240, g:120, b:36 };
- var c2 = parsed[1] || { hex:'#2CA6C4', r:44, g:166, b:196 };
- // Ensure c1 isn't too dark
- if (colorScore(c1) < 0.12) c1 = { hex:'#D9A441', r:217, g:164, b:65 };
- return { c1: c1, c2: c2 };
+function teamAccents(tm){
+ var arr = (tm && Array.isArray(tm.colors) ? tm.colors : []).map(function(c){
+  return parseHex(typeof c === 'string' ? c : (c && c.hex));
+ }).filter(Boolean);
+ arr.sort(function(a,b){ return scoreRgb(b) - scoreRgb(a); });
+ var c1 = arr[0] || { hex:'#FF5A1F', r:255, g:90, b:31 };
+ var c2 = arr[1] || { hex:'#00B4D8', r:0, g:180, b:216 };
+ if (scoreRgb(c1) < 0.12) c1 = { hex:'#E5A93C', r:229, g:169, b:60 };
+ return { c1:c1, c2:c2 };
 }
-function applyTeamTheme(team){
- var acc = pickTeamAccents(team);
+function applyTheme(tm){
+ var acc = teamAccents(tm);
  H.style.setProperty('--t-accent', acc.c1.hex);
  H.style.setProperty('--t-accent2', acc.c2.hex);
- H.style.setProperty('--t-accent-rgb', acc.c1.r + ',' + acc.c1.g + ',' + acc.c1.b);
- H.style.setProperty('--t-accent2-rgb', acc.c2.r + ',' + acc.c2.g + ',' + acc.c2.b);
+ H.style.setProperty('--t-accent-rgb', acc.c1.r+','+acc.c1.g+','+acc.c1.b);
+ H.style.setProperty('--t-accent2-rgb', acc.c2.r+','+acc.c2.g+','+acc.c2.b);
 }
-function triggerSweep(){
- var el = document.getElementById('arenaSweep');
+function flashArena(){
+ var el = document.getElementById('arenaFlash');
  if (!el) return;
  el.classList.remove('go');
  void el.offsetWidth;
  el.classList.add('go');
 }
 
-function getActiveTeam(){
- var list = getFilteredTeams();
- if (!list.length) return null;
- var team = getTeam(state.activeTeamId);
- if (!team || (state.sport !== 'all' && team.sport !== state.sport)){
-  team = list[0];
-  state.activeTeamId = team.id;
- }
- return team;
-}
-
-function ensureValidModes(team){
- if (!team) return;
- var a = team.assets || {};
- if (state.kitMode === 'theme' && !a.jersey_theme_01){
-  state.kitMode = 'home';
- }
- if (!a.jersey_home_road && a.jersey_theme_01){
-  state.kitMode = 'theme';
- }
- if (state.courtMode === 'court_theme_01' && !a.court_theme_01){
-  state.courtMode = 'court_main';
- }
- if (state.courtMode === 'court_main' && !a.court_main && a.court_theme_01){
-  state.courtMode = 'court_theme_01';
- }
-}
-
-function updateCourtBackdrop(team){
- var bg = document.getElementById('arenaCourtBg');
- var swapBtn = document.getElementById('camToggleCourtBtn');
+function updateBackdrop(tm){
+ var bg = document.getElementById('courtBgImg');
+ var wm = document.getElementById('courtWatermark');
+ var swapBtn = document.getElementById('camSwapCourtBtn');
  var zoomBtn = document.getElementById('camZoomCourtBtn');
- var a = (team && team.assets) || {};
- var courtSrc = a[state.courtMode] || a.court_main || a.court_theme_01 || '';
- if (courtSrc){
-  bg.style.backgroundImage = 'url("' + courtSrc.replace(/"/g, '%22') + '")';
-  bg.classList.remove('is-empty');
+ var a = (tm && tm.assets) || {};
+ if (state.courtMode === 'court_theme_01' && !a.court_theme_01) state.courtMode = 'court_main';
+ if (state.courtMode === 'court_main' && !a.court_main && a.court_theme_01) state.courtMode = 'court_theme_01';
+ var src = a[state.courtMode] || a.court_main || a.court_theme_01 || '';
+ if (src){
+  bg.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
+  bg.classList.remove('is-fallback');
   zoomBtn.hidden = false;
  } else {
-  var fallback = a.logo_primary || a.logo_primary_svg || '';
-  bg.style.backgroundImage = fallback ? 'url("' + fallback.replace(/"/g, '%22') + '")' : 'none';
-  bg.classList.add('is-empty');
+  var fb = a.logo_primary || a.logo_primary_svg || '';
+  bg.style.backgroundImage = fb ? 'url("' + fb.replace(/"/g, '%22') + '")' : 'none';
+  bg.classList.add('is-fallback');
   zoomBtn.hidden = true;
  }
+ wm.textContent = tm ? (tm.code || tm.id) : '';
  swapBtn.hidden = !(a.court_main && a.court_theme_01);
 }
 
-function renderChrome(){
+function renderHudChrome(){
  document.title = t('siteTitle') + '｜BEBENO go';
  document.getElementById('uiSiteTitle').textContent = t('siteTitle');
- document.getElementById('uiBackTeam').textContent = t('backTeam');
- document.getElementById('uiBackWorks').textContent = t('backWorks');
- document.getElementById('uiStatTeams').textContent = t('statTeams');
- document.getElementById('uiStatPlates').textContent = t('statPlates');
- document.getElementById('uiSfxLabel').textContent = t('sfx');
- document.getElementById('uiKbdTeam').textContent = t('kbdTeam');
- document.getElementById('uiKbdKit').textContent = t('kbdKit');
- document.getElementById('uiPrevTeam').textContent = t('prevTeam');
- document.getElementById('uiNextTeam').textContent = t('nextTeam');
- document.getElementById('uiRandomTeam').textContent = t('randomTeam');
- document.getElementById('uiExitCourtCam').textContent = t('exitCourtCam');
- document.getElementById('uiCamSwapCourt').textContent = t('camSwapCourt');
- document.getElementById('uiCamZoomCourt').textContent = t('camZoomCourt');
- document.getElementById('uiRosterHeading').textContent = t('rosterHeading');
- document.getElementById('uiDisclaimer').textContent = t('disclaimer');
- document.getElementById('ftWorks').textContent = t('ftWorks');
+ document.getElementById('uiArenaCam').textContent = t('arenaCam');
+ document.getElementById('uiAllTeams').textContent = t('allTeams');
+ document.getElementById('uiExitCam').textContent = t('exitCam');
+ document.getElementById('uiCamSwap').textContent = t('camSwap');
+ document.getElementById('uiCamZoom').textContent = t('camZoom');
+ document.getElementById('uiStep1').textContent = t('step1');
+ document.getElementById('uiStep2').textContent = t('step2');
  document.getElementById('ftTeam').textContent = t('ftTeam');
  document.getElementById('ftBaseball').textContent = t('ftBaseball');
- document.getElementById('ftMap').textContent = t('ftMap');
- document.getElementById('uiUpdated').textContent = DATA.updatedAt ? (t('updated') + DATA.updatedAt) : '';
-
- var totalPlates = 0;
- TEAMS.forEach(function(tm){ totalPlates += countTeamPlates(tm); });
- document.getElementById('statTeams').textContent = String(TEAMS.length);
- document.getElementById('statPlates').textContent = String(totalPlates);
-
- var sfxBtn = document.getElementById('sfxToggleBtn');
+ document.getElementById('ftWorks').textContent = t('ftWorks');
+ document.getElementById('rmHeading').textContent = t('rosterTitle');
+ document.getElementById('langBtn').textContent = L() === 'zh' ? 'EN' : '繁中';
+ var sfxBtn = document.getElementById('sfxBtn');
+ sfxBtn.textContent = state.sfx ? '🔊' : '🔇';
  sfxBtn.setAttribute('aria-pressed', String(state.sfx));
- sfxBtn.firstChild.nodeValue = state.sfx ? '🔊 ' : '🔇 ';
 
- [].forEach.call(document.querySelectorAll('[data-lang-btn]'), function(b){
-  b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === L()));
- });
-}
+ document.getElementById('stepPill1').classList.toggle('active', state.step === 1);
+ document.getElementById('stepPill2').classList.toggle('active', state.step === 2);
 
-function renderFilters(){
+ /* League Tabs */
  var counts = { all: TEAMS.length };
  SPORTS.forEach(function(s){ if (s.id !== 'all') counts[s.id] = 0; });
- TEAMS.forEach(function(tm){
-  var sp = tm.sport || 'others';
-  counts[sp] = (counts[sp] || 0) + 1;
- });
- document.getElementById('filterBar').innerHTML = SPORTS.map(function(s){
-  var active = state.sport === s.id;
-  return '<button type="button" class="lg-btn" data-filter="' + esc(s.id) + '" aria-pressed="' + active + '">' +
-   '<span>' + esc(s[L()]) + '</span>' +
-   '<span class="lg-cnt">' + (counts[s.id] || 0) + '</span>' +
+ TEAMS.forEach(function(tm){ counts[tm.sport || 'others'] = (counts[tm.sport || 'others'] || 0) + 1; });
+ document.getElementById('leagueTabs').innerHTML = SPORTS.map(function(s){
+  return '<button type="button" class="league-tab" data-sport="' + esc(s.id) + '" aria-pressed="' + (state.sport === s.id) + '">' +
+   '<span>' + esc(s[L()]) + ' <em class="cnt" style="font-style:normal">' + (counts[s.id] || 0) + '</em></span>' +
    '</button>';
  }).join('');
+
+ /* Bottom Controller Prompt Bar */
+ var pb = document.getElementById('promptBar');
+ if (state.step === 1){
+  pb.innerHTML =
+   '<span class="prompt-item"><kbd>←</kbd><kbd>→</kbd> ' + esc(t('p1Team')) + '</span>' +
+   '<span class="prompt-item"><kbd>ENTER</kbd> ' + esc(t('p1Confirm')) + '</span>' +
+   '<span class="prompt-item"><kbd>C</kbd> ' + esc(t('p1Court')) + '</span>' +
+   '<span class="prompt-item"><kbd>R</kbd> ' + esc(t('p1Rand')) + '</span>';
+ } else {
+  pb.innerHTML =
+   '<span class="prompt-item"><kbd>←</kbd><kbd>→</kbd> ' + esc(t('p2Kit')) + '</span>' +
+   '<span class="prompt-item"><kbd>1</kbd>–<kbd>4</kbd> ' + esc(t('p2Direct')) + '</span>' +
+   '<span class="prompt-item"><kbd>C</kbd> ' + esc(t('p1Court')) + '</span>' +
+   '<span class="prompt-item"><kbd>ESC</kbd> ' + esc(t('p2Back')) + '</span>';
+ }
 }
 
-function renderArenaStage(animate){
- var mount = document.getElementById('arenaStageMount');
- var team = getActiveTeam();
- var list = getFilteredTeams();
- if (!team){
-  mount.innerHTML = '<div class="empty-wing"><h3>' + esc(t('emptyTitle')) + '</h3><p>' + esc(t('emptyDesc')) + '</p></div>';
-  updateCourtBackdrop(null);
-  return;
- }
+/* STEP 1 RENDER: TEAM SELECT */
+function renderTeamView(){
+ var tm = getActiveTeam();
+ var list = getFiltered();
+ var v1 = document.getElementById('viewTeam');
+ var v2 = document.getElementById('viewUniform');
+ v1.hidden = false;
+ v2.hidden = true;
+ if (!tm){ v1.innerHTML = ''; return; }
 
- ensureValidModes(team);
- applyTeamTheme(team);
- updateCourtBackdrop(team);
+ applyTheme(tm);
+ updateBackdrop(tm);
 
- var a = team.assets || {};
- var teamName = loc(team.name) || team.id;
- var codeLabel = [team.number ? '#' + team.number : '', team.code || team.id].filter(Boolean).join(' · ');
- var isFrontBack = team.id === '000_BBB';
-
+ var a = tm.assets || {};
+ var name = loc(tm.name) || tm.id;
  var primSrc = a.logo_primary || a.logo_primary_svg || '';
- var primSvg = a.logo_primary_svg || (/\.svg(\?|$)/i.test(primSrc) ? primSrc : '');
+ var primSvg = a.logo_primary_svg || (/\.svg$/i.test(primSrc) ? primSrc : '');
  var capSrc = a.logo_cap || a.logo_cap_svg || '';
- var capSvg = a.logo_cap_svg || (/\.svg(\?|$)/i.test(capSrc) ? capSrc : '');
+ var capSvg = a.logo_cap_svg || (/\.svg$/i.test(capSrc) ? capSrc : '');
+ var hasBothCourts = Boolean(a.court_main && a.court_theme_01);
 
- var hasHomeRoad = Boolean(a.jersey_home_road);
- var hasTheme = Boolean(a.jersey_theme_01);
- var kitImgSrc = (state.kitMode === 'theme' && hasTheme) ? a.jersey_theme_01 : (a.jersey_home_road || a.jersey_theme_01 || '');
- var kitLabel =
-  state.kitMode === 'home' ? (isFrontBack ? t('kitFront') : t('kitHome')) :
-  state.kitMode === 'road' ? (isFrontBack ? t('kitBack') : t('kitRoad')) :
-  state.kitMode === 'theme' ? t('kitTheme') : t('kitDual');
-
- var hasCourtMain = Boolean(a.court_main);
- var hasCourtTheme = Boolean(a.court_theme_01);
- var hasAnyCourt = hasCourtMain || hasCourtTheme;
-
- var colors = Array.isArray(team.colors) ? team.colors : [];
- var swatchesHtml = colors.map(function(c){
-  var hex = typeof c === 'string' ? c : (c && c.hex ? c.hex : '#888');
-  return '<span class="sw-chip"><i style="background:' + esc(hex) + '"></i>' + esc(hex.toUpperCase()) + '</span>';
+ var wheelHtml = list.map(function(item){
+  var act = item.id === tm.id;
+  var acc = teamAccents(item).c1.hex;
+  return '<button type="button" class="wheel-item' + (act ? ' active' : '') + '" data-pick-team="' + esc(item.id) + '" style="--item-accent:' + esc(acc) + '" title="' + esc(loc(item.name) || item.id) + '">' +
+   '<span class="wheel-orb"><img src="' + esc(cardLogo(item)) + '" alt="' + esc(loc(item.name) || item.id) + '" loading="lazy"></span>' +
+   '<span class="wheel-code">' + esc(item.code || item.id) + '</span>' +
+  '</button>';
  }).join('');
 
- var courtStripHtml = '';
- if (hasAnyCourt){
-  courtStripHtml = '<div class="court-strip' + (hasCourtMain && hasCourtTheme ? '' : ' single') + '">' +
-   (hasCourtMain ? (
-    '<button type="button" class="ct-chip" data-court-pick="court_main" aria-pressed="' + (state.courtMode === 'court_main') + '">' +
-     '<img src="' + esc(a.court_main) + '" alt="' + esc(t('courtMain')) + '">' +
-     '<span>' + esc(t('courtMain')) + '<small>' + esc(state.courtMode === 'court_main' ? t('courtActive') : t('courtClick')) + '</small></span>' +
-    '</button>'
-   ) : '') +
-   (hasCourtTheme ? (
-    '<button type="button" class="ct-chip" data-court-pick="court_theme_01" aria-pressed="' + (state.courtMode === 'court_theme_01') + '">' +
-     '<img src="' + esc(a.court_theme_01) + '" alt="' + esc(t('courtTheme')) + '">' +
-     '<span>' + esc(t('courtTheme')) + '<small>' + esc(state.courtMode === 'court_theme_01' ? t('courtActive') : t('courtClick')) + '</small></span>' +
-    '</button>'
-   ) : '') +
+ v1.innerHTML =
+  '<div class="team-hero-center">' +
+   '<button type="button" class="big-nav-arrow" data-step-team="-1" aria-label="Previous team">◀</button>' +
+   '<div class="team-showcase-core">' +
+    '<div class="emblem-cluster">' +
+     '<div class="medallion">' +
+      '<button type="button" class="medallion-ring" data-confirm-team="1" title="' + esc(t('confirmBtn')) + '">' +
+       (primSrc ? '<img src="' + esc(primSrc) + '" alt="' + esc(name) + '">' : '') +
+      '</button>' +
+      '<span class="medallion-tag">' + esc(t('primaryLogo')) +
+       (primSvg ? ' · <a href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
+       ' · <button type="button" data-lb-slot="logo_primary" style="color:var(--muted);font-weight:800">🔍</button>' +
+      '</span>' +
+     '</div>' +
+     (capSrc ? (
+      '<div class="medallion secondary">' +
+       '<button type="button" class="medallion-ring" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '">' +
+        '<img src="' + esc(capSrc) + '" alt="' + esc(name + ' Cap') + '">' +
+       '</button>' +
+       '<span class="medallion-tag">' + esc(t('capLogo')) +
+        (capSvg ? ' · <a href="' + esc(capSvg) + '" download="' + esc(tm.id + '_logo_cap.svg') + '">⬇ SVG</a>' : '') +
+       '</span>' +
+      '</div>'
+     ) : '') +
+    '</div>' +
+
+    '<div class="team-nameplate">' +
+     '<div class="np-meta">' +
+      '<span class="np-sport"><span>' + esc(sportLabel(tm.sport)) + '</span></span>' +
+      '<span class="np-chip num">#' + esc(tm.number || '000') + ' · ' + esc(tm.code || tm.id) + '</span>' +
+      (loc(tm.venue) ? '<span class="np-chip">🏟️ ' + esc(loc(tm.venue)) + '</span>' : '') +
+     '</div>' +
+     '<h1>' + esc(name) + '</h1>' +
+     (loc(tm.tagline) ? '<p class="np-tagline">' + esc(loc(tm.tagline)) + '</p>' : '') +
+    '</div>' +
+
+    '<div class="cta-row">' +
+     '<button type="button" class="btn-confirm" data-confirm-team="1">' +
+      '<span>' + esc(t('confirmBtn')) + '</span>' +
+      '<span class="key-badge">ENTER ▶</span>' +
+     '</button>' +
+     (hasBothCourts ? (
+      '<button type="button" class="btn-ghost" data-swap-court="1">🏟️ ' + esc(state.courtMode === 'court_main' ? t('courtTheme') : t('courtMain')) + '</button>'
+     ) : '') +
+     '<button type="button" class="btn-ghost" data-random-team="1">🎲 ' + esc(t('randomBtn')) + '</button>' +
+     '<button type="button" class="btn-ghost" data-open-info="1">📋 ' + esc(t('infoBtn')) + '</button>' +
+    '</div>' +
+   '</div>' +
+   '<button type="button" class="big-nav-arrow" data-step-team="1" aria-label="Next team">▶</button>' +
+  '</div>' +
+
+  '<div class="logo-wheel-wrap">' +
+   '<div class="logo-wheel" id="logoWheel">' + wheelHtml + '</div>' +
   '</div>';
- } else {
-  courtStripHtml = '<div style="font-size:.78rem;color:var(--muted)">' + esc(t('noCourt')) + '</div>';
+
+ /* Center active logo in wheel WITHOUT scrolling window */
+ var wheel = document.getElementById('logoWheel');
+ var activeItem = wheel && wheel.querySelector('.wheel-item.active');
+ if (wheel && activeItem){
+  var target = Math.max(0, activeItem.offsetLeft - wheel.clientWidth / 2 + activeItem.offsetWidth / 2);
+  try { wheel.scrollTo({ left: target, behavior: 'smooth' }); } catch (_){ wheel.scrollLeft = target; }
  }
 
- var animCls = animate ? ' anim-in' : '';
-
- mount.innerHTML =
-  '<div class="stage-grid">' +
-   '<div class="id-col' + animCls + '">' +
-    '<div class="team-meta-row">' +
-     '<span class="sport-pill"><span>' + esc(sportLabel(team.sport)) + '</span></span>' +
-     '<span class="code-pill">' + esc(codeLabel) + (team.year ? ' · EST. ' + esc(team.year) : '') + '</span>' +
-     (loc(team.city) ? '<span class="city-txt">' + esc(loc(team.city)) + '</span>' : '') +
-    '</div>' +
-    '<div class="team-headline">' +
-     '<h1>' + esc(teamName) + '</h1>' +
-     (loc(team.tagline) ? '<p class="team-tagline">' + esc(loc(team.tagline)) + '</p>' : '') +
-    '</div>' +
-    '<div class="logos-row">' +
-     '<div class="logo-pod">' +
-      '<div class="pod-head">' +
-       '<span class="pod-label">' + esc(t('primaryLogo')) + '</span>' +
-       (primSvg ? '<a class="pod-svg-dl" href="' + esc(primSvg) + '" download="' + esc(team.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
-      '</div>' +
-      (primSrc ? (
-       '<button type="button" class="pod-stage" data-lb-slot="logo_primary" aria-label="' + esc(teamName + ' ' + t('primaryLogo')) + '">' +
-        '<img src="' + esc(primSrc) + '" alt="' + esc(teamName + ' Primary Logo') + '">' +
-       '</button>'
-      ) : '') +
-     '</div>' +
-     '<div class="logo-pod is-cap">' +
-      '<div class="pod-head">' +
-       '<span class="pod-label">' + esc(t('capLogo')) + '</span>' +
-       (capSvg ? '<a class="pod-svg-dl" href="' + esc(capSvg) + '" download="' + esc(team.id + '_logo_cap.svg') + '">⬇ SVG</a>' : '') +
-      '</div>' +
-      (capSrc ? (
-       '<button type="button" class="pod-stage" data-lb-slot="logo_cap" aria-label="' + esc(teamName + ' ' + t('capLogo')) + '">' +
-        '<img src="' + esc(capSrc) + '" alt="' + esc(teamName + ' Cap Logo') + '">' +
-       '</button>'
-      ) : '') +
-     '</div>' +
-    '</div>' +
-    '<div class="venue-panel">' +
-     '<div class="venue-top">' +
-      '<div class="venue-info">' +
-       '<span class="venue-kicker">' + esc(t('venueKicker')) + '</span>' +
-       '<span class="venue-name">🏟️ ' + esc(loc(team.venue) || teamName) + '</span>' +
-      '</div>' +
-      (hasAnyCourt ? (
-       '<div class="venue-btns">' +
-        '<button type="button" class="mini-btn" data-court-cam="1">👁️ ' + esc(t('pureCourt')) + '</button>' +
-        '<button type="button" class="mini-btn" data-lb-slot="court">🔍 ' + esc(t('zoomCourt')) + '</button>' +
-       '</div>'
-      ) : '') +
-     '</div>' +
-     courtStripHtml +
-    '</div>' +
-    '<div class="story-box">' +
-     (swatchesHtml ? '<div class="palette-strip"><div class="sw-group">' + swatchesHtml + '</div></div>' : '') +
-     (loc(team.description) ? '<p class="story-text">' + esc(loc(team.description)) + '</p>' : '') +
-    '</div>' +
-   '</div>' +
-
-   '<div class="kit-col' + animCls + '">' +
-    '<div class="kit-header">' +
-     '<span class="kit-kicker">' + esc(t('uniformSelect')) + '</span>' +
-     '<div class="kit-mode-tabs" role="group" aria-label="Uniform mode">' +
-      '<button type="button" class="km-btn" data-kit-mode="home" aria-pressed="' + (state.kitMode === 'home') + '"' + (hasHomeRoad ? '' : ' disabled') + '><span class="km-key">1</span> ' + esc(isFrontBack ? t('kitFront') : t('kitHome')) + '</button>' +
-      '<button type="button" class="km-btn" data-kit-mode="road" aria-pressed="' + (state.kitMode === 'road') + '"' + (hasHomeRoad ? '' : ' disabled') + '><span class="km-key">2</span> ' + esc(isFrontBack ? t('kitBack') : t('kitRoad')) + '</button>' +
-      '<button type="button" class="km-btn" data-kit-mode="dual" aria-pressed="' + (state.kitMode === 'dual') + '"' + (hasHomeRoad ? '' : ' disabled') + '><span class="km-key">3</span> ' + esc(t('kitDual')) + '</button>' +
-      '<button type="button" class="km-btn" data-kit-mode="theme" aria-pressed="' + (state.kitMode === 'theme') + '"' + (hasTheme ? '' : ' disabled title="' + esc(t('kitThemeNA')) + '"') + '><span class="km-key">4</span> ' + esc(hasTheme ? t('kitTheme') : t('kitThemeNA')) + '</button>' +
-     '</div>' +
-    '</div>' +
-    '<div class="uniform-stage">' +
-     '<div class="uniform-viewport" data-lb-slot="jersey" role="button" tabindex="0" aria-label="' + esc(teamName + ' ' + kitLabel) + '">' +
-      '<button type="button" class="kit-arrow prev" data-kit-step="-1" aria-label="Previous uniform">◀</button>' +
-      '<div class="uniform-crop mode-' + esc(state.kitMode) + '" id="uniformCrop">' +
-       (kitImgSrc ? '<img id="uniformImg" src="' + esc(kitImgSrc) + '" alt="' + esc(teamName + ' — ' + kitLabel) + '">' : '') +
-      '</div>' +
-      '<button type="button" class="kit-arrow next" data-kit-step="1" aria-label="Next uniform">▶</button>' +
-     '</div>' +
-     '<div class="uniform-hud-bar">' +
-      '<div class="kit-status-badge"><span class="kit-dot"></span><span id="kitStatusLabel">' + esc(teamName + ' · ' + kitLabel) + '</span></div>' +
-      '<button type="button" class="kit-zoom-btn" data-lb-slot="jersey">🔍 ' + esc(t('zoomDetail')) + '</button>' +
-     '</div>' +
-    '</div>' +
-   '</div>' +
-  '</div>';
-
- /* Update Dock Counter */
- var idx = 0;
- for (var i = 0; i < list.length; i++){ if (list[i].id === team.id) { idx = i; break; } }
- var pad = function(n){ return n < 10 ? '0' + n : String(n); };
- document.getElementById('dockCounter').textContent = pad(idx + 1) + ' / ' + pad(list.length);
+ updateCounter(list, tm);
 }
 
-/* Smooth in-place kit switch without re-rendering whole arena */
-function switchKitMode(mode){
- var team = getActiveTeam();
- if (!team) return;
- var a = team.assets || {};
+/* STEP 2 RENDER: UNIFORM SELECT */
+function renderUniformView(){
+ var tm = getActiveTeam();
+ var list = getFiltered();
+ var v1 = document.getElementById('viewTeam');
+ var v2 = document.getElementById('viewUniform');
+ v1.hidden = true;
+ v2.hidden = false;
+ if (!tm){ v2.innerHTML = ''; return; }
+
+ applyTheme(tm);
+ updateBackdrop(tm);
+
+ var a = tm.assets || {};
+ if (state.kitMode === 'theme' && !a.jersey_theme_01) state.kitMode = 'home';
+ if (!a.jersey_home_road && a.jersey_theme_01) state.kitMode = 'theme';
+
+ var name = loc(tm.name) || tm.id;
+ var isFB = tm.id === '000_BBB';
+ var hasHR = Boolean(a.jersey_home_road);
+ var hasTh = Boolean(a.jersey_theme_01);
+ var hasBothCourts = Boolean(a.court_main && a.court_theme_01);
+ var kitSrc = (state.kitMode === 'theme' && hasTh) ? a.jersey_theme_01 : (a.jersey_home_road || a.jersey_theme_01 || '');
+ var kitLabel =
+  state.kitMode === 'home' ? (isFB ? t('kitFront') : t('kitHome')) :
+  state.kitMode === 'road' ? (isFB ? t('kitBack') : t('kitRoad')) :
+  state.kitMode === 'theme' ? t('kitTheme') : t('kitDual');
+
+ var primSrc = a.logo_primary || a.logo_primary_svg || '';
+ var primSvg = a.logo_primary_svg || (/\.svg$/i.test(primSrc) ? primSrc : '');
+ var capSrc = a.logo_cap || a.logo_cap_svg || '';
+
+ v2.innerHTML =
+  '<div class="uni-top-strip">' +
+   '<div class="locked-team-badge">' +
+    '<div class="lt-logos">' +
+     (primSrc ? '<button type="button" data-lb-slot="logo_primary" title="' + esc(t('primaryLogo')) + '"><img src="' + esc(primSrc) + '" alt="Primary"></button>' : '') +
+     (capSrc ? '<button type="button" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '"><img src="' + esc(capSrc) + '" alt="Cap"></button>' : '') +
+    '</div>' +
+    '<div class="lt-info">' +
+     '<span class="lt-code">' + esc(sportLabel(tm.sport)) + ' · #' + esc(tm.number || '000') + ' ' + esc(tm.code || tm.id) + '</span>' +
+     '<span class="lt-name">' + esc(name) + '</span>' +
+     (loc(tm.venue) ? '<span class="lt-venue">🏟️ ' + esc(loc(tm.venue)) + '</span>' : '') +
+    '</div>' +
+   '</div>' +
+   '<div class="uni-top-actions">' +
+    '<button type="button" class="icon-pill" data-goto-step="1">← ' + esc(t('backTeam')) + '</button>' +
+    (hasBothCourts ? '<button type="button" class="icon-pill" data-swap-court="1">🏟️ ' + esc(state.courtMode === 'court_main' ? t('courtTheme') : t('courtMain')) + '</button>' : '') +
+    (primSvg ? '<a class="icon-pill" href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
+    '<button type="button" class="icon-pill" data-open-info="1">📋 ' + esc(t('infoBtn')) + '</button>' +
+   '</div>' +
+  '</div>' +
+
+  '<div class="uni-center-stage">' +
+   '<button type="button" class="big-nav-arrow" data-step-kit="-1" aria-label="Previous uniform">◀</button>' +
+   '<div class="uni-frame-shell" data-lb-slot="jersey" role="button" tabindex="0">' +
+    '<div class="uni-crop mode-' + esc(state.kitMode) + '" id="uniCrop">' +
+     (kitSrc ? '<img id="uniImg" src="' + esc(kitSrc) + '" alt="' + esc(name + ' ' + kitLabel) + '">' : '') +
+    '</div>' +
+    '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(name + ' · ' + kitLabel) + '</span></span>' +
+    '<span class="uni-zoom-tag">🔍 ' + esc(t('zoomHint')) + '</span>' +
+   '</div>' +
+   '<button type="button" class="big-nav-arrow" data-step-kit="1" aria-label="Next uniform">▶</button>' +
+  '</div>' +
+
+  '<div class="uni-selector-dock" role="group" aria-label="Select uniform">' +
+   '<button type="button" class="kit-card-btn" data-kit="home" aria-pressed="' + (state.kitMode === 'home') + '"' + (hasHR ? '' : ' disabled') + '><span class="kit-knum">1</span><span>' + esc(isFB ? t('kitFront') : t('kitHome')) + '</span></button>' +
+   '<button type="button" class="kit-card-btn" data-kit="road" aria-pressed="' + (state.kitMode === 'road') + '"' + (hasHR ? '' : ' disabled') + '><span class="kit-knum">2</span><span>' + esc(isFB ? t('kitBack') : t('kitRoad')) + '</span></button>' +
+   '<button type="button" class="kit-card-btn" data-kit="dual" aria-pressed="' + (state.kitMode === 'dual') + '"' + (hasHR ? '' : ' disabled') + '><span class="kit-knum">3</span><span>' + esc(t('kitDual')) + '</span></button>' +
+   '<button type="button" class="kit-card-btn" data-kit="theme" aria-pressed="' + (state.kitMode === 'theme') + '"' + (hasTh ? '' : ' disabled') + '><span class="kit-knum">4</span><span>' + esc(hasTh ? t('kitTheme') : t('kitThemeNA')) + '</span></button>' +
+  '</div>';
+
+ updateCounter(list, tm);
+}
+
+function updateCounter(list, tm){
+ var idx = 0;
+ for (var i = 0; i < list.length; i++){ if (list[i].id === tm.id) { idx = i; break; } }
+ var pad = function(n){ return n < 10 ? '0'+n : String(n); };
+ document.getElementById('teamCounter').textContent = pad(idx + 1) + ' / ' + pad(list.length);
+}
+
+function switchKit(mode){
+ var tm = getActiveTeam();
+ if (!tm) return;
+ var a = tm.assets || {};
  if (mode === 'theme' && !a.jersey_theme_01) return;
  if (mode !== 'theme' && !a.jersey_home_road) return;
- var prevMode = state.kitMode;
+ var prev = state.kitMode;
  state.kitMode = mode;
- playSfx('kit');
+ playSfx('tick');
 
- var crop = document.getElementById('uniformCrop');
- var img = document.getElementById('uniformImg');
- var lbl = document.getElementById('kitStatusLabel');
- if (!crop || !img){
-  renderArenaStage(false);
-  return;
- }
- var nextSrc = (mode === 'theme') ? a.jersey_theme_01 : a.jersey_home_road;
- var needSwapSrc = (prevMode === 'theme') !== (mode === 'theme');
- if (needSwapSrc){
+ var crop = document.getElementById('uniCrop');
+ var img = document.getElementById('uniImg');
+ var txt = document.getElementById('uniStatusTxt');
+ if (!crop || !img){ renderUniformView(); return; }
+
+ var needSwap = (prev === 'theme') !== (mode === 'theme');
+ if (needSwap){
   img.style.opacity = '0.2';
-  img.src = nextSrc;
+  img.src = (mode === 'theme') ? a.jersey_theme_01 : a.jersey_home_road;
   img.onload = function(){ img.style.opacity = '1'; };
   setTimeout(function(){ img.style.opacity = '1'; }, 120);
  }
- crop.className = 'uniform-crop mode-' + mode;
+ crop.className = 'uni-crop mode-' + mode;
 
- var isFrontBack = team.id === '000_BBB';
+ var isFB = tm.id === '000_BBB';
  var kitLabel =
-  mode === 'home' ? (isFrontBack ? t('kitFront') : t('kitHome')) :
-  mode === 'road' ? (isFrontBack ? t('kitBack') : t('kitRoad')) :
+  mode === 'home' ? (isFB ? t('kitFront') : t('kitHome')) :
+  mode === 'road' ? (isFB ? t('kitBack') : t('kitRoad')) :
   mode === 'theme' ? t('kitTheme') : t('kitDual');
- if (lbl) lbl.textContent = (loc(team.name) || team.id) + ' · ' + kitLabel;
-
- [].forEach.call(document.querySelectorAll('[data-kit-mode]'), function(b){
-  b.setAttribute('aria-pressed', String(b.getAttribute('data-kit-mode') === mode));
+ if (txt) txt.textContent = (loc(tm.name) || tm.id) + ' · ' + kitLabel;
+ [].forEach.call(document.querySelectorAll('[data-kit]'), function(b){
+  b.setAttribute('aria-pressed', String(b.getAttribute('data-kit') === mode));
  });
 }
 
-function stepKitMode(dir){
- var team = getActiveTeam();
- if (!team) return;
- var a = team.assets || {};
+function stepKit(dir){
+ var tm = getActiveTeam();
+ if (!tm) return;
+ var a = tm.assets || {};
  var modes = [];
  if (a.jersey_home_road) modes.push('home', 'road', 'dual');
  if (a.jersey_theme_01) modes.push('theme');
  if (modes.length < 2) return;
  var idx = modes.indexOf(state.kitMode);
- if (idx < 0) idx = 0;
- switchKitMode(modes[(idx + dir + modes.length) % modes.length]);
+ switchKit(modes[(idx + dir + modes.length) % modes.length]);
 }
 
-function renderTeamStrip(){
- var strip = document.getElementById('teamStrip');
- var list = getFilteredTeams();
- strip.innerHTML = list.map(function(tm){
-  var active = tm.id === state.activeTeamId;
-  var acc = pickTeamAccents(tm).c1.hex;
-  return '<button type="button" class="ts-tile' + (active ? ' is-active' : '') + '" role="option" aria-selected="' + active + '" data-select-team="' + esc(tm.id) + '" style="--tile-accent:' + esc(acc) + '">' +
-   '<span class="ts-logo"><img src="' + esc(cardPreviewSrc(tm)) + '" alt="' + esc(loc(tm.name) || tm.id) + '" loading="lazy"></span>' +
-   '<span class="ts-code">' + esc(tm.code || tm.id) + '</span>' +
-   '<span class="ts-name">' + esc(loc(tm.name) || tm.id) + '</span>' +
-  '</button>';
- }).join('');
- var activeEl = strip.querySelector('.ts-tile.is-active');
- if (activeEl && strip.scrollTo){
-  var targetLeft = Math.max(0, activeEl.offsetLeft - (strip.clientWidth / 2) + (activeEl.offsetWidth / 2));
-  try { strip.scrollTo({ left: targetLeft, behavior: 'smooth' }); } catch (_){ strip.scrollLeft = targetLeft; }
- }
-}
-
-function renderRoster(){
- var box = document.getElementById('rosterContainer');
- var list = getFilteredTeams();
- if (!list.length){
-  box.innerHTML = '<div class="empty-wing"><h3>' + esc(t('emptyTitle')) + '</h3><p>' + esc(t('emptyDesc')) + '</p></div>';
-  return;
- }
- box.innerHTML = '<div class="team-grid">' + list.map(function(tm){
-  var active = tm.id === state.activeTeamId;
-  var acc = pickTeamAccents(tm).c1.hex;
-  var hasSvg = Boolean(tm.assets && (tm.assets.logo_primary_svg || /\.svg$/i.test(tm.assets.logo_primary || '')));
-  var colors = (Array.isArray(tm.colors) ? tm.colors : []).slice(0, 5);
-  var dots = colors.map(function(c){
-   var hex = typeof c === 'string' ? c : (c && c.hex ? c.hex : '#888');
-   return '<i style="background:' + esc(hex) + '"></i>';
-  }).join('');
-  var courtBg = (tm.assets && (tm.assets.court_main || tm.assets.court_theme_01)) || '';
-  var codeLabel = [tm.number ? '#' + tm.number : '', tm.code || tm.id].filter(Boolean).join(' · ');
-  return '<button type="button" class="t-card' + (active ? ' is-active' : '') + '" data-select-team="' + esc(tm.id) + '" data-scroll-top="1" style="--card-accent:' + esc(acc) + '">' +
-   '<div class="tc-mat">' +
-    (courtBg ? '<div class="tc-mat-bg" style="background-image:url(\'' + esc(courtBg) + '\')"></div>' : '') +
-    '<span class="tc-sport">' + esc(sportLabel(tm.sport)) + '</span>' +
-    (hasSvg ? '<span class="tc-svg-tag">' + esc(t('svgBadge')) + '</span>' : '') +
-    '<img src="' + esc(cardPreviewSrc(tm)) + '" alt="' + esc(loc(tm.name) || tm.id) + '" loading="lazy">' +
-   '</div>' +
-   '<div class="tc-body">' +
-    '<span class="tc-code">' + esc(codeLabel) + '</span>' +
-    '<h3 class="tc-name">' + esc(loc(tm.name) || tm.id) + '</h3>' +
-    (loc(tm.city) ? '<div class="tc-city">' + esc(loc(tm.city)) + '</div>' : '') +
-    '<div class="tc-foot">' +
-     '<span class="tc-dots">' + dots + '</span>' +
-     '<span class="tc-count">' + countTeamPlates(tm) + ' ' + esc(t('platesUnit')) + '</span>' +
-    '</div>' +
-   '</div>' +
-  '</button>';
- }).join('') + '</div>';
-}
-
-function selectTeam(tid, shouldScrollTop){
- if (!getTeam(tid)) return;
- state.activeTeamId = tid;
+function selectTeam(id){
+ if (!getTeam(id)) return;
+ state.activeTeamId = id;
  state.courtMode = 'court_main';
- state.courtCam = false;
- document.getElementById('arenaSection').classList.remove('court-cam');
- if (state.kitMode === 'theme'){
-  var tm = getTeam(tid);
-  if (!tm || !tm.assets || !tm.assets.jersey_theme_01) state.kitMode = 'home';
- }
- try { history.replaceState(null, '', '#team/' + encodeURIComponent(tid)); } catch (_){}
- playSfx('team');
- triggerSweep();
- renderArenaStage(true);
- renderTeamStrip();
- renderRoster();
- if (shouldScrollTop){
-  var ar = document.getElementById('arenaSection');
-  if (ar) ar.scrollIntoView({ behavior: 'smooth', block: 'start' });
- }
+ try { history.replaceState(null, '', '#team/' + encodeURIComponent(id)); } catch (_){}
+ playSfx('tick');
+ flashArena();
+ renderAll();
 }
 
 function stepTeam(dir){
- var list = getFilteredTeams();
+ var list = getFiltered();
  if (list.length < 2) return;
  var idx = 0;
  for (var i = 0; i < list.length; i++){ if (list[i].id === state.activeTeamId) { idx = i; break; } }
- var next = list[(idx + dir + list.length) % list.length];
- selectTeam(next.id, false);
+ selectTeam(list[(idx + dir + list.length) % list.length].id);
 }
 
 function randomTeam(){
- var list = getFilteredTeams();
+ var list = getFiltered();
  if (list.length < 2) return;
- var pool = list.filter(function(tm){ return tm.id !== state.activeTeamId; });
- var pick = pool[Math.floor(Math.random() * pool.length)];
- selectTeam(pick.id, false);
+ var pool = list.filter(function(x){ return x.id !== state.activeTeamId; });
+ selectTeam(pool[Math.floor(Math.random() * pool.length)].id);
 }
 
-function openLightboxSlot(slot){
- var team = getActiveTeam();
- if (!team || !team.assets) return;
- var a = team.assets;
- var src = '', svg = '', label = '', dlKey = slot;
+function gotoStep(step){
+ if (step === state.step) return;
+ state.step = step;
+ playSfx(step === 2 ? 'confirm' : 'back');
+ flashArena();
+ renderAll();
+}
+
+/* Info Drawer & Roster Modal */
+function openInfoDrawer(){
+ var tm = getActiveTeam();
+ if (!tm) return;
+ document.getElementById('drawerTitle').textContent = loc(tm.name) || tm.id;
+ var cols = (Array.isArray(tm.colors) ? tm.colors : []).map(function(c){
+  var hex = typeof c === 'string' ? c : (c && c.hex ? c.hex : '#888');
+  return '<span class="sw-pill"><i style="background:' + esc(hex) + '"></i>' + esc(hex.toUpperCase()) + '</span>';
+ }).join('');
+ document.getElementById('drawerBody').innerHTML =
+  (loc(tm.tagline) ? '<p style="font-weight:800;font-size:.98rem;color:var(--t-accent)">' + esc(loc(tm.tagline)) + '</p>' : '') +
+  (loc(tm.description) ? '<p class="drawer-desc">' + esc(loc(tm.description)) + '</p>' : '') +
+  (cols ? '<div class="sw-list">' + cols + '</div>' : '') +
+  '<dl class="drawer-dl">' +
+   '<div><dt>' + esc(t('specSport')) + '</dt><dd>' + esc(sportLabel(tm.sport)) + '</dd></div>' +
+   '<div><dt>' + esc(t('specCode')) + '</dt><dd class="num">#' + esc(tm.number || '000') + ' · ' + esc(tm.code || tm.id) + '</dd></div>' +
+   (loc(tm.city) ? '<div><dt>' + esc(t('specCity')) + '</dt><dd>' + esc(loc(tm.city)) + '</dd></div>' : '') +
+   (loc(tm.venue) ? '<div><dt>' + esc(t('specVenue')) + '</dt><dd>' + esc(loc(tm.venue)) + '</dd></div>' : '') +
+  '</dl>';
+ document.getElementById('infoDrawer').classList.add('on');
+}
+
+function openRosterModal(){
+ var list = getFiltered();
+ document.getElementById('rmGrid').innerHTML = list.map(function(tm){
+  var acc = teamAccents(tm).c1.hex;
+  var bg = (tm.assets && (tm.assets.court_main || tm.assets.court_theme_01)) || '';
+  return '<button type="button" class="rm-card' + (tm.id === state.activeTeamId ? ' active' : '') + '" data-rm-pick="' + esc(tm.id) + '" style="--card-accent:' + esc(acc) + '">' +
+   '<div class="rm-mat">' +
+    (bg ? '<div class="rm-mat-bg" style="background-image:url(\'' + esc(bg) + '\')"></div>' : '') +
+    '<img src="' + esc(cardLogo(tm)) + '" alt="' + esc(loc(tm.name) || tm.id) + '" loading="lazy">' +
+   '</div>' +
+   '<div class="rm-info">' +
+    '<span class="rm-code">' + esc(sportLabel(tm.sport)) + ' · #' + esc(tm.number || '000') + ' ' + esc(tm.code || tm.id) + '</span>' +
+    '<span class="rm-name">' + esc(loc(tm.name) || tm.id) + '</span>' +
+    (loc(tm.city) ? '<span class="rm-city">' + esc(loc(tm.city)) + '</span>' : '') +
+   '</div>' +
+  '</button>';
+ }).join('');
+ document.getElementById('rosterModal').classList.add('on');
+}
+
+function openLightbox(slot){
+ var tm = getActiveTeam();
+ if (!tm || !tm.assets) return;
+ var a = tm.assets;
+ var src='', svg='', label='', dlKey=slot;
  if (slot === 'logo_primary'){
   src = a.logo_primary || a.logo_primary_svg || '';
-  svg = a.logo_primary_svg || (/\.svg(\?|$)/i.test(src) ? src : '');
+  svg = a.logo_primary_svg || (/\.svg$/i.test(src) ? src : '');
   label = t('primaryLogo');
  } else if (slot === 'logo_cap'){
   src = a.logo_cap || a.logo_cap_svg || '';
-  svg = a.logo_cap_svg || (/\.svg(\?|$)/i.test(src) ? src : '');
+  svg = a.logo_cap_svg || (/\.svg$/i.test(src) ? src : '');
   label = t('capLogo');
  } else if (slot === 'jersey'){
-  var isTheme = state.kitMode === 'theme' && a.jersey_theme_01;
-  src = isTheme ? a.jersey_theme_01 : (a.jersey_home_road || a.jersey_theme_01 || '');
-  label = isTheme ? t('kitTheme') : t('kitDual');
-  dlKey = isTheme ? 'jersey_theme_01' : 'jersey_home_road';
+  var isTh = state.kitMode === 'theme' && a.jersey_theme_01;
+  src = isTh ? a.jersey_theme_01 : (a.jersey_home_road || a.jersey_theme_01 || '');
+  label = isTh ? t('kitTheme') : t('kitDual');
+  dlKey = isTh ? 'jersey_theme_01' : 'jersey_home_road';
  } else if (slot === 'court'){
   var ck = (state.courtMode === 'court_theme_01' && a.court_theme_01) ? 'court_theme_01' : (a.court_main ? 'court_main' : 'court_theme_01');
   src = a[ck] || '';
@@ -1682,199 +1477,176 @@ function openLightboxSlot(slot){
   dlKey = ck;
  }
  if (!src) return;
- var lb = document.getElementById('lightbox');
- var img = document.getElementById('lbImg');
- document.getElementById('lbTitle').textContent = (loc(team.name) || team.id) + ' — ' + label;
- document.getElementById('lbSub').textContent = [sportLabel(team.sport), loc(team.city), loc(team.venue)].filter(Boolean).join(' · ');
- img.src = src;
- img.alt = (loc(team.name) || team.id) + ' — ' + label;
-
- var svgBtn = document.getElementById('lbSvgBtn');
- if (svg){
-  svgBtn.href = svg;
-  svgBtn.setAttribute('download', team.id + '_' + dlKey + '.svg');
-  svgBtn.hidden = false;
- } else {
-  svgBtn.hidden = true;
- }
+ document.getElementById('lbTitle').textContent = (loc(tm.name) || tm.id) + ' — ' + label;
+ document.getElementById('lbSub').textContent = [sportLabel(tm.sport), loc(tm.venue)].filter(Boolean).join(' · ');
+ document.getElementById('lbImg').src = src;
+ var sb = document.getElementById('lbSvgBtn');
+ if (svg){ sb.href = svg; sb.setAttribute('download', tm.id + '_' + dlKey + '.svg'); sb.hidden = false; }
+ else { sb.hidden = true; }
  state.zoomed = false;
  updateZoomUI();
- lb.classList.add('on');
- document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox(){
- var lb = document.getElementById('lightbox');
- if (!lb.classList.contains('on')) return;
- lb.classList.remove('on');
- document.body.style.overflow = '';
+ document.getElementById('lightbox').classList.add('on');
 }
 function updateZoomUI(){
- var st = document.getElementById('lbStage');
- var btn = document.getElementById('lbZoomBtn');
- st.classList.toggle('zoomed', state.zoomed);
- btn.textContent = state.zoomed ? t('lbZoomOut') : t('lbZoomIn');
+ document.getElementById('lbStage').classList.toggle('zoomed', state.zoomed);
+ document.getElementById('lbZoomBtn').textContent = state.zoomed ? t('lbZoomOut') : t('lbZoomIn');
+}
+
+function renderAll(){
+ renderHudChrome();
+ if (state.step === 1) renderTeamView();
+ else renderUniformView();
+ H.setAttribute('data-lab-ready', '1');
 }
 
 function applyHash(){
  var h = (location.hash || '').replace(/^#\/?/, '');
  if (h.indexOf('team/') === 0){
-  var id = decodeURIComponent(h.slice(5));
+  var parts = h.slice(5).split('/');
+  var id = decodeURIComponent(parts[0] || '');
   var tm = getTeam(id);
   if (tm){
    state.activeTeamId = tm.id;
    if (state.sport !== 'all' && state.sport !== tm.sport) state.sport = 'all';
+   if (parts[1] === 'uniform') state.step = 2;
   }
  }
 }
 
-function renderAll(animate){
- renderChrome();
- renderFilters();
- renderArenaStage(Boolean(animate));
- renderTeamStrip();
- renderRoster();
- H.setAttribute('data-lab-ready', '1');
-}
-
-/* Event Delegation */
+/* Events */
 document.addEventListener('click', function(e){
- var lbBtn = e.target.closest('[data-lang-btn]');
- if (lbBtn){
-  var nl = lbBtn.getAttribute('data-lang-btn') === 'en' ? 'en' : 'zh';
-  state.lang = nl;
-  H.setAttribute('data-lang', nl);
-  H.setAttribute('lang', nl === 'en' ? 'en' : 'zh-Hant');
-  try { localStorage.setItem('jio_lang', nl); } catch (_){}
-  renderAll(false);
-  updateZoomUI();
-  return;
+ var sp = e.target.closest('[data-sport]');
+ if (sp){
+  state.sport = sp.getAttribute('data-sport');
+  playSfx('tick'); flashArena();
+  renderAll(); return;
  }
- if (e.target.closest('#sfxToggleBtn')){
+ if (e.target.closest('#langBtn')){
+  state.lang = L() === 'zh' ? 'en' : 'zh';
+  H.setAttribute('data-lang', state.lang);
+  H.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-Hant');
+  try { localStorage.setItem('jio_lang', state.lang); } catch (_){}
+  renderAll(); return;
+ }
+ if (e.target.closest('#sfxBtn')){
   state.sfx = !state.sfx;
-  renderChrome();
-  if (state.sfx) playSfx('kit');
+  renderHudChrome();
+  if (state.sfx) playSfx('tick');
   return;
  }
- var fBtn = e.target.closest('[data-filter]');
- if (fBtn){
-  state.sport = fBtn.getAttribute('data-filter');
-  state.courtCam = false;
-  document.getElementById('arenaSection').classList.remove('court-cam');
-  playSfx('team');
-  triggerSweep();
-  renderAll(true);
+ if (e.target.closest('#courtCamBtn')){
+  state.arenaCam = true;
+  document.getElementById('gameApp').classList.add('arena-cam');
+  playSfx('tick'); return;
+ }
+ if (e.target.closest('#exitCamBtn')){
+  state.arenaCam = false;
+  document.getElementById('gameApp').classList.remove('arena-cam');
   return;
  }
- if (e.target.closest('#prevTeamBtn')){ stepTeam(-1); return; }
- if (e.target.closest('#nextTeamBtn')){ stepTeam(1); return; }
- if (e.target.closest('#randomTeamBtn')){ randomTeam(); return; }
-
- var kitArrow = e.target.closest('[data-kit-step]');
- if (kitArrow){
-  e.stopPropagation();
-  stepKitMode(parseInt(kitArrow.getAttribute('data-kit-step'), 10) || 1);
-  return;
- }
- var kmBtn = e.target.closest('[data-kit-mode]');
- if (kmBtn && !kmBtn.disabled){
-  switchKitMode(kmBtn.getAttribute('data-kit-mode'));
-  return;
- }
- var courtPick = e.target.closest('[data-court-pick]');
- if (courtPick){
-  state.courtMode = courtPick.getAttribute('data-court-pick');
-  playSfx('kit');
-  renderArenaStage(false);
-  return;
- }
- if (e.target.closest('[data-court-cam]')){
-  state.courtCam = true;
-  document.getElementById('arenaSection').classList.add('court-cam');
-  playSfx('kit');
-  return;
- }
- if (e.target.closest('#exitCourtCamBtn')){
-  state.courtCam = false;
-  document.getElementById('arenaSection').classList.remove('court-cam');
-  return;
- }
- if (e.target.closest('#camToggleCourtBtn')){
+ if (e.target.closest('#camSwapCourtBtn') || e.target.closest('[data-swap-court]')){
   state.courtMode = state.courtMode === 'court_main' ? 'court_theme_01' : 'court_main';
-  playSfx('kit');
-  renderArenaStage(false);
+  playSfx('tick');
+  renderAll(); return;
+ }
+ if (e.target.closest('#camZoomCourtBtn')){ openLightbox('court'); return; }
+
+ var gs = e.target.closest('[data-goto-step]');
+ if (gs){ gotoStep(parseInt(gs.getAttribute('data-goto-step'), 10) || 1); return; }
+
+ if (e.target.closest('[data-confirm-team]')){ gotoStep(2); return; }
+
+ var stTeam = e.target.closest('[data-step-team]');
+ if (stTeam){ stepTeam(parseInt(stTeam.getAttribute('data-step-team'), 10) || 1); return; }
+
+ var pickTeam = e.target.closest('[data-pick-team]');
+ if (pickTeam){
+  var tid = pickTeam.getAttribute('data-pick-team');
+  if (tid === state.activeTeamId){ gotoStep(2); }
+  else { selectTeam(tid); }
   return;
  }
- if (e.target.closest('#camZoomCourtBtn')){
-  openLightboxSlot('court');
+
+ if (e.target.closest('[data-random-team]')){ randomTeam(); return; }
+
+ var stKit = e.target.closest('[data-step-kit]');
+ if (stKit){ stepKit(parseInt(stKit.getAttribute('data-step-kit'), 10) || 1); return; }
+
+ var kBtn = e.target.closest('[data-kit]');
+ if (kBtn && !kBtn.disabled){ switchKit(kBtn.getAttribute('data-kit')); return; }
+
+ if (e.target.closest('[data-open-info]')){ openInfoDrawer(); return; }
+ if (e.target.id === 'closeDrawerBtn' || e.target.id === 'infoDrawer'){
+  document.getElementById('infoDrawer').classList.remove('on'); return;
+ }
+ if (e.target.closest('#openRosterBtn')){ openRosterModal(); return; }
+ if (e.target.id === 'closeRosterBtn'){ document.getElementById('rosterModal').classList.remove('on'); return; }
+ var rmPick = e.target.closest('[data-rm-pick]');
+ if (rmPick){
+  document.getElementById('rosterModal').classList.remove('on');
+  selectTeam(rmPick.getAttribute('data-rm-pick'));
   return;
  }
- if (e.target.closest('#dockLeftBtn')){
-  document.getElementById('teamStrip').scrollBy({ left: -360, behavior: 'smooth' });
-  return;
+
+ var lb = e.target.closest('[data-lb-slot]');
+ if (lb){ openLightbox(lb.getAttribute('data-lb-slot')); return; }
+ if (e.target.id === 'lbCloseBtn' || e.target.id === 'lbStage'){
+  document.getElementById('lightbox').classList.remove('on'); return;
  }
- if (e.target.closest('#dockRightBtn')){
-  document.getElementById('teamStrip').scrollBy({ left: 360, behavior: 'smooth' });
-  return;
- }
- var selTeam = e.target.closest('[data-select-team]');
- if (selTeam){
-  selectTeam(selTeam.getAttribute('data-select-team'), selTeam.hasAttribute('data-scroll-top'));
-  return;
- }
- var lbSlot = e.target.closest('[data-lb-slot]');
- if (lbSlot){
-  openLightboxSlot(lbSlot.getAttribute('data-lb-slot'));
-  return;
- }
- if (e.target.id === 'lbCloseBtn'){ closeLightbox(); return; }
  if (e.target.id === 'lbZoomBtn' || e.target.id === 'lbImg'){
-  state.zoomed = !state.zoomed;
-  updateZoomUI();
+  state.zoomed = !state.zoomed; updateZoomUI(); return;
+ }
+});
+
+document.addEventListener('keydown', function(e){
+ if (document.getElementById('lightbox').classList.contains('on')){
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('on');
   return;
  }
- if (e.target.id === 'lbStage'){ closeLightbox(); }
-});
-
-/* Keyboard Controls (Arcade Feel) */
-document.addEventListener('keydown', function(e){
- var lbOpen = document.getElementById('lightbox').classList.contains('on');
- if (e.key === 'Escape'){
-  if (lbOpen) { closeLightbox(); return; }
-  if (state.courtCam) {
-   state.courtCam = false;
-   document.getElementById('arenaSection').classList.remove('court-cam');
-   return;
-  }
+ if (document.getElementById('infoDrawer').classList.contains('on')){
+  if (e.key === 'Escape') document.getElementById('infoDrawer').classList.remove('on');
+  return;
  }
- if (lbOpen) return;
- var tag = (e.target && e.target.tagName) || '';
- if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
- if (e.key === 'ArrowLeft'){ e.preventDefault(); stepTeam(-1); }
- else if (e.key === 'ArrowRight'){ e.preventDefault(); stepTeam(1); }
- else if (e.key === '1'){ switchKitMode('home'); }
- else if (e.key === '2'){ switchKitMode('road'); }
- else if (e.key === '3'){ switchKitMode('dual'); }
- else if (e.key === '4'){ switchKitMode('theme'); }
+ if (document.getElementById('rosterModal').classList.contains('on')){
+  if (e.key === 'Escape') document.getElementById('rosterModal').classList.remove('on');
+  return;
+ }
+ if (state.arenaCam){
+  if (e.key === 'Escape' || e.key === 'c' || e.key === 'C'){
+   state.arenaCam = false;
+   document.getElementById('gameApp').classList.remove('arena-cam');
+  }
+  return;
+ }
+ if (e.key === 'ArrowLeft'){
+  e.preventDefault();
+  if (state.step === 1) stepTeam(-1); else stepKit(-1);
+ } else if (e.key === 'ArrowRight'){
+  e.preventDefault();
+  if (state.step === 1) stepTeam(1); else stepKit(1);
+ } else if (e.key === 'Enter' && state.step === 1){
+  e.preventDefault(); gotoStep(2);
+ } else if (e.key === 'Escape' && state.step === 2){
+  e.preventDefault(); gotoStep(1);
+ } else if (e.key === '1' && state.step === 2){ switchKit('home'); }
+ else if (e.key === '2' && state.step === 2){ switchKit('road'); }
+ else if (e.key === '3' && state.step === 2){ switchKit('dual'); }
+ else if (e.key === '4' && state.step === 2){ switchKit('theme'); }
  else if (e.key === 'r' || e.key === 'R'){ randomTeam(); }
+ else if (e.key === 'g' || e.key === 'G'){ openRosterModal(); }
  else if (e.key === 'c' || e.key === 'C'){
-  var team = getActiveTeam();
-  if (team && team.assets && (team.assets.court_main || team.assets.court_theme_01)){
-   state.courtCam = !state.courtCam;
-   document.getElementById('arenaSection').classList.toggle('court-cam', state.courtCam);
-  }
+  state.arenaCam = true;
+  document.getElementById('gameApp').classList.add('arena-cam');
  }
 });
 
-window.addEventListener('hashchange', function(){ applyHash(); renderAll(true); });
+window.addEventListener('hashchange', function(){ applyHash(); renderAll(); });
 
-try {
- if (localStorage.getItem('jio_lang') === 'en') state.lang = 'en';
-} catch (_){}
+try { if (localStorage.getItem('jio_lang') === 'en') state.lang = 'en'; } catch (_){}
 H.setAttribute('data-lang', state.lang);
 H.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-Hant');
 applyHash();
-renderAll(false);
+renderAll();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ddc186816940495cb1798a5f5b9c0a5a"}'></script><!-- End Cloudflare Web Analytics -->
