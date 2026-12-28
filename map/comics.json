@@ -855,6 +855,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-49",
+      "no": 49,
+      "ep": "PIN.49",
+      "title": "厄瓜多・弗雷里安納島：寄信不用貼郵票！靠木桶傳了230年的海邊郵局",
+      "title_en": "Floreana, Ecuador: Zero Stamps! A 230-Year-Old Barrel Post Office",
+      "location": "Post Office Bay, Floreana Island, Ecuador",
+      "country_code": "ec",
+      "lat": -1.2333,
+      "lng": -90.45,
+      "summary": "厄瓜多・弗雷里安納島\n木桶郵局免郵・純親送\n$200現鈔・台灣電簽",
+      "summary_en": "Floreana, Galápagos\nBarrel Mail • $0 Fee\n$200 Cash • E-Visa",
+      "pages": 2,
+      "dir": "../works/comic/travel/49",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
