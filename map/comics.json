@@ -873,6 +873,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-50",
+      "no": 50,
+      "ep": "PIN.50",
+      "title": "美國・蘇派村：大峽谷底沒有馬路！全美唯一靠騾子隊每天送信的200人秘境村",
+      "title_en": "Supai, Arizona: Zero Roads in the Grand Canyon! America's Last Mule-Mail Village",
+      "location": "Supai, Arizona, USA",
+      "country_code": "us",
+      "lat": 36.23,
+      "lng": -112.6925,
+      "summary": "美國亞利桑那・蘇派村\n全美唯一騾郵・禁空拍\n3晚$455・需辦ESTA",
+      "summary_en": "Supai, Grand Canyon\nMule Mail • No Drones\n$455/3-Nt Stay • ESTA",
+      "pages": 2,
+      "dir": "../works/comic/travel/50",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }

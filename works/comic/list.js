@@ -55,7 +55,8 @@ window.JIO_COMICS = [
       [46, 2, '維德角・火山口村：整座村蓋在活火山口裡？！熔岩淹村後又搬回去種葡萄釀酒', 0, 'Chã das Caldeiras, Cabo Verde: A Village Inside an Active Volcano Crater! Rebuilt on Lava to Grow Wine'],
       [47, 2, '法羅群島・加薩達魯爾：16人懸崖村2004年才有路！瀑布還會被風吹上天', 0, 'Gásadalur, Faroe Islands: A 16-Person Cliff Village With No Road Until 2004'],
       [48, 2, '印尼・瓦雷博：爬山3小時才到！雲端只有7棟五層樓高的圓錐茅屋', 0, 'Wae Rebo, Indonesia: A 3-Hour Jungle Climb to 7 Five-Story Cone Huts'],
-      [49, 2, '厄瓜多・弗雷里安納島：寄信不用貼郵票！靠木桶傳了230年的海邊郵局', 0, 'Floreana, Ecuador: Zero Stamps! A 230-Year-Old Barrel Post Office']
+      [49, 2, '厄瓜多・弗雷里安納島：寄信不用貼郵票！靠木桶傳了230年的海邊郵局', 0, 'Floreana, Ecuador: Zero Stamps! A 230-Year-Old Barrel Post Office'],
+      [50, 2, '美國・蘇派村：大峽谷底沒有馬路！全美唯一靠騾子隊每天送信的200人秘境村', 0, 'Supai, Arizona: Zero Roads in the Grand Canyon! America\'s Last Mule-Mail Village']
     ]
   },
   {

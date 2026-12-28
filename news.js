@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-29', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 50 集〈美國・蘇派村：大峽谷底沒有馬路！全美唯一靠騾子隊每天送信的200人秘境村〉',
+   en:'New Offbeat Travel Four-Panel comic #50: Supai, Arizona: Zero Roads in the Grand Canyon! America\'s Last Mule-Mail Village'},
   {d:'2026-12-28', href:'map/#ep04',
    zh:'🎬 正片 EP.04 美國德州布拉索斯郡上地圖：台積電選中這裡，結果只有樹跟牛？！',
    en:'🎬 EP.04 is on the map: Brazos County, Texas. TSMC picked this place, and it is just trees and cows?!'},
