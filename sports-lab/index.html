@@ -726,17 +726,19 @@ h1,h2,h3,p{margin:0}
 /* Floating Non-Fullscreen Inspect Modal (keeps court visible behind!) */
 .lightbox{
  position:fixed;inset:0;z-index:200;
- background:rgba(4,6,12,.62);backdrop-filter:blur(7px);
- display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,28px);
+ background:rgba(4,6,12,.58);backdrop-filter:blur(7px);
+ display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,36px);
+ cursor:pointer;
 }
 .lightbox.on{display:flex}
 .lb-card{
- width:min(860px,94vw);max-height:86vh;
+ width:fit-content;min-width:min(360px,90vw);max-width:min(860px,92vw);max-height:84vh;
  background:rgba(12,16,26,.94);
  border:1.5px solid rgba(var(--t-accent-rgb),.65);
  border-radius:20px;overflow:hidden;
  display:flex;flex-direction:column;
  box-shadow:0 32px 90px rgba(0,0,0,.85),0 0 40px rgba(var(--t-accent-rgb),.24);
+ cursor:default;
 }
 .lb-top{
  display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -744,17 +746,23 @@ h1,h2,h3,p{margin:0}
 }
 .lb-cap b{display:block;font-size:.94rem}
 .lb-cap span{font-size:.76rem;color:var(--muted)}
-.lb-ctrls{display:flex;align-items:center;gap:8px}
+.lb-ctrls{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .lb-stage{
  flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;
- padding:18px;cursor:zoom-in;min-height:260px;
+ padding:16px 18px;cursor:pointer;min-height:220px;
 }
-.lb-stage.zoomed{cursor:zoom-out;align-items:flex-start;justify-content:flex-start}
+.lb-stage.zoomed{align-items:flex-start;justify-content:flex-start}
 .lb-stage img{
- max-width:100%;max-height:68vh;width:auto;height:auto;
+ max-width:min(780px,84vw);max-height:62vh;width:auto;height:auto;
  object-fit:contain;border-radius:10px;margin:auto;
+ cursor:zoom-in;
 }
-.lb-stage.zoomed img{max-width:none;max-height:none;width:min(1500px,155vw)}
+.lb-stage.zoomed img{max-width:none;max-height:none;width:min(1500px,155vw);cursor:zoom-out}
+.lb-hint{
+ padding:6px 14px 9px;text-align:center;
+ font-size:.72rem;color:var(--muted);
+ border-top:1px solid rgba(255,255,255,.07);
+}
 
 /* Responsive Mobile */
 @media(max-width:920px){
@@ -901,6 +909,7 @@ h1,h2,h3,p{margin:0}
   <div class="lb-stage" id="lbStage">
    <img id="lbImg" src="" alt="">
   </div>
+  <div class="lb-hint" id="lbHint">點擊視窗外空白處或按 ESC 返回原畫面</div>
  </div>
 </div>
 
@@ -957,6 +966,7 @@ var I18N = {
   specVenue: '主場館',
   lbZoomIn: '2× 放大',
   lbZoomOut: '1× 適應',
+  lbHint: '點擊視窗外空白處或按 ESC 返回原畫面',
   p1Team: '切換球隊',
   p1Confirm: '確認選隊 → 選球衣',
   p1Court: '純看球場',
@@ -999,6 +1009,7 @@ var I18N = {
   specVenue: 'Home Arena',
   lbZoomIn: '2× Zoom',
   lbZoomOut: '1× Fit',
+  lbHint: 'Click outside or press ESC to return',
   p1Team: 'Cycle Team',
   p1Confirm: 'Confirm → Uniforms',
   p1Court: 'Arena Cam',
@@ -1190,6 +1201,8 @@ function renderHudChrome(){
  document.getElementById('ftBaseball').textContent = t('ftBaseball');
  document.getElementById('ftWorks').textContent = t('ftWorks');
  document.getElementById('rmHeading').textContent = t('rosterTitle');
+ var lbHint = document.getElementById('lbHint');
+ if (lbHint) lbHint.textContent = t('lbHint');
  document.getElementById('langBtn').textContent = L() === 'zh' ? 'EN' : '繁中';
  var sfxBtn = document.getElementById('sfxBtn');
  sfxBtn.textContent = state.sfx ? '🔊' : '🔇';
@@ -1602,7 +1615,66 @@ function applyHash(){
  }
 }
 
+function closeLightbox(){
+ var lbEl = document.getElementById('lightbox');
+ if (!lbEl || !lbEl.classList.contains('on')) return;
+ lbEl.classList.remove('on');
+ state.zoomed = false;
+ updateZoomUI();
+ playSfx('back');
+}
+
 document.addEventListener('click', function(e){
+ /* Priority 1: Active Lightbox — click anywhere outside the photo window (or blank area around photo) to close */
+ var lbEl = document.getElementById('lightbox');
+ if (lbEl && lbEl.classList.contains('on')){
+  if (e.target.closest('#lbCloseBtn') || !e.target.closest('.lb-card') || e.target.id === 'lbStage'){
+   closeLightbox(); return;
+  }
+  if (e.target.closest('#lbZoomBtn') || e.target.id === 'lbImg'){
+   state.zoomed = !state.zoomed; updateZoomUI(); return;
+  }
+  return;
+ }
+
+ /* Priority 2: Active Info Drawer — click outside panel to close */
+ var drawerEl = document.getElementById('infoDrawer');
+ if (drawerEl && drawerEl.classList.contains('on')){
+  if (e.target.closest('#closeDrawerBtn') || !e.target.closest('.drawer-panel')){
+   drawerEl.classList.remove('on'); playSfx('back'); return;
+  }
+  return;
+ }
+
+ /* Priority 3: Active Roster Modal — click outside window to close */
+ var rosterEl = document.getElementById('rosterModal');
+ if (rosterEl && rosterEl.classList.contains('on')){
+  var rmPick = e.target.closest('[data-rm-pick]');
+  if (rmPick){
+   rosterEl.classList.remove('on');
+   selectTeam(rmPick.getAttribute('data-rm-pick')); return;
+  }
+  if (e.target.closest('#closeRosterBtn') || !e.target.closest('.rm-window')){
+   rosterEl.classList.remove('on'); playSfx('back'); return;
+  }
+  return;
+ }
+
+ /* Priority 4: Pure Arena Cam — click empty court area outside controls to return */
+ if (state.arenaCam){
+  if (e.target.closest('#camSwapCourtBtn')){
+   state.courtMode = state.courtMode === 'court_main' ? 'court_theme_01' : 'court_main';
+   playSfx('tick'); renderAll(); return;
+  }
+  if (e.target.closest('#camZoomCourtBtn')){ openLightbox('court'); return; }
+  if (e.target.closest('#exitCamBtn') || !e.target.closest('.cam-overlay-bar')){
+   state.arenaCam = false;
+   document.getElementById('gameApp').classList.remove('arena-cam');
+   playSfx('back'); return;
+  }
+  return;
+ }
+
  var sp = e.target.closest('[data-sport]');
  if (sp){
   state.sport = sp.getAttribute('data-sport');
@@ -1624,15 +1696,10 @@ document.addEventListener('click', function(e){
   document.getElementById('gameApp').classList.add('arena-cam');
   playSfx('tick'); return;
  }
- if (e.target.closest('#exitCamBtn')){
-  state.arenaCam = false;
-  document.getElementById('gameApp').classList.remove('arena-cam'); return;
- }
- if (e.target.closest('#camSwapCourtBtn') || e.target.closest('[data-swap-court]')){
+ if (e.target.closest('[data-swap-court]')){
   state.courtMode = state.courtMode === 'court_main' ? 'court_theme_01' : 'court_main';
   playSfx('tick'); renderAll(); return;
  }
- if (e.target.closest('#camZoomCourtBtn')){ openLightbox('court'); return; }
 
  var gs = e.target.closest('[data-goto-step]');
  if (gs){ gotoStep(parseInt(gs.getAttribute('data-goto-step'), 10) || 1); return; }
@@ -1657,32 +1724,15 @@ document.addEventListener('click', function(e){
  if (kBtn && !kBtn.disabled){ switchKit(kBtn.getAttribute('data-kit')); return; }
 
  if (e.target.closest('[data-open-info]')){ openInfoDrawer(); return; }
- if (e.target.id === 'closeDrawerBtn' || e.target.id === 'infoDrawer'){
-  document.getElementById('infoDrawer').classList.remove('on'); return;
- }
  if (e.target.closest('#openRosterBtn')){ openRosterModal(); return; }
- if (e.target.id === 'closeRosterBtn' || e.target.id === 'rosterModal'){
-  document.getElementById('rosterModal').classList.remove('on'); return;
- }
- var rmPick = e.target.closest('[data-rm-pick]');
- if (rmPick){
-  document.getElementById('rosterModal').classList.remove('on');
-  selectTeam(rmPick.getAttribute('data-rm-pick')); return;
- }
 
  var lb = e.target.closest('[data-lb-slot]');
  if (lb){ openLightbox(lb.getAttribute('data-lb-slot')); return; }
- if (e.target.id === 'lbCloseBtn' || e.target.id === 'lightbox'){
-  document.getElementById('lightbox').classList.remove('on'); return;
- }
- if (e.target.id === 'lbZoomBtn' || e.target.id === 'lbImg'){
-  state.zoomed = !state.zoomed; updateZoomUI(); return;
- }
 });
 
 document.addEventListener('keydown', function(e){
  if (document.getElementById('lightbox').classList.contains('on')){
-  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('on'); return;
+  if (e.key === 'Escape') closeLightbox(); return;
  }
  if (document.getElementById('infoDrawer').classList.contains('on')){
   if (e.key === 'Escape') document.getElementById('infoDrawer').classList.remove('on'); return;
