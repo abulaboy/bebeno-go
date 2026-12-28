@@ -63,7 +63,7 @@ h1,h2,h3,p{margin:0}
    ========================================================= */
 .game-app{
  position:relative;
- width:100vw;height:100vh;height:100dvh;
+ width:100%;height:100%;height:100dvh;
  display:flex;flex-direction:column;
  overflow:hidden;
  background:radial-gradient(ellipse 90% 55% at 50% 0%,#121828 0%,#05070d 72%);
@@ -237,10 +237,11 @@ h1,h2,h3,p{margin:0}
    ========================================================= */
 .stage-main{
  position:relative;z-index:10;
- flex:1;min-height:0;
+ flex:1;min-height:0;min-width:0;width:100%;max-width:100%;
  display:flex;flex-direction:column;
- padding:0 clamp(14px,2.8vw,36px);
+ padding:0 clamp(12px,2.6vw,34px);
  transition:opacity .3s,transform .3s;
+ overflow:hidden;
 }
 
 .step-bar{
@@ -485,129 +486,100 @@ h1,h2,h3,p{margin:0}
 }
 
 /* =========================================================
-   STEP 2: UNIFORM SELECT — COMPACT 3D FLOATING JERSEY (DOES NOT COVER COURT!)
+   STEP 2: UNIFORM POPOVER — COMPACT FLOATING WINDOW (TAP COURT OUTSIDE TO RETURN!)
    ========================================================= */
 .view-uniform{
- flex:1;min-height:0;
- display:grid;
- grid-template-columns:minmax(290px,380px) minmax(0,1fr);
- gap:clamp(16px,3vw,42px);
- align-items:center;
- padding-bottom:10px;
- animation:slideIn3D .38s cubic-bezier(.22,1,.36,1);
+ flex:1;min-height:0;width:100%;max-width:100%;
+ display:flex;align-items:center;justify-content:flex-end;
+ padding:4px clamp(0px,3vw,36px) 12px;
+ cursor:pointer;
+ animation:slideIn3D .32s cubic-bezier(.22,1,.36,1);
 }
-
-/* Left Locker Control Column */
-.uni-left-col{
- display:flex;flex-direction:column;gap:12px;
+.uni-popover{
+ position:relative;
+ display:flex;flex-direction:column;align-items:center;gap:10px;
+ padding:12px 14px 10px;border-radius:22px;
+ background:rgba(9,13,22,.82);backdrop-filter:blur(14px);
+ border:1.5px solid rgba(var(--t-accent-rgb),.7);
+ box-shadow:
+  0 28px 72px rgba(0,0,0,.78),
+  0 0 42px rgba(var(--t-accent-rgb),.3),
+  inset 0 1px 0 rgba(255,255,255,.22);
+ cursor:default;
+ max-width:100%;
 }
-.locked-team-card{
- display:flex;align-items:center;gap:12px;
- padding:12px 14px;border-radius:16px;
- background:rgba(7,10,18,.84);backdrop-filter:blur(12px);
- border:1px solid rgba(var(--t-accent-rgb),.6);
- box-shadow:0 14px 36px rgba(0,0,0,.55);
+.uni-pop-head{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding-bottom:8px;border-bottom:1px solid var(--line);
 }
-.lt-logos{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.uni-pop-team{display:flex;align-items:center;gap:8px;min-width:0}
+.lt-logos{display:flex;align-items:center;gap:5px;flex-shrink:0}
 .lt-logos button{
- width:58px;height:58px;border-radius:12px;padding:4px;
+ width:38px;height:38px;border-radius:9px;padding:3px;
  background:rgba(255,255,255,.1);border:1.5px solid var(--line);
  display:grid;place-items:center;transition:transform .16s,border-color .16s;
 }
-.lt-logos button.cap{width:44px;height:44px;border-radius:50%}
+.lt-logos button.cap{width:30px;height:30px;border-radius:50%}
 .lt-logos button:hover{transform:scale(1.08);border-color:var(--t-accent)}
-.lt-logos button img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.lt-logos button img{width:100%;height:100%;object-fit:contain;border-radius:6px}
 .lt-logos button.cap img{border-radius:50%}
-.lt-info{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-.lt-code{font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--t-accent)}
-.lt-name{font-size:1.12rem;font-weight:900}
-.lt-venue{font-size:.74rem;color:var(--muted);margin-top:2px}
+.lt-info{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.lt-code{font-family:var(--f-disp);font-size:.64rem;font-weight:800;letter-spacing:.1em;color:var(--t-accent);white-space:nowrap}
+.lt-name{font-size:.94rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uni-pop-tools{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.uni-mini-btn{
+ height:28px;padding:0 9px;border-radius:999px;
+ background:rgba(255,255,255,.08);border:1px solid var(--line);
+ color:var(--ivory);font-size:.72rem;font-weight:800;white-space:nowrap;
+ display:inline-flex;align-items:center;gap:4px;transition:all .15s;
+}
+.uni-mini-btn:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.22)}
+.uni-mini-close{
+ width:28px;height:28px;border-radius:50%;
+ background:rgba(255,255,255,.1);border:1px solid var(--line);
+ color:var(--ivory);font-size:1rem;display:grid;place-items:center;
+ transition:all .15s;
+}
+.uni-mini-close:hover{border-color:var(--t-accent);color:var(--t-accent)}
 
-/* Stacked 2K Uniform Menu */
-.kit-menu-stack{
- display:flex;flex-direction:column;gap:8px;
-}
-.kit-card-btn{
- width:100%;
- display:flex;align-items:center;justify-content:space-between;gap:10px;
- padding:11px 16px;border-radius:11px;
- background:rgba(8,12,22,.82);backdrop-filter:blur(10px);
- border:1.5px solid var(--line);color:var(--muted);
- font-size:.88rem;font-weight:800;
- transform:skewX(-6deg);
- transition:all .18s ease;
-}
-.kit-card-btn>*{transform:skewX(6deg)}
-.kit-card-btn:hover:not([disabled]){
- color:var(--ivory);border-color:var(--line-hi);background:rgba(22,28,44,.92);
- transform:skewX(-6deg) translateX(5px);
-}
-.kit-card-btn[aria-pressed="true"]{
- background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
- box-shadow:0 0 26px rgba(var(--t-accent-rgb),.55);
- transform:skewX(-6deg) translateX(8px);
-}
-.kit-card-btn[disabled]{opacity:.34;cursor:not-allowed}
-.kit-left-grp{display:inline-flex;align-items:center;gap:9px}
-.kit-knum{
- font-family:var(--f-disp);font-size:.72rem;font-weight:900;
- padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.14);
-}
-.kit-card-btn[aria-pressed="true"] .kit-knum{background:rgba(6,8,13,.22);color:#06080d}
-.kit-sub{font-family:var(--f-disp);font-size:.7rem;font-weight:800;letter-spacing:.1em;opacity:.75;text-transform:uppercase}
-
-.uni-sub-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-
-/* Right Side: COMPACT 3D FLOATING JERSEY (NO GIANT BLACK WALL!) */
-.uni-right-stage{
- height:100%;min-height:0;
- display:flex;align-items:center;justify-content:flex-end;
- padding-right:clamp(0px,3vw,36px);
- gap:14px;
- perspective:1000px;
+.uni-stage-row{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ perspective:900px;
 }
 .uni-3d-card{
  position:relative;
- height:min(540px,68vh);
- max-width:min(520px,100%);
+ height:min(440px,54vh);
+ width:min(294px,36vh);
+ max-width:100%;
+ flex-shrink:0;
  display:flex;align-items:center;justify-content:center;
- border-radius:22px;
- padding:10px;
- background:rgba(12,16,26,.46);
- backdrop-filter:blur(6px);
- border:2px solid rgba(var(--t-accent-rgb),.7);
- box-shadow:
-  0 32px 70px rgba(0,0,0,.72),
-  0 0 42px rgba(var(--t-accent-rgb),.34),
-  inset 0 1px 0 rgba(255,255,255,.28);
+ border-radius:16px;
+ padding:6px;
+ background:rgba(16,21,34,.55);
+ border:1.5px solid rgba(var(--t-accent-rgb),.55);
+ box-shadow:0 18px 42px rgba(0,0,0,.6);
  cursor:zoom-in;
  transform-style:preserve-3d;
- transform:rotateY(-8deg) rotateX(2deg);
- transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;
+ transform:rotateY(-5deg) rotateX(1.5deg);
+ transition:transform .24s cubic-bezier(.22,1,.36,1),width .24s ease,height .24s ease;
 }
-.uni-3d-card:hover{
- transform:rotateY(0deg) rotateX(0deg) scale(1.025);
- box-shadow:0 38px 82px rgba(0,0,0,.82),0 0 60px rgba(var(--t-accent-rgb),.55);
-}
+.uni-3d-card:hover{transform:rotateY(0deg) rotateX(0deg) scale(1.02)}
 .uni-3d-card.is-wide{
- height:min(430px,56vh);
- max-width:min(620px,100%);
+ height:min(350px,46vh);
+ width:min(480px,46vw);
+ max-width:100%;
 }
 .uni-crop{
  height:100%;width:100%;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;position:relative;border-radius:14px;
+ overflow:hidden;position:relative;border-radius:11px;
 }
 .uni-crop img{
- transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .25s ease;
+ transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .22s ease;
  user-select:none;-webkit-user-drag:none;
 }
 .uni-crop.mode-home,
-.uni-crop.mode-road{
- height:100%;width:auto;max-width:100%;
- aspect-ratio:2/3;
- justify-content:flex-start;
-}
+.uni-crop.mode-road{justify-content:flex-start}
 .uni-crop.mode-home img,
 .uni-crop.mode-road img{
  width:200%;max-width:none;height:100%;
@@ -615,22 +587,39 @@ h1,h2,h3,p{margin:0}
 }
 .uni-crop.mode-home img{transform:translateX(0%)}
 .uni-crop.mode-road img{transform:translateX(-50%)}
-
 .uni-crop.mode-dual img,
-.uni-crop.mode-theme img{
- width:100%;height:100%;object-fit:contain;
-}
+.uni-crop.mode-theme img{width:100%;height:100%;object-fit:contain}
 .uni-floating-badge{
- position:absolute;left:14px;bottom:14px;z-index:5;
- padding:5px 11px;border-radius:999px;
+ position:absolute;left:10px;bottom:10px;z-index:5;
+ padding:4px 10px;border-radius:999px;
  background:rgba(6,8,14,.86);backdrop-filter:blur(8px);
  border:1px solid rgba(var(--t-accent-rgb),.65);
- font-size:.75rem;font-weight:800;color:var(--ivory);
- display:inline-flex;align-items:center;gap:6px;pointer-events:none;
+ font-size:.72rem;font-weight:800;color:var(--ivory);white-space:nowrap;
+ display:inline-flex;align-items:center;gap:5px;pointer-events:none;
 }
 .uni-floating-badge i{
- width:7px;height:7px;border-radius:50%;background:var(--t-accent);
- box-shadow:0 0 10px var(--t-accent);display:inline-block;
+ width:6px;height:6px;border-radius:50%;background:var(--t-accent);
+ box-shadow:0 0 8px var(--t-accent);display:inline-block;
+}
+
+/* Compact Single-Row Kit Pills (NO giant buttons blocking the court!) */
+.kit-pill-bar{
+ display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%;
+}
+.kit-pill-btn{
+ padding:6px 12px;border-radius:999px;
+ background:rgba(255,255,255,.07);border:1px solid var(--line);
+ color:var(--muted);font-size:.78rem;font-weight:800;white-space:nowrap;
+ transition:all .16s ease;
+}
+.kit-pill-btn:hover:not([disabled]){color:var(--ivory);border-color:var(--line-hi);background:rgba(255,255,255,.14)}
+.kit-pill-btn[aria-pressed="true"]{
+ background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
+ box-shadow:0 0 16px rgba(var(--t-accent-rgb),.45);
+}
+.kit-pill-btn[disabled]{opacity:.3;cursor:not-allowed}
+.uni-tap-hint{
+ font-size:.7rem;color:var(--dim);letter-spacing:.02em;text-align:center;
 }
 
 /* =========================================================
@@ -772,21 +761,22 @@ h1,h2,h3,p{margin:0}
  .chyron-box{align-items:center;border-left:1px solid var(--line);border-top:3px solid var(--t-accent)}
  .medallion-ring{width:clamp(150px,36vw,210px);height:clamp(150px,36vw,210px);transform:none;animation:none}
  .medallion.secondary .medallion-ring{width:clamp(100px,24vw,140px);height:clamp(100px,24vw,140px)}
- .view-uniform{grid-template-columns:1fr;gap:10px;align-content:space-between}
- .uni-right-stage{justify-content:center;padding-right:0}
- .uni-3d-card{height:min(360px,44vh);transform:none}
- .kit-menu-stack{flex-direction:row;flex-wrap:wrap}
- .kit-card-btn{width:auto;flex:1 1 44%;padding:8px 10px;font-size:.78rem}
- .kit-sub{display:none}
+ .view-uniform{justify-content:center;align-items:flex-end;padding:4px 0 14px}
+ .uni-popover{width:min(336px,100%);margin:0 auto;padding:10px 10px 8px;gap:8px}
+ .uni-3d-card{height:min(300px,40dvh);width:min(200px,54vw);transform:none;padding:5px}
+ .uni-3d-card.is-wide{height:min(200px,28dvh);width:min(264px,70vw)}
+ .big-nav-arrow{width:34px;height:34px;font-size:.9rem}
+ .kit-pill-btn{padding:5px 10px;font-size:.74rem}
 }
 @media(max-width:580px){
  .hud-top{padding:8px 10px 4px;gap:6px}
- .hud-brand-kicker,.hide-sm{display:none}
- .hud-brand-title{font-size:.82rem}
- .icon-pill{padding:0 8px;height:30px;font-size:.72rem}
+ .hud-center{flex:1;min-width:0}
+ .hud-brand-kicker,.hud-brand-title,.hide-sm{display:none}
+ .hud-right{gap:4px}
+ .icon-pill{padding:0 7px;height:30px;font-size:.72rem}
  .wheel-item{width:64px}
  .wheel-orb{width:54px;height:54px}
- .hud-bottom{padding:6px 10px;font-size:.68rem}
+ .hud-bottom{display:none}
 }
 </style>
 </head>
@@ -959,6 +949,7 @@ var I18N = {
   kitDual: '主客對照',
   kitTheme: '主題球衣',
   kitThemeNA: '無主題版',
+  uniTapHint: '點擊視窗外球場空白處，即可返回選隊畫面',
   rosterTitle: '全聯盟球隊總覽',
   specSport: '運動項目',
   specCode: '隊伍編號',
@@ -1002,6 +993,7 @@ var I18N = {
   kitDual: 'HOME & ROAD',
   kitTheme: 'THEME',
   kitThemeNA: 'NO THEME',
+  uniTapHint: 'Tap court outside this window to return',
   rosterTitle: 'Full League Roster',
   specSport: 'League',
   specCode: 'Franchise ID',
@@ -1336,7 +1328,7 @@ function renderTeamView(){
  updateCounter(list, tm);
 }
 
-/* STEP 2: LEFT UNIFORM MENU + RIGHT COMPACT 3D FLOATING JERSEY */
+/* STEP 2: COMPACT FLOATING UNIFORM POPOVER (COURT STAYS OPEN + TAP OUTSIDE TO RETURN) */
 function renderUniformView(){
  var tm = getActiveTeam();
  var list = getFiltered();
@@ -1370,55 +1362,44 @@ function renderUniformView(){
  var isWide = state.kitMode === 'dual' || state.kitMode === 'theme';
 
  v2.innerHTML =
-  '<div class="uni-left-col">' +
-   '<div class="locked-team-card">' +
-    '<div class="lt-logos">' +
-     (primSrc ? '<button type="button" data-lb-slot="logo_primary" title="' + esc(t('primaryLogo')) + '"><img src="' + esc(primSrc) + '" alt="Primary"></button>' : '') +
-     (capSrc ? '<button type="button" class="cap" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '"><img src="' + esc(capSrc) + '" alt="Cap"></button>' : '') +
+  '<div class="uni-popover" id="uniPopover">' +
+   '<div class="uni-pop-head">' +
+    '<div class="uni-pop-team">' +
+     '<div class="lt-logos">' +
+      (primSrc ? '<button type="button" data-lb-slot="logo_primary" title="' + esc(t('primaryLogo')) + '"><img src="' + esc(primSrc) + '" alt="Primary"></button>' : '') +
+      (capSrc ? '<button type="button" class="cap" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '"><img src="' + esc(capSrc) + '" alt="Cap"></button>' : '') +
+     '</div>' +
+     '<div class="lt-info">' +
+      '<span class="lt-code">' + esc(sportLabel(tm.sport)) + ' · #' + esc(tm.number || '000') + ' ' + esc(tm.code || tm.id) + '</span>' +
+      '<span class="lt-name">' + esc(name) + '</span>' +
+     '</div>' +
     '</div>' +
-    '<div class="lt-info">' +
-     '<span class="lt-code">' + esc(sportLabel(tm.sport)) + ' · #' + esc(tm.number || '000') + ' ' + esc(tm.code || tm.id) + '</span>' +
-     '<span class="lt-name">' + esc(name) + '</span>' +
-     (loc(tm.venue) ? '<span class="lt-venue">🏟️ ' + esc(loc(tm.venue)) + '</span>' : '') +
+    '<div class="uni-pop-tools">' +
+     (hasBothCourts ? '<button type="button" class="uni-mini-btn" data-swap-court="1">🏟️</button>' : '') +
+     (primSvg ? '<a class="uni-mini-btn" href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
+     '<button type="button" class="uni-mini-btn" data-open-info="1">📋</button>' +
+     '<button type="button" class="uni-mini-close" data-goto-step="1" aria-label="Back">×</button>' +
     '</div>' +
    '</div>' +
 
-   '<div class="kit-menu-stack" role="group" aria-label="Select uniform">' +
-    '<button type="button" class="kit-card-btn" data-kit="home" aria-pressed="' + (state.kitMode === 'home') + '"' + (hasHR ? '' : ' disabled') + '>' +
-     '<span class="kit-left-grp"><span class="kit-knum">1</span><span>' + esc(isFB ? t('kitFront') : t('kitHome')) + '</span></span>' +
-     '<span class="kit-sub">ASSOCIATION</span>' +
-    '</button>' +
-    '<button type="button" class="kit-card-btn" data-kit="road" aria-pressed="' + (state.kitMode === 'road') + '"' + (hasHR ? '' : ' disabled') + '>' +
-     '<span class="kit-left-grp"><span class="kit-knum">2</span><span>' + esc(isFB ? t('kitBack') : t('kitRoad')) + '</span></span>' +
-     '<span class="kit-sub">ICON</span>' +
-    '</button>' +
-    '<button type="button" class="kit-card-btn" data-kit="dual" aria-pressed="' + (state.kitMode === 'dual') + '"' + (hasHR ? '' : ' disabled') + '>' +
-     '<span class="kit-left-grp"><span class="kit-knum">3</span><span>' + esc(t('kitDual')) + '</span></span>' +
-     '<span class="kit-sub">SIDE BY SIDE</span>' +
-    '</button>' +
-    '<button type="button" class="kit-card-btn" data-kit="theme" aria-pressed="' + (state.kitMode === 'theme') + '"' + (hasTh ? '' : ' disabled') + '>' +
-     '<span class="kit-left-grp"><span class="kit-knum">4</span><span>' + esc(hasTh ? t('kitTheme') : t('kitThemeNA')) + '</span></span>' +
-     '<span class="kit-sub">CITY EDITION</span>' +
-    '</button>' +
-   '</div>' +
-
-   '<div class="uni-sub-actions">' +
-    '<button type="button" class="icon-pill" data-goto-step="1">← ' + esc(t('backTeam')) + '</button>' +
-    (hasBothCourts ? '<button type="button" class="icon-pill" data-swap-court="1">🏟️ ' + esc(state.courtMode === 'court_main' ? t('courtTheme') : t('courtMain')) + '</button>' : '') +
-    (primSvg ? '<a class="icon-pill" href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
-    '<button type="button" class="icon-pill" data-open-info="1">📋 ' + esc(t('infoBtn')) + '</button>' +
-   '</div>' +
-  '</div>' +
-
-  '<div class="uni-right-stage">' +
-   '<button type="button" class="big-nav-arrow" data-step-kit="-1" aria-label="Previous uniform">◀</button>' +
-   '<div class="uni-3d-card' + (isWide ? ' is-wide' : '') + '" id="uni3dCard" data-lb-slot="jersey" role="button" tabindex="0">' +
-    '<div class="uni-crop mode-' + esc(state.kitMode) + '" id="uniCrop">' +
-     (kitSrc ? '<img id="uniImg" src="' + esc(kitSrc) + '" alt="' + esc(name + ' ' + kitLabel) + '">' : '') +
+   '<div class="uni-stage-row">' +
+    '<button type="button" class="big-nav-arrow" data-step-kit="-1" aria-label="Previous uniform">◀</button>' +
+    '<div class="uni-3d-card' + (isWide ? ' is-wide' : '') + '" id="uni3dCard" data-lb-slot="jersey" role="button" tabindex="0">' +
+     '<div class="uni-crop mode-' + esc(state.kitMode) + '" id="uniCrop">' +
+      (kitSrc ? '<img id="uniImg" src="' + esc(kitSrc) + '" alt="' + esc(name + ' ' + kitLabel) + '">' : '') +
+     '</div>' +
+     '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(kitLabel) + '</span></span>' +
     '</div>' +
-    '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(kitLabel) + '</span></span>' +
+    '<button type="button" class="big-nav-arrow" data-step-kit="1" aria-label="Next uniform">▶</button>' +
    '</div>' +
-   '<button type="button" class="big-nav-arrow" data-step-kit="1" aria-label="Next uniform">▶</button>' +
+
+   '<div class="kit-pill-bar" role="group" aria-label="Select uniform">' +
+    '<button type="button" class="kit-pill-btn" data-kit="home" aria-pressed="' + (state.kitMode === 'home') + '"' + (hasHR ? '' : ' disabled') + '>' + esc(isFB ? t('kitFront') : t('kitHome')) + '</button>' +
+    '<button type="button" class="kit-pill-btn" data-kit="road" aria-pressed="' + (state.kitMode === 'road') + '"' + (hasHR ? '' : ' disabled') + '>' + esc(isFB ? t('kitBack') : t('kitRoad')) + '</button>' +
+    '<button type="button" class="kit-pill-btn" data-kit="dual" aria-pressed="' + (state.kitMode === 'dual') + '"' + (hasHR ? '' : ' disabled') + '>' + esc(t('kitDual')) + '</button>' +
+    '<button type="button" class="kit-pill-btn" data-kit="theme" aria-pressed="' + (state.kitMode === 'theme') + '"' + (hasTh ? '' : ' disabled') + '>' + esc(hasTh ? t('kitTheme') : t('kitThemeNA')) + '</button>' +
+   '</div>' +
+   '<div class="uni-tap-hint">' + esc(t('uniTapHint')) + '</div>' +
   '</div>';
 
  updateCounter(list, tm);
@@ -1728,6 +1709,11 @@ document.addEventListener('click', function(e){
 
  var lb = e.target.closest('[data-lb-slot]');
  if (lb){ openLightbox(lb.getAttribute('data-lb-slot')); return; }
+
+ /* Step 2 (Uniform Popover): tapping empty court floor outside the popover returns to Step 1 */
+ if (state.step === 2 && !e.target.closest('#uniPopover') && !e.target.closest('.hud-top') && !e.target.closest('.step-bar') && !e.target.closest('.hud-bottom')){
+  gotoStep(1); return;
+ }
 });
 
 document.addEventListener('keydown', function(e){
