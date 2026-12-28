@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>運動設計實驗室｜BEBENO go</title>
-<meta name="description" content="BEBENO 運動設計實驗室：NBA 2K 電玩選隊體驗，全螢幕球場背景，先選球隊 Logo、再選主客場與主題球衣。">
+<meta name="description" content="BEBENO 運動設計實驗室：3D 透視球場互動電玩選隊介面，先選球隊 Logo、再選主客場與主題球衣。">
 <link rel="canonical" href="https://bebenogo.com/sports-lab/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="運動設計實驗室｜BEBENO go">
-<meta property="og:description" content="全螢幕電玩選隊程式體驗：背景即時呈現主場球場，先選球隊 Logo、再切換主客場與主題球衣。">
+<meta property="og:description" content="3D 透視球場電玩選隊體驗：不遮擋球場主視覺，先選大型立體隊徽，再切換主客場與主題球衣。">
 <meta property="og:url" content="https://bebenogo.com/sports-lab/">
 <meta property="og:image" content="https://bebenogo.com/logo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07090f">
+<meta name="theme-color" content="#06080f">
 <link rel="icon" type="image/png" href="/icon-64.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="../team/fonts/anek-latin-var.woff2" crossorigin>
@@ -22,18 +22,20 @@
 <style>
 @font-face{font-family:"Anek Latin";src:url(../team/fonts/anek-latin-var.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 :root{
- --bg:#06080d;
- --glass:rgba(9,12,20,.74);
- --glass-hi:rgba(15,20,32,.88);
+ --bg:#05070d;
  --ivory:#f5f2eb;
- --muted:#a6b0c2;
+ --muted:#a8b2c4;
  --dim:#6a7488;
- --line:rgba(255,255,255,.14);
- --line-hi:rgba(255,255,255,.28);
+ --line:rgba(255,255,255,.15);
+ --line-hi:rgba(255,255,255,.32);
  --t-accent:#ff5a1f;
  --t-accent2:#00b4d8;
  --t-accent-rgb:255,90,31;
  --t-accent2-rgb:0,180,216;
+ --cam-rx:0deg;
+ --cam-ry:0deg;
+ --cam-tx:0px;
+ --cam-ty:0px;
  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
  --f-disp:"Anek Latin","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
@@ -57,75 +59,100 @@ h1,h2,h3,p{margin:0}
 .num{font-family:var(--f-disp);font-stretch:115%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 
 /* =========================================================
-   FULLSCREEN GAME VIEWPORT (100vw x 100vh)
+   FULLSCREEN 3D ARENA VIEWPORT (100vw x 100vh)
    ========================================================= */
 .game-app{
  position:relative;
  width:100vw;height:100vh;height:100dvh;
  display:flex;flex-direction:column;
  overflow:hidden;
- background:#05070c;
+ background:radial-gradient(ellipse 90% 55% at 50% 0%,#121828 0%,#05070d 72%);
 }
 
-/* LIVE FULL-BLEED COURT / STADIUM BACKDROP */
-.court-bg-wrap{
- position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
- perspective:1200px;
+/* 3D PERSPECTIVE COURT FLOOR STAGE */
+.arena-3d-scene{
+ position:absolute;inset:0;z-index:0;
+ overflow:hidden;pointer-events:none;
+ perspective:1050px;
+ perspective-origin:56% 40%;
 }
-.court-bg-img{
- position:absolute;inset:-4%;
+.arena-3d-rig{
+ position:absolute;inset:0;
+ transform-style:preserve-3d;
+ transform:
+  rotateX(calc(32deg + var(--cam-rx)))
+  rotateY(var(--cam-ry))
+  translate3d(calc(5% + var(--cam-tx)),calc(7% + var(--cam-ty)),-40px)
+  scale(1.16);
+ transition:transform .28s ease-out;
+}
+.court-floor-plane{
+ position:absolute;
+ left:4%;right:-6%;top:6%;bottom:-8%;
+ border-radius:20px;
  background-position:center center;
  background-size:cover;
  background-repeat:no-repeat;
- opacity:.72;
- filter:saturate(1.18) contrast(1.06);
- transform:scale(1.05);
- transition:opacity .5s ease,transform .75s cubic-bezier(.22,1,.36,1),filter .5s ease;
- animation:courtFloat 24s ease-in-out infinite alternate;
+ opacity:.92;
+ filter:saturate(1.16) contrast(1.06);
+ box-shadow:
+  0 40px 100px rgba(0,0,0,.92),
+  0 0 0 2px rgba(var(--t-accent-rgb),.45),
+  0 0 70px rgba(var(--t-accent-rgb),.28);
+ transition:opacity .5s ease,filter .5s ease,box-shadow .5s ease;
 }
-.court-bg-img.is-fallback{
- opacity:.22;
- background-size:min(520px,62vw);
- filter:blur(2px) saturate(1.2);
+.court-floor-plane.is-fallback{
+ opacity:.28;
+ background-size:min(480px,52vw);
+ background-color:#0b0f1b;
 }
-@keyframes courtFloat{
- 0%{transform:scale(1.04) translate3d(-1%,-0.6%,0)}
- 100%{transform:scale(1.11) translate3d(1%,0.6%,0)}
-}
-.court-lights{
- position:absolute;inset:0;
+/* Specular Hardwood / Ice / Turf 3D Glare Sheen */
+.court-floor-sheen{
+ position:absolute;inset:0;border-radius:20px;
  background:
-  radial-gradient(ellipse 64% 55% at 50% 10%,rgba(var(--t-accent-rgb),.34),transparent 65%),
-  radial-gradient(ellipse 52% 50% at 15% 85%,rgba(var(--t-accent2-rgb),.26),transparent 62%),
-  radial-gradient(ellipse 52% 50% at 85% 85%,rgba(var(--t-accent-rgb),.22),transparent 62%),
-  radial-gradient(circle at 50% 48%,rgba(5,7,12,.14) 0%,rgba(5,7,12,.68) 72%,rgba(5,7,12,.92) 100%);
- transition:opacity .4s ease;
+  linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.02) 38%,transparent 55%,rgba(var(--t-accent-rgb),.14) 100%),
+  radial-gradient(ellipse 65% 55% at 52% 48%,transparent 48%,rgba(5,7,13,.65) 100%);
+}
+/* Stadium Overhead Spotlights (outside 3D plane so they beam down from ceiling) */
+.stadium-beams{
+ position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:
+  radial-gradient(ellipse 55% 42% at 62% 8%,rgba(var(--t-accent-rgb),.26),transparent 68%),
+  radial-gradient(ellipse 46% 38% at 20% 10%,rgba(var(--t-accent2-rgb),.22),transparent 65%),
+  linear-gradient(90deg,rgba(5,7,13,.76) 0%,rgba(5,7,13,.38) 34%,rgba(5,7,13,.06) 62%,rgba(5,7,13,.22) 100%),
+  linear-gradient(180deg,rgba(5,7,13,.72) 0%,rgba(5,7,13,.08) 26%,rgba(5,7,13,.05) 74%,rgba(5,7,13,.88) 100%);
+ transition:opacity .45s ease;
 }
 .court-watermark{
- position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) skewX(-10deg);
+ position:absolute;right:4%;top:11%;z-index:1;pointer-events:none;
  font-family:var(--f-disp);font-weight:900;font-style:italic;
- font-size:clamp(8rem,26vw,22rem);line-height:.85;letter-spacing:.04em;
- color:rgba(255,255,255,.045);
- white-space:nowrap;pointer-events:none;
- transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1);
+ font-size:clamp(5.5rem,14vw,12rem);line-height:.82;letter-spacing:.04em;
+ color:rgba(255,255,255,.055);
+ transform:skewX(-10deg);
+ transition:opacity .4s ease;
 }
 .arena-flash{
- position:absolute;inset:0;pointer-events:none;
+ position:absolute;inset:0;z-index:2;pointer-events:none;
  background:linear-gradient(108deg,transparent 28%,rgba(var(--t-accent-rgb),.34) 50%,transparent 72%);
  transform:translateX(-120%);opacity:0;
 }
-.arena-flash.go{animation:flashWipe .52s cubic-bezier(.22,1,.36,1)}
+.arena-flash.go{animation:flashWipe .5s cubic-bezier(.22,1,.36,1)}
 @keyframes flashWipe{
  0%{transform:translateX(-120%);opacity:.95}
  100%{transform:translateX(120%);opacity:0}
 }
 
-/* PURE ARENA CAM MODE (inspect unobstructed court) */
-.game-app.arena-cam .court-bg-img{
- inset:0;opacity:1;background-size:contain;background-color:#05070c;
- animation:none;transform:none;filter:saturate(1.06) contrast(1.03);
+/* PURE ARENA CAM MODE (flattens 3D court smoothly to full top-down unobstructed view) */
+.game-app.arena-cam .arena-3d-rig{
+ transform:rotateX(0deg) rotateY(0deg) translate3d(0,0,0) scale(1);
+ transition:transform .55s cubic-bezier(.22,1,.36,1);
 }
-.game-app.arena-cam .court-lights,
+.game-app.arena-cam .court-floor-plane{
+ left:0;right:0;top:0;bottom:0;border-radius:0;
+ background-size:contain;background-color:#05070d;opacity:1;box-shadow:none;
+}
+.game-app.arena-cam .court-floor-sheen,
+.game-app.arena-cam .stadium-beams,
 .game-app.arena-cam .court-watermark{opacity:0}
 .game-app.arena-cam .hud-top,
 .game-app.arena-cam .stage-main,
@@ -148,8 +175,7 @@ h1,h2,h3,p{margin:0}
 .hud-top{
  position:relative;z-index:20;
  display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:12px clamp(14px,2.4vw,28px) 8px;
- background:linear-gradient(180deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,0) 100%);
+ padding:12px clamp(14px,2.4vw,28px) 6px;
  transition:opacity .3s,transform .3s;
  flex-shrink:0;
 }
@@ -167,219 +193,202 @@ h1,h2,h3,p{margin:0}
 }
 .hud-brand-title{font-size:.9rem;font-weight:900;white-space:nowrap}
 
-/* Step Indicator + League Shoulder Tabs */
 .hud-center{
- display:flex;align-items:center;gap:8px;
+ display:flex;align-items:center;gap:7px;
  overflow-x:auto;scrollbar-width:none;min-width:0;
 }
 .hud-center::-webkit-scrollbar{display:none}
 .shoulder-key{
- font-family:var(--f-disp);font-size:.7rem;font-weight:900;
+ font-family:var(--f-disp);font-size:.68rem;font-weight:900;
  padding:3px 7px;border-radius:5px;
  background:rgba(255,255,255,.12);color:var(--ivory);
  border:1px solid var(--line);flex-shrink:0;
 }
 .league-tab{
- padding:6px 13px;border-radius:6px;
- font-size:.8rem;font-weight:800;white-space:nowrap;
- color:var(--muted);background:rgba(10,14,22,.68);
+ padding:6px 12px;border-radius:6px;
+ font-size:.79rem;font-weight:800;white-space:nowrap;
+ color:var(--muted);background:rgba(8,12,20,.74);backdrop-filter:blur(8px);
  border:1px solid var(--line);
  transform:skewX(-10deg);
  transition:all .16s ease;
 }
 .league-tab span{display:inline-flex;align-items:center;gap:5px;transform:skewX(10deg)}
-.league-tab:hover{color:var(--ivory);border-color:var(--line-hi);background:rgba(22,28,42,.85)}
+.league-tab:hover{color:var(--ivory);border-color:var(--line-hi);background:rgba(20,26,40,.9)}
 .league-tab[aria-pressed="true"]{
  background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
  box-shadow:0 0 20px rgba(var(--t-accent-rgb),.5);
 }
-.league-tab .cnt{
- font-family:var(--f-disp);font-size:.7rem;font-weight:800;
- opacity:.8;
-}
+.league-tab .cnt{font-family:var(--f-disp);font-size:.7rem;font-weight:800;opacity:.82}
 
 .hud-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .icon-pill{
  height:34px;padding:0 11px;border-radius:999px;
- background:rgba(10,14,22,.72);backdrop-filter:blur(10px);
+ background:rgba(8,12,20,.78);backdrop-filter:blur(10px);
  border:1px solid var(--line);color:var(--ivory);
  font-size:.76rem;font-weight:800;white-space:nowrap;
  display:inline-flex;align-items:center;gap:5px;
  transition:all .16s;
 }
-.icon-pill:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.22)}
+.icon-pill:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.24)}
 .icon-pill[aria-pressed="true"]{background:var(--t-accent);border-color:var(--t-accent);color:#06080d}
 
 /* =========================================================
-   MAIN CENTER STAGE (SWITCHES BETWEEN STEP 1 & STEP 2)
+   MAIN STAGE (ASYMMETRIC LAYOUT: COURT CENTER STAYS OPEN!)
    ========================================================= */
 .stage-main{
  position:relative;z-index:10;
  flex:1;min-height:0;
  display:flex;flex-direction:column;
- padding:0 clamp(14px,3vw,36px);
+ padding:0 clamp(14px,2.8vw,36px);
  transition:opacity .3s,transform .3s;
 }
 
-/* STEP BREADCRUMB PILLS */
 .step-bar{
- display:flex;align-items:center;justify-content:center;gap:10px;
- padding:4px 0 8px;flex-shrink:0;
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;
+ padding:2px 0 8px;flex-shrink:0;
 }
 .step-pill{
  display:inline-flex;align-items:center;gap:7px;
- padding:5px 14px;border-radius:999px;
- font-size:.78rem;font-weight:800;letter-spacing:.04em;
- background:rgba(8,11,18,.68);border:1px solid var(--line);color:var(--muted);
+ padding:5px 13px;border-radius:999px;
+ font-size:.76rem;font-weight:800;letter-spacing:.04em;
+ background:rgba(8,11,18,.74);backdrop-filter:blur(8px);
+ border:1px solid var(--line);color:var(--muted);
  transition:all .2s;
 }
 .step-pill.active{
- background:rgba(var(--t-accent-rgb),.22);
+ background:rgba(var(--t-accent-rgb),.24);
  border-color:var(--t-accent);color:var(--ivory);
- box-shadow:0 0 18px rgba(var(--t-accent-rgb),.32);
+ box-shadow:0 0 18px rgba(var(--t-accent-rgb),.36);
 }
 .step-num{
- font-family:var(--f-disp);font-size:.72rem;font-weight:900;
- width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
- background:rgba(255,255,255,.12);color:var(--ivory);
+ font-family:var(--f-disp);font-size:.7rem;font-weight:900;
+ width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(255,255,255,.14);color:var(--ivory);
 }
 .step-pill.active .step-num{background:var(--t-accent);color:#06080d}
 .step-sep{color:var(--dim);font-weight:900;font-size:.82rem}
 
 /* =========================================================
-   STEP 1: TEAM SELECT (SELECT LOGO OVER LIVE COURT)
+   STEP 1: TEAM SELECT — LEFT 3D HERO LOGOS + OPEN 3D COURT RIGHT
    ========================================================= */
 .view-team{
  flex:1;min-height:0;
  display:flex;flex-direction:column;justify-content:space-between;
+}
+.team-arena-split{
+ flex:1;min-height:0;
+ display:grid;
+ grid-template-columns:minmax(360px,540px) minmax(0,1fr);
+ gap:20px;
  align-items:center;
 }
-.team-hero-center{
- flex:1;min-height:0;width:100%;max-width:1180px;
- display:flex;align-items:center;justify-content:space-between;gap:16px;
+/* Left Floating 3D Franchise Showcase */
+.left-3d-panel{
+ display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.8vh,16px);
+ animation:slideIn3D .42s cubic-bezier(.22,1,.36,1);
+ perspective:900px;
 }
-.big-nav-arrow{
- width:56px;height:56px;border-radius:50%;flex-shrink:0;
- background:rgba(8,11,18,.72);backdrop-filter:blur(10px);
- border:1.5px solid var(--line-hi);color:var(--ivory);
- font-size:1.5rem;font-weight:900;display:grid;place-items:center;
- transition:all .18s ease;
- box-shadow:0 10px 28px rgba(0,0,0,.5);
-}
-.big-nav-arrow:hover{
- background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
- transform:scale(1.08);
- box-shadow:0 0 28px rgba(var(--t-accent-rgb),.65);
+@keyframes slideIn3D{
+ 0%{opacity:.15;transform:translateX(-24px) rotateY(8deg)}
+ 100%{opacity:1;transform:translateX(0) rotateY(0)}
 }
 
-.team-showcase-core{
- flex:1;min-width:0;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;gap:clamp(10px,1.8vh,18px);
- animation:popStage .38s cubic-bezier(.22,1,.36,1);
-}
-@keyframes popStage{
- 0%{opacity:.2;transform:scale(.94) translateY(10px)}
- 100%{opacity:1;transform:scale(1) translateY(0)}
-}
-
-/* Dual Emblem Medallions (Primary + Secondary/Cap) */
-.emblem-cluster{
- display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,28px);
- flex-wrap:wrap;
+/* BIG 3D Floating Emblem Medallions */
+.emblem-3d-row{
+ display:flex;align-items:flex-end;gap:16px;
+ transform-style:preserve-3d;
 }
 .medallion{
- position:relative;
- display:flex;flex-direction:column;align-items:center;gap:8px;
+ display:flex;flex-direction:column;align-items:center;gap:7px;
+ transform-style:preserve-3d;
 }
 .medallion-ring{
  position:relative;
- width:clamp(150px,22vh,228px);
- height:clamp(150px,22vh,228px);
- border-radius:28px;
- padding:12px;
- background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.16),rgba(10,14,22,.82) 72%);
- border:2.5px solid rgba(var(--t-accent-rgb),.85);
+ width:clamp(190px,27vh,272px);
+ height:clamp(190px,27vh,272px);
+ border-radius:30px;padding:12px;
+ background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(10,14,24,.78) 65%);
+ border:2.5px solid rgba(var(--t-accent-rgb),.9);
  box-shadow:
-  0 20px 55px rgba(0,0,0,.72),
-  0 0 42px rgba(var(--t-accent-rgb),.38),
-  inset 0 1px 0 rgba(255,255,255,.3);
+  0 28px 60px rgba(0,0,0,.78),
+  0 0 46px rgba(var(--t-accent-rgb),.44),
+  inset 0 2px 0 rgba(255,255,255,.35);
  display:flex;align-items:center;justify-content:center;
  cursor:pointer;
+ transform-style:preserve-3d;
+ transform:rotateY(7deg) rotateX(3deg);
  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
+ animation:float3D 5.2s ease-in-out infinite;
 }
 .medallion-ring:hover{
- transform:translateY(-6px) scale(1.04);
- box-shadow:
-  0 28px 65px rgba(0,0,0,.8),
-  0 0 56px rgba(var(--t-accent-rgb),.58);
+ transform:rotateY(0deg) rotateX(0deg) translateY(-6px) scale(1.04);
+ box-shadow:0 34px 72px rgba(0,0,0,.85),0 0 64px rgba(var(--t-accent-rgb),.65);
+}
+@keyframes float3D{
+ 0%,100%{transform:rotateY(7deg) rotateX(3deg) translateY(0)}
+ 50%{transform:rotateY(4deg) rotateX(5deg) translateY(-7px)}
 }
 .medallion-ring img{
- width:100%;height:100%;object-fit:contain;border-radius:18px;
- filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));
+ width:100%;height:100%;object-fit:contain;border-radius:20px;
+ filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));
+ transform:translateZ(18px);
 }
 .medallion.secondary .medallion-ring{
- width:clamp(104px,15vh,152px);
- height:clamp(104px,15vh,152px);
- border-radius:50%;
- padding:10px;
- border-color:rgba(var(--t-accent2-rgb),.75);
- box-shadow:
-  0 16px 40px rgba(0,0,0,.65),
-  0 0 28px rgba(var(--t-accent2-rgb),.3);
+ width:clamp(124px,17vh,168px);
+ height:clamp(124px,17vh,168px);
+ border-radius:50%;padding:10px;
+ border-color:rgba(var(--t-accent2-rgb),.85);
+ box-shadow:0 22px 46px rgba(0,0,0,.7),0 0 32px rgba(var(--t-accent2-rgb),.36);
+ animation-delay:-1.8s;
 }
 .medallion.secondary .medallion-ring img{border-radius:50%}
 .medallion-tag{
- font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.14em;
+ font-family:var(--f-disp);font-size:.69rem;font-weight:800;letter-spacing:.13em;
  text-transform:uppercase;color:var(--ivory);
  padding:3px 10px;border-radius:999px;
- background:rgba(8,11,18,.82);border:1px solid var(--line);
+ background:rgba(7,10,16,.84);backdrop-filter:blur(8px);
+ border:1px solid var(--line);
  display:inline-flex;align-items:center;gap:6px;
 }
-.medallion-tag a{
- color:var(--t-accent);font-weight:900;text-decoration:underline;
-}
+.medallion-tag a{color:var(--t-accent);font-weight:900;text-decoration:underline}
 
-/* Broadcast Team Nameplate */
-.team-nameplate{
- display:flex;flex-direction:column;align-items:center;gap:5px;
- max-width:740px;
+/* Left-Aligned Broadcast Chyron (NEVER blocks center court!) */
+.chyron-box{
+ display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+ padding:12px 16px;border-radius:16px;
+ background:linear-gradient(120deg,rgba(7,10,18,.82),rgba(7,10,18,.52));
+ backdrop-filter:blur(10px);
+ border:1px solid var(--line);
+ border-left:4px solid var(--t-accent);
+ box-shadow:0 16px 40px rgba(0,0,0,.52);
+ max-width:100%;
 }
-.np-meta{
- display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
- font-size:.8rem;font-weight:800;color:var(--ivory);
-}
+.np-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.76rem;font-weight:800}
 .np-sport{
  background:var(--t-accent);color:#06080d;
- padding:2px 10px;border-radius:4px;transform:skewX(-10deg);
+ padding:2px 9px;border-radius:4px;transform:skewX(-10deg);
  font-family:var(--f-disp);font-weight:900;letter-spacing:.1em;text-transform:uppercase;
 }
 .np-sport span{display:inline-block;transform:skewX(10deg)}
 .np-chip{
- padding:2px 9px;border-radius:4px;
- background:rgba(8,11,18,.78);border:1px solid var(--line);
+ padding:2px 8px;border-radius:4px;
+ background:rgba(255,255,255,.08);border:1px solid var(--line);
 }
-.team-nameplate h1{
- font-size:clamp(1.8rem,4.4vw,3.4rem);
- font-weight:900;line-height:1.08;letter-spacing:-.01em;
- text-shadow:0 8px 32px rgba(0,0,0,.85),0 0 24px rgba(var(--t-accent-rgb),.35);
+.chyron-box h1{
+ font-size:clamp(1.65rem,3.1vw,2.75rem);
+ font-weight:900;line-height:1.1;letter-spacing:-.01em;
+ text-shadow:0 4px 20px rgba(0,0,0,.8);
 }
-.np-tagline{
- font-size:clamp(.86rem,1.2vw,1.02rem);color:#e6e2d8;font-weight:700;
- text-shadow:0 2px 14px rgba(0,0,0,.9);
-}
+.np-tagline{font-size:.86rem;color:#e4e0d6;font-weight:700;line-height:1.45}
 
-/* Primary Console CTA */
-.cta-row{
- display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
-}
+.cta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn-confirm{
- display:inline-flex;align-items:center;gap:10px;
- padding:13px 30px;border-radius:10px;
+ display:inline-flex;align-items:center;gap:9px;
+ padding:12px 24px;border-radius:10px;
  background:linear-gradient(135deg,var(--t-accent),rgba(var(--t-accent-rgb),.82));
- color:#06080d;font-size:1rem;font-weight:900;letter-spacing:.04em;
+ color:#06080d;font-size:.94rem;font-weight:900;letter-spacing:.03em;
  transform:skewX(-8deg);
- box-shadow:0 12px 34px rgba(var(--t-accent-rgb),.48),0 0 0 2px rgba(255,255,255,.22) inset;
+ box-shadow:0 12px 34px rgba(var(--t-accent-rgb),.5),0 0 0 2px rgba(255,255,255,.22) inset;
  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
 }
 .btn-confirm>*{transform:skewX(8deg)}
@@ -389,132 +398,208 @@ h1,h2,h3,p{margin:0}
  box-shadow:0 16px 42px rgba(var(--t-accent-rgb),.68);
 }
 .btn-confirm .key-badge{
- font-family:var(--f-disp);font-size:.72rem;font-weight:900;
- padding:2px 7px;border-radius:4px;
+ font-family:var(--f-disp);font-size:.7rem;font-weight:900;
+ padding:2px 6px;border-radius:4px;
  background:rgba(6,8,13,.24);color:#06080d;
 }
 .btn-ghost{
- display:inline-flex;align-items:center;gap:6px;
- padding:11px 16px;border-radius:10px;
- background:rgba(8,11,18,.78);backdrop-filter:blur(10px);
+ display:inline-flex;align-items:center;gap:5px;
+ padding:10px 13px;border-radius:10px;
+ background:rgba(7,10,18,.8);backdrop-filter:blur(10px);
  border:1px solid var(--line-hi);color:var(--ivory);
- font-size:.84rem;font-weight:800;
- transition:all .16s;
+ font-size:.8rem;font-weight:800;transition:all .16s;
 }
-.btn-ghost:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.22)}
+.btn-ghost:hover{border-color:var(--t-accent);background:rgba(var(--t-accent-rgb),.24)}
 
-/* Bottom Logo Carousel Wheel (Step 1) */
+/* Right Side of Step 1: Open Court Window + Minimal Floating Arrows */
+.right-open-court{
+ height:100%;
+ display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;
+ pointer-events:none;padding:6px 0;
+}
+.court-live-pill{
+ pointer-events:auto;
+ display:inline-flex;align-items:center;gap:8px;
+ padding:6px 12px;border-radius:999px;
+ background:rgba(7,10,18,.76);backdrop-filter:blur(10px);
+ border:1px solid rgba(var(--t-accent-rgb),.45);
+ font-size:.76rem;font-weight:800;color:var(--ivory);
+}
+.court-live-pill i{
+ width:8px;height:8px;border-radius:50%;background:var(--t-accent);
+ box-shadow:0 0 10px var(--t-accent);display:inline-block;
+}
+.nav-pair{
+ pointer-events:auto;
+ display:flex;align-items:center;gap:10px;
+}
+.big-nav-arrow{
+ width:48px;height:48px;border-radius:50%;flex-shrink:0;
+ background:rgba(7,10,18,.78);backdrop-filter:blur(10px);
+ border:1.5px solid var(--line-hi);color:var(--ivory);
+ font-size:1.25rem;font-weight:900;display:grid;place-items:center;
+ transition:all .18s ease;
+ box-shadow:0 10px 28px rgba(0,0,0,.5);
+}
+.big-nav-arrow:hover{
+ background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
+ transform:scale(1.08);
+ box-shadow:0 0 26px rgba(var(--t-accent-rgb),.65);
+}
+
+/* Bottom 3D Logo Carousel Wheel */
 .logo-wheel-wrap{
- width:100%;max-width:1280px;
- padding:6px 0 8px;flex-shrink:0;
+ width:100%;
+ padding:4px 0 6px;flex-shrink:0;
+ perspective:800px;
 }
 .logo-wheel{
  display:flex;align-items:center;gap:12px;
  overflow-x:auto;scroll-behavior:smooth;
- scrollbar-width:none;padding:12px 14px 8px;
+ scrollbar-width:none;padding:10px 10px 6px;
 }
 .logo-wheel::-webkit-scrollbar{display:none}
 .wheel-item{
- position:relative;flex:0 0 auto;
- width:78px;
- display:flex;flex-direction:column;align-items:center;gap:5px;
- opacity:.62;transform:scale(.88);
+ position:relative;flex:0 0 auto;width:76px;
+ display:flex;flex-direction:column;align-items:center;gap:4px;
+ opacity:.68;transform:scale(.88) rotateX(10deg);
  transition:all .22s cubic-bezier(.22,1,.36,1);
 }
-.wheel-item:hover{opacity:.92;transform:scale(.98)}
-.wheel-item.active{opacity:1;transform:scale(1.16);z-index:4}
+.wheel-item:hover{opacity:.95;transform:scale(1) rotateX(0deg)}
+.wheel-item.active{opacity:1;transform:scale(1.18) translateY(-4px) rotateX(0deg);z-index:4}
 .wheel-orb{
- width:66px;height:66px;border-radius:16px;padding:5px;
- background:rgba(12,16,26,.88);
+ width:64px;height:64px;border-radius:15px;padding:5px;
+ background:rgba(10,14,24,.9);
  border:2px solid var(--line);
  display:flex;align-items:center;justify-content:center;
  transition:border-color .2s,box-shadow .2s;
 }
 .wheel-item.active .wheel-orb{
  border-color:var(--item-accent,var(--t-accent));
- box-shadow:0 0 24px rgba(var(--t-accent-rgb),.6),0 10px 22px rgba(0,0,0,.65);
+ box-shadow:0 0 24px rgba(var(--t-accent-rgb),.65),0 10px 22px rgba(0,0,0,.7);
 }
 .wheel-orb img{width:100%;height:100%;object-fit:contain;border-radius:10px}
 .wheel-code{
- font-family:var(--f-disp);font-size:.72rem;font-weight:900;letter-spacing:.08em;
- color:var(--ivory);text-shadow:0 2px 8px rgba(0,0,0,.9);
+ font-family:var(--f-disp);font-size:.7rem;font-weight:900;letter-spacing:.08em;
+ color:var(--ivory);text-shadow:0 2px 8px rgba(0,0,0,.95);
 }
 
 /* =========================================================
-   STEP 2: UNIFORM SELECT (LOCKER ROOM OVER LIVE COURT)
+   STEP 2: UNIFORM SELECT — COMPACT 3D FLOATING JERSEY (DOES NOT COVER COURT!)
    ========================================================= */
 .view-uniform{
- flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto;
- display:flex;flex-direction:column;justify-content:space-between;
- gap:10px;
- animation:slideUpIn .36s cubic-bezier(.22,1,.36,1);
-}
-@keyframes slideUpIn{
- 0%{opacity:.2;transform:translateY(16px)}
- 100%{opacity:1;transform:translateY(0)}
+ flex:1;min-height:0;
+ display:grid;
+ grid-template-columns:minmax(290px,380px) minmax(0,1fr);
+ gap:clamp(16px,3vw,42px);
+ align-items:center;
+ padding-bottom:10px;
+ animation:slideIn3D .38s cubic-bezier(.22,1,.36,1);
 }
 
-/* Top Broadcast Locked-Team Strip (Step 2) */
-.uni-top-strip{
- display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
- flex-shrink:0;
+/* Left Locker Control Column */
+.uni-left-col{
+ display:flex;flex-direction:column;gap:12px;
 }
-.locked-team-badge{
+.locked-team-card{
  display:flex;align-items:center;gap:12px;
- padding:8px 14px 8px 10px;border-radius:14px;
- background:rgba(8,11,18,.82);backdrop-filter:blur(12px);
- border:1px solid rgba(var(--t-accent-rgb),.55);
- box-shadow:0 10px 30px rgba(0,0,0,.5);
+ padding:12px 14px;border-radius:16px;
+ background:rgba(7,10,18,.84);backdrop-filter:blur(12px);
+ border:1px solid rgba(var(--t-accent-rgb),.6);
+ box-shadow:0 14px 36px rgba(0,0,0,.55);
 }
-.lt-logos{display:flex;align-items:center;gap:6px}
+.lt-logos{display:flex;align-items:center;gap:7px;flex-shrink:0}
 .lt-logos button{
- width:46px;height:46px;border-radius:10px;padding:3px;
- background:rgba(255,255,255,.08);border:1px solid var(--line);
+ width:58px;height:58px;border-radius:12px;padding:4px;
+ background:rgba(255,255,255,.1);border:1.5px solid var(--line);
  display:grid;place-items:center;transition:transform .16s,border-color .16s;
 }
+.lt-logos button.cap{width:44px;height:44px;border-radius:50%}
 .lt-logos button:hover{transform:scale(1.08);border-color:var(--t-accent)}
-.lt-logos button img{width:100%;height:100%;object-fit:contain;border-radius:7px}
-.lt-info{display:flex;flex-direction:column;line-height:1.2}
+.lt-logos button img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.lt-logos button.cap img{border-radius:50%}
+.lt-info{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .lt-code{font-family:var(--f-disp);font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--t-accent)}
-.lt-name{font-size:1.05rem;font-weight:900}
-.lt-venue{font-size:.74rem;color:var(--muted)}
+.lt-name{font-size:1.12rem;font-weight:900}
+.lt-venue{font-size:.74rem;color:var(--muted);margin-top:2px}
 
-.uni-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
-/* Center Huge Uniform Spotlight Stage */
-.uni-center-stage{
- flex:1;min-height:0;
- display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,28px);
- position:relative;
+/* Stacked 2K Uniform Menu */
+.kit-menu-stack{
+ display:flex;flex-direction:column;gap:8px;
 }
-.uni-frame-shell{
+.kit-card-btn{
+ width:100%;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:11px 16px;border-radius:11px;
+ background:rgba(8,12,22,.82);backdrop-filter:blur(10px);
+ border:1.5px solid var(--line);color:var(--muted);
+ font-size:.88rem;font-weight:800;
+ transform:skewX(-6deg);
+ transition:all .18s ease;
+}
+.kit-card-btn>*{transform:skewX(6deg)}
+.kit-card-btn:hover:not([disabled]){
+ color:var(--ivory);border-color:var(--line-hi);background:rgba(22,28,44,.92);
+ transform:skewX(-6deg) translateX(5px);
+}
+.kit-card-btn[aria-pressed="true"]{
+ background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
+ box-shadow:0 0 26px rgba(var(--t-accent-rgb),.55);
+ transform:skewX(-6deg) translateX(8px);
+}
+.kit-card-btn[disabled]{opacity:.34;cursor:not-allowed}
+.kit-left-grp{display:inline-flex;align-items:center;gap:9px}
+.kit-knum{
+ font-family:var(--f-disp);font-size:.72rem;font-weight:900;
+ padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.14);
+}
+.kit-card-btn[aria-pressed="true"] .kit-knum{background:rgba(6,8,13,.22);color:#06080d}
+.kit-sub{font-family:var(--f-disp);font-size:.7rem;font-weight:800;letter-spacing:.1em;opacity:.75;text-transform:uppercase}
+
+.uni-sub-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
+/* Right Side: COMPACT 3D FLOATING JERSEY (NO GIANT BLACK WALL!) */
+.uni-right-stage{
+ height:100%;min-height:0;
+ display:flex;align-items:center;justify-content:flex-end;
+ padding-right:clamp(0px,3vw,36px);
+ gap:14px;
+ perspective:1000px;
+}
+.uni-3d-card{
  position:relative;
- height:100%;max-height:540px;
- width:min(760px,100%);
+ height:min(540px,68vh);
+ max-width:min(520px,100%);
  display:flex;align-items:center;justify-content:center;
  border-radius:22px;
- padding:clamp(10px,1.6vh,18px);
- background:
-  radial-gradient(ellipse 70% 44% at 50% 4%,rgba(var(--t-accent-rgb),.28),transparent 65%),
-  linear-gradient(180deg,rgba(12,16,26,.68),rgba(6,8,14,.78));
- backdrop-filter:blur(8px);
- border:1.5px solid rgba(var(--t-accent-rgb),.48);
- box-shadow:0 24px 70px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.16);
+ padding:10px;
+ background:rgba(12,16,26,.46);
+ backdrop-filter:blur(6px);
+ border:2px solid rgba(var(--t-accent-rgb),.7);
+ box-shadow:
+  0 32px 70px rgba(0,0,0,.72),
+  0 0 42px rgba(var(--t-accent-rgb),.34),
+  inset 0 1px 0 rgba(255,255,255,.28);
  cursor:zoom-in;
- overflow:hidden;
+ transform-style:preserve-3d;
+ transform:rotateY(-8deg) rotateX(2deg);
+ transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;
 }
-.uni-frame-shell::before{
- content:"";position:absolute;top:0;left:16%;right:16%;height:2px;
- background:linear-gradient(90deg,transparent,var(--t-accent),transparent);
- box-shadow:0 0 18px var(--t-accent);
+.uni-3d-card:hover{
+ transform:rotateY(0deg) rotateX(0deg) scale(1.025);
+ box-shadow:0 38px 82px rgba(0,0,0,.82),0 0 60px rgba(var(--t-accent-rgb),.55);
+}
+.uni-3d-card.is-wide{
+ height:min(430px,56vh);
+ max-width:min(620px,100%);
 }
 .uni-crop{
  height:100%;width:100%;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;position:relative;
+ overflow:hidden;position:relative;border-radius:14px;
 }
 .uni-crop img{
- transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+ transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .25s ease;
  user-select:none;-webkit-user-drag:none;
 }
 .uni-crop.mode-home,
@@ -522,8 +607,6 @@ h1,h2,h3,p{margin:0}
  height:100%;width:auto;max-width:100%;
  aspect-ratio:2/3;
  justify-content:flex-start;
- border-radius:14px;
- box-shadow:0 20px 50px rgba(0,0,0,.62);
 }
 .uni-crop.mode-home img,
 .uni-crop.mode-road img{
@@ -535,103 +618,63 @@ h1,h2,h3,p{margin:0}
 
 .uni-crop.mode-dual img,
 .uni-crop.mode-theme img{
- width:100%;height:100%;object-fit:contain;border-radius:12px;
- filter:drop-shadow(0 18px 38px rgba(0,0,0,.65));
+ width:100%;height:100%;object-fit:contain;
 }
-
 .uni-floating-badge{
- position:absolute;left:16px;bottom:14px;z-index:5;
- padding:5px 12px;border-radius:999px;
- background:rgba(6,8,14,.84);backdrop-filter:blur(8px);
- border:1px solid rgba(var(--t-accent-rgb),.55);
- font-size:.78rem;font-weight:800;color:var(--ivory);
- display:inline-flex;align-items:center;gap:7px;
- pointer-events:none;
+ position:absolute;left:14px;bottom:14px;z-index:5;
+ padding:5px 11px;border-radius:999px;
+ background:rgba(6,8,14,.86);backdrop-filter:blur(8px);
+ border:1px solid rgba(var(--t-accent-rgb),.65);
+ font-size:.75rem;font-weight:800;color:var(--ivory);
+ display:inline-flex;align-items:center;gap:6px;pointer-events:none;
 }
 .uni-floating-badge i{
- width:8px;height:8px;border-radius:50%;background:var(--t-accent);
+ width:7px;height:7px;border-radius:50%;background:var(--t-accent);
  box-shadow:0 0 10px var(--t-accent);display:inline-block;
 }
-.uni-zoom-tag{
- position:absolute;right:14px;bottom:14px;z-index:5;
- padding:5px 11px;border-radius:999px;
- background:rgba(6,8,14,.82);border:1px solid var(--line);
- font-size:.74rem;font-weight:800;color:var(--muted);
-}
-
-/* Bottom Uniform Selection Cards (Association / Icon / Dual / City) */
-.uni-selector-dock{
- display:flex;align-items:center;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:2px 0 6px;flex-shrink:0;
-}
-.kit-card-btn{
- display:flex;align-items:center;gap:9px;
- padding:9px 16px;border-radius:11px;
- background:rgba(10,14,22,.82);backdrop-filter:blur(10px);
- border:1.5px solid var(--line);color:var(--muted);
- font-size:.84rem;font-weight:800;
- transform:skewX(-7deg);
- transition:all .18s ease;
-}
-.kit-card-btn>*{transform:skewX(7deg)}
-.kit-card-btn:hover:not([disabled]){
- color:var(--ivory);border-color:var(--line-hi);background:rgba(24,30,46,.92);
-}
-.kit-card-btn[aria-pressed="true"]{
- background:var(--t-accent);border-color:var(--t-accent);color:#06080d;
- box-shadow:0 0 26px rgba(var(--t-accent-rgb),.55);
-}
-.kit-card-btn[disabled]{opacity:.34;cursor:not-allowed}
-.kit-knum{
- font-family:var(--f-disp);font-size:.72rem;font-weight:900;
- padding:2px 6px;border-radius:4px;
- background:rgba(255,255,255,.12);
-}
-.kit-card-btn[aria-pressed="true"] .kit-knum{background:rgba(6,8,13,.22);color:#06080d}
 
 /* =========================================================
-   BOTTOM CONSOLE CONTROLLER PROMPT BAR
+   BOTTOM CONSOLE PROMPT BAR
    ========================================================= */
 .hud-bottom{
  position:relative;z-index:20;
  display:flex;align-items:center;justify-content:space-between;gap:12px;
  padding:7px clamp(14px,2.4vw,28px);
- background:rgba(5,7,12,.88);backdrop-filter:blur(12px);
+ background:rgba(5,7,12,.86);backdrop-filter:blur(12px);
  border-top:1px solid var(--line);
- font-size:.74rem;color:var(--muted);
+ font-size:.73rem;color:var(--muted);
  flex-shrink:0;transition:opacity .3s,transform .3s;
 }
 .prompt-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .prompt-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .prompt-item kbd{
- font-family:var(--f-disp);font-size:.7rem;font-weight:900;
+ font-family:var(--f-disp);font-size:.69rem;font-weight:900;
  padding:2px 6px;border-radius:4px;
  background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--ivory);
 }
-.hud-bottom-right{
- display:flex;align-items:center;gap:12px;white-space:nowrap;
-}
+.hud-bottom-right{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .hud-bottom-right a{color:var(--muted);font-weight:700}
 .hud-bottom-right a:hover{color:var(--t-accent)}
 
 /* =========================================================
-   OVERLAYS: TEAM INFO DRAWER, FULL ROSTER MODAL, LIGHTBOX
+   FLOATING OVERLAYS (NON-FULLSCREEN COMPACT LIGHTBOX + DRAWER)
    ========================================================= */
 .drawer-backdrop{
  position:fixed;inset:0;z-index:120;
- background:rgba(4,6,10,.68);backdrop-filter:blur(6px);
+ background:rgba(4,6,10,.56);backdrop-filter:blur(5px);
  display:none;justify-content:flex-end;
 }
 .drawer-backdrop.on{display:flex}
 .drawer-panel{
- width:min(420px,92vw);height:100%;
- background:#0c101a;border-left:1px solid var(--line-hi);
+ width:min(400px,92vw);height:100%;
+ background:rgba(11,15,24,.94);backdrop-filter:blur(14px);
+ border-left:1px solid var(--line-hi);
  padding:22px;overflow-y:auto;
  display:flex;flex-direction:column;gap:16px;
  box-shadow:-20px 0 60px rgba(0,0,0,.75);
 }
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.drawer-head h2{font-size:1.15rem;font-weight:900}
+.drawer-head h2{font-size:1.12rem;font-weight:900}
 .close-x{
  width:34px;height:34px;border-radius:50%;
  background:rgba(255,255,255,.08);border:1px solid var(--line);
@@ -645,24 +688,26 @@ h1,h2,h3,p{margin:0}
  font-family:var(--f-disp);font-size:.74rem;color:var(--ivory);
 }
 .sw-pill i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-block}
-.drawer-desc{font-size:.9rem;color:#ced5e2;line-height:1.72}
+.drawer-desc{font-size:.88rem;color:#ced5e2;line-height:1.7}
 .drawer-dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
 .drawer-dl dt{font-size:.7rem;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .drawer-dl dd{margin:2px 0 0;font-size:.88rem;font-weight:800}
 
-/* Full Roster Grid Modal */
 .roster-modal{
  position:fixed;inset:0;z-index:130;
- background:rgba(5,7,12,.92);backdrop-filter:blur(12px);
- display:none;flex-direction:column;
+ background:rgba(5,7,12,.82);backdrop-filter:blur(10px);
+ display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px);
 }
 .roster-modal.on{display:flex}
-.rm-head{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);
+.rm-window{
+ width:min(1120px,100%);max-height:86vh;
+ background:rgba(12,16,26,.95);border:1px solid var(--line-hi);border-radius:20px;
+ display:flex;flex-direction:column;overflow:hidden;
+ box-shadow:0 30px 90px rgba(0,0,0,.85);
 }
-.rm-body{flex:1;overflow-y:auto;padding:20px clamp(16px,3vw,32px)}
-.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.rm-body{flex:1;overflow-y:auto;padding:18px 20px}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:13px}
 .rm-card{
  position:relative;background:#101522;border:1.5px solid var(--line);border-radius:14px;
  overflow:hidden;text-align:left;display:flex;flex-direction:column;
@@ -670,77 +715,90 @@ h1,h2,h3,p{margin:0}
 }
 .rm-card:hover{transform:translateY(-3px);border-color:var(--card-accent,var(--t-accent))}
 .rm-card.active{border-color:var(--card-accent,var(--t-accent));box-shadow:0 0 20px rgba(var(--t-accent-rgb),.3)}
-.rm-mat{
- position:relative;height:130px;display:flex;align-items:center;justify-content:center;padding:14px;
- background:#090c14;overflow:hidden;
-}
+.rm-mat{position:relative;height:122px;display:flex;align-items:center;justify-content:center;padding:12px;background:#090c14;overflow:hidden}
 .rm-mat-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
-.rm-mat img{position:relative;z-index:2;max-height:96px;max-width:78%;object-fit:contain;border-radius:10px}
-.rm-info{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.rm-code{font-family:var(--f-disp);font-size:.7rem;font-weight:800;color:var(--card-accent,var(--t-accent))}
-.rm-name{font-size:.94rem;font-weight:900}
-.rm-city{font-size:.76rem;color:var(--muted)}
+.rm-mat img{position:relative;z-index:2;max-height:92px;max-width:78%;object-fit:contain;border-radius:10px}
+.rm-info{padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.rm-code{font-family:var(--f-disp);font-size:.69rem;font-weight:800;color:var(--card-accent,var(--t-accent))}
+.rm-name{font-size:.92rem;font-weight:900}
+.rm-city{font-size:.74rem;color:var(--muted)}
 
-/* Zoom Lightbox */
+/* Floating Non-Fullscreen Inspect Modal (keeps court visible behind!) */
 .lightbox{
  position:fixed;inset:0;z-index:200;
- background:rgba(4,6,10,.96);backdrop-filter:blur(10px);
- display:none;flex-direction:column;
+ background:rgba(4,6,12,.62);backdrop-filter:blur(7px);
+ display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,28px);
 }
 .lightbox.on{display:flex}
+.lb-card{
+ width:min(860px,94vw);max-height:86vh;
+ background:rgba(12,16,26,.94);
+ border:1.5px solid rgba(var(--t-accent-rgb),.65);
+ border-radius:20px;overflow:hidden;
+ display:flex;flex-direction:column;
+ box-shadow:0 32px 90px rgba(0,0,0,.85),0 0 40px rgba(var(--t-accent-rgb),.24);
+}
 .lb-top{
  display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:12px clamp(14px,3vw,28px);border-bottom:1px solid var(--line);
+ padding:11px 18px;border-bottom:1px solid var(--line);
 }
-.lb-cap b{display:block;font-size:.96rem}
-.lb-cap span{font-size:.78rem;color:var(--muted)}
+.lb-cap b{display:block;font-size:.94rem}
+.lb-cap span{font-size:.76rem;color:var(--muted)}
 .lb-ctrls{display:flex;align-items:center;gap:8px}
 .lb-stage{
  flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;
- padding:24px;cursor:zoom-in;
+ padding:18px;cursor:zoom-in;min-height:260px;
 }
 .lb-stage.zoomed{cursor:zoom-out;align-items:flex-start;justify-content:flex-start}
 .lb-stage img{
- max-width:min(92vw,1440px);max-height:82vh;width:auto;height:auto;
+ max-width:100%;max-height:68vh;width:auto;height:auto;
  object-fit:contain;border-radius:10px;margin:auto;
 }
-.lb-stage.zoomed img{max-width:none;max-height:none;width:min(1850px,185vw)}
+.lb-stage.zoomed img{max-width:none;max-height:none;width:min(1500px,155vw)}
 
-/* Mobile Adjustments */
-@media(max-width:860px){
- .shoulder-key,.hud-bottom-right,.hide-md{display:none}
- .big-nav-arrow{width:42px;height:42px;font-size:1.15rem}
- .medallion-ring{width:clamp(124px,32vw,170px);height:clamp(124px,32vw,170px)}
- .medallion.secondary .medallion-ring{width:clamp(88px,22vw,120px);height:clamp(88px,22vw,120px)}
- .uni-frame-shell{max-height:none}
+/* Responsive Mobile */
+@media(max-width:920px){
+ .shoulder-key,.hud-bottom-right,.right-open-court{display:none}
+ .team-arena-split{grid-template-columns:1fr;align-content:center}
+ .left-3d-panel{align-items:center;text-align:center}
+ .chyron-box{align-items:center;border-left:1px solid var(--line);border-top:3px solid var(--t-accent)}
+ .medallion-ring{width:clamp(150px,36vw,210px);height:clamp(150px,36vw,210px);transform:none;animation:none}
+ .medallion.secondary .medallion-ring{width:clamp(100px,24vw,140px);height:clamp(100px,24vw,140px)}
+ .view-uniform{grid-template-columns:1fr;gap:10px;align-content:space-between}
+ .uni-right-stage{justify-content:center;padding-right:0}
+ .uni-3d-card{height:min(360px,44vh);transform:none}
+ .kit-menu-stack{flex-direction:row;flex-wrap:wrap}
+ .kit-card-btn{width:auto;flex:1 1 44%;padding:8px 10px;font-size:.78rem}
+ .kit-sub{display:none}
 }
 @media(max-width:580px){
  .hud-top{padding:8px 10px 4px;gap:6px}
  .hud-brand-kicker,.hide-sm{display:none}
  .hud-brand-title{font-size:.82rem}
  .icon-pill{padding:0 8px;height:30px;font-size:.72rem}
- .btn-confirm{padding:10px 20px;font-size:.9rem}
  .wheel-item{width:64px}
  .wheel-orb{width:54px;height:54px}
- .kit-card-btn{padding:7px 11px;font-size:.76rem}
  .hud-bottom{padding:6px 10px;font-size:.68rem}
- .prompt-group{gap:8px}
 }
 </style>
 </head>
 <body>
 <div class="game-app" id="gameApp">
- <!-- Full-Bleed Live Court Background -->
- <div class="court-bg-wrap">
-  <div class="court-bg-img" id="courtBgImg"></div>
-  <div class="court-lights"></div>
-  <div class="court-watermark" id="courtWatermark">KHH</div>
-  <div class="arena-flash" id="arenaFlash"></div>
+ <!-- 3D PERSPECTIVE ARENA COURT BACKDROP -->
+ <div class="arena-3d-scene">
+  <div class="arena-3d-rig" id="arena3dRig">
+   <div class="court-floor-plane" id="courtBgImg">
+    <div class="court-floor-sheen"></div>
+   </div>
+  </div>
  </div>
+ <div class="stadium-beams"></div>
+ <div class="court-watermark" id="courtWatermark">KHH</div>
+ <div class="arena-flash" id="arenaFlash"></div>
 
  <!-- Pure Arena Cam Floating Controls -->
  <div class="cam-overlay-bar">
-  <button type="button" class="icon-pill" aria-pressed="true" id="exitCamBtn">✕ <span id="uiExitCam">返回遊戲畫面</span></button>
+  <button type="button" class="icon-pill" aria-pressed="true" id="exitCamBtn">✕ <span id="uiExitCam">返回 3D 選隊畫面</span></button>
   <button type="button" class="icon-pill" id="camSwapCourtBtn" hidden>🏟️ <span id="uiCamSwap">切換主場／主題地板</span></button>
   <button type="button" class="icon-pill" id="camZoomCourtBtn">🔍 <span id="uiCamZoom">放大檢視球場</span></button>
  </div>
@@ -750,7 +808,7 @@ h1,h2,h3,p{margin:0}
   <a class="hud-brand" href="../#works">
    <span class="hud-brand-icon"><img src="/logo-120.png" alt="BEBENO go"></span>
    <span class="hud-brand-txt">
-    <span class="hud-brand-kicker">BEBENO SPORTS 2K</span>
+    <span class="hud-brand-kicker">BEBENO SPORTS 3D</span>
     <span class="hud-brand-title" id="uiSiteTitle">運動設計實驗室</span>
    </span>
   </a>
@@ -769,7 +827,7 @@ h1,h2,h3,p{margin:0}
   </div>
  </header>
 
- <!-- Main Interactive Game Stage -->
+ <!-- Main 3D Stage -->
  <main class="stage-main">
   <div class="step-bar">
    <button type="button" class="step-pill active" id="stepPill1" data-goto-step="1">
@@ -783,7 +841,7 @@ h1,h2,h3,p{margin:0}
    </button>
   </div>
 
-  <!-- STEP 1: TEAM SELECT -->
+  <!-- STEP 1: TEAM LOGO SELECT -->
   <section class="view-team" id="viewTeam"></section>
 
   <!-- STEP 2: UNIFORM SELECT -->
@@ -813,36 +871,40 @@ h1,h2,h3,p{margin:0}
  </div>
 </div>
 
-<!-- Full League Roster Overlay -->
+<!-- Floating Full League Roster Window -->
 <div class="roster-modal" id="rosterModal" role="dialog" aria-modal="true">
- <div class="rm-head">
-  <h2 id="rmHeading" style="font-size:1.1rem;font-weight:900">全聯盟球隊總覽</h2>
-  <button type="button" class="close-x" id="closeRosterBtn" aria-label="Close">×</button>
- </div>
- <div class="rm-body">
-  <div class="rm-grid" id="rmGrid"></div>
+ <div class="rm-window">
+  <div class="rm-head">
+   <h2 id="rmHeading" style="font-size:1.08rem;font-weight:900">全聯盟球隊總覽</h2>
+   <button type="button" class="close-x" id="closeRosterBtn" aria-label="Close">×</button>
+  </div>
+  <div class="rm-body">
+   <div class="rm-grid" id="rmGrid"></div>
+  </div>
  </div>
 </div>
 
-<!-- High-Res 2x Zoom Lightbox -->
+<!-- Compact Floating Lightbox Modal (does NOT take over whole screen) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
- <div class="lb-top">
-  <div class="lb-cap">
-   <b id="lbTitle"></b>
-   <span id="lbSub"></span>
+ <div class="lb-card">
+  <div class="lb-top">
+   <div class="lb-cap">
+    <b id="lbTitle"></b>
+    <span id="lbSub"></span>
+   </div>
+   <div class="lb-ctrls">
+    <a class="icon-pill" aria-pressed="true" id="lbSvgBtn" href="#" download hidden>⬇ .SVG</a>
+    <button type="button" class="icon-pill" id="lbZoomBtn">2× 放大</button>
+    <button type="button" class="close-x" id="lbCloseBtn" aria-label="Close">×</button>
+   </div>
   </div>
-  <div class="lb-ctrls">
-   <a class="icon-pill" aria-pressed="true" id="lbSvgBtn" href="#" download hidden>⬇ .SVG</a>
-   <button type="button" class="icon-pill" id="lbZoomBtn">2× 放大</button>
-   <button type="button" class="close-x" id="lbCloseBtn" aria-label="Close">×</button>
+  <div class="lb-stage" id="lbStage">
+   <img id="lbImg" src="" alt="">
   </div>
- </div>
- <div class="lb-stage" id="lbStage">
-  <img id="lbImg" src="" alt="">
  </div>
 </div>
 
-<script src="data.js?v=202612290705"></script>
+<script src="data.js?v=202612290720"></script>
 <script>
 (function(){
 'use strict';
@@ -868,7 +930,7 @@ var I18N = {
   siteTitle: '運動設計實驗室',
   arenaCam: '看球場',
   allTeams: '總覽',
-  exitCam: '返回遊戲畫面',
+  exitCam: '返回 3D 選隊畫面',
   camSwap: '切換主場／主題地板',
   camZoom: '放大檢視球場',
   step1: '選擇球隊 LOGO',
@@ -876,11 +938,10 @@ var I18N = {
   primaryLogo: '主 LOGO',
   capLogo: '次 LOGO',
   confirmBtn: '確認球隊 · 選擇球衣',
-  randomBtn: '隨機抽隊',
-  swapCourt: '切換主題地板',
+  randomBtn: '隨機',
   courtMain: '主場地板',
   courtTheme: '主題地板',
-  infoBtn: '球隊檔案',
+  infoBtn: '檔案',
   backTeam: '更換球隊',
   kitHome: '主場球衣',
   kitRoad: '客場球衣',
@@ -889,21 +950,19 @@ var I18N = {
   kitDual: '主客對照',
   kitTheme: '主題球衣',
   kitThemeNA: '無主題版',
-  zoomHint: '點擊放大細節',
   rosterTitle: '全聯盟球隊總覽',
   specSport: '運動項目',
   specCode: '隊伍編號',
   specCity: '所屬城市',
   specVenue: '主場館',
-  lbZoomIn: '2× 放大細節',
-  lbZoomOut: '1× 適應螢幕',
+  lbZoomIn: '2× 放大',
+  lbZoomOut: '1× 適應',
   p1Team: '切換球隊',
   p1Confirm: '確認選隊 → 選球衣',
   p1Court: '純看球場',
   p1Rand: '隨機',
   p2Kit: '切換主客場球衣',
   p2Direct: '直選球衣',
-  p2Zoom: '放大檢視',
   p2Back: '返回選隊',
   ftTeam: '籃球隊',
   ftBaseball: '棒球隊',
@@ -913,19 +972,18 @@ var I18N = {
   siteTitle: 'Sports Design Lab',
   arenaCam: 'Arena',
   allTeams: 'Roster',
-  exitCam: 'Back to Game',
+  exitCam: 'Back to 3D Stage',
   camSwap: 'Swap Floor',
   camZoom: 'Zoom Court',
   step1: 'SELECT TEAM LOGO',
   step2: 'SELECT UNIFORM',
   primaryLogo: 'PRIMARY LOGO',
-  capLogo: 'CAP / ALT LOGO',
+  capLogo: 'CAP LOGO',
   confirmBtn: 'SELECT UNIFORMS',
   randomBtn: 'Random',
-  swapCourt: 'Swap Floor',
   courtMain: 'Main Court',
   courtTheme: 'Theme Floor',
-  infoBtn: 'Team Info',
+  infoBtn: 'Info',
   backTeam: 'Change Team',
   kitHome: 'HOME',
   kitRoad: 'ROAD',
@@ -934,7 +992,6 @@ var I18N = {
   kitDual: 'HOME & ROAD',
   kitTheme: 'THEME',
   kitThemeNA: 'NO THEME',
-  zoomHint: 'Click to Inspect',
   rosterTitle: 'Full League Roster',
   specSport: 'League',
   specCode: 'Franchise ID',
@@ -948,7 +1005,6 @@ var I18N = {
   p1Rand: 'Random',
   p2Kit: 'Cycle Uniform',
   p2Direct: 'Quick Kit',
-  p2Zoom: 'Inspect',
   p2Back: 'Back to Teams',
   ftTeam: 'Basketball',
   ftBaseball: 'Baseball',
@@ -959,14 +1015,32 @@ var I18N = {
 var state = {
  lang: 'zh',
  sport: 'all',
- step: 1, // 1 = Team Select (Logos over Court), 2 = Uniform Select (Jerseys over Court)
+ step: 1,
  activeTeamId: TEAMS.length ? TEAMS[0].id : null,
- kitMode: 'home', // 'home' | 'road' | 'dual' | 'theme'
+ kitMode: 'home',
  courtMode: 'court_main',
  arenaCam: false,
  zoomed: false,
  sfx: false
 };
+
+/* Interactive 3D Mouse Parallax Camera */
+var parallaxRaf = null;
+var targetNx = 0, targetNy = 0;
+window.addEventListener('pointermove', function(e){
+ if (state.arenaCam) return;
+ targetNx = (e.clientX / window.innerWidth - 0.5) * 2;  // -1 .. 1
+ targetNy = (e.clientY / window.innerHeight - 0.5) * 2; // -1 .. 1
+ if (!parallaxRaf){
+  parallaxRaf = requestAnimationFrame(function(){
+   parallaxRaf = null;
+   H.style.setProperty('--cam-ry', (targetNx * -4.2).toFixed(2) + 'deg');
+   H.style.setProperty('--cam-rx', (targetNy * -3.2).toFixed(2) + 'deg');
+   H.style.setProperty('--cam-tx', (targetNx * -14).toFixed(1) + 'px');
+   H.style.setProperty('--cam-ty', (targetNy * -10).toFixed(1) + 'px');
+  });
+ }
+}, { passive: true });
 
 /* Web Audio Synth SFX */
 var audioCtx = null;
@@ -1039,7 +1113,6 @@ function cardLogo(tm){
  return a.logo_primary || a.logo_primary_svg || a.logo_cap || '/logo-320.png';
 }
 
-/* Smart Team Accent Extraction */
 function parseHex(hex){
  if (typeof hex !== 'string') return null;
  var m = hex.trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
@@ -1125,7 +1198,6 @@ function renderHudChrome(){
  document.getElementById('stepPill1').classList.toggle('active', state.step === 1);
  document.getElementById('stepPill2').classList.toggle('active', state.step === 2);
 
- /* League Tabs */
  var counts = { all: TEAMS.length };
  SPORTS.forEach(function(s){ if (s.id !== 'all') counts[s.id] = 0; });
  TEAMS.forEach(function(tm){ counts[tm.sport || 'others'] = (counts[tm.sport || 'others'] || 0) + 1; });
@@ -1135,7 +1207,6 @@ function renderHudChrome(){
    '</button>';
  }).join('');
 
- /* Bottom Controller Prompt Bar */
  var pb = document.getElementById('promptBar');
  if (state.step === 1){
   pb.innerHTML =
@@ -1152,7 +1223,7 @@ function renderHudChrome(){
  }
 }
 
-/* STEP 1 RENDER: TEAM SELECT */
+/* STEP 1: LEFT 3D LOGOS & CHYRON + OPEN 3D COURT ON RIGHT */
 function renderTeamView(){
  var tm = getActiveTeam();
  var list = getFiltered();
@@ -1183,10 +1254,9 @@ function renderTeamView(){
  }).join('');
 
  v1.innerHTML =
-  '<div class="team-hero-center">' +
-   '<button type="button" class="big-nav-arrow" data-step-team="-1" aria-label="Previous team">◀</button>' +
-   '<div class="team-showcase-core">' +
-    '<div class="emblem-cluster">' +
+  '<div class="team-arena-split">' +
+   '<div class="left-3d-panel">' +
+    '<div class="emblem-3d-row">' +
      '<div class="medallion">' +
       '<button type="button" class="medallion-ring" data-confirm-team="1" title="' + esc(t('confirmBtn')) + '">' +
        (primSrc ? '<img src="' + esc(primSrc) + '" alt="' + esc(name) + '">' : '') +
@@ -1208,7 +1278,7 @@ function renderTeamView(){
      ) : '') +
     '</div>' +
 
-    '<div class="team-nameplate">' +
+    '<div class="chyron-box">' +
      '<div class="np-meta">' +
       '<span class="np-sport"><span>' + esc(sportLabel(tm.sport)) + '</span></span>' +
       '<span class="np-chip num">#' + esc(tm.number || '000') + ' · ' + esc(tm.code || tm.id) + '</span>' +
@@ -1230,25 +1300,30 @@ function renderTeamView(){
      '<button type="button" class="btn-ghost" data-open-info="1">📋 ' + esc(t('infoBtn')) + '</button>' +
     '</div>' +
    '</div>' +
-   '<button type="button" class="big-nav-arrow" data-step-team="1" aria-label="Next team">▶</button>' +
+
+   '<div class="right-open-court">' +
+    '<div class="court-live-pill"><i></i><span>' + esc(loc(tm.venue) || name) + ' · ' + esc(state.courtMode === 'court_theme_01' ? t('courtTheme') : t('courtMain')) + '</span></div>' +
+    '<div class="nav-pair">' +
+     '<button type="button" class="big-nav-arrow" data-step-team="-1" aria-label="Previous team">◀</button>' +
+     '<button type="button" class="big-nav-arrow" data-step-team="1" aria-label="Next team">▶</button>' +
+    '</div>' +
+   '</div>' +
   '</div>' +
 
   '<div class="logo-wheel-wrap">' +
    '<div class="logo-wheel" id="logoWheel">' + wheelHtml + '</div>' +
   '</div>';
 
- /* Center active logo in wheel WITHOUT scrolling window */
  var wheel = document.getElementById('logoWheel');
  var activeItem = wheel && wheel.querySelector('.wheel-item.active');
  if (wheel && activeItem){
   var target = Math.max(0, activeItem.offsetLeft - wheel.clientWidth / 2 + activeItem.offsetWidth / 2);
   try { wheel.scrollTo({ left: target, behavior: 'smooth' }); } catch (_){ wheel.scrollLeft = target; }
  }
-
  updateCounter(list, tm);
 }
 
-/* STEP 2 RENDER: UNIFORM SELECT */
+/* STEP 2: LEFT UNIFORM MENU + RIGHT COMPACT 3D FLOATING JERSEY */
 function renderUniformView(){
  var tm = getActiveTeam();
  var list = getFiltered();
@@ -1279,13 +1354,14 @@ function renderUniformView(){
  var primSrc = a.logo_primary || a.logo_primary_svg || '';
  var primSvg = a.logo_primary_svg || (/\.svg$/i.test(primSrc) ? primSrc : '');
  var capSrc = a.logo_cap || a.logo_cap_svg || '';
+ var isWide = state.kitMode === 'dual' || state.kitMode === 'theme';
 
  v2.innerHTML =
-  '<div class="uni-top-strip">' +
-   '<div class="locked-team-badge">' +
+  '<div class="uni-left-col">' +
+   '<div class="locked-team-card">' +
     '<div class="lt-logos">' +
      (primSrc ? '<button type="button" data-lb-slot="logo_primary" title="' + esc(t('primaryLogo')) + '"><img src="' + esc(primSrc) + '" alt="Primary"></button>' : '') +
-     (capSrc ? '<button type="button" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '"><img src="' + esc(capSrc) + '" alt="Cap"></button>' : '') +
+     (capSrc ? '<button type="button" class="cap" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '"><img src="' + esc(capSrc) + '" alt="Cap"></button>' : '') +
     '</div>' +
     '<div class="lt-info">' +
      '<span class="lt-code">' + esc(sportLabel(tm.sport)) + ' · #' + esc(tm.number || '000') + ' ' + esc(tm.code || tm.id) + '</span>' +
@@ -1293,7 +1369,27 @@ function renderUniformView(){
      (loc(tm.venue) ? '<span class="lt-venue">🏟️ ' + esc(loc(tm.venue)) + '</span>' : '') +
     '</div>' +
    '</div>' +
-   '<div class="uni-top-actions">' +
+
+   '<div class="kit-menu-stack" role="group" aria-label="Select uniform">' +
+    '<button type="button" class="kit-card-btn" data-kit="home" aria-pressed="' + (state.kitMode === 'home') + '"' + (hasHR ? '' : ' disabled') + '>' +
+     '<span class="kit-left-grp"><span class="kit-knum">1</span><span>' + esc(isFB ? t('kitFront') : t('kitHome')) + '</span></span>' +
+     '<span class="kit-sub">ASSOCIATION</span>' +
+    '</button>' +
+    '<button type="button" class="kit-card-btn" data-kit="road" aria-pressed="' + (state.kitMode === 'road') + '"' + (hasHR ? '' : ' disabled') + '>' +
+     '<span class="kit-left-grp"><span class="kit-knum">2</span><span>' + esc(isFB ? t('kitBack') : t('kitRoad')) + '</span></span>' +
+     '<span class="kit-sub">ICON</span>' +
+    '</button>' +
+    '<button type="button" class="kit-card-btn" data-kit="dual" aria-pressed="' + (state.kitMode === 'dual') + '"' + (hasHR ? '' : ' disabled') + '>' +
+     '<span class="kit-left-grp"><span class="kit-knum">3</span><span>' + esc(t('kitDual')) + '</span></span>' +
+     '<span class="kit-sub">SIDE BY SIDE</span>' +
+    '</button>' +
+    '<button type="button" class="kit-card-btn" data-kit="theme" aria-pressed="' + (state.kitMode === 'theme') + '"' + (hasTh ? '' : ' disabled') + '>' +
+     '<span class="kit-left-grp"><span class="kit-knum">4</span><span>' + esc(hasTh ? t('kitTheme') : t('kitThemeNA')) + '</span></span>' +
+     '<span class="kit-sub">CITY EDITION</span>' +
+    '</button>' +
+   '</div>' +
+
+   '<div class="uni-sub-actions">' +
     '<button type="button" class="icon-pill" data-goto-step="1">← ' + esc(t('backTeam')) + '</button>' +
     (hasBothCourts ? '<button type="button" class="icon-pill" data-swap-court="1">🏟️ ' + esc(state.courtMode === 'court_main' ? t('courtTheme') : t('courtMain')) + '</button>' : '') +
     (primSvg ? '<a class="icon-pill" href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
@@ -1301,23 +1397,15 @@ function renderUniformView(){
    '</div>' +
   '</div>' +
 
-  '<div class="uni-center-stage">' +
+  '<div class="uni-right-stage">' +
    '<button type="button" class="big-nav-arrow" data-step-kit="-1" aria-label="Previous uniform">◀</button>' +
-   '<div class="uni-frame-shell" data-lb-slot="jersey" role="button" tabindex="0">' +
+   '<div class="uni-3d-card' + (isWide ? ' is-wide' : '') + '" id="uni3dCard" data-lb-slot="jersey" role="button" tabindex="0">' +
     '<div class="uni-crop mode-' + esc(state.kitMode) + '" id="uniCrop">' +
      (kitSrc ? '<img id="uniImg" src="' + esc(kitSrc) + '" alt="' + esc(name + ' ' + kitLabel) + '">' : '') +
     '</div>' +
-    '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(name + ' · ' + kitLabel) + '</span></span>' +
-    '<span class="uni-zoom-tag">🔍 ' + esc(t('zoomHint')) + '</span>' +
+    '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(kitLabel) + '</span></span>' +
    '</div>' +
    '<button type="button" class="big-nav-arrow" data-step-kit="1" aria-label="Next uniform">▶</button>' +
-  '</div>' +
-
-  '<div class="uni-selector-dock" role="group" aria-label="Select uniform">' +
-   '<button type="button" class="kit-card-btn" data-kit="home" aria-pressed="' + (state.kitMode === 'home') + '"' + (hasHR ? '' : ' disabled') + '><span class="kit-knum">1</span><span>' + esc(isFB ? t('kitFront') : t('kitHome')) + '</span></button>' +
-   '<button type="button" class="kit-card-btn" data-kit="road" aria-pressed="' + (state.kitMode === 'road') + '"' + (hasHR ? '' : ' disabled') + '><span class="kit-knum">2</span><span>' + esc(isFB ? t('kitBack') : t('kitRoad')) + '</span></button>' +
-   '<button type="button" class="kit-card-btn" data-kit="dual" aria-pressed="' + (state.kitMode === 'dual') + '"' + (hasHR ? '' : ' disabled') + '><span class="kit-knum">3</span><span>' + esc(t('kitDual')) + '</span></button>' +
-   '<button type="button" class="kit-card-btn" data-kit="theme" aria-pressed="' + (state.kitMode === 'theme') + '"' + (hasTh ? '' : ' disabled') + '><span class="kit-knum">4</span><span>' + esc(hasTh ? t('kitTheme') : t('kitThemeNA')) + '</span></button>' +
   '</div>';
 
  updateCounter(list, tm);
@@ -1340,6 +1428,7 @@ function switchKit(mode){
  state.kitMode = mode;
  playSfx('tick');
 
+ var card = document.getElementById('uni3dCard');
  var crop = document.getElementById('uniCrop');
  var img = document.getElementById('uniImg');
  var txt = document.getElementById('uniStatusTxt');
@@ -1353,13 +1442,14 @@ function switchKit(mode){
   setTimeout(function(){ img.style.opacity = '1'; }, 120);
  }
  crop.className = 'uni-crop mode-' + mode;
+ if (card) card.classList.toggle('is-wide', mode === 'dual' || mode === 'theme');
 
  var isFB = tm.id === '000_BBB';
  var kitLabel =
   mode === 'home' ? (isFB ? t('kitFront') : t('kitHome')) :
   mode === 'road' ? (isFB ? t('kitBack') : t('kitRoad')) :
   mode === 'theme' ? t('kitTheme') : t('kitDual');
- if (txt) txt.textContent = (loc(tm.name) || tm.id) + ' · ' + kitLabel;
+ if (txt) txt.textContent = kitLabel;
  [].forEach.call(document.querySelectorAll('[data-kit]'), function(b){
   b.setAttribute('aria-pressed', String(b.getAttribute('data-kit') === mode));
  });
@@ -1410,7 +1500,6 @@ function gotoStep(step){
  renderAll();
 }
 
-/* Info Drawer & Roster Modal */
 function openInfoDrawer(){
  var tm = getActiveTeam();
  if (!tm) return;
@@ -1420,7 +1509,7 @@ function openInfoDrawer(){
   return '<span class="sw-pill"><i style="background:' + esc(hex) + '"></i>' + esc(hex.toUpperCase()) + '</span>';
  }).join('');
  document.getElementById('drawerBody').innerHTML =
-  (loc(tm.tagline) ? '<p style="font-weight:800;font-size:.98rem;color:var(--t-accent)">' + esc(loc(tm.tagline)) + '</p>' : '') +
+  (loc(tm.tagline) ? '<p style="font-weight:800;font-size:.96rem;color:var(--t-accent)">' + esc(loc(tm.tagline)) + '</p>' : '') +
   (loc(tm.description) ? '<p class="drawer-desc">' + esc(loc(tm.description)) + '</p>' : '') +
   (cols ? '<div class="sw-list">' + cols + '</div>' : '') +
   '<dl class="drawer-dl">' +
@@ -1513,13 +1602,11 @@ function applyHash(){
  }
 }
 
-/* Events */
 document.addEventListener('click', function(e){
  var sp = e.target.closest('[data-sport]');
  if (sp){
   state.sport = sp.getAttribute('data-sport');
-  playSfx('tick'); flashArena();
-  renderAll(); return;
+  playSfx('tick'); flashArena(); renderAll(); return;
  }
  if (e.target.closest('#langBtn')){
   state.lang = L() === 'zh' ? 'en' : 'zh';
@@ -1529,10 +1616,8 @@ document.addEventListener('click', function(e){
   renderAll(); return;
  }
  if (e.target.closest('#sfxBtn')){
-  state.sfx = !state.sfx;
-  renderHudChrome();
-  if (state.sfx) playSfx('tick');
-  return;
+  state.sfx = !state.sfx; renderHudChrome();
+  if (state.sfx) playSfx('tick'); return;
  }
  if (e.target.closest('#courtCamBtn')){
   state.arenaCam = true;
@@ -1541,19 +1626,16 @@ document.addEventListener('click', function(e){
  }
  if (e.target.closest('#exitCamBtn')){
   state.arenaCam = false;
-  document.getElementById('gameApp').classList.remove('arena-cam');
-  return;
+  document.getElementById('gameApp').classList.remove('arena-cam'); return;
  }
  if (e.target.closest('#camSwapCourtBtn') || e.target.closest('[data-swap-court]')){
   state.courtMode = state.courtMode === 'court_main' ? 'court_theme_01' : 'court_main';
-  playSfx('tick');
-  renderAll(); return;
+  playSfx('tick'); renderAll(); return;
  }
  if (e.target.closest('#camZoomCourtBtn')){ openLightbox('court'); return; }
 
  var gs = e.target.closest('[data-goto-step]');
  if (gs){ gotoStep(parseInt(gs.getAttribute('data-goto-step'), 10) || 1); return; }
-
  if (e.target.closest('[data-confirm-team]')){ gotoStep(2); return; }
 
  var stTeam = e.target.closest('[data-step-team]');
@@ -1566,7 +1648,6 @@ document.addEventListener('click', function(e){
   else { selectTeam(tid); }
   return;
  }
-
  if (e.target.closest('[data-random-team]')){ randomTeam(); return; }
 
  var stKit = e.target.closest('[data-step-kit]');
@@ -1580,17 +1661,18 @@ document.addEventListener('click', function(e){
   document.getElementById('infoDrawer').classList.remove('on'); return;
  }
  if (e.target.closest('#openRosterBtn')){ openRosterModal(); return; }
- if (e.target.id === 'closeRosterBtn'){ document.getElementById('rosterModal').classList.remove('on'); return; }
+ if (e.target.id === 'closeRosterBtn' || e.target.id === 'rosterModal'){
+  document.getElementById('rosterModal').classList.remove('on'); return;
+ }
  var rmPick = e.target.closest('[data-rm-pick]');
  if (rmPick){
   document.getElementById('rosterModal').classList.remove('on');
-  selectTeam(rmPick.getAttribute('data-rm-pick'));
-  return;
+  selectTeam(rmPick.getAttribute('data-rm-pick')); return;
  }
 
  var lb = e.target.closest('[data-lb-slot]');
  if (lb){ openLightbox(lb.getAttribute('data-lb-slot')); return; }
- if (e.target.id === 'lbCloseBtn' || e.target.id === 'lbStage'){
+ if (e.target.id === 'lbCloseBtn' || e.target.id === 'lightbox'){
   document.getElementById('lightbox').classList.remove('on'); return;
  }
  if (e.target.id === 'lbZoomBtn' || e.target.id === 'lbImg'){
@@ -1600,16 +1682,13 @@ document.addEventListener('click', function(e){
 
 document.addEventListener('keydown', function(e){
  if (document.getElementById('lightbox').classList.contains('on')){
-  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('on');
-  return;
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('on'); return;
  }
  if (document.getElementById('infoDrawer').classList.contains('on')){
-  if (e.key === 'Escape') document.getElementById('infoDrawer').classList.remove('on');
-  return;
+  if (e.key === 'Escape') document.getElementById('infoDrawer').classList.remove('on'); return;
  }
  if (document.getElementById('rosterModal').classList.contains('on')){
-  if (e.key === 'Escape') document.getElementById('rosterModal').classList.remove('on');
-  return;
+  if (e.key === 'Escape') document.getElementById('rosterModal').classList.remove('on'); return;
  }
  if (state.arenaCam){
   if (e.key === 'Escape' || e.key === 'c' || e.key === 'C'){
