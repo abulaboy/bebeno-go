@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-28', href:'map/#spot-19',
+   zh:'🎬 SPOT.19 土耳其・代林庫尤地下城上架：敲開家裡一面牆，後面是一座地下城？！',
+   en:'🎬 SPOT.19 is live: Derinkuyu, Turkey, an underground city found behind a wall at home'},
   {d:'2026-12-28', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 49 集〈厄瓜多・弗雷里安納島：寄信不用貼郵票！靠木桶傳了230年的海邊郵局〉',
    en:'New Offbeat Travel Four-Panel comic #49: Floreana, Ecuador: Zero Stamps! A 230-Year-Old Barrel Post Office'},
