@@ -3,6 +3,69 @@
   "updated": "2026-12-25",
   "episodes": [
     {
+      "id": "ep04",
+      "ep": "EP.04",
+      "title": "美國・德州布拉索斯郡 Brazos County",
+      "lat": 30.5,
+      "lng": -96.3,
+      "drop": "Ladu 報的座標：北緯 30.5 度、西經 96.3 度，德州布拉索斯郡",
+      "summary": "座標藏在晶片裡：台積電選中的德州布拉索斯郡，現在還是森林跟牧場。Idhu 留守當導航，Rudy、Teju、Kazi 去看十萬人的球場、遇見學校的「第一夫人」，再吃德州烤肉和雞柳條。",
+      "youtubeId": "coIsu3OyyFg",
+      "thumb": "",
+      "coordStatus": "tentative",
+      "points": [
+        {
+          "route": "落點",
+          "name": "布拉索斯郡的牧場與樹林（落點為示意位置）",
+          "lat": 30.5,
+          "lng": -96.3,
+          "t": 136,
+          "map": "https://www.google.com/maps/search/?api=1&query=Brazos%20County%2C%20Texas"
+        },
+        {
+          "route": "校園路線",
+          "name": "Kyle Field 球場",
+          "lat": 30.6103,
+          "lng": -96.34,
+          "t": 212,
+          "map": "https://www.google.com/maps/search/?api=1&query=Kyle%20Field%2C%20College%20Station%2C%20Texas"
+        },
+        {
+          "route": "校園路線",
+          "name": "德州農工大學 Texas A&M University",
+          "lat": 30.6153,
+          "lng": -96.3411,
+          "t": 250,
+          "map": "https://www.google.com/maps/search/?api=1&query=Texas%20A%26M%20University%2C%20College%20Station"
+        },
+        {
+          "route": "美食路線",
+          "name": "Fargo's Pit BBQ（已於 2024 年 7 月歇業）",
+          "lat": 30.6548,
+          "lng": -96.365,
+          "t": 259,
+          "map": "https://www.google.com/maps/search/?api=1&query=Fargo%27s%20Pit%20BBQ%2C%20Bryan%2C%20Texas"
+        },
+        {
+          "route": "美食路線",
+          "name": "Layne's 雞柳條創始店",
+          "lat": 30.6232,
+          "lng": -96.3286,
+          "t": 284,
+          "map": "https://www.google.com/maps/search/?api=1&query=Layne%27s%20Chicken%20Fingers%2C%20106%20Walton%20Dr%2C%20College%20Station"
+        },
+        {
+          "route": "回家路線",
+          "name": "Easterwood 機場（飛達拉斯轉機）",
+          "lat": 30.5886,
+          "lng": -96.3638,
+          "t": 331,
+          "map": "https://www.google.com/maps/search/?api=1&query=Easterwood%20Airport%2C%20College%20Station"
+        }
+      ],
+      "page": "../ep/04.html"
+    },
+    {
       "id": "ep03",
       "ep": "EP.03",
       "title": "萬那杜 Vanuatu",

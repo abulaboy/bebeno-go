@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-28', href:'map/#ep04',
+   zh:'🎬 正片 EP.04 美國德州布拉索斯郡上地圖：台積電選中這裡，結果只有樹跟牛？！',
+   en:'🎬 EP.04 is on the map: Brazos County, Texas. TSMC picked this place, and it is just trees and cows?!'},
   {d:'2026-12-28', href:'map/#spot-19',
    zh:'🎬 SPOT.19 土耳其・代林庫尤地下城上架：敲開家裡一面牆，後面是一座地下城？！',
    en:'🎬 SPOT.19 is live: Derinkuyu, Turkey, an underground city found behind a wall at home'},
