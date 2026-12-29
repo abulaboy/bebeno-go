@@ -10,11 +10,11 @@
 <meta property="og:title" content="運動設計實驗室｜BEBENO go">
 <meta property="og:description" content="3D 透視球場電玩選隊體驗：不遮擋球場主視覺，先選大型立體隊徽，再切換主客場與主題球衣。">
 <meta property="og:url" content="https://bebenogo.com/sports-lab/">
-<meta property="og:image" content="https://bebenogo.com/logo.jpg">
+<meta property="og:image" content="https://bebenogo.com/sports-lab/assets/bebeno-sports-logo.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06080f">
-<link rel="icon" type="image/png" href="/icon-64.png">
-<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="../team/fonts/anek-latin-var.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,11 +181,12 @@ h1,h2,h3,p{margin:0}
 }
 .hud-brand{display:flex;align-items:center;gap:9px;min-width:0;flex-shrink:0}
 .hud-brand-icon{
- width:32px;height:32px;border-radius:8px;padding:3px;
- background:rgba(15,20,30,.85);border:1px solid rgba(var(--t-accent-rgb),.65);
- box-shadow:0 0 14px rgba(var(--t-accent-rgb),.3);
+ width:38px;height:38px;border-radius:10px;padding:2px;
+ background:rgba(9,13,24,.95);border:1.5px solid rgba(var(--t-accent-rgb),.75);
+ box-shadow:0 0 16px rgba(var(--t-accent-rgb),.36);
+ overflow:hidden;flex-shrink:0;
 }
-.hud-brand-icon img{width:100%;height:100%;object-fit:contain}
+.hud-brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:7px}
 .hud-brand-txt{display:flex;flex-direction:column;line-height:1.1}
 .hud-brand-kicker{
  font-family:var(--f-disp);font-size:.64rem;font-weight:800;letter-spacing:.18em;
@@ -895,7 +896,7 @@ h1,h2,h3,p{margin:0}
  <!-- Top Console HUD -->
  <header class="hud-top">
   <a class="hud-brand" href="../#works">
-   <span class="hud-brand-icon"><img src="/logo-120.png" alt="BEBENO go"></span>
+   <span class="hud-brand-icon"><img src="assets/bebeno-sports-logo.webp" alt="BEBENO SPORTS"></span>
    <span class="hud-brand-txt">
     <span class="hud-brand-kicker">BEBENO SPORTS 3D</span>
     <span class="hud-brand-title" id="uiSiteTitle">運動設計實驗室</span>
@@ -911,7 +912,8 @@ h1,h2,h3,p{margin:0}
   <div class="hud-right">
    <button type="button" class="icon-pill" id="courtCamBtn" title="Arena Cam (C)">🏟️ <span class="hide-sm" id="uiArenaCam">看球場</span></button>
    <button type="button" class="icon-pill" id="openRosterBtn" title="All Teams (G)">📋 <span class="hide-sm" id="uiAllTeams">總覽</span></button>
-   <button type="button" class="icon-pill" id="sfxBtn" aria-pressed="false" title="SFX">🔇</button>
+   <button type="button" class="icon-pill" id="bgmBtn" aria-pressed="true" title="Team BGM (M)">🎵</button>
+   <button type="button" class="icon-pill" id="sfxBtn" aria-pressed="true" title="Metallic SFX">🔊</button>
    <button type="button" class="icon-pill" id="langBtn">EN</button>
   </div>
  </header>
@@ -1120,7 +1122,9 @@ var state = {
  courtMode: 'court_main',
  arenaCam: false,
  zoomed: false,
- sfx: false,
+ sfx: true,
+ bgm: true,
+ audioUnlocked: false,
  autoSpin: false
 };
 
@@ -1184,43 +1188,296 @@ window.addEventListener('pointermove', function(e){
  }
 }, { passive: true });
 
-/* Web Audio Synth SFX */
+/* =========================================================
+   METALLIC CLANK SFX + 27-TEAM SIGNATURE BGM ENGINE
+   ========================================================= */
 var audioCtx = null;
+var noiseBuf = null;
+function ensureAudio(){
+ var AC = window.AudioContext || window.webkitAudioContext;
+ if (!AC) return null;
+ if (!audioCtx) audioCtx = new AC();
+ if (audioCtx.state === 'suspended'){ try { audioCtx.resume(); } catch (_){} }
+ if (!noiseBuf && audioCtx){
+  var sr = audioCtx.sampleRate;
+  noiseBuf = audioCtx.createBuffer(1, Math.floor(sr * 0.45), sr);
+  var ch = noiseBuf.getChannelData(0);
+  for (var i = 0; i < ch.length; i++){ ch[i] = Math.random() * 2 - 1; }
+ }
+ return audioCtx;
+}
+function unlockAudio(){
+ if (state.audioUnlocked) return;
+ state.audioUnlocked = true;
+ ensureAudio();
+ if (state.bgm) startTeamBgm(getActiveTeam());
+}
+function metalHit(ctx, t0, freq, ratio, dur, vol, detuneHz){
+ var car = ctx.createOscillator();
+ var mod = ctx.createOscillator();
+ var modGain = ctx.createGain();
+ var bp = ctx.createBiquadFilter();
+ var g = ctx.createGain();
+ car.type = 'triangle';
+ mod.type = 'square';
+ car.frequency.setValueAtTime(freq, t0);
+ if (detuneHz) car.frequency.exponentialRampToValueAtTime(Math.max(60, freq + detuneHz), t0 + dur);
+ mod.frequency.setValueAtTime(freq * ratio, t0);
+ modGain.gain.setValueAtTime(freq * 1.45, t0);
+ modGain.gain.exponentialRampToValueAtTime(12, t0 + dur);
+ bp.type = 'bandpass'; bp.frequency.setValueAtTime(Math.min(5200, freq * 1.9), t0); bp.Q.value = 2.6;
+ g.gain.setValueAtTime(vol, t0);
+ g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+ mod.connect(modGain); modGain.connect(car.frequency);
+ car.connect(bp); bp.connect(g); g.connect(ctx.destination);
+ car.start(t0); mod.start(t0);
+ car.stop(t0 + dur + 0.02); mod.stop(t0 + dur + 0.02);
+}
+function noiseHit(ctx, t0, hpFreq, dur, vol){
+ if (!noiseBuf) return;
+ var src = ctx.createBufferSource();
+ src.buffer = noiseBuf;
+ var flt = ctx.createBiquadFilter();
+ flt.type = 'bandpass'; flt.frequency.setValueAtTime(hpFreq, t0); flt.Q.value = 1.4;
+ var g = ctx.createGain();
+ g.gain.setValueAtTime(vol, t0);
+ g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+ src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+ src.start(t0); src.stop(t0 + dur + 0.01);
+}
+function subPunch(ctx, t0, fStart, fEnd, dur, vol){
+ var osc = ctx.createOscillator();
+ var g = ctx.createGain();
+ osc.type = 'triangle';
+ osc.frequency.setValueAtTime(fStart, t0);
+ osc.frequency.exponentialRampToValueAtTime(fEnd, t0 + dur);
+ g.gain.setValueAtTime(vol, t0);
+ g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+ osc.connect(g); g.connect(ctx.destination);
+ osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+
 function playSfx(kind){
  if (!state.sfx) return;
  try {
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  if (!audioCtx) audioCtx = new AC();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  var now = audioCtx.currentTime;
-  var osc = audioCtx.createOscillator();
-  var gain = audioCtx.createGain();
-  osc.connect(gain); gain.connect(audioCtx.destination);
+  var ctx = ensureAudio();
+  if (!ctx) return;
+  var now = ctx.currentTime;
   if (kind === 'confirm'){
-   osc.type = 'triangle';
-   osc.frequency.setValueAtTime(360, now);
-   osc.frequency.exponentialRampToValueAtTime(720, now + 0.11);
-   gain.gain.setValueAtTime(0.09, now);
-   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-   osc.start(now); osc.stop(now + 0.17);
+   /* Heavy Metallic Lock "KENG-CLANG!" + Stadium Brass Fifth */
+   subPunch(ctx, now, 130, 42, 0.22, 0.28);
+   metalHit(ctx, now, 620, 2.71, 0.26, 0.16, 40);
+   metalHit(ctx, now + 0.035, 930, 1.83, 0.34, 0.15, 0);
+   metalHit(ctx, now + 0.06, 1480, 2.41, 0.28, 0.11, -60);
+   noiseHit(ctx, now, 3200, 0.055, 0.18);
+   [220, 330, 440].forEach(function(f){
+    var o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f, now + 0.04);
+    fl.type = 'lowpass'; fl.frequency.setValueAtTime(1900, now + 0.04);
+    fl.frequency.exponentialRampToValueAtTime(520, now + 0.36);
+    g.gain.setValueAtTime(0.055, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
+    o.connect(fl); fl.connect(g); g.connect(ctx.destination);
+    o.start(now + 0.04); o.stop(now + 0.4);
+   });
   } else if (kind === 'back'){
-   osc.type = 'sine';
-   osc.frequency.setValueAtTime(480, now);
-   osc.frequency.exponentialRampToValueAtTime(240, now + 0.09);
-   gain.gain.setValueAtTime(0.07, now);
-   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-   osc.start(now); osc.stop(now + 0.13);
+   /* Crisp Metallic Retract / Sheath */
+   subPunch(ctx, now, 110, 52, 0.11, 0.16);
+   metalHit(ctx, now, 780, 2.32, 0.11, 0.12, -260);
+   noiseHit(ctx, now, 1800, 0.04, 0.1);
+  } else if (kind === 'kit'){
+   /* Mechanical Armor Plate Snap */
+   subPunch(ctx, now, 160, 68, 0.09, 0.18);
+   metalHit(ctx, now, 1120, 2.63, 0.12, 0.13, 180);
+   metalHit(ctx, now + 0.04, 1680, 1.91, 0.13, 0.1, 0);
+   noiseHit(ctx, now, 4200, 0.03, 0.14);
+  } else if (kind === 'spin'){
+   /* Steel Ratchet + Whoosh */
+   metalHit(ctx, now, 1340, 2.15, 0.09, 0.09, 240);
+   noiseHit(ctx, now, 2400, 0.09, 0.1);
+  } else if (kind === 'random'){
+   /* Triple Metallic Slot Clanks */
+   [0, 0.065, 0.135].forEach(function(d, idx){
+    metalHit(ctx, now + d, 760 + idx * 240, 2.57, 0.11, 0.12, 80);
+    noiseHit(ctx, now + d, 3000 + idx * 500, 0.03, 0.11);
+   });
+   subPunch(ctx, now + 0.135, 140, 50, 0.16, 0.22);
+  } else if (kind === 'tab'){
+   /* Console Steel Shoulder Bumper Click */
+   metalHit(ctx, now, 980, 2.41, 0.08, 0.11, 120);
+   noiseHit(ctx, now, 3600, 0.025, 0.12);
+  } else if (kind === 'modal'){
+   /* Tactical HUD Metal Open */
+   metalHit(ctx, now, 840, 1.92, 0.14, 0.11, 220);
+   metalHit(ctx, now + 0.04, 1260, 2.27, 0.16, 0.09, 0);
   } else {
-   osc.type = 'sine';
-   osc.frequency.setValueAtTime(520, now);
-   osc.frequency.exponentialRampToValueAtTime(680, now + 0.045);
-   gain.gain.setValueAtTime(0.055, now);
-   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-   osc.start(now); osc.stop(now + 0.07);
+   /* Default Team Select: Crisp Steel Ratchet Clack */
+   subPunch(ctx, now, 155, 65, 0.08, 0.18);
+   metalHit(ctx, now, 1040, 2.76, 0.11, 0.13, -120);
+   metalHit(ctx, now + 0.02, 2180, 1.62, 0.07, 0.07, 0);
+   noiseHit(ctx, now, 3800, 0.028, 0.13);
   }
  } catch (_){}
 }
+
+/* 27-Team Signature Music Profiles (Fallback Synth + Auto External MP3 Priority) */
+var SCALES = {
+ minor: [0, 3, 5, 7, 10, 12, 15],
+ dorian: [0, 2, 3, 5, 7, 9, 10, 12],
+ penta: [0, 2, 4, 7, 9, 12, 14],
+ east: [0, 2, 3, 7, 8, 12, 14],
+ mixo: [0, 2, 4, 5, 7, 9, 10, 12],
+ phryg: [0, 1, 3, 5, 7, 8, 10, 12]
+};
+var TEAM_MUSIC = {
+ '000_BBG': { bpm: 120, root: 50, scale: 'mixo', lead: 'sawtooth', bass: 'triangle', pat: [0,2,4,5,4,2,3,1], bpat: [0,0,3,3,4,4,2,0], style: 'funk' },
+ '000_BBB': { bpm: 126, root: 53, scale: 'penta', lead: 'square', bass: 'triangle', pat: [0,2,3,4,5,4,3,2], bpat: [0,2,3,4,0,2,4,3], style: 'organ' },
+ '001_KHH': { bpm: 112, root: 45, scale: 'minor', lead: 'sawtooth', bass: 'sawtooth', pat: [0,-1,0,3,4,-1,2,0], bpat: [0,0,-1,0,3,3,4,2], style: 'heavy' },
+ '001_TXG': { bpm: 124, root: 55, scale: 'penta', lead: 'triangle', bass: 'triangle', pat: [0,4,2,5,3,4,1,2], bpat: [0,3,2,4,0,3,4,1], style: 'swing' },
+ '001_TNN': { bpm: 130, root: 48, scale: 'east', lead: 'sawtooth', bass: 'sawtooth', pat: [0,0,2,3,4,3,2,0], bpat: [0,0,0,3,4,4,2,0], style: 'war' },
+ '001_YSH': { bpm: 138, root: 52, scale: 'minor', lead: 'square', bass: 'sawtooth', pat: [0,3,5,4,2,5,3,1], bpat: [0,0,4,4,3,3,2,4], style: 'rock' },
+ '001_TPE': { bpm: 122, root: 57, scale: 'dorian', lead: 'triangle', bass: 'sine', pat: [0,2,4,6,4,2,5,3], bpat: [0,0,5,5,3,3,4,4], style: 'city' },
+ '002_HSZ': { bpm: 132, root: 49, scale: 'phryg', lead: 'sawtooth', bass: 'sawtooth', pat: [0,1,3,4,6,4,3,1], bpat: [0,0,1,1,3,3,4,1], style: 'cyber' },
+ '003_KTG': { bpm: 116, root: 55, scale: 'mixo', lead: 'triangle', bass: 'triangle', pat: [0,2,4,5,6,4,2,3], bpat: [0,4,3,4,0,4,2,3], style: 'surf' },
+ '004_HUN': { bpm: 108, root: 46, scale: 'penta', lead: 'sawtooth', bass: 'triangle', pat: [0,-1,2,3,4,-1,3,2], bpat: [0,0,0,2,0,0,3,2], style: 'war' },
+ '002_ILA': { bpm: 122, root: 52, scale: 'penta', lead: 'triangle', bass: 'triangle', pat: [0,1,2,4,3,2,1,0], bpat: [0,2,3,2,0,4,3,2], style: 'funk' },
+ '003_CYI': { bpm: 128, root: 50, scale: 'mixo', lead: 'square', bass: 'triangle', pat: [0,2,4,2,5,4,3,1], bpat: [0,2,4,3,0,2,5,4], style: 'organ' },
+ '005_MZG': { bpm: 134, root: 57, scale: 'penta', lead: 'square', bass: 'sawtooth', pat: [0,4,5,6,4,5,3,2], bpat: [0,0,3,3,4,4,5,4], style: 'cyber' },
+ '004_CHW': { bpm: 136, root: 45, scale: 'dorian', lead: 'sawtooth', bass: 'sawtooth', pat: [0,0,2,3,4,2,3,0], bpat: [0,0,2,2,3,3,4,2], style: 'rock' },
+ '002_KEL': { bpm: 118, root: 43, scale: 'phryg', lead: 'sawtooth', bass: 'sawtooth', pat: [0,-1,1,0,3,-1,2,1], bpat: [0,0,1,0,0,0,3,1], style: 'heavy' },
+ '002_ALS': { bpm: 114, root: 50, scale: 'east', lead: 'triangle', bass: 'triangle', pat: [0,2,3,5,4,3,2,0], bpat: [0,0,3,3,2,2,4,0], style: 'city' },
+ '002_TYN': { bpm: 146, root: 54, scale: 'minor', lead: 'sawtooth', bass: 'sawtooth', pat: [0,2,4,5,6,5,4,2], bpat: [0,0,4,4,5,5,3,4], style: 'cyber' },
+ '006_TTT': { bpm: 118, root: 55, scale: 'penta', lead: 'triangle', bass: 'sine', pat: [0,2,4,6,5,4,2,4], bpat: [0,0,3,3,4,4,2,3], style: 'surf' },
+ '007_NTC': { bpm: 104, root: 48, scale: 'east', lead: 'triangle', bass: 'sine', pat: [0,-1,3,2,4,-1,5,3], bpat: [0,0,-1,3,4,4,-1,2], style: 'east' },
+ '008_JFN': { bpm: 96, root: 52, scale: 'east', lead: 'triangle', bass: 'sine', pat: [0,2,3,-1,5,3,2,-1], bpat: [0,0,2,2,3,3,2,0], style: 'east' },
+ '005_PIF': { bpm: 126, root: 53, scale: 'mixo', lead: 'sawtooth', bass: 'triangle', pat: [0,3,4,5,3,4,2,0], bpat: [0,3,4,3,0,2,4,3], style: 'funk' },
+ '006_YUN': { bpm: 120, root: 50, scale: 'mixo', lead: 'square', bass: 'triangle', pat: [0,2,3,4,2,3,1,0], bpat: [0,0,3,3,4,4,3,0], style: 'organ' },
+ '009_MLI': { bpm: 142, root: 52, scale: 'dorian', lead: 'square', bass: 'sawtooth', pat: [0,3,2,4,5,3,2,1], bpat: [0,0,3,0,4,0,2,3], style: 'rock' },
+ '007_TSU': { bpm: 114, root: 47, scale: 'dorian', lead: 'sawtooth', bass: 'triangle', pat: [0,-1,2,3,5,3,2,0], bpat: [0,0,2,2,4,4,3,2], style: 'heavy' },
+ '003_KNH': { bpm: 116, root: 45, scale: 'minor', lead: 'sawtooth', bass: 'sawtooth', pat: [0,0,3,4,3,0,2,0], bpat: [0,0,0,3,4,4,2,0], style: 'war' },
+ '003_MFK': { bpm: 132, root: 46, scale: 'phryg', lead: 'square', bass: 'sawtooth', pat: [0,1,4,3,5,3,1,0], bpat: [0,0,1,1,4,4,3,1], style: 'rock' },
+ '003_KYD': { bpm: 128, root: 55, scale: 'penta', lead: 'triangle', bass: 'triangle', pat: [0,2,4,5,4,2,4,6], bpat: [0,2,4,2,0,3,4,3], style: 'surf' }
+};
+function midiFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+var bgm = {
+ timer: null,
+ step: 0,
+ teamId: null,
+ master: null,
+ extAudio: null
+};
+
+function stopTeamBgm(){
+ if (bgm.timer){ clearInterval(bgm.timer); bgm.timer = null; }
+ if (bgm.extAudio){
+  try { bgm.extAudio.pause(); bgm.extAudio.currentTime = 0; } catch (_){}
+  bgm.extAudio = null;
+ }
+ if (bgm.master && audioCtx){
+  try {
+   bgm.master.gain.cancelScheduledValues(audioCtx.currentTime);
+   bgm.master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.06);
+  } catch (_){}
+ }
+ bgm.teamId = null;
+}
+
+function startTeamBgm(tm){
+ if (!state.bgm || !state.audioUnlocked || !tm) return;
+ if (bgm.teamId === tm.id && (bgm.timer || bgm.extAudio)) return;
+ stopTeamBgm();
+ bgm.teamId = tm.id;
+
+ /* Priority 1: Real Gemini / Flow Music audio file if present in team.assets.theme_audio */
+ var extSrc = tm.assets && tm.assets.theme_audio;
+ if (extSrc){
+  try {
+   var au = new Audio(extSrc);
+   au.loop = true; au.volume = 0.42;
+   au.play().catch(function(){});
+   bgm.extAudio = au;
+   return;
+  } catch (_){}
+ }
+
+ /* Priority 2: Built-in 27-Team Signature Synth Loop */
+ var ctx = ensureAudio();
+ if (!ctx) return;
+ var prof = TEAM_MUSIC[tm.id] || TEAM_MUSIC['000_BBG'];
+ var scale = SCALES[prof.scale] || SCALES.minor;
+ var master = ctx.createGain();
+ master.gain.setValueAtTime(0.0001, ctx.currentTime);
+ master.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.35);
+ master.connect(ctx.destination);
+ bgm.master = master;
+ bgm.step = 0;
+
+ var stepMs = Math.round((60 / prof.bpm / 2) * 1000); // 8th-note groove
+ bgm.timer = setInterval(function(){
+  if (!state.bgm || document.hidden || bgm.teamId !== tm.id){ return; }
+  var t0 = ctx.currentTime + 0.02;
+  var s = bgm.step % 8;
+  var bar = Math.floor(bgm.step / 8) % 4;
+  bgm.step++;
+
+  /* Kick & Snare Drum Groove */
+  var kickBeat = (prof.style === 'war') ? (s === 0 || s === 2 || s === 4 || s === 6) :
+                 (prof.style === 'heavy') ? (s === 0 || s === 3 || s === 4) :
+                 (s === 0 || s === 4 || (s === 6 && bar % 2 === 1));
+  if (kickBeat){
+   var ko = ctx.createOscillator(), kg = ctx.createGain();
+   ko.type = 'sine'; ko.frequency.setValueAtTime(125, t0); ko.frequency.exponentialRampToValueAtTime(38, t0 + 0.12);
+   kg.gain.setValueAtTime(0.42, t0); kg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
+   ko.connect(kg); kg.connect(master); ko.start(t0); ko.stop(t0 + 0.15);
+  }
+  if (s === 2 || s === 6){
+   if (noiseBuf){
+    var sn = ctx.createBufferSource(), sf = ctx.createBiquadFilter(), sg = ctx.createGain();
+    sn.buffer = noiseBuf; sf.type = 'highpass'; sf.frequency.value = (prof.style === 'war') ? 900 : 1800;
+    sg.gain.setValueAtTime(0.16, t0); sg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.09);
+    sn.connect(sf); sf.connect(sg); sg.connect(master); sn.start(t0); sn.stop(t0 + 0.1);
+   }
+  } else if (noiseBuf && (s % 2 === 1)){
+   var hh = ctx.createBufferSource(), hf = ctx.createBiquadFilter(), hg = ctx.createGain();
+   hh.buffer = noiseBuf; hf.type = 'highpass'; hf.frequency.value = 6200;
+   hg.gain.setValueAtTime(0.055, t0); hg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.035);
+   hh.connect(hf); hf.connect(hg); hg.connect(master); hh.start(t0); hh.stop(t0 + 0.04);
+  }
+
+  /* Bassline */
+  var bi = prof.bpat[s];
+  if (bi >= 0){
+   var bo = ctx.createOscillator(), bf = ctx.createBiquadFilter(), bg = ctx.createGain();
+   bo.type = prof.bass;
+   bo.frequency.setValueAtTime(midiFreq(prof.root - 12 + scale[bi % scale.length]), t0);
+   bf.type = 'lowpass'; bf.frequency.setValueAtTime(480, t0);
+   bg.gain.setValueAtTime(0.24, t0); bg.gain.exponentialRampToValueAtTime(0.001, t0 + stepMs / 1000 * 0.92);
+   bo.connect(bf); bf.connect(bg); bg.connect(master); bo.start(t0); bo.stop(t0 + stepMs / 1000);
+  }
+
+  /* Signature Team Lead Riff */
+  var li = prof.pat[s];
+  if (li >= 0){
+   var octShift = (bar === 3 && s >= 4) ? 12 : 0;
+   var lo = ctx.createOscillator(), lf = ctx.createBiquadFilter(), lg = ctx.createGain();
+   lo.type = prof.lead;
+   lo.frequency.setValueAtTime(midiFreq(prof.root + 12 + octShift + scale[li % scale.length]), t0);
+   lf.type = 'lowpass';
+   lf.frequency.setValueAtTime(prof.style === 'east' ? 1200 : prof.style === 'cyber' ? 2800 : 1900, t0);
+   lf.frequency.exponentialRampToValueAtTime(520, t0 + stepMs / 1000 * 0.85);
+   lg.gain.setValueAtTime(0.14, t0); lg.gain.exponentialRampToValueAtTime(0.001, t0 + stepMs / 1000 * 0.88);
+   lo.connect(lf); lf.connect(lg); lg.connect(master); lo.start(t0); lo.stop(t0 + stepMs / 1000);
+  }
+ }, stepMs);
+}
+
+document.addEventListener('visibilitychange', function(){
+ if (document.hidden){
+  if (bgm.extAudio) try { bgm.extAudio.pause(); } catch (_){}
+ } else if (state.bgm && state.audioUnlocked){
+  if (bgm.extAudio) try { bgm.extAudio.play().catch(function(){}); } catch (_){}
+ }
+});
 
 function L(){ return state.lang === 'en' ? 'en' : 'zh'; }
 function t(k){ return I18N[L()][k] || k; }
@@ -1338,6 +1595,11 @@ function renderHudChrome(){
  var sfxBtn = document.getElementById('sfxBtn');
  sfxBtn.textContent = state.sfx ? '🔊' : '🔇';
  sfxBtn.setAttribute('aria-pressed', String(state.sfx));
+ var bgmBtn = document.getElementById('bgmBtn');
+ if (bgmBtn){
+  bgmBtn.textContent = state.bgm ? '🎵' : '🔇';
+  bgmBtn.setAttribute('aria-pressed', String(state.bgm));
+ }
 
  document.getElementById('stepPill1').classList.toggle('active', state.step === 1);
  document.getElementById('stepPill2').classList.toggle('active', state.step === 2);
@@ -1587,7 +1849,7 @@ function switchKit(mode){
  if (mode === 'theme' && !a.jersey_theme_01) return;
  if (mode !== 'theme' && !a.jersey_home_road) return;
  state.kitMode = mode;
- playSfx('tick');
+ playSfx('kit');
  renderUniformView();
 }
 
@@ -1608,9 +1870,10 @@ function selectTeam(id){
  state.activeTeamId = id;
  state.courtMode = 'court_main';
  try { history.replaceState(null, '', '#team/' + encodeURIComponent(id)); } catch (_){}
- playSfx('tick');
+ playSfx('select');
  flashArena();
  renderAll();
+ if (state.bgm && state.audioUnlocked) startTeamBgm(getActiveTeam());
 }
 
 function stepTeam(dir){
@@ -1625,7 +1888,14 @@ function randomTeam(){
  var list = getFiltered();
  if (list.length < 2) return;
  var pool = list.filter(function(x){ return x.id !== state.activeTeamId; });
- selectTeam(pool[Math.floor(Math.random() * pool.length)].id);
+ var picked = pool[Math.floor(Math.random() * pool.length)];
+ state.activeTeamId = picked.id;
+ state.courtMode = 'court_main';
+ try { history.replaceState(null, '', '#team/' + encodeURIComponent(picked.id)); } catch (_){}
+ playSfx('random');
+ flashArena();
+ renderAll();
+ if (state.bgm && state.audioUnlocked) startTeamBgm(getActiveTeam());
 }
 
 function gotoStep(step){
@@ -1745,6 +2015,7 @@ function closeLightbox(){
 }
 
 document.addEventListener('click', function(e){
+ unlockAudio();
  /* Priority 1: Active Lightbox — click anywhere outside the photo window (or blank area around photo) to close */
  var lbEl = document.getElementById('lightbox');
  if (lbEl && lbEl.classList.contains('on')){
@@ -1798,27 +2069,35 @@ document.addEventListener('click', function(e){
  var sp = e.target.closest('[data-sport]');
  if (sp){
   state.sport = sp.getAttribute('data-sport');
-  playSfx('tick'); flashArena(); renderAll(); return;
+  playSfx('tab'); flashArena(); renderAll();
+  if (state.bgm && state.audioUnlocked) startTeamBgm(getActiveTeam());
+  return;
  }
  if (e.target.closest('#langBtn')){
   state.lang = L() === 'zh' ? 'en' : 'zh';
   H.setAttribute('data-lang', state.lang);
   H.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-Hant');
   try { localStorage.setItem('jio_lang', state.lang); } catch (_){}
-  renderAll(); return;
+  playSfx('tab'); renderAll(); return;
+ }
+ if (e.target.closest('#bgmBtn')){
+  state.bgm = !state.bgm; renderHudChrome();
+  if (state.bgm){ startTeamBgm(getActiveTeam()); playSfx('tab'); }
+  else { stopTeamBgm(); playSfx('back'); }
+  return;
  }
  if (e.target.closest('#sfxBtn')){
   state.sfx = !state.sfx; renderHudChrome();
-  if (state.sfx) playSfx('tick'); return;
+  if (state.sfx) playSfx('select'); return;
  }
  if (e.target.closest('#courtCamBtn')){
   state.arenaCam = true;
   document.getElementById('gameApp').classList.add('arena-cam');
-  playSfx('tick'); return;
+  playSfx('modal'); return;
  }
  if (e.target.closest('[data-swap-court]')){
   state.courtMode = state.courtMode === 'court_main' ? 'court_theme_01' : 'court_main';
-  playSfx('tick'); renderAll(); return;
+  playSfx('kit'); renderAll(); return;
  }
 
  var gs = e.target.closest('[data-goto-step]');
@@ -1843,17 +2122,17 @@ document.addEventListener('click', function(e){
  var kBtn = e.target.closest('[data-kit]');
  if (kBtn && !kBtn.disabled){ switchKit(kBtn.getAttribute('data-kit')); return; }
 
- if (e.target.closest('[data-open-info]')){ openInfoDrawer(); return; }
- if (e.target.closest('#openRosterBtn')){ openRosterModal(); return; }
+ if (e.target.closest('[data-open-info]')){ playSfx('modal'); openInfoDrawer(); return; }
+ if (e.target.closest('#openRosterBtn')){ playSfx('modal'); openRosterModal(); return; }
 
  var lb = e.target.closest('[data-lb-slot]');
- if (lb){ openLightbox(lb.getAttribute('data-lb-slot')); return; }
+ if (lb){ playSfx('modal'); openLightbox(lb.getAttribute('data-lb-slot')); return; }
 
  if (e.target.closest('[data-toggle-spin]')){
   state.autoSpin = !state.autoSpin;
   var sb = document.getElementById('uniSpinBtn');
   if (sb) sb.setAttribute('aria-pressed', String(state.autoSpin));
-  playSfx('tick');
+  playSfx('spin');
   startJerseyLoop();
   return;
  }
@@ -1862,7 +2141,7 @@ document.addEventListener('click', function(e){
   var sb2 = document.getElementById('uniSpinBtn');
   if (sb2) sb2.setAttribute('aria-pressed', 'false');
   j3d.rx = 4; j3d.ry = 0; j3d.vx = 0; j3d.vy = 0;
-  playSfx('tick');
+  playSfx('spin');
   return;
  }
 
