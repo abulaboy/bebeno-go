@@ -19,6 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="jersey3d.js"></script>
 <style>
 @font-face{font-family:"Anek Latin";src:url(../team/fonts/anek-latin-var.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 :root{
@@ -591,6 +595,33 @@ h1,h2,h3,p{margin:0}
  width:min(468px,45vw);
  max-width:100%;
 }
+.uni-webgl-host{
+ position:absolute;inset:-8px;z-index:8;
+ pointer-events:none;
+ opacity:0;transition:opacity .28s ease;
+}
+.uni-webgl-host.is-webgl-ready{opacity:1}
+.uni-3d-card.has-webgl .uni-3d-body{opacity:0;pointer-events:none}
+.uni-3d-card.has-webgl .uni-3d-shadow{opacity:1}
+.uni-3d-shadow{
+ position:absolute;left:18%;right:18%;bottom:8px;height:18px;z-index:4;
+ border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s ease;
+ background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(var(--t-accent-rgb),.22) 48%,transparent 75%);
+ filter:blur(5px);
+}
+.uni-3d-badge-top{
+ position:absolute;left:10px;bottom:10px;z-index:12;
+ padding:4px 10px;border-radius:999px;
+ background:rgba(6,8,14,.84);backdrop-filter:blur(8px);
+ border:1px solid rgba(var(--t-accent-rgb),.7);
+ font-size:.72rem;font-weight:800;color:var(--ivory);white-space:nowrap;
+ display:none;align-items:center;gap:5px;pointer-events:none;
+}
+.uni-3d-card.has-webgl .uni-3d-badge-top{display:inline-flex}
+.uni-3d-badge-top i{
+ width:6px;height:6px;border-radius:50%;background:var(--t-accent);
+ box-shadow:0 0 8px var(--t-accent);display:inline-block;
+}
 .uni-3d-body{
  position:relative;width:100%;height:100%;
  transform-style:preserve-3d;
@@ -853,9 +884,12 @@ h1,h2,h3,p{margin:0}
  .btn-confirm>*{transform:none}
  .btn-confirm .key-badge{display:none}
  .btn-ghost{padding:7px 10px;font-size:.73rem}
- .view-uniform{justify-content:center;align-items:flex-end;padding:4px 0 14px}
- .uni-popover{width:min(336px,100%);margin:0 auto;padding:10px 10px 8px;gap:8px}
- .uni-3d-card{height:min(300px,40dvh);width:min(200px,54vw);transform:none;padding:5px}
+ .view-uniform{justify-content:center;align-items:flex-end;padding:4px 0 12px;width:100%}
+ .uni-popover{width:100%;max-width:min(352px,calc(100vw - 20px));margin:0 auto;padding:10px 8px 8px;gap:8px;overflow:hidden}
+ .uni-pop-head{width:100%;gap:6px}
+ .uni-pop-team{min-width:0;flex:1}
+ .uni-stage-row{width:100%;gap:6px}
+ .uni-3d-card{height:min(290px,38dvh);width:min(200px,54vw);transform:none;padding:4px}
  .uni-3d-card.is-wide{height:min(200px,28dvh);width:min(264px,70vw)}
  .big-nav-arrow{width:34px;height:34px;font-size:.9rem}
  .kit-pill-btn{padding:5px 10px;font-size:.74rem}
@@ -1155,6 +1189,9 @@ function startJerseyLoop(){
    }
   }
   j3d.rx = Math.max(-28, Math.min(28, j3d.rx));
+  if (window.BEBENO_JERSEY_3D && document.getElementById('uniWebglHost') && document.getElementById('uniWebglHost').classList.contains('is-webgl-ready')){
+   window.BEBENO_JERSEY_3D.updateRotation(j3d.rx, j3d.ry);
+  }
   body.style.transform = 'rotateX(' + j3d.rx.toFixed(2) + 'deg) rotateY(' + j3d.ry.toFixed(2) + 'deg)';
   var glare = document.getElementById('uniGlare');
   if (glare){
@@ -1629,8 +1666,26 @@ function renderHudChrome(){
  }
 }
 
+function mountWebglJersey(tm){
+ if (!tm || !window.BEBENO_JERSEY_3D || !window.BEBENO_JERSEY_3D.isSupported()) return;
+ var host = document.getElementById('uniWebglHost');
+ var card = document.getElementById('uni3dCard');
+ if (!host || !card) return;
+ var acc = teamAccents(tm).c1.hex;
+ window.BEBENO_JERSEY_3D.mount(host, tm, state.kitMode, acc).then(function(ok){
+  if (ok && state.step === 2 && document.getElementById('uni3dCard') === card){
+   card.classList.add('has-webgl');
+   window.BEBENO_JERSEY_3D.updateRotation(j3d.rx, j3d.ry);
+  }
+ });
+}
+window.addEventListener('bebeno-jersey3d-ready', function(){
+ if (state.step === 2){ mountWebglJersey(getActiveTeam()); }
+});
+
 /* STEP 1: LEFT 3D LOGOS & CHYRON + OPEN 3D COURT ON RIGHT */
 function renderTeamView(){
+ if (window.BEBENO_JERSEY_3D) window.BEBENO_JERSEY_3D.unmount();
  var tm = getActiveTeam();
  var list = getFiltered();
  var v1 = document.getElementById('viewTeam');
@@ -1799,6 +1854,9 @@ function renderUniformView(){
    '<div class="uni-stage-row">' +
     '<button type="button" class="big-nav-arrow" data-step-kit="-1" aria-label="Previous uniform">◀</button>' +
     '<div class="uni-3d-card' + (isWide ? ' is-wide' : '') + '" id="uni3dCard" role="region" aria-label="3D Rotatable Jersey">' +
+     '<div class="uni-webgl-host" id="uniWebglHost"></div>' +
+     '<div class="uni-3d-shadow"></div>' +
+     '<span class="uni-3d-badge-top"><i></i><span>' + esc(kitLabel) + ' · 3D</span></span>' +
      '<div class="uni-3d-body" id="uni3dBody">' +
       '<div class="uni-slab-layer uni-slab-3"></div>' +
       '<div class="uni-slab-layer uni-slab-2"></div>' +
@@ -1833,6 +1891,7 @@ function renderUniformView(){
 
  updateCounter(list, tm);
  triggerJerseyEntrance();
+ mountWebglJersey(tm);
 }
 
 function updateCounter(list, tm){
