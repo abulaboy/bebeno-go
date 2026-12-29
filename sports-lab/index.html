@@ -836,11 +836,22 @@ h1,h2,h3,p{margin:0}
 /* Responsive Mobile */
 @media(max-width:920px){
  .shoulder-key,.hud-bottom-right,.right-open-court{display:none}
- .team-arena-split{grid-template-columns:1fr;align-content:center}
- .left-3d-panel{align-items:center;text-align:center}
- .chyron-box{align-items:center;border-left:1px solid var(--line);border-top:3px solid var(--t-accent)}
- .medallion-ring{width:clamp(150px,36vw,210px);height:clamp(150px,36vw,210px);transform:none;animation:none}
- .medallion.secondary .medallion-ring{width:clamp(100px,24vw,140px);height:clamp(100px,24vw,140px)}
+ .team-arena-split{grid-template-columns:1fr;align-items:stretch}
+ .left-3d-panel{height:100%;justify-content:space-between;align-items:center;text-align:center;gap:8px;padding:4px 0}
+ .emblem-3d-row{gap:12px}
+ .medallion-ring{width:clamp(112px,29vw,148px);height:clamp(112px,29vw,148px);border-radius:20px;padding:7px}
+ .medallion-ring img{border-radius:14px}
+ .medallion.secondary .medallion-ring{width:clamp(74px,19vw,98px);height:clamp(74px,19vw,98px);padding:6px}
+ .medallion-tag{font-size:.6rem;padding:2px 7px}
+ .chyron-box{align-items:center;padding:7px 12px;gap:3px;border-radius:12px;border-left:1px solid var(--line);border-top:2.5px solid var(--t-accent);margin-top:auto}
+ .np-meta{font-size:.66rem;gap:5px;justify-content:center}
+ .chyron-box h1{font-size:1.12rem;line-height:1.15}
+ .np-tagline{display:none}
+ .cta-row{justify-content:center;gap:6px}
+ .btn-confirm{padding:8px 14px;font-size:.78rem;gap:6px;transform:none}
+ .btn-confirm>*{transform:none}
+ .btn-confirm .key-badge{display:none}
+ .btn-ghost{padding:7px 10px;font-size:.73rem}
  .view-uniform{justify-content:center;align-items:flex-end;padding:4px 0 14px}
  .uni-popover{width:min(336px,100%);margin:0 auto;padding:10px 10px 8px;gap:8px}
  .uni-3d-card{height:min(300px,40dvh);width:min(200px,54vw);transform:none;padding:5px}
