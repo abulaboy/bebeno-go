@@ -1881,8 +1881,10 @@ function renderUniformView(){
 
    '<div class="uni-3d-ctrl-bar">' +
     '<button type="button" class="uni-3d-pill" id="uniSpinBtn" data-toggle-spin="1" aria-pressed="' + String(state.autoSpin) + '">🔄 ' + esc(t('uniSpin')) + '</button>' +
+    '<button type="button" class="uni-3d-pill" data-flip-back="1">↩ ' + esc(L() === 'en' ? 'Flip Back' : '轉看背面') + '</button>' +
     '<button type="button" class="uni-3d-pill" data-reset-3d="1">↺ ' + esc(t('uniReset')) + '</button>' +
     '<button type="button" class="uni-3d-pill" data-lb-slot="jersey">🔍 ' + esc(t('uniZoom')) + '</button>' +
+    (a.jersey_home_road_back ? '<button type="button" class="uni-3d-pill" data-lb-slot="jersey_back">🖼️ ' + esc(L() === 'en' ? 'Back Art' : '背面設計') + '</button>' : '') +
    '</div>' +
 
    '<div class="kit-pill-bar" role="group" aria-label="Select uniform">' +
@@ -2029,6 +2031,10 @@ function openLightbox(slot){
   src = isTh ? a.jersey_theme_01 : (a.jersey_home_road || a.jersey_theme_01 || '');
   label = isTh ? t('kitTheme') : t('kitDual');
   dlKey = isTh ? 'jersey_theme_01' : 'jersey_home_road';
+ } else if (slot === 'jersey_back'){
+  src = a.jersey_home_road_back || '';
+  label = L() === 'en' ? 'Back Uniform Design' : '主客場背面設計';
+  dlKey = 'jersey_home_road_back';
  } else if (slot === 'court'){
   var ck = (state.courtMode === 'court_theme_01' && a.court_theme_01) ? 'court_theme_01' : (a.court_main ? 'court_main' : 'court_theme_01');
   src = a[ck] || '';
@@ -2198,6 +2204,16 @@ document.addEventListener('click', function(e){
   if (sb) sb.setAttribute('aria-pressed', String(state.autoSpin));
   playSfx('spin');
   startJerseyLoop();
+  return;
+ }
+ if (e.target.closest('[data-flip-back]')){
+  state.autoSpin = false;
+  var sbF = document.getElementById('uniSpinBtn');
+  if (sbF) sbF.setAttribute('aria-pressed', 'false');
+  var curMod = ((j3d.ry % 360) + 360) % 360;
+  j3d.ry = (curMod > 90 && curMod < 270) ? 0 : 180;
+  j3d.rx = 4; j3d.vx = 0; j3d.vy = 0;
+  playSfx('spin');
   return;
  }
  if (e.target.closest('[data-reset-3d]')){

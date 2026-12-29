@@ -578,6 +578,7 @@ async function mount(container, team, kitMode, accentHex) {
   const sport = team.sport || 'others';
   const isFrontBackPair = team.id === '000_BBB';
   const hrUrl = a.jersey_home_road || '';
+  const hrBackUrl = a.jersey_home_road_back || a.jersey_back || '';
   const thUrl = a.jersey_theme_01 || '';
   const logoUrl = a.logo_primary || a.logo_cap || '';
 
@@ -586,7 +587,7 @@ async function mount(container, team, kitMode, accentHex) {
       loadBaseModel(sport),
       loadImage(kitMode === 'theme' && thUrl ? thUrl : (hrUrl || thUrl)),
       loadImage(logoUrl),
-      loadImage(a.jersey_back || '')
+      loadImage(hrBackUrl)
     ]);
 
     if (jobId !== activeJobId) return false; // Superseded by a newer team/kit switch
@@ -598,12 +599,13 @@ async function mount(container, team, kitMode, accentHex) {
       // Side-by-side dual 3D jerseys (Home on Left, Road on Right!)
       const leftPanel = extractJerseyPanel(mainImg, 'left', sport);
       const rightPanel = extractJerseyPanel(mainImg, 'right', sport);
-      const leftBack = isFrontBackPair
-        ? rightPanel.texture.clone()
-        : buildBackTexture(leftPanel, team, accentHex, logoImg);
-      const rightBack = isFrontBackPair
-        ? leftPanel.texture.clone()
-        : buildBackTexture(rightPanel, team, accentHex, logoImg);
+      const hasDualBack = Boolean(customBackImg && a.jersey_home_road_back);
+      const leftBack = hasDualBack
+        ? extractJerseyPanel(customBackImg, 'left', sport).texture
+        : (isFrontBackPair ? rightPanel.texture.clone() : buildBackTexture(leftPanel, team, accentHex, logoImg));
+      const rightBack = hasDualBack
+        ? extractJerseyPanel(customBackImg, 'right', sport).texture
+        : (isFrontBackPair ? leftPanel.texture.clone() : buildBackTexture(rightPanel, team, accentHex, logoImg));
 
       const jHome = buildClonedJersey(baseScene, leftPanel.texture, leftBack, leftPanel.domRGB);
       const jRoad = buildClonedJersey(baseScene, rightPanel.texture, rightBack, rightPanel.domRGB);
@@ -626,8 +628,9 @@ async function mount(container, team, kitMode, accentHex) {
 
       const frontPanel = extractJerseyPanel(mainImg, region, sport);
       let backTex;
-      if (customBackImg) {
-        backTex = extractJerseyPanel(customBackImg, 'full', sport).texture;
+      if (customBackImg && (kitMode === 'home' || kitMode === 'road')) {
+        const backRegion = a.jersey_home_road_back ? region : 'full';
+        backTex = extractJerseyPanel(customBackImg, backRegion, sport).texture;
       } else if (isFrontBackPair && hrUrl && (kitMode === 'home' || kitMode === 'road')) {
         const oppRegion = kitMode === 'home' ? 'right' : 'left';
         backTex = extractJerseyPanel(mainImg, oppRegion, sport).texture;

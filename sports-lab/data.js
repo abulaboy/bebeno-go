@@ -44,7 +44,8 @@ window.SPORTS_LAB_DATA = {
         "jersey_home_road": "assets/basketball/000_BBG/jersey_home_road.webp",
         "jersey_theme_01": "assets/basketball/000_BBG/jersey_theme_01.webp",
         "court_main": "assets/basketball/000_BBG/court_main.webp",
-        "court_theme_01": "assets/basketball/000_BBG/court_theme_01.webp"
+        "court_theme_01": "assets/basketball/000_BBG/court_theme_01.webp",
+        "jersey_home_road_back": "assets/basketball/000_BBG/jersey_home_road_back.webp"
       }
     },
     {
@@ -128,7 +129,8 @@ window.SPORTS_LAB_DATA = {
         "logo_cap": "assets/basketball/001_KHH/logo_cap.webp",
         "jersey_home_road": "assets/basketball/001_KHH/jersey_home_road.webp",
         "court_main": "assets/basketball/001_KHH/court_main.webp",
-        "court_theme_01": "assets/basketball/001_KHH/court_theme_01.webp"
+        "court_theme_01": "assets/basketball/001_KHH/court_theme_01.webp",
+        "jersey_home_road_back": "assets/basketball/001_KHH/jersey_home_road_back.webp"
       }
     },
     {
@@ -169,7 +171,8 @@ window.SPORTS_LAB_DATA = {
         "logo_primary_svg": "assets/baseball/001_TXG/logo_primary.svg",
         "logo_cap": "assets/baseball/001_TXG/logo_cap.webp",
         "jersey_home_road": "assets/baseball/001_TXG/jersey_home_road.webp",
-        "court_main": "assets/baseball/001_TXG/court_main.webp"
+        "court_main": "assets/baseball/001_TXG/court_main.webp",
+        "jersey_home_road_back": "assets/baseball/001_TXG/jersey_home_road_back.webp"
       }
     },
     {
@@ -211,7 +214,8 @@ window.SPORTS_LAB_DATA = {
         "logo_cap": "assets/football/001_TNN/logo_cap.webp",
         "jersey_home_road": "assets/football/001_TNN/jersey_home_road.webp",
         "jersey_theme_01": "assets/football/001_TNN/jersey_theme_01.webp",
-        "court_main": "assets/football/001_TNN/court_main.webp"
+        "court_main": "assets/football/001_TNN/court_main.webp",
+        "jersey_home_road_back": "assets/football/001_TNN/jersey_home_road_back.webp"
       }
     },
     {
@@ -253,7 +257,8 @@ window.SPORTS_LAB_DATA = {
         "logo_cap": "assets/hockey/001_YSH/logo_cap.webp",
         "jersey_home_road": "assets/hockey/001_YSH/jersey_home_road.webp",
         "jersey_theme_01": "assets/hockey/001_YSH/jersey_theme_01.webp",
-        "court_main": "assets/hockey/001_YSH/court_main.webp"
+        "court_main": "assets/hockey/001_YSH/court_main.webp",
+        "jersey_home_road_back": "assets/hockey/001_YSH/jersey_home_road_back.webp"
       }
     },
     {
@@ -295,7 +300,8 @@ window.SPORTS_LAB_DATA = {
         "logo_cap": "assets/others/001_TPE/logo_cap.webp",
         "jersey_home_road": "assets/others/001_TPE/jersey_home_road.webp",
         "jersey_theme_01": "assets/others/001_TPE/jersey_theme_01.webp",
-        "court_main": "assets/others/001_TPE/court_main.webp"
+        "court_main": "assets/others/001_TPE/court_main.webp",
+        "jersey_home_road_back": "assets/others/001_TPE/jersey_home_road_back.webp"
       }
     },
     {
@@ -337,7 +343,8 @@ window.SPORTS_LAB_DATA = {
         "logo_cap": "assets/basketball/002_HSZ/logo_cap.webp",
         "jersey_home_road": "assets/basketball/002_HSZ/jersey_home_road.webp",
         "court_main": "assets/basketball/002_HSZ/court_main.webp",
-        "court_theme_01": "assets/basketball/002_HSZ/court_theme_01.webp"
+        "court_theme_01": "assets/basketball/002_HSZ/court_theme_01.webp",
+        "jersey_home_road_back": "assets/basketball/002_HSZ/jersey_home_road_back.webp"
       }
     },
     {
@@ -379,7 +386,8 @@ window.SPORTS_LAB_DATA = {
         "logo_cap": "assets/basketball/003_KTG/logo_cap.webp",
         "jersey_home_road": "assets/basketball/003_KTG/jersey_home_road.webp",
         "court_main": "assets/basketball/003_KTG/court_main.webp",
-        "court_theme_01": "assets/basketball/003_KTG/court_theme_01.webp"
+        "court_theme_01": "assets/basketball/003_KTG/court_theme_01.webp",
+        "jersey_home_road_back": "assets/basketball/003_KTG/jersey_home_road_back.webp"
       }
     },
     {
