@@ -971,7 +971,6 @@ h1,h2,h3,p{margin:0}
     <span id="lbSub"></span>
    </div>
    <div class="lb-ctrls">
-    <a class="icon-pill" aria-pressed="true" id="lbSvgBtn" href="#" download hidden>⬇ .SVG</a>
     <button type="button" class="icon-pill" id="lbZoomBtn">2× 放大</button>
     <button type="button" class="close-x" id="lbCloseBtn" aria-label="Close">×</button>
    </div>
@@ -1397,7 +1396,6 @@ function renderTeamView(){
        '<span class="medallion-shine"></span>' +
       '</button>' +
       '<span class="medallion-tag">' + esc(t('primaryLogo')) +
-       (primSvg ? ' · <a href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
        ' · <button type="button" data-lb-slot="logo_primary" style="color:var(--muted);font-weight:800">🔍</button>' +
       '</span>' +
      '</div>' +
@@ -1407,9 +1405,7 @@ function renderTeamView(){
         '<img src="' + esc(capSrc) + '" alt="' + esc(name + ' Cap') + '">' +
         '<span class="medallion-shine"></span>' +
        '</button>' +
-       '<span class="medallion-tag">' + esc(t('capLogo')) +
-        (capSvg ? ' · <a href="' + esc(capSvg) + '" download="' + esc(tm.id + '_logo_cap.svg') + '">⬇ SVG</a>' : '') +
-       '</span>' +
+       '<span class="medallion-tag">' + esc(t('capLogo')) + '</span>' +
       '</div>'
      ) : '') +
     '</div>' +
@@ -1522,7 +1518,6 @@ function renderUniformView(){
     '</div>' +
     '<div class="uni-pop-tools">' +
      (hasBothCourts ? '<button type="button" class="uni-mini-btn" data-swap-court="1">🏟️</button>' : '') +
-     (primSvg ? '<a class="uni-mini-btn" href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
      '<button type="button" class="uni-mini-btn" data-open-info="1">📋</button>' +
      '<button type="button" class="uni-mini-close" data-goto-step="1" aria-label="Back">×</button>' +
     '</div>' +
@@ -1699,9 +1694,6 @@ function openLightbox(slot){
  document.getElementById('lbTitle').textContent = (loc(tm.name) || tm.id) + ' — ' + label;
  document.getElementById('lbSub').textContent = [sportLabel(tm.sport), loc(tm.venue)].filter(Boolean).join(' · ');
  document.getElementById('lbImg').src = src;
- var sb = document.getElementById('lbSvgBtn');
- if (svg){ sb.href = svg; sb.setAttribute('download', tm.id + '_' + dlKey + '.svg'); sb.hidden = false; }
- else { sb.hidden = true; }
  state.zoomed = false;
  updateZoomUI();
  document.getElementById('lightbox').classList.add('on');
