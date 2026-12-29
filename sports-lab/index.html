@@ -294,7 +294,7 @@ h1,h2,h3,p{margin:0}
  100%{opacity:1;transform:translateX(0) rotateY(0)}
 }
 
-/* BIG 3D Floating Emblem Medallions */
+/* BIG 3D Embossed Emblem Medallions + Short Entrance Sting */
 .emblem-3d-row{
  display:flex;align-items:flex-end;gap:16px;
  transform-style:preserve-3d;
@@ -308,40 +308,66 @@ h1,h2,h3,p{margin:0}
  width:clamp(190px,27vh,272px);
  height:clamp(190px,27vh,272px);
  border-radius:30px;padding:12px;
- background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(10,14,24,.78) 65%);
- border:2.5px solid rgba(var(--t-accent-rgb),.9);
+ background:linear-gradient(155deg,rgba(255,255,255,.26),rgba(12,16,28,.84) 62%,rgba(var(--t-accent-rgb),.22));
+ border:2.5px solid rgba(var(--t-accent-rgb),.95);
  box-shadow:
-  0 28px 60px rgba(0,0,0,.78),
+  0 28px 60px rgba(0,0,0,.82),
   0 0 46px rgba(var(--t-accent-rgb),.44),
-  inset 0 2px 0 rgba(255,255,255,.35);
+  inset 0 2px 0 rgba(255,255,255,.42),
+  inset 0 -8px 18px rgba(0,0,0,.45);
  display:flex;align-items:center;justify-content:center;
  cursor:pointer;
  transform-style:preserve-3d;
- transform:rotateY(7deg) rotateX(3deg);
- transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
- animation:float3D 5.2s ease-in-out infinite;
+ transform:rotateY(calc(8deg + var(--cam-ry) * 1.35)) rotateX(calc(4deg + var(--cam-rx) * 1.25));
+ transition:box-shadow .24s ease;
+ animation:logoStingIn .72s cubic-bezier(.22,1,.36,1) both;
+}
+/* 3D Extruded Metallic Backing Plate for Real Depth */
+.medallion-ring::before{
+ content:"";position:absolute;inset:-2px;border-radius:inherit;
+ background:linear-gradient(145deg,rgba(var(--t-accent-rgb),.85),rgba(10,14,24,.95) 55%,rgba(var(--t-accent2-rgb),.7));
+ transform:translateZ(-12px);
+ box-shadow:0 22px 44px rgba(0,0,0,.85);
+ pointer-events:none;
+}
+/* Short Entrance Specular Light Sweep */
+.medallion-shine{
+ position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;
+ transform:translateZ(24px);
+}
+.medallion-shine::after{
+ content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:52%;
+ background:linear-gradient(108deg,transparent 0%,rgba(255,255,255,.52) 50%,transparent 100%);
+ transform:skewX(-18deg);
+ animation:logoShineSweep .95s cubic-bezier(.22,1,.36,1) .14s both;
 }
 .medallion-ring:hover{
- transform:rotateY(0deg) rotateX(0deg) translateY(-6px) scale(1.04);
- box-shadow:0 34px 72px rgba(0,0,0,.85),0 0 64px rgba(var(--t-accent-rgb),.65);
+ box-shadow:0 36px 76px rgba(0,0,0,.88),0 0 68px rgba(var(--t-accent-rgb),.68),inset 0 2px 0 rgba(255,255,255,.55);
 }
-@keyframes float3D{
- 0%,100%{transform:rotateY(7deg) rotateX(3deg) translateY(0)}
- 50%{transform:rotateY(4deg) rotateX(5deg) translateY(-7px)}
+@keyframes logoStingIn{
+ 0%{opacity:0;transform:perspective(900px) rotateY(-42deg) rotateX(14deg) scale(.82) translateY(16px)}
+ 65%{opacity:1;transform:perspective(900px) rotateY(12deg) rotateX(2deg) scale(1.03) translateY(-3px)}
+ 100%{opacity:1;transform:rotateY(calc(8deg + var(--cam-ry) * 1.35)) rotateX(calc(4deg + var(--cam-rx) * 1.25)) scale(1) translateY(0)}
+}
+@keyframes logoShineSweep{
+ 0%{left:-70%;opacity:0}
+ 25%{opacity:1}
+ 100%{left:135%;opacity:0}
 }
 .medallion-ring img{
  width:100%;height:100%;object-fit:contain;border-radius:20px;
- filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));
+ filter:drop-shadow(0 14px 20px rgba(0,0,0,.62));
  transform:translateZ(18px);
 }
 .medallion.secondary .medallion-ring{
  width:clamp(124px,17vh,168px);
  height:clamp(124px,17vh,168px);
  border-radius:50%;padding:10px;
- border-color:rgba(var(--t-accent2-rgb),.85);
- box-shadow:0 22px 46px rgba(0,0,0,.7),0 0 32px rgba(var(--t-accent2-rgb),.36);
- animation-delay:-1.8s;
+ border-color:rgba(var(--t-accent2-rgb),.9);
+ box-shadow:0 22px 46px rgba(0,0,0,.74),0 0 34px rgba(var(--t-accent2-rgb),.38),inset 0 2px 0 rgba(255,255,255,.38);
+ animation-delay:.1s;
 }
+.medallion.secondary .medallion-shine::after{animation-delay:.28s}
 .medallion.secondary .medallion-ring img{border-radius:50%}
 .medallion-tag{
  font-family:var(--f-disp);font-size:.69rem;font-weight:800;letter-spacing:.13em;
@@ -544,30 +570,84 @@ h1,h2,h3,p{margin:0}
 
 .uni-stage-row{
  display:flex;align-items:center;justify-content:center;gap:10px;
- perspective:900px;
+ perspective:1150px;
 }
+/* Interactive 360° Turnable 3D Jersey Card */
 .uni-3d-card{
  position:relative;
  height:min(440px,54vh);
  width:min(294px,36vh);
  max-width:100%;
  flex-shrink:0;
- display:flex;align-items:center;justify-content:center;
- border-radius:16px;
- padding:6px;
- background:rgba(16,21,34,.55);
- border:1.5px solid rgba(var(--t-accent-rgb),.55);
- box-shadow:0 18px 42px rgba(0,0,0,.6);
- cursor:zoom-in;
- transform-style:preserve-3d;
- transform:rotateY(-5deg) rotateX(1.5deg);
- transition:transform .24s cubic-bezier(.22,1,.36,1),width .24s ease,height .24s ease;
+ cursor:grab;
+ touch-action:none;
+ perspective:1150px;
+ transition:width .24s ease,height .24s ease;
 }
-.uni-3d-card:hover{transform:rotateY(0deg) rotateX(0deg) scale(1.02)}
+.uni-3d-card.dragging{cursor:grabbing}
 .uni-3d-card.is-wide{
- height:min(350px,46vh);
- width:min(480px,46vw);
+ height:min(340px,44vh);
+ width:min(468px,45vw);
  max-width:100%;
+}
+.uni-3d-body{
+ position:relative;width:100%;height:100%;
+ transform-style:preserve-3d;
+ will-change:transform;
+}
+/* Real 3D Extruded Metallic Slab Layers */
+.uni-slab-layer{
+ position:absolute;inset:0;border-radius:16px;pointer-events:none;
+ border:2px solid rgba(var(--t-accent-rgb),.55);
+ background:linear-gradient(135deg,rgba(var(--t-accent-rgb),.38),rgba(8,12,22,.92) 50%,rgba(var(--t-accent2-rgb),.35));
+}
+.uni-slab-1{transform:translateZ(3px)}
+.uni-slab-2{transform:translateZ(0px)}
+.uni-slab-3{transform:translateZ(-3px)}
+
+.uni-face{
+ position:absolute;inset:0;border-radius:16px;padding:6px;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:rgba(14,19,32,.92);
+ border:1.5px solid rgba(var(--t-accent-rgb),.78);
+ box-shadow:0 22px 48px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.32);
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.uni-face-front{transform:translateZ(6px)}
+.uni-face-back{transform:rotateY(180deg) translateZ(6px)}
+.uni-glare{
+ position:absolute;inset:0;border-radius:14px;pointer-events:none;z-index:6;
+ background:linear-gradient(118deg,transparent 25%,rgba(255,255,255,.24) 48%,transparent 70%);
+ opacity:.35;mix-blend-mode:screen;
+ transition:opacity .2s;
+}
+.uni-back-plaque{
+ width:100%;height:100%;border-radius:11px;
+ background:radial-gradient(circle at 50% 35%,rgba(var(--t-accent-rgb),.28),rgba(8,11,20,.96) 72%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ padding:16px;text-align:center;
+ border:1px solid rgba(var(--t-accent-rgb),.4);
+}
+.uni-back-plaque img{
+ width:58%;max-width:150px;aspect-ratio:1/1;object-fit:contain;border-radius:14px;
+ filter:drop-shadow(0 12px 24px rgba(0,0,0,.7));
+}
+.uni-back-code{font-family:var(--f-disp);font-size:1.35rem;font-weight:900;letter-spacing:.12em;color:var(--t-accent)}
+.uni-back-sub{font-size:.76rem;color:var(--muted);font-weight:700}
+
+.uni-3d-ctrl-bar{
+ display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+}
+.uni-3d-pill{
+ height:26px;padding:0 10px;border-radius:999px;
+ background:rgba(255,255,255,.07);border:1px solid var(--line);
+ color:var(--muted);font-size:.71rem;font-weight:800;white-space:nowrap;
+ display:inline-flex;align-items:center;gap:4px;transition:all .15s;
+}
+.uni-3d-pill:hover{color:var(--ivory);border-color:var(--line-hi)}
+.uni-3d-pill[aria-pressed="true"]{
+ background:rgba(var(--t-accent-rgb),.24);border-color:var(--t-accent);color:var(--ivory);
 }
 .uni-crop{
  height:100%;width:100%;
@@ -949,7 +1029,10 @@ var I18N = {
   kitDual: '主客對照',
   kitTheme: '主題球衣',
   kitThemeNA: '無主題版',
-  uniTapHint: '點擊視窗外球場空白處，即可返回選隊畫面',
+  uniSpin: '360° 旋轉',
+  uniReset: '重設角度',
+  uniZoom: '放大',
+  uniTapHint: '拖曳球衣可 360° 旋轉 · 點視窗外球場空白處返回',
   rosterTitle: '全聯盟球隊總覽',
   specSport: '運動項目',
   specCode: '隊伍編號',
@@ -993,7 +1076,10 @@ var I18N = {
   kitDual: 'HOME & ROAD',
   kitTheme: 'THEME',
   kitThemeNA: 'NO THEME',
-  uniTapHint: 'Tap court outside this window to return',
+  uniSpin: '360° Spin',
+  uniReset: 'Reset',
+  uniZoom: 'Zoom',
+  uniTapHint: 'Drag jersey to rotate 360° · Tap court outside to return',
   rosterTitle: 'Full League Roster',
   specSport: 'League',
   specCode: 'Franchise ID',
@@ -1024,8 +1110,51 @@ var state = {
  courtMode: 'court_main',
  arenaCam: false,
  zoomed: false,
- sfx: false
+ sfx: false,
+ autoSpin: false
 };
+
+/* Interactive 3D Jersey Turntable State */
+var j3d = {
+ rx: 4, ry: -12,
+ vx: 0, vy: 0,
+ dragging: false, moved: false,
+ sx: 0, sy: 0, lx: 0, ly: 0,
+ raf: null
+};
+function startJerseyLoop(){
+ if (j3d.raf) return;
+ function tick(){
+  var body = document.getElementById('uni3dBody');
+  if (!body || state.step !== 2){ j3d.raf = null; return; }
+  if (!j3d.dragging){
+   if (state.autoSpin){
+    j3d.ry += 0.75;
+    j3d.rx += (4 - j3d.rx) * 0.06;
+   } else {
+    j3d.ry += j3d.vy;
+    j3d.rx += j3d.vx;
+    j3d.vy *= 0.92;
+    j3d.vx *= 0.9;
+    if (Math.abs(j3d.vy) < 0.02) j3d.vy = 0;
+    if (Math.abs(j3d.vx) < 0.02) j3d.vx = 0;
+   }
+  }
+  j3d.rx = Math.max(-28, Math.min(28, j3d.rx));
+  body.style.transform = 'rotateX(' + j3d.rx.toFixed(2) + 'deg) rotateY(' + j3d.ry.toFixed(2) + 'deg)';
+  var glare = document.getElementById('uniGlare');
+  if (glare){
+   var gx = 50 + Math.sin(j3d.ry * Math.PI / 180) * 45;
+   glare.style.background = 'linear-gradient(' + (115 + j3d.rx).toFixed(0) + 'deg,transparent ' + Math.max(0, gx - 28).toFixed(0) + '%,rgba(255,255,255,.26) ' + gx.toFixed(0) + '%,transparent ' + Math.min(100, gx + 28).toFixed(0) + '%)';
+  }
+  j3d.raf = requestAnimationFrame(tick);
+ }
+ j3d.raf = requestAnimationFrame(tick);
+}
+function triggerJerseyEntrance(){
+ j3d.rx = 6; j3d.ry = -34; j3d.vy = 2.6; j3d.vx = -0.25;
+ startJerseyLoop();
+}
 
 /* Interactive 3D Mouse Parallax Camera */
 var parallaxRaf = null;
@@ -1265,6 +1394,7 @@ function renderTeamView(){
      '<div class="medallion">' +
       '<button type="button" class="medallion-ring" data-confirm-team="1" title="' + esc(t('confirmBtn')) + '">' +
        (primSrc ? '<img src="' + esc(primSrc) + '" alt="' + esc(name) + '">' : '') +
+       '<span class="medallion-shine"></span>' +
       '</button>' +
       '<span class="medallion-tag">' + esc(t('primaryLogo')) +
        (primSvg ? ' · <a href="' + esc(primSvg) + '" download="' + esc(tm.id + '_logo_primary.svg') + '">⬇ SVG</a>' : '') +
@@ -1275,6 +1405,7 @@ function renderTeamView(){
       '<div class="medallion secondary">' +
        '<button type="button" class="medallion-ring" data-lb-slot="logo_cap" title="' + esc(t('capLogo')) + '">' +
         '<img src="' + esc(capSrc) + '" alt="' + esc(name + ' Cap') + '">' +
+        '<span class="medallion-shine"></span>' +
        '</button>' +
        '<span class="medallion-tag">' + esc(t('capLogo')) +
         (capSvg ? ' · <a href="' + esc(capSvg) + '" download="' + esc(tm.id + '_logo_cap.svg') + '">⬇ SVG</a>' : '') +
@@ -1361,6 +1492,21 @@ function renderUniformView(){
  var capSrc = a.logo_cap || a.logo_cap_svg || '';
  var isWide = state.kitMode === 'dual' || state.kitMode === 'theme';
 
+ var backMode = (state.kitMode === 'home' && hasHR) ? 'road' : (state.kitMode === 'road' && hasHR) ? 'home' : 'plaque';
+ var backLabel = backMode === 'road' ? (isFB ? t('kitBack') : t('kitRoad')) : backMode === 'home' ? (isFB ? t('kitFront') : t('kitHome')) : (tm.code || tm.id);
+ var backFaceHtml = (backMode === 'home' || backMode === 'road') ? (
+  '<div class="uni-crop mode-' + esc(backMode) + '" id="uniBackCrop">' +
+   '<img id="uniBackImg" src="' + esc(a.jersey_home_road) + '" alt="' + esc(name + ' ' + backLabel) + '">' +
+  '</div>' +
+  '<span class="uni-floating-badge"><i></i><span id="uniBackTxt">' + esc(backLabel) + '</span></span>'
+ ) : (
+  '<div class="uni-back-plaque">' +
+   (primSrc ? '<img src="' + esc(primSrc) + '" alt="' + esc(name) + '">' : '') +
+   '<span class="uni-back-code">#' + esc(tm.number || '000') + ' · ' + esc(tm.code || tm.id) + '</span>' +
+   '<span class="uni-back-sub">' + esc(name) + (loc(tm.venue) ? ' · ' + esc(loc(tm.venue)) : '') + '</span>' +
+  '</div>'
+ );
+
  v2.innerHTML =
   '<div class="uni-popover" id="uniPopover">' +
    '<div class="uni-pop-head">' +
@@ -1384,13 +1530,28 @@ function renderUniformView(){
 
    '<div class="uni-stage-row">' +
     '<button type="button" class="big-nav-arrow" data-step-kit="-1" aria-label="Previous uniform">◀</button>' +
-    '<div class="uni-3d-card' + (isWide ? ' is-wide' : '') + '" id="uni3dCard" data-lb-slot="jersey" role="button" tabindex="0">' +
-     '<div class="uni-crop mode-' + esc(state.kitMode) + '" id="uniCrop">' +
-      (kitSrc ? '<img id="uniImg" src="' + esc(kitSrc) + '" alt="' + esc(name + ' ' + kitLabel) + '">' : '') +
+    '<div class="uni-3d-card' + (isWide ? ' is-wide' : '') + '" id="uni3dCard" role="region" aria-label="3D Rotatable Jersey">' +
+     '<div class="uni-3d-body" id="uni3dBody">' +
+      '<div class="uni-slab-layer uni-slab-3"></div>' +
+      '<div class="uni-slab-layer uni-slab-2"></div>' +
+      '<div class="uni-slab-layer uni-slab-1"></div>' +
+      '<div class="uni-face uni-face-front">' +
+       '<div class="uni-crop mode-' + esc(state.kitMode) + '" id="uniCrop">' +
+        (kitSrc ? '<img id="uniImg" src="' + esc(kitSrc) + '" alt="' + esc(name + ' ' + kitLabel) + '">' : '') +
+       '</div>' +
+       '<div class="uni-glare" id="uniGlare"></div>' +
+       '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(kitLabel) + '</span></span>' +
+      '</div>' +
+      '<div class="uni-face uni-face-back" id="uniFaceBack">' + backFaceHtml + '</div>' +
      '</div>' +
-     '<span class="uni-floating-badge"><i></i><span id="uniStatusTxt">' + esc(kitLabel) + '</span></span>' +
     '</div>' +
     '<button type="button" class="big-nav-arrow" data-step-kit="1" aria-label="Next uniform">▶</button>' +
+   '</div>' +
+
+   '<div class="uni-3d-ctrl-bar">' +
+    '<button type="button" class="uni-3d-pill" id="uniSpinBtn" data-toggle-spin="1" aria-pressed="' + String(state.autoSpin) + '">🔄 ' + esc(t('uniSpin')) + '</button>' +
+    '<button type="button" class="uni-3d-pill" data-reset-3d="1">↺ ' + esc(t('uniReset')) + '</button>' +
+    '<button type="button" class="uni-3d-pill" data-lb-slot="jersey">🔍 ' + esc(t('uniZoom')) + '</button>' +
    '</div>' +
 
    '<div class="kit-pill-bar" role="group" aria-label="Select uniform">' +
@@ -1403,6 +1564,7 @@ function renderUniformView(){
   '</div>';
 
  updateCounter(list, tm);
+ triggerJerseyEntrance();
 }
 
 function updateCounter(list, tm){
@@ -1418,35 +1580,9 @@ function switchKit(mode){
  var a = tm.assets || {};
  if (mode === 'theme' && !a.jersey_theme_01) return;
  if (mode !== 'theme' && !a.jersey_home_road) return;
- var prev = state.kitMode;
  state.kitMode = mode;
  playSfx('tick');
-
- var card = document.getElementById('uni3dCard');
- var crop = document.getElementById('uniCrop');
- var img = document.getElementById('uniImg');
- var txt = document.getElementById('uniStatusTxt');
- if (!crop || !img){ renderUniformView(); return; }
-
- var needSwap = (prev === 'theme') !== (mode === 'theme');
- if (needSwap){
-  img.style.opacity = '0.2';
-  img.src = (mode === 'theme') ? a.jersey_theme_01 : a.jersey_home_road;
-  img.onload = function(){ img.style.opacity = '1'; };
-  setTimeout(function(){ img.style.opacity = '1'; }, 120);
- }
- crop.className = 'uni-crop mode-' + mode;
- if (card) card.classList.toggle('is-wide', mode === 'dual' || mode === 'theme');
-
- var isFB = tm.id === '000_BBB';
- var kitLabel =
-  mode === 'home' ? (isFB ? t('kitFront') : t('kitHome')) :
-  mode === 'road' ? (isFB ? t('kitBack') : t('kitRoad')) :
-  mode === 'theme' ? t('kitTheme') : t('kitDual');
- if (txt) txt.textContent = kitLabel;
- [].forEach.call(document.querySelectorAll('[data-kit]'), function(b){
-  b.setAttribute('aria-pressed', String(b.getAttribute('data-kit') === mode));
- });
+ renderUniformView();
 }
 
 function stepKit(dir){
@@ -1710,11 +1846,84 @@ document.addEventListener('click', function(e){
  var lb = e.target.closest('[data-lb-slot]');
  if (lb){ openLightbox(lb.getAttribute('data-lb-slot')); return; }
 
+ if (e.target.closest('[data-toggle-spin]')){
+  state.autoSpin = !state.autoSpin;
+  var sb = document.getElementById('uniSpinBtn');
+  if (sb) sb.setAttribute('aria-pressed', String(state.autoSpin));
+  playSfx('tick');
+  startJerseyLoop();
+  return;
+ }
+ if (e.target.closest('[data-reset-3d]')){
+  state.autoSpin = false;
+  var sb2 = document.getElementById('uniSpinBtn');
+  if (sb2) sb2.setAttribute('aria-pressed', 'false');
+  j3d.rx = 4; j3d.ry = 0; j3d.vx = 0; j3d.vy = 0;
+  playSfx('tick');
+  return;
+ }
+
  /* Step 2 (Uniform Popover): tapping empty court floor outside the popover returns to Step 1 */
  if (state.step === 2 && !e.target.closest('#uniPopover') && !e.target.closest('.hud-top') && !e.target.closest('.step-bar') && !e.target.closest('.hud-bottom')){
   gotoStep(1); return;
  }
 });
+
+/* Pointer Drag-to-Rotate 3D Jersey (Mouse + Touch) */
+document.addEventListener('pointerdown', function(e){
+ var card = e.target.closest('#uni3dCard');
+ if (!card || state.step !== 2) return;
+ j3d.dragging = true;
+ j3d.moved = false;
+ j3d.sx = j3d.lx = e.clientX;
+ j3d.sy = j3d.ly = e.clientY;
+ j3d.vx = 0; j3d.vy = 0;
+ state.autoSpin = false;
+ var sb = document.getElementById('uniSpinBtn');
+ if (sb) sb.setAttribute('aria-pressed', 'false');
+ card.classList.add('dragging');
+ try { card.setPointerCapture(e.pointerId); } catch (_){}
+ startJerseyLoop();
+});
+document.addEventListener('pointermove', function(e){
+ if (!j3d.dragging) return;
+ var dx = e.clientX - j3d.lx;
+ var dy = e.clientY - j3d.ly;
+ j3d.lx = e.clientX; j3d.ly = e.clientY;
+ if (Math.abs(e.clientX - j3d.sx) + Math.abs(e.clientY - j3d.sy) > 6) j3d.moved = true;
+ j3d.ry += dx * 0.72;
+ j3d.rx -= dy * 0.42;
+ j3d.vy = dx * 0.32;
+ j3d.vx = -dy * 0.16;
+});
+function endJerseyDrag(e){
+ if (!j3d.dragging) return;
+ j3d.dragging = false;
+ var card = document.getElementById('uni3dCard');
+ if (card) card.classList.remove('dragging');
+ if (!j3d.moved && e && e.type === 'pointerup'){
+  openLightbox('jersey');
+ }
+}
+document.addEventListener('pointerup', endJerseyDrag);
+document.addEventListener('pointercancel', endJerseyDrag);
+
+/* Expose Arena Stage Hook for Future Mini-Game Integration */
+window.BEBENO_ARENA = {
+ getTeam: getActiveTeam,
+ getKitMode: function(){ return state.kitMode; },
+ getCourtUrl: function(){
+  var tm = getActiveTeam();
+  var a = (tm && tm.assets) || {};
+  return a[state.courtMode] || a.court_main || a.court_theme_01 || '';
+ },
+ setCamera: function(rx, ry, tx, ty){
+  H.style.setProperty('--cam-rx', (rx || 0) + 'deg');
+  H.style.setProperty('--cam-ry', (ry || 0) + 'deg');
+  H.style.setProperty('--cam-tx', (tx || 0) + 'px');
+  H.style.setProperty('--cam-ty', (ty || 0) + 'px');
+ }
+};
 
 document.addEventListener('keydown', function(e){
  if (document.getElementById('lightbox').classList.contains('on')){
