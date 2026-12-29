@@ -1203,7 +1203,12 @@ function startJerseyLoop(){
  j3d.raf = requestAnimationFrame(tick);
 }
 function triggerJerseyEntrance(){
- j3d.rx = 6; j3d.ry = -34; j3d.vy = 2.6; j3d.vx = -0.25;
+ var m = location.search.match(/debugAngle=(-?\d+)/);
+ if (m){
+  j3d.rx = 4; j3d.ry = parseInt(m[1], 10); j3d.vy = 0; j3d.vx = 0;
+ } else {
+  j3d.rx = 6; j3d.ry = -34; j3d.vy = 2.6; j3d.vx = -0.25;
+ }
  startJerseyLoop();
 }
 

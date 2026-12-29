@@ -275,23 +275,23 @@ function extractJerseyPanel(img, region, sport) {
     maxY = Math.min(maxY, Math.round(minY + boxH * 0.65));
   }
 
-  // Dominant fabric color from lower-mid torso foreground pixels
-  let dr = 0, dg = 0, db = 0, dc = 0;
-  const cx0 = Math.round(minX + (maxX - minX) * 0.25);
-  const cx1 = Math.round(minX + (maxX - minX) * 0.75);
-  const cy0 = Math.round(minY + (maxY - minY) * 0.56);
-  const cy1 = Math.round(minY + (maxY - minY) * 0.84);
+  // Pick true base fabric color by taking median RGB of clean lower-chest pixels (avoids darkening from chest letters/numbers!)
+  const rs = [], gs = [], bs = [];
+  const cx0 = Math.round(minX + (maxX - minX) * 0.22);
+  const cx1 = Math.round(minX + (maxX - minX) * 0.78);
+  const cy0 = Math.round(minY + (maxY - minY) * 0.76);
+  const cy1 = Math.round(minY + (maxY - minY) * 0.92);
   for (let y = cy0; y <= cy1; y += 2) {
     for (let x = cx0; x <= cx1; x += 2) {
       if (!isBg[y * aw + x]) {
         const k = (y * aw + x) * 4;
-        dr += data[k]; dg += data[k + 1]; db += data[k + 2]; dc++;
+        rs.push(data[k]); gs.push(data[k + 1]); bs.push(data[k + 2]);
       }
     }
   }
-  const domRGB = dc > 0
-    ? [Math.round(dr / dc), Math.round(dg / dc), Math.round(db / dc)]
-    : [30, 42, 68];
+  rs.sort((a, b) => a - b); gs.sort((a, b) => a - b); bs.sort((a, b) => a - b);
+  const mid = Math.floor(rs.length * 0.55);
+  const domRGB = rs.length > 0 ? [rs[mid], gs[mid], bs[mid]] : [30, 42, 68];
 
   // Slight 1.5% inset crop so outer silhouette pixels never sample studio gray border
   const padX = (maxX - minX) * 0.015;
@@ -338,14 +338,18 @@ function extractJerseyPanel(img, region, sport) {
   tex.anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
   tex.needsUpdate = true;
 
-  return { texture: tex, domRGB };
+  return { texture: tex, domRGB, canvas: outC };
 }
 
 /**
- * Dynamically generates an authentic team back-of-jersey texture (city/code nameplate + large jersey number + collar trim + micro-mesh)
- * matching the exact fabric base color of the front jersey!
+ * Dynamically generates a rich team back-of-jersey texture that INHERITS the front jersey's real design DNA:
+ *   - Mirrors the front jersey's side panels, sleeves, stripes, and hem trim seamlessly onto the back
+ *   - Tiles clean lower-fabric pattern (e.g. baseball pinstripes / woven texture) across the back center
+ *   - Draws crisp arched/bold team nameplate + double-outlined athletic jersey number + collar emblem!
  */
-function buildBackTexture(domRGB, team, accentHex, logoImg) {
+function buildBackTexture(frontPanel, team, accentHex, logoImg) {
+  const domRGB = frontPanel.domRGB;
+  const frontCanvas = frontPanel.canvas;
   const size = 768;
   const c = document.createElement('canvas');
   c.width = size;
@@ -358,69 +362,121 @@ function buildBackTexture(domRGB, team, accentHex, logoImg) {
   const ink = isLight ? '#141926' : '#f7f4ec';
   const accent = accentHex || '#ff5a1f';
 
-  // Base fabric fill + subtle side shading
-  const grad = ctx.createLinearGradient(0, 0, size, 0);
-  const darkSide = `rgb(${Math.max(0, r - 22)},${Math.max(0, g - 22)},${Math.max(0, b - 22)})`;
+  // 1) Start with mirrored front jersey so sleeves, side-panel trim, collar stripes & hem stripes wrap 100% seamlessly!
+  ctx.save();
+  ctx.translate(size, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(frontCanvas, 0, 0, size, size);
+  ctx.restore();
+
+  // 2) Cleanly cover the mirrored front chest wordmark/number area with real fabric sampled from lower-mid torso
+  //    (so pinstripes/woven texture remain intact while removing reversed chest text!)
+  const patchC = document.createElement('canvas');
+  patchC.width = size;
+  patchC.height = size;
+  const pctx = patchC.getContext('2d');
+  // Base fabric fill + subtle horizontal cylindrical shading
+  const grad = pctx.createLinearGradient(0, 0, size, 0);
+  const darkSide = `rgb(${Math.max(0, r - 18)},${Math.max(0, g - 18)},${Math.max(0, b - 18)})`;
   const midBase = `rgb(${r},${g},${b})`;
   grad.addColorStop(0, darkSide);
-  grad.addColorStop(0.18, midBase);
-  grad.addColorStop(0.82, midBase);
+  grad.addColorStop(0.22, midBase);
+  grad.addColorStop(0.78, midBase);
   grad.addColorStop(1, darkSide);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
+  pctx.fillStyle = grad;
+  pctx.fillRect(0, 0, size, size);
 
-  // Subtle athletic mesh dots
-  ctx.fillStyle = isLight ? 'rgba(0,0,0,0.035)' : 'rgba(255,255,255,0.035)';
-  for (let y = 0; y < size; y += 8) {
-    for (let x = (y % 16 === 0 ? 0 : 4); x < size; x += 8) {
+  // Scan lower torso (y = 76%..93%) to find the cleanest fabric strip (closest to domRGB, avoiding big front numbers!)
+  const fData = frontCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, size, size).data;
+  const sampleX0 = Math.floor(size * 0.28);
+  const sampleX1 = Math.floor(size * 0.72);
+  let bestY = Math.floor(size * 0.86);
+  let bestErr = 1e9;
+  for (let candY = Math.floor(size * 0.76); candY <= Math.floor(size * 0.92); candY += 8) {
+    let err = 0, cnt = 0;
+    for (let x = sampleX0; x < sampleX1; x += 6) {
+      const k = (candY * size + x) * 4;
+      const d = colorDist(fData[k], fData[k + 1], fData[k + 2], r, g, b);
+      err += d;
+      cnt++;
+    }
+    const avgErr = err / Math.max(1, cnt);
+    if (avgErr < bestErr) {
+      bestErr = avgErr;
+      bestY = candY;
+    }
+  }
+
+  // Only tile sampled fabric strip if it's truly clean fabric (low variance from domRGB, e.g. pinstripes/weave, NOT numbers)
+  const stripH = 26;
+  if (bestErr < 26) {
+    pctx.globalAlpha = 0.55;
+    for (let yy = 0; yy < size; yy += stripH) {
+      pctx.drawImage(frontCanvas, Math.floor(size * 0.20), Math.max(0, bestY - 12), Math.floor(size * 0.60), stripH, Math.floor(size * 0.20), yy, Math.floor(size * 0.60), stripH);
+    }
+    pctx.globalAlpha = 1.0;
+  }
+
+  // Feather the patch onto the central chest/back region so it blends seamlessly with shoulders & side trims
+  const maskX = Math.floor(size * 0.20);
+  const maskW = Math.floor(size * 0.60);
+  const maskY = Math.floor(size * 0.14);
+  const maskH = Math.floor(size * 0.82);
+  ctx.save();
+  ctx.filter = 'blur(8px)';
+  ctx.drawImage(patchC, maskX, maskY, maskW, maskH, maskX, maskY, maskW, maskH);
+  ctx.filter = 'none';
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(maskX + 12, maskY + 12, maskW - 24, maskH - 24, 32) : ctx.rect(maskX + 12, maskY + 12, maskW - 24, maskH - 24);
+  ctx.clip();
+  ctx.drawImage(patchC, 0, 0);
+  ctx.restore();
+
+  // Subtle athletic mesh dots over central back
+  ctx.fillStyle = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.03)';
+  for (let y = maskY; y < maskY + maskH; y += 8) {
+    for (let x = maskX + (y % 16 === 0 ? 0 : 4); x < maskX + maskW; x += 8) {
       ctx.fillRect(x, y, 2, 2);
     }
   }
 
-  // Collar trim stripe along top neckline & hem accent stripe
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, 0, size, 18);
-  ctx.fillRect(0, size - 24, size, 10);
-
-  // Small emblem badge at upper back collar
+  // 3) Collar emblem badge at upper back
   if (logoImg) {
     ctx.save();
     ctx.beginPath();
-    ctx.arc(size / 2, 118, 30, 0, Math.PI * 2);
+    ctx.arc(size / 2, 134, 28, 0, Math.PI * 2);
     ctx.clip();
-    ctx.fillStyle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)';
-    ctx.fillRect(size / 2 - 30, 88, 60, 60);
-    ctx.drawImage(logoImg, size / 2 - 26, 92, 52, 52);
+    ctx.fillStyle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.14)';
+    ctx.fillRect(size / 2 - 28, 106, 56, 56);
+    ctx.drawImage(logoImg, size / 2 - 24, 110, 48, 48);
     ctx.restore();
   }
 
-  // Team Nameplate (uppercase English city or code)
+  // 4) Team Nameplate (bold uppercase English city or code)
   const rawCity = (team && team.city && (team.city.en || team.city.zh)) || '';
   const cleanName = (rawCity && /^[A-Za-z\s'-]+$/.test(rawCity) ? rawCity : (team && team.code) || 'BEBENO').toUpperCase().slice(0, 12);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '900 54px "Anek Latin", "Arial Black", system-ui, sans-serif';
-  ctx.lineWidth = 7;
-  ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.55)';
+  ctx.font = '900 50px "Anek Latin", "Arial Black", system-ui, sans-serif';
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.65)';
   ctx.strokeText(cleanName, size / 2, 224);
   ctx.fillStyle = ink;
   ctx.fillText(cleanName, size / 2, 224);
 
-  // Big Athletic Jersey Number
+  // 5) Big Athletic Back Number with double-layer outline
   let numStr = String((team && team.number) || '07').replace(/\D/g, '');
   if (!numStr || numStr === '000') numStr = '07';
   else numStr = String(parseInt(numStr, 10)).padStart(2, '0');
-  ctx.font = '900 250px "Anek Latin", "Impact", "Arial Black", sans-serif';
-  ctx.lineWidth = 14;
+  ctx.font = '900 245px "Anek Latin", "Impact", "Arial Black", sans-serif';
+  ctx.lineWidth = 18;
+  ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.7)';
+  ctx.strokeText(numStr, size / 2, 428);
+  ctx.lineWidth = 10;
   ctx.strokeStyle = accent;
-  ctx.strokeText(numStr, size / 2, 435);
+  ctx.strokeText(numStr, size / 2, 428);
   ctx.fillStyle = ink;
-  ctx.fillText(numStr, size / 2, 435);
-
-  // Subtle BEBENO SPORTS authentic jock tag at bottom hem
-  ctx.font = '800 18px "Anek Latin", system-ui, sans-serif';
-  ctx.fillStyle = isLight ? 'rgba(20,25,38,0.45)' : 'rgba(247,244,236,0.45)';
-  ctx.fillText('BEBENO SPORTS · AUTHENTIC', size / 2, size - 52);
+  ctx.fillText(numStr, size / 2, 428);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -526,10 +582,11 @@ async function mount(container, team, kitMode, accentHex) {
   const logoUrl = a.logo_primary || a.logo_cap || '';
 
   try {
-    const [baseScene, mainImg, logoImg] = await Promise.all([
+    const [baseScene, mainImg, logoImg, customBackImg] = await Promise.all([
       loadBaseModel(sport),
       loadImage(kitMode === 'theme' && thUrl ? thUrl : (hrUrl || thUrl)),
-      loadImage(logoUrl)
+      loadImage(logoUrl),
+      loadImage(a.jersey_back || '')
     ]);
 
     if (jobId !== activeJobId) return false; // Superseded by a newer team/kit switch
@@ -543,10 +600,10 @@ async function mount(container, team, kitMode, accentHex) {
       const rightPanel = extractJerseyPanel(mainImg, 'right', sport);
       const leftBack = isFrontBackPair
         ? rightPanel.texture.clone()
-        : buildBackTexture(leftPanel.domRGB, team, accentHex, logoImg);
+        : buildBackTexture(leftPanel, team, accentHex, logoImg);
       const rightBack = isFrontBackPair
         ? leftPanel.texture.clone()
-        : buildBackTexture(rightPanel.domRGB, team, accentHex, logoImg);
+        : buildBackTexture(rightPanel, team, accentHex, logoImg);
 
       const jHome = buildClonedJersey(baseScene, leftPanel.texture, leftBack, leftPanel.domRGB);
       const jRoad = buildClonedJersey(baseScene, rightPanel.texture, rightBack, rightPanel.domRGB);
@@ -569,11 +626,13 @@ async function mount(container, team, kitMode, accentHex) {
 
       const frontPanel = extractJerseyPanel(mainImg, region, sport);
       let backTex;
-      if (isFrontBackPair && hrUrl && (kitMode === 'home' || kitMode === 'road')) {
+      if (customBackImg) {
+        backTex = extractJerseyPanel(customBackImg, 'full', sport).texture;
+      } else if (isFrontBackPair && hrUrl && (kitMode === 'home' || kitMode === 'road')) {
         const oppRegion = kitMode === 'home' ? 'right' : 'left';
         backTex = extractJerseyPanel(mainImg, oppRegion, sport).texture;
       } else {
-        backTex = buildBackTexture(frontPanel.domRGB, team, accentHex, logoImg);
+        backTex = buildBackTexture(frontPanel, team, accentHex, logoImg);
       }
 
       const jersey = buildClonedJersey(baseScene, frontPanel.texture, backTex, frontPanel.domRGB);
