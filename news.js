@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-29', href:'map/#spot-20',
+   zh:'SPOT.20 葉門・索科特拉島上地圖：切開樹皮會流血的樹，長在哪座島上？！',
+   en:'SPOT.20 Socotra Island, Yemen is on the map: which island grows trees that bleed?!'},
   {d:'2026-12-29', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 50 集〈美國・蘇派村：大峽谷底沒有馬路！全美唯一靠騾子隊每天送信的200人秘境村〉',
    en:'New Offbeat Travel Four-Panel comic #50: Supai, Arizona: Zero Roads in the Grand Canyon! America\'s Last Mule-Mail Village'},

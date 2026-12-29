@@ -340,6 +340,24 @@
       "page": "../spot/19.html"
     },
     {
+      "id": "spot-20",
+      "no": 20,
+      "ep": "SPOT.20",
+      "location": "Socotra Island, Yemen",
+      "country_code": "ye",
+      "lat": 12.51,
+      "lng": 53.92,
+      "status": "live",
+      "wiki": "https://en.wikipedia.org/wiki/Socotra",
+      "wikiZh": "https://zh.wikipedia.org/zh-tw/%E7%B4%A2%E7%A7%91%E7%89%B9%E6%8B%89%E5%B2%9B",
+      "title": "葉門・索科特拉島：切開樹皮會流血的樹，長在哪座島上？！",
+      "title_en": "Socotra Island, Yemen: Which Island Grows Trees That Bleed?!",
+      "summary": "葉門・索科特拉島｜離阿拉伯半島約 380 公里的孤島，37% 的植物、九成的爬蟲類只有這裡有，最有名的是樹脂像血一樣紅的龍血樹",
+      "summary_en": "Socotra, Yemen | An isolated island ~380 km from Arabia where 37% of plants and 90% of reptiles live nowhere else, famed for dragon's blood trees with red resin",
+      "shortYoutubeId": "jttIJ6VYziM",
+      "page": "../spot/20.html"
+    },
+    {
       "id": "spot-22",
       "no": 22,
       "ep": "SPOT.22",
