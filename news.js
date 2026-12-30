@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2026-12-30', href:'map/#spot-21',
+   zh:'SPOT.21 印度・月亮水井上地圖：這不是迷宮，是一口井？！',
+   en:'SPOT.21 Chand Baori, India is on the map: not a maze, but a well?!'},
   {d:'2026-12-29', href:'map/#spot-20',
    zh:'SPOT.20 葉門・索科特拉島上地圖：切開樹皮會流血的樹，長在哪座島上？！',
    en:'SPOT.20 Socotra Island, Yemen is on the map: which island grows trees that bleed?!'},
