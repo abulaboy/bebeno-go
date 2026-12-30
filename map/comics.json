@@ -891,6 +891,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-53",
+      "no": 53,
+      "ep": "PIN.53",
+      "title": "阿曼／阿聯・馬德哈與納赫瓦：國中有國裡面又有國？！開車五分鐘連跨三層國界卻零海關",
+      "title_en": "Madha & Nahwa, Oman/UAE: A Country Inside a Country Inside a Country — With Zero Checkpoints!",
+      "location": "Madha, Oman & Nahwa, UAE",
+      "country_code": "om",
+      "lat": 25.2683,
+      "lng": 56.2803,
+      "summary": "馬德哈・納赫瓦\n三層國界・零海關\n阿曼免簽・阿聯電簽",
+      "summary_en": "Madha & Nahwa\n3 Borders • 0 Gates\nOman Free • e-Visa",
+      "pages": 2,
+      "dir": "../works/comic/travel/53",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
