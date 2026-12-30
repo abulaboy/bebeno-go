@@ -11980,5 +11980,56 @@ window.addEventListener('load',add);setTimeout(add,1500);
 }catch(e){try{console.warn('social',e)}catch(_){}}
 })();
 </script>
+<!-- ===== 首頁導覽列 BEBENO Sports 入口（2026-12-30 老闆）：最上方導覽列加 BEBENO Sports Logo＋「運動設計」 ===== -->
+<style id="jio-m40-sports-nav-style">
+nav#nav a#jio-m40-sports-nav{
+  display:inline-flex!important;align-items:center;gap:7px;
+  padding:4px 13px 4px 5px;min-height:36px;border-radius:999px;
+  background:linear-gradient(135deg,#1d222c,#11141b);
+  border:1.5px solid rgba(217,160,43,.82);
+  color:#fbf1dc;font-weight:700;font-size:.88rem;letter-spacing:.03em;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.32);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+nav#nav a#jio-m40-sports-nav:hover,nav#nav a#jio-m40-sports-nav:focus-visible{
+  background:linear-gradient(135deg,#283040,#161b25);
+  border-color:#ffd97d;color:#ffd97d;
+  transform:translateY(-1px);box-shadow:0 4px 12px rgba(217,160,43,.32);
+}
+nav#nav a#jio-m40-sports-nav img{
+  width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  border:1px solid rgba(217,160,43,.6);background:#0f1218;
+}
+@media(max-width:640px){
+  nav#nav a#jio-m40-sports-nav{padding:3px 10px 3px 4px;min-height:34px;font-size:.82rem;gap:5px}
+  nav#nav a#jio-m40-sports-nav img{width:22px;height:22px}
+}
+</style>
+<script id="jio-m40-sports-nav-script">
+(function(){try{
+var H=document.documentElement;
+function L(){var r=(H.getAttribute('data-lang')||H.getAttribute('lang')||'zh').toLowerCase();return r.indexOf('en')===0?'en':'zh'}
+var TXT={zh:'運動設計',en:'Sports Lab'};
+function mount(){
+  var nav=document.getElementById('nav');if(!nav)return;
+  var a=document.getElementById('jio-m40-sports-nav');
+  if(!a){
+    a=document.createElement('a');
+    a.id='jio-m40-sports-nav';
+    a.className='jio-h-keep';
+    a.href='sports-lab/';
+    a.innerHTML='<img src="sports-lab/assets/bebeno-sports-logo.webp" alt="BEBENO Sports" width="26" height="26"><span class="jio-m40-txt"></span>';
+    nav.appendChild(a);
+  }
+  var sp=a.querySelector('.jio-m40-txt');
+  if(sp)sp.textContent=TXT[L()];
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+window.addEventListener('load',mount);setTimeout(mount,300);
+try{new MutationObserver(mount).observe(H,{attributes:true,attributeFilter:['data-lang','lang']})}catch(e){}
+}catch(e){try{console.warn('m40',e)}catch(_){}}
+})();
+</script>
 </body>
 </html>
