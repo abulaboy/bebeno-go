@@ -2,6 +2,9 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2027-01-02', href:'#works',
+   zh:'《這是哪裡啦？！》冷門旅遊四格新增第 58 集〈日本・南大東島：搭船登島要先被「吊車夾進鐵籠」？！整座島每年還在偷偷往沖繩漂移〉',
+   en:'New Offbeat Travel Four-Panel comic #58: Minamidaitojima, Japan: Hoisted Ashore in a Crane Cage?! An Island Drifting 7cm Every Year'},
   {d:'2026-12-30', href:'map/#spot-21',
    zh:'SPOT.21 印度・月亮水井上地圖：這不是迷宮，是一口井？！',
    en:'SPOT.21 Chand Baori, India is on the map: not a maze, but a well?!'},

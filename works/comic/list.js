@@ -57,7 +57,8 @@ window.JIO_COMICS = [
       [48, 2, '印尼・瓦雷博：爬山3小時才到！雲端只有7棟五層樓高的圓錐茅屋', 0, 'Wae Rebo, Indonesia: A 3-Hour Jungle Climb to 7 Five-Story Cone Huts'],
       [49, 2, '厄瓜多・弗雷里安納島：寄信不用貼郵票！靠木桶傳了230年的海邊郵局', 0, 'Floreana, Ecuador: Zero Stamps! A 230-Year-Old Barrel Post Office'],
       [50, 2, '美國・蘇派村：大峽谷底沒有馬路！全美唯一靠騾子隊每天送信的200人秘境村', 0, 'Supai, Arizona: Zero Roads in the Grand Canyon! America\'s Last Mule-Mail Village'],
-      [53, 2, '阿曼／阿聯・馬德哈與納赫瓦：國中有國裡面又有國？！開車五分鐘連跨三層國界卻零海關', 0, 'Madha & Nahwa, Oman/UAE: A Country Inside a Country Inside a Country — With Zero Checkpoints!']
+      [53, 2, '阿曼／阿聯・馬德哈與納赫瓦：國中有國裡面又有國？！開車五分鐘連跨三層國界卻零海關', 0, 'Madha & Nahwa, Oman/UAE: A Country Inside a Country Inside a Country — With Zero Checkpoints!'],
+      [58, 2, '日本・南大東島：搭船登島要先被「吊車夾進鐵籠」？！整座島每年還在偷偷往沖繩漂移', 0, 'Minamidaitojima, Japan: Hoisted Ashore in a Crane Cage?! An Island Drifting 7cm Every Year']
     ]
   },
   {

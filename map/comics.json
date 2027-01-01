@@ -909,6 +909,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-58",
+      "no": 58,
+      "ep": "PIN.58",
+      "title": "日本・南大東島：搭船登島要先被「吊車夾進鐵籠」？！整座島每年還在偷偷往沖繩漂移",
+      "title_en": "Minamidaitojima, Japan: Hoisted Ashore in a Crane Cage?! An Island Drifting 7cm Every Year",
+      "location": "Minamidaitojima, Okinawa, Japan",
+      "country_code": "jp",
+      "lat": 25.8333,
+      "lng": 131.2333,
+      "summary": "日本・南大東島\n那霸搭船約15小時\n台灣免簽90天",
+      "summary_en": "Minamidaito, Japan\n15h Ferry / 70m Fly\n90-Day Visa-Free",
+      "pages": 2,
+      "dir": "../works/comic/travel/58",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
