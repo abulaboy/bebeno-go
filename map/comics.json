@@ -927,6 +927,24 @@
       "bilingual": true,
       "shortYoutubeId": "",
       "postUrl": ""
+    },
+    {
+      "id": "comic-59",
+      "no": 59,
+      "ep": "PIN.59",
+      "title": "肯亞・拉穆古城：全鎮禁行汽車！連垃圾車都靠 3,000 頭驢子代班，島上還有專屬「驢子醫院」？！",
+      "title_en": "Lamu Old Town, Kenya: Zero Cars Allowed! 3,000 Donkeys Haul Everything—With Their Own Hospital?!",
+      "location": "Lamu Old Town, Kenya",
+      "country_code": "ke",
+      "lat": -2.2694,
+      "lng": 40.9022,
+      "summary": "肯亞・拉穆古城\n全鎮禁車靠驢代步\n須eTA與黃熱疫苗",
+      "summary_en": "Lamu Old Town, Kenya\nCar-Free Donkey Town\neTA & Yellow Fever",
+      "pages": 2,
+      "dir": "../works/comic/travel/59",
+      "bilingual": true,
+      "shortYoutubeId": "",
+      "postUrl": ""
     }
   ]
 }
