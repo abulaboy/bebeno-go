@@ -2,6 +2,15 @@
    每次網站有更新就在最前面加一筆：d 日期（YYYY-MM-DD）、三語標題、href 點了要去的地方（可省略）。
    畫面會自動依日期由新到舊排，同一天照這裡的先後。 */
 window.JIO_NEWS = [
+  {d:'2027-01-02', href:'map/#spot-28',
+   zh:'SPOT.28 玻利維亞・蒂亞瓦納科上地圖：印加之前，誰在高原上搬了 131 噸的石頭？！',
+   en:'SPOT.28 is on the map. Bolivia\'s Tiwanaku: Before the Incas, Who Moved 131-Tonne Stones on the Plateau?!'},
+  {d:'2027-01-01', href:'map/#spot-27',
+   zh:'SPOT.27 納米比亞・死亡沼澤上地圖：死了六百年的樹，為什麼還站著？！',
+   en:'SPOT.27 is on the map. Namibia\'s Deadvlei: Why Are 600-Year-Old Dead Trees Still Standing?!'},
+  {d:'2026-12-31', href:'map/#spot-22',
+   zh:'SPOT.22 紐西蘭・懷托摩螢火蟲洞上地圖：藍光是蟲的陷阱？！',
+   en:'SPOT.22 is on the map. New Zealand\'s Waitomo Glowworm Cave: The Blue Light Is a Trap?!'},
   {d:'2027-01-02', href:'#works',
    zh:'《這是哪裡啦？！》冷門旅遊四格新增第 59 集〈肯亞・拉穆古城：全鎮禁行汽車！連垃圾車都靠 3,000 頭驢子代班，島上還有專屬「驢子醫院」？！〉',
    en:'New Offbeat Travel Four-Panel comic #59: Lamu Old Town, Kenya: Zero Cars Allowed! 3,000 Donkeys Haul Everything—With Their Own Hospital?!'},
